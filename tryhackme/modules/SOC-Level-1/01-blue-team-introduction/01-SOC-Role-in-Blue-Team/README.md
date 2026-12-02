@@ -72,6 +72,14 @@ Understand who makes security decisions and how teams are divided.
 
 ---
 
+### Key Learning
+
+- Security decisions sit with senior leadership, usually the **CISO**
+- Work is split between defensive, offensive and governance teams
+- SOC analysts and engineers belong to the **Blue Team**
+
+---
+
 ### Security Priorities Differ by Business
 
 | Business | What matters most |
@@ -142,6 +150,14 @@ These are the defensive roles: they monitor, detect and respond.
 
 **Room Objective:**  
 Learn the departments that make up the Blue Team and how they differ.
+
+---
+
+### Key Learning
+
+- The Blue Team is **defensive**
+- The **SOC** watches continuously, the **CIRT** steps in for serious incidents
+- Specialist roles support both
 
 ---
 
@@ -226,6 +242,14 @@ Understand how to get into SOC L1 and how to grow from there.
 
 ---
 
+### Key Learning
+
+- Common route: L1, then L2, then L3 or a specialism
+- An **MSSP** provides SOC services to many clients
+- Internal SOCs go deep on one environment, MSSPs go wide
+
+---
+
 ### Getting Started
 
 1. Gain core SOC skills and practise them (red teaming and general IT help too)
@@ -296,6 +320,12 @@ Apply the roles to real situations.
 
 ---
 
+### Key Learning
+
+- Knowing who owns what is part of handling an incident
+
+---
+
 ### Scenario
 
 You are the CISO of **TrySecureMe**, a large multinational. **Seven incidents** are happening at once, and each needs the right people assigned through a drag-and-drop exercise.
@@ -317,11 +347,35 @@ Awarded once every role was matched to the correct incident.
 
 ---
 
+### Common Struggles
+
+- Sending every problem to the SOC when another team owns it
+
+---
+
 ## Task 6: Conclusion
+
+### Key Learning
+
+- L1 is the entry point, with clear paths onward
+
+---
 
 - The SOC is one part of a wider security structure
 - The Blue Team includes SOC, CIRT and specialist roles
 - Next: what the SOC actually protects, **humans** and **systems**
+
+---
+
+### Insight
+
+> Understanding the organisation around the SOC makes escalation easier
+
+---
+
+### Common Struggles
+
+- Learning tools without learning who to talk to
 
 ---
 

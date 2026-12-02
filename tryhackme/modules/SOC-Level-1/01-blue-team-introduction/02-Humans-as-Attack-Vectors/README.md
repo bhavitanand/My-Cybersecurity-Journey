@@ -56,10 +56,35 @@ Understand what the SOC is protecting, starting with people.
 
 ---
 
+### Key Learning
+
+- The SOC protects people as well as machines
+
+---
+
+### Insight
+
+> An attacker only needs one person to say yes
+
+---
+
+### Common Struggles
+
+- Treating security as purely technical
+
+---
+
 ## Task 2: The Human Element
 
 **Room Objective:**  
 Understand why people are such attractive targets.
+
+---
+
+### Key Learning
+
+- People are targeted because they already have **access**
+- Trust, hurry and helpfulness are what get abused
 
 ---
 
@@ -119,6 +144,13 @@ Access to websites, mailboxes, databases or networks.
 
 **Room Objective:**  
 Recognise the main social engineering techniques.
+
+---
+
+### Key Learning
+
+- **Social engineering** manipulates psychology instead of software
+- Impersonation and phishing are the everyday forms
 
 ---
 
@@ -186,6 +218,13 @@ Understand how mitigation and detection work together.
 
 ---
 
+### Key Learning
+
+- **Mitigation** lowers the chance, **detection** catches what gets through
+- Training and technical controls work together
+
+---
+
 ### Two Sides of Defence
 
 | Side | Goal |
@@ -249,6 +288,12 @@ Protect employees from a SOC security dashboard.
 
 ---
 
+### Key Learning
+
+- Apply controls to specific people and risks, not only as policy text
+
+---
+
 ### Scenario
 
 As a SOC analyst at TryHackMe: handle **Employees at Risk**, then strengthen the company under **Security Policy**.
@@ -279,13 +324,43 @@ Awarded after choosing the right security policies.
 
 ---
 
+### Insight
+
+> A control only helps if it fits how people actually work
+
+---
+
+### Common Struggles
+
+- Choosing training for a problem that needs a technical control
+
+---
+
 ## Task 6: Conclusion
+
+### Key Learning
+
+- Expect human error and design for it
+
+---
 
 Threats keep changing, so follow the news:
 
 - Krebs on Security
 - The Hacker News
 - BleepingComputer
+
+---
+
+### Insight
+
+> Reporting without blame gets mistakes to the SOC sooner
+
+---
+
+### Common Struggles
+
+- Blaming users instead of improving controls
 
 ---
 
