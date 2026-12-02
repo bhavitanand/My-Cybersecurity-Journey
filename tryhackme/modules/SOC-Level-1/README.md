@@ -11,3 +11,9 @@ My notes from the **TryHackMe SOC Level 1** path, focused on the skills for a ju
 
 - Where the SOC sits in a company
 - How people and systems are attacked, and how to defend them
+
+### 02 — SOC Team Internals
+[`02-soc-team-internals`](./02-soc-team-internals)
+
+- Alert triage, reporting and escalation
+- Workbooks, lookups and SOC metrics
