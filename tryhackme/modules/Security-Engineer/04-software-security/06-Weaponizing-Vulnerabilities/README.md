@@ -1,74 +1,293 @@
 # TryHackMe Room: Weaponizing Vulnerabilities
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Practical (Exploit Chaining)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Exploit lifecycle and chaining.
+This room explains how a vulnerability becomes a working **exploit**, and how small flaws are chained into full control.
+
+It covers:
+
+- Local and remote exploits
+- Vulnerability lifecycle, 0-day and n-day
+- Exploit chaining
+- A SQL injection to remote code execution case study
+- Automating security tasks
+
+> Several modest flaws in the right order can equal one **critical** one
 
 ---
 
-## Tasks 2-4: Exploits
+# Rooms in This Module
 
-**Q:** Exploit controlling a system remotely?  
-**Answer:** `remote exploit`  
-**Why:** Definition.
-
-**Q:** Unpatched, little-known flaw?  
-**Answer:** `0-day`  
-**Why:** Definition.
-
-**Q:** Demonstration of exploitability?  
-**Answer:** `Proof of concept`  
-**Why:** Definition.
-
-**Q:** Vendor's fix?  
-**Answer:** `patch`  
-**Why:** Definition.
-
-**Q:** Can a 0-day exploit take years?  
-**Answer:** `yea`  
-**Why:** Research effort.
-
-**Q:** Exploit built after the patch?  
-**Answer:** `n-day`  
-**Why:** Definition.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | What is an Exploit? | Local and remote | ✔ |
+| 3 | Vulnerability Lifecycle | Discovery to patch | ✔ |
+| 4 | Opportunity for Weaponizing | Windows of exposure | ✔ |
+| 5 | Exploit Chaining | Stages | ✔ |
+| 6 | Chaining Case Study | SQLi to RCE | ✔ |
+| 7 | Automating Common Tasks | Scripts and SOAR | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-7: Chaining
+# Key Concepts Covered
 
-**Q:** Stringing exploits together?  
-**Answer:** `Exploit chaining`  
-**Why:** Definition.
+- The patch window
+- Chaining for a complete RCE
+- Patching and segmentation to break chains
+- Safe automation
 
-**Q:** Gaining higher access?  
-**Answer:** `Privilege escalation`  
-**Why:** Definition.
+---
 
-**Q:** Keeping long-term access?  
-**Answer:** `persistence`  
-**Why:** Definition.
+# Room Notes & Task Breakdown
 
-**Q:** Result of the test login?  
-**Answer:** `undefined`  
-**Why:** App response.
+---
 
-**Q:** whoami output?  
-**Answer:** `nt authority\system`  
-**Why:** Command.
+## Task 2: What is an Exploit?
 
-**Q:** flag.txt value?  
-**Answer:** `THM{010101_PAWNED}`  
-**Why:** File.
+**Room Objective:**  
+Define an exploit and its two kinds.
 
-**Q:** Files in the img folder?  
-**Answer:** `2`  
-**Why:** Listing.
+---
 
-**Q:** Should automation scripts come from trusted sources?  
-**Answer:** `yea`  
-**Why:** Avoid malicious code.
+An exploit is code or a method that takes advantage of a vulnerability. A **local** exploit needs existing access, often to raise privileges; a **remote** one works over a network. Developers include states, criminal groups and brokers.
+
+---
+
+### Q1: What is the term for an exploit that is used to gain control of a system remotely?
+
+`remote exploit`
+
+**Explanation:**  
+It works across a network without prior access to the machine.
+
+---
+
+## Task 3: Vulnerability Lifecycle
+
+**Room Objective:**  
+Follow a flaw from release to installed patch.
+
+---
+
+Product launch, discovery, proof of concept, patch development, patch release and patch installation. Risk remains until the last step happens.
+
+---
+
+### Q1: A vulnerability not patched by the vendor and unknown to most people is called a?
+
+`0-day`
+
+**Explanation:**  
+Defenders have had no time to fix it.
+
+---
+
+### Q2: What is a commonly used term for a demonstration that proves the exploitability of a vulnerability?
+
+`Proof of concept`
+
+**Explanation:**  
+It shows the flaw is real.
+
+---
+
+### Q3: What does a product manufacturer typically release to prevent a known vulnerability being exploited?
+
+`patch`
+
+**Explanation:**  
+The fix customers install.
+
+---
+
+## Task 4: Opportunity for Weaponizing Vulnerabilities
+
+**Room Objective:**  
+See when exploitation is most likely.
+
+---
+
+A **0-day** can take days to years to find and develop and is usually targeted. An **n-day** exploits a flaw with a patch already out; attackers can reverse the patch, and the room notes most public exploits appear within the first week after release.
+
+---
+
+### Q1: Can it take days, months or even years to develop a 0-day exploit? (yea/nay)
+
+`yea`
+
+**Explanation:**  
+It depends on the target and the research needed.
+
+---
+
+### Q2: An exploit developed once the vendor has released the patch is called?
+
+`n-day`
+
+**Explanation:**  
+n is the number of days since the patch.
+
+---
+
+## Task 5: Exploit Chaining
+
+**Room Objective:**  
+Know the stages of a chain.
+
+---
+
+Reconnaissance, initial exploit, privilege escalation, persistence, lateral movement and finally remote code execution at the level the attacker wants. Patching and segmentation can break the chain at any link.
+
+---
+
+### Q1: What is the technique called to string together multiple exploits?
+
+`Exploit chaining`
+
+**Explanation:**  
+Also called multi-stage exploitation.
+
+---
+
+### Q2: After initial access, the process for gaining higher access is called?
+
+`Privilege escalation`
+
+**Explanation:**  
+It raises the attacker's rights.
+
+---
+
+### Q3: The step where the adversary tries to keep long-term access is called?
+
+`persistence`
+
+**Explanation:**  
+Access survives a reboot or the first flaw being fixed.
+
+---
+
+## Task 6: Chaining Multiple Vulnerabilities - A Case Study
+
+**Room Objective:**  
+Turn SQL injection into remote code execution.
+
+---
+
+The target web app's login form responded differently to a plain email than to one carrying a single quote, a classic sign of **SQL injection**. From there, an automated SQL injection tool was pointed at the vulnerable parameter; once the injection was confirmed, the tool used the database's own file-write features to drop a small helper file onto the web server, giving a basic command-execution foothold. From that foothold, the room has you place a second, attacker-controlled script in the web root that accepts a command parameter and runs it, turning a one-off injection into a standing backdoor. The lesson is the chain itself: one input-validation flaw led to file write access, which led to persistent code execution, each step only possible because the one before it worked.
+
+---
+
+### Q1: What is the response when test@chatai.com' is entered as the email, with password 123?
+
+`undefined`
+
+**Explanation:**  
+The malformed query breaks the application's normal response.
+
+---
+
+### Q2: Running a command on the resulting shell, what is the output of a "whoami" style command?
+
+`nt authority\system`
+
+**Explanation:**  
+The web server process already ran with the highest local privilege.
+
+---
+
+### Q3: A flag.txt file was left in the web root. What is its value?
+
+`THM{010101_PAWNED}`
+
+**Explanation:**  
+Read directly once file access was gained.
+
+---
+
+### Q4: How many files are available in the img folder under the web root?
+
+`2`
+
+**Explanation:**  
+Counted after browsing the directory through the gained access.
+
+---
+
+## Task 7: Automating Common Tasks
+
+**Room Objective:**  
+Use scripts and platforms to scale security work.
+
+---
+
+- **Scripts** (Python, PowerShell, Bash) automate repetitive checks such as scanning logs for suspicious keywords
+- **Scheduling tools** (cron, Task Scheduler) run scans, backups and updates on a timetable
+- **SOAR platforms** (such as Shuffler.io, Splunk) centralise and automate incident response and integrate with firewalls, IDS and SIEM
+
+Good practice: test in a controlled environment first, document scripts, log what runs, review regularly and keep tools patched.
+
+---
+
+### Q1: Is it important to ensure automated scripts being executed are acquired from legitimate sources? (yea/nay)
+
+`yea`
+
+**Explanation:**  
+An untrusted script is itself a way to get compromised.
+
+---
+
+### Insight
+
+> The web server account should never need system-level privilege for an ordinary login form
+
+---
+
+### Common Struggles
+
+- Treating a single flaw as the whole attack rather than one link
+- Underestimating how much a weak upload or file-write control enables
+- Running untested automation against production
+
+---
+
+# Tools / Technologies Introduced
+
+- sqlmap
+- Burp Suite / browser developer tools
+
+---
+
+# Exploit Chaining Cheat Sheet
+
+| Stage | Defence |
+|-------|---------|
+| Recon | Minimise exposed information |
+| Initial exploit | Patch, validate input |
+| Privilege escalation | Least privilege, no excess service rights |
+| Persistence | File integrity monitoring |
+| Lateral movement | Segmentation |
+
+---
+
+# Reflection
+
+Watching one injection point turn into full server control made patch timing and least privilege feel concrete rather than abstract.
+
+> **Find → Chain → Escalate → Persist**
+
+### From a SOC / DFIR POV
+
+- A service account running as the highest local privilege is a finding on its own
+- Unexpected files appearing in a web root are a strong indicator of compromise
+- Database error-based timing differences in logs can show injection attempts

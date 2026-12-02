@@ -1,74 +1,328 @@
 # TryHackMe Room: Governance & Regulation
 
 **Path:** Security Engineer  
+**Module Type:** Concept (GRC and Compliance)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Frameworks, GRC and privacy law.
+This room explains how organisations direct security and prove they meet their obligations: **governance**, **regulation** and **compliance**.
+
+It covers:
+
+- Key laws: GDPR, HIPAA, PCI DSS, GLBA
+- Policies, standards, guidelines, procedures and baselines
+- The GRC framework
+- NIST SP 800-53 and 800-63B, ISO/IEC 27001 and SOC 2
+
+> Governance sets direction, regulation is imposed, compliance is the **evidence**
 
 ---
 
-## Tasks 2-4: Frameworks and GRC
+# Rooms in This Module
 
-**Q:** Law enforced by a governing body?  
-**Answer:** `Regulation`  
-**Why:** Definition.
-
-**Q:** HIPAA targets which domain?  
-**Answer:** `Healthcare`  
-**Why:** Health data.
-
-**Q:** Changing policy based on feedback?  
-**Answer:** `Review and update`  
-**Why:** Lifecycle step.
-
-**Q:** Specific steps for a task?  
-**Answer:** `Procedure`  
-**Why:** Definition.
-
-**Q:** Identifying and prioritising risks?  
-**Answer:** `Risk Management`  
-**Why:** GRC component.
-
-**Q:** Is monitoring policy performance important?  
-**Answer:** `yea`  
-**Why:** Shows if it works.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | Why is it important? | Terms and laws | ✔ |
+| 3 | Information Security Frameworks | Document types and lifecycle | ✔ |
+| 4 | Governance Risk and Compliance | GRC programme | ✔ |
+| 5 | Privacy and Data Protection | GDPR and PCI DSS | ✔ |
+| 6 | NIST Special Publications | 800-53 and 800-63B | ✔ |
+| 7 | Information Security Management and Compliance | ISO 27001 and SOC 2 | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-8: Privacy, NIST, compliance
+# Key Concepts Covered
 
-**Q:** Maximum GDPR Tier 1 fine (percent)?  
-**Answer:** `4`  
-**Why:** Of annual turnover.
+- Governance, regulation and compliance
+- Five kinds of governance document
+- The three parts of GRC
+- Mandatory law against voluntary standard
 
-**Q:** CHD in PCI DSS?  
-**Answer:** `cardholder data`  
-**Why:** Definition.
+---
 
-**Q:** 800-53 category of media protection?  
-**Answer:** `Physical`  
-**Why:** Control family.
+# Room Notes & Task Breakdown
 
-**Q:** 800-53 category of incident response?  
-**Answer:** `Administrative`  
-**Why:** Control family.
+---
 
-**Q:** Step correlating assets and permissions?  
-**Answer:** `Map`  
-**Why:** Best practice.
+## Task 2: Why is it important?
 
-**Q:** Selecting controls to reduce risk?  
-**Answer:** `Risk treatment`  
-**Why:** Definition.
+**Room Objective:**  
+Learn the core terms and the main laws.
 
-**Q:** SOC 2 control for staying available?  
-**Answer:** `Availability`  
-**Why:** Trust criterion.
+---
 
-**Q:** Flag?  
-**Answer:** `THM{SECURE_1001}`  
-**Why:** Static site.
+- **Governance:** directing an organisation so it meets its objectives and obligations
+- **Regulation:** a rule enforced by a governing body
+- **Compliance:** actually adhering to the laws, regulations and standards that apply
+
+Security governance belongs to senior management and covers strategy, policies, risk management, performance measures and compliance.
+
+| Law / standard | Domain | Protects |
+|----------------|--------|----------|
+| GDPR | Data privacy (EU) | Personal data of people in the EU |
+| HIPAA | Healthcare (US) | Health information |
+| PCI DSS | Payment cards | Cardholder data |
+| GLBA | Finance (US) | Customers' non-public personal information |
+
+PCI DSS is an industry standard rather than a law, though it is enforced on anyone handling cards.
+
+---
+
+### Q1: A rule or law enforced by a governing body to ensure compliance and protect against harm is called?
+
+`Regulation`
+
+**Explanation:**  
+The enforcing body is what separates it from guidance.
+
+---
+
+### Q2: Health Insurance Portability and Accountability Act (HIPAA) targets which domain for data protection?
+
+`Healthcare`
+
+**Explanation:**  
+It covers the sensitivity of health-related information.
+
+---
+
+## Task 3: Information Security Frameworks
+
+**Room Objective:**  
+Tell the governance documents apart.
+
+---
+
+| Document | Purpose | Mandatory? |
+|----------|---------|------------|
+| Policy | Goals and principles | Yes |
+| Standard | Specific requirements | Yes |
+| Baseline | Minimum security level | Yes |
+| Procedure | Step-by-step instructions | Yes |
+| Guideline | Recommended practice | No |
+
+Writing one follows a cycle: define scope and purpose, research and review, draft, get review and approval, implement and communicate, then review and update. A password policy, for example, sets length, complexity, usage, storage and reset rules, and is then monitored.
+
+---
+
+### Q1: The step that involves monitoring compliance and adjusting the document based on feedback and changes in the threat landscape or regulatory environment is called?
+
+`Review and update`
+
+**Explanation:**  
+It is the last step, which keeps the document relevant.
+
+---
+
+### Q2: A set of specific steps for undertaking a particular task or process is called?
+
+`Procedure`
+
+**Explanation:**  
+Policies say what, procedures say exactly how.
+
+---
+
+## Task 4: Governance Risk and Compliance (GRC)
+
+**Room Objective:**  
+See how the three areas work together.
+
+---
+
+| Component | Covers | Financial sector example |
+|-----------|--------|--------------------------|
+| Governance | Direction, policies, monitoring | Anti-money-laundering and bank secrecy policies |
+| Risk management | Identify, assess, prioritise, treat | Fraud, phished credentials, fake cards |
+| Compliance | Meet legal and policy obligations | PCI DSS, GLBA, TLS, patching, awareness |
+
+Building a programme: define scope and objectives, assess risk, write policies, set up governance processes (such as a security steering committee), implement controls (firewall, IDS/IPS, SIEM, training), measure performance and keep improving, including after incidents.
+
+---
+
+### Q1: What is the component in the GRC framework involved in identifying, assessing, and prioritising risks to the organisation?
+
+`Risk Management`
+
+**Explanation:**  
+This is the part of GRC that works on threats and controls.
+
+---
+
+### Q2: Is it important to monitor and measure the performance of a developed policy? (yea/nay)
+
+`yea`
+
+**Explanation:**  
+Without measurement there is no way to know the policy works.
+
+---
+
+## Task 5: Privacy and Data Protection
+
+**Room Objective:**  
+Know the headline GDPR and PCI DSS points.
+
+---
+
+**GDPR** (in force May 2018) applies to organisations that handle the data of EU residents. Personal data is anything that identifies a person directly or indirectly. Consent or a legitimate reason is needed, collection is minimised and the data must be protected.
+
+| Room's tier | Example violations | Maximum fine (whichever is higher) |
+|-------------|--------------------|------------------------------------|
+| Tier 1 (severe) | Unlawful collection, sharing without consent | 4% of revenue or 20 million euros |
+| Tier 2 (less severe) | Breach notification and policy failures | 2% of revenue or 10 million euros |
+
+**PCI DSS** was set up by the major card brands and requires strict access control over cardholder data, monitoring and measures such as encryption and web application firewalls.
+
+---
+
+### Q1: What is the maximum fine for Tier 1 users as per GDPR (in terms of percentage)?
+
+`4`
+
+**Explanation:**  
+The more serious tier is capped at 4% of revenue or 20 million euros.
+
+---
+
+### Q2: In terms of PCI DSS, what does CHD stand for?
+
+`cardholder data`
+
+**Explanation:**  
+It is the data the standard exists to protect.
+
+---
+
+## Task 6: NIST Special Publications
+
+**Room Objective:**  
+Understand what 800-53 and 800-63B provide.
+
+---
+
+**NIST SP 800-53** is a catalogue of security and privacy controls, grouped into twenty families in Revision 5 and aimed at protecting confidentiality, integrity and availability. Program Management is the family that sets up the organisation-wide programme. The room's compliance steps are to discover assets and data flows, map control families to them, set up governance with clear duties and then monitor and audit.
+
+**NIST SP 800-63B** covers digital identity: authentication assurance levels, use of passwords, biometrics and tokens, and safe storage of credentials.
+
+---
+
+### Q1: Per NIST 800-53, in which control category does the media protection lie?
+
+`Physical`
+
+**Explanation:**  
+Media protection concerns the physical handling of storage media.
+
+---
+
+### Q2: Per NIST 800-53, in which control category does the incident response lie?
+
+`Administrative`
+
+**Explanation:**  
+Incident response is driven by plans, roles and process.
+
+---
+
+### Q3: Which phase (name) of NIST 800-53 compliance best practices results in correlating identified assets and permissions?
+
+`Map`
+
+**Explanation:**  
+Mapping matches control families to the assets and hazards found.
+
+---
+
+## Task 7: Information Security Management and Compliance
+
+**Room Objective:**  
+Compare ISO/IEC 27001 and SOC 2.
+
+---
+
+**ISO/IEC 27001** sets requirements for an **Information Security Management System (ISMS)**: scope, security policy, risk assessment, risk treatment, Statement of Applicability, internal audit and management review.
+
+**SOC 2**, from the AICPA, is an auditing framework in which independent auditors assess a service provider's controls. Customers ask for the report as assurance. The stages are scoping, choosing an auditor, planning, preparing and closing gaps, the audit itself and the report.
+
+---
+
+### Q1: Which ISO/IEC 27001 component involves selecting and implementing controls to reduce the identified risks to an acceptable level?
+
+`Risk treatment`
+
+**Explanation:**  
+Assessment finds the risks; treatment acts on them.
+
+---
+
+### Q2: In SOC 2 generic controls, which control shows that the system remains available?
+
+`Availability`
+
+**Explanation:**  
+It is the criterion about the system staying usable.
+
+---
+
+### Q3: Click the View Site button. What is the flag after completing the exercise?
+
+`THM{SECURE_1001}`
+
+**Explanation:**  
+Shown after finishing the static site exercise.
+
+---
+
+### Insight
+
+> Passing an audit shows controls existed and worked when checked, not that the organisation cannot be breached
+
+---
+
+### Common Struggles
+
+- Mixing up standards, guidelines and baselines
+- Treating compliance and security as the same thing
+- Remembering which framework certifies and which attests
+
+---
+
+# Tools / Technologies Introduced
+
+- GDPR, HIPAA, PCI DSS, GLBA
+- NIST SP 800-53 and 800-63B
+- ISO/IEC 27001, SOC 2
+
+---
+
+# Governance Cheat Sheet
+
+| Need | Look at |
+|------|---------|
+| EU personal data | GDPR |
+| Card payments | PCI DSS |
+| US health data | HIPAA |
+| Control catalogue | NIST SP 800-53 |
+| Certifiable ISMS | ISO/IEC 27001 |
+| Assurance report for customers | SOC 2 |
+
+---
+
+# Reflection
+
+The room made the paperwork make sense: each document answers a different question, and GRC connects them to real risk.
+
+> **Direct → Assess → Comply → Review**
+
+### From a SOC / DFIR POV
+
+- Breach notification duties start a clock, so the time of discovery must be recorded accurately
+- Logging requirements from standards often decide what evidence exists later
+- Escalation paths should follow the written incident response procedure

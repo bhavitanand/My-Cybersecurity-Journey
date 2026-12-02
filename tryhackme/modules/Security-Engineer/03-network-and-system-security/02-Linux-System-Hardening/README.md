@@ -1,102 +1,430 @@
 # TryHackMe Room: Linux System Hardening
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Practical (Linux)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Boot, disk, firewall, SSH, accounts, updates and logs.
+This room hardens a Linux system layer by layer, from the **keyboard** to the **logs**.
+
+It covers:
+
+- GRUB passwords and LUKS disk encryption
+- iptables, nftables and ufw
+- SSH hardening
+- sudo, password policy and unused accounts
+- Software, updates and log files
+
+> Boot access is **root access**, so layer the defences
 
 ---
 
-## Tasks 2-3: Boot and disk
+# Rooms in This Module
 
-**Q:** Command creating a GRUB password?  
-**Answer:** `grub2-mkpasswd-pbkdf2`  
-**Why:** Hashes the password.
-
-**Q:** What does PBKDF2 stand for?  
-**Answer:** `Password-Based Key Derivation Function 2`  
-**Why:** Definition.
-
-**Q:** What does LUKS stand for?  
-**Answer:** `Linux Unified Key Setup`  
-**Why:** Definition.
-
-**Q:** Vault flag?  
-**Answer:** `THM{LUKS_not_LUX}`  
-**Why:** Opened the volume.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Lab setup | ✔ |
+| 2 | Physical Security | GRUB password | ✔ |
+| 3 | Filesystem Partitioning and Encryption | LUKS | ✔ |
+| 4 | Firewall | netfilter front-ends | ✔ |
+| 5 | Remote Access | SSH | ✔ |
+| 6 | Securing User Accounts | sudo and nologin | ✔ |
+| 7 | Software and Services | Attack surface | ✔ |
+| 8 | Update and Upgrade Policies | apt, dnf, yum | ✔ |
+| 9 | Audit and Log Configuration | /var/log | ✔ |
+| 10 | Conclusion | Change management habits | ✔ |
 
 ---
 
-## Tasks 4-6: Firewall, SSH, accounts
+# Key Concepts Covered
 
-**Q:** Other allowed TCP port?  
-**Answer:** `12526`  
-**Why:** Firewall rules.
-
-**Q:** Allowed UDP port?  
-**Answer:** `14298`  
-**Why:** Firewall rules.
-
-**Q:** Flag in sshd_config?  
-**Answer:** `THM{secure_SEA_shell}`  
-**Why:** File content.
-
-**Q:** Shell to disable an account?  
-**Answer:** `/sbin/nologin`  
-**Why:** Blocks login.
-
-**Q:** sudoers group on Red Hat?  
-**Answer:** `wheel`  
-**Why:** Convention.
-
-**Q:** sudoers group on Debian?  
-**Answer:** `sudo`  
-**Why:** Convention.
-
-**Q:** Other user in the sudo group?  
-**Answer:** `blacksmith`  
-**Why:** Group membership.
+- Defence in depth on one host
+- Default deny firewalls
+- Key-based SSH without root login
+- Supported releases and patched kernels
 
 ---
 
-## Tasks 7-9: Software, updates, logs
+# Room Notes & Task Breakdown
 
-**Q:** Secure replacement besides FTPS?  
-**Answer:** `SFTP`  
-**Why:** Runs over SSH.
+---
 
-**Q:** Update an older Red Hat system?  
-**Answer:** `yum update`  
-**Why:** Package manager.
+## Task 2: Physical Security
 
-**Q:** Update modern Fedora?  
-**Answer:** `dnf update`  
-**Why:** Package manager.
+**Room Objective:**  
+Protect the boot process.
 
-**Q:** Update Debian?  
-**Answer:** `apt update && apt upgrade`  
-**Why:** Refresh then upgrade.
+---
 
-**Q:** What does yum stand for?  
-**Answer:** `Yellowdog Updater, Modified`  
-**Why:** Definition.
+Anyone at the keyboard can use GRUB to reset the root password, or remove the disk. Layers include locked rooms, a BIOS/UEFI boot password (impractical for servers) and a GRUB password (not relevant on cloud VMs with no console access).
 
-**Q:** What does dnf stand for?  
-**Answer:** `Dandified YUM`  
-**Why:** Definition.
+```bash
+grub2-mkpasswd-pbkdf2    # produces the hash to put in the GRUB config
+```
 
-**Q:** Flag in sources.list?  
-**Answer:** `THM{not_Advanced_Persistent_Threat}`  
-**Why:** File content.
+---
 
-**Q:** Last 15 lines of kern.log?  
-**Answer:** `tail -n 15 kern.log`  
-**Why:** tail.
+### Q1: What command can you use to create a password for the GRUB bootloader?
 
-**Q:** Lines containing "denied" in secure?  
-**Answer:** `grep denied secure`  
-**Why:** grep.
+`grub2-mkpasswd-pbkdf2`
+
+**Explanation:**  
+It hashes the password with PBKDF2 for the configuration.
+
+---
+
+### Q2: What does PBKDF2 stand for?
+
+`Password-Based Key Derivation Function 2`
+
+**Explanation:**  
+It repeats hashing many times to slow guessing.
+
+---
+
+## Task 3: Filesystem Partitioning and Encryption
+
+**Room Objective:**  
+Make a stolen disk useless.
+
+---
+
+**LUKS** has a partition header, up to eight key slots (each holding the master key encrypted with one passphrase) and the encrypted bulk data.
+
+```bash
+cryptsetup -y -v luksFormat /dev/sdb1    # destroys existing data
+cryptsetup luksOpen /dev/sdb1 EDCdrive
+mkfs.ext4 /dev/mapper/EDCdrive
+mount /dev/mapper/EDCdrive /media/secure-USB
+cryptsetup luksDump /dev/sdb1            # cipher, key slots, KDF
+```
+
+---
+
+### Q1: What does LUKS stand for?
+
+`Linux Unified Key Setup`
+
+**Explanation:**  
+The standard disk encryption format on most distributions.
+
+---
+
+### Q2: Open /home/tryhackme/secretvault.img with cryptsetup and mount it. What is the flag in the secret vault?
+
+`THM{LUKS_not_LUX}`
+
+**Explanation:**  
+Read from the mounted volume after `cryptsetup luksOpen` with the given passphrase.
+
+---
+
+## Task 4: Firewall
+
+**Room Objective:**  
+Control what enters and leaves the host.
+
+---
+
+**netfilter** is the kernel framework; **iptables**, **nftables** and **ufw** are front-ends. Modern filtering is stateful. Rules match addresses and ports, not programs, so use SELinux or AppArmor to restrict by binary.
+
+```bash
+iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+iptables -A OUTPUT -p tcp --sport 22 -j ACCEPT
+iptables -A INPUT -j DROP
+iptables -A OUTPUT -j DROP
+
+nft add table fwfilter
+nft add chain fwfilter fwinput { type filter hook input priority 0 \; }
+nft add rule fwfilter fwinput tcp dport 22 accept
+
+ufw allow 22/tcp
+ufw status
+```
+
+Rule order matters. Either block everything and allow exceptions (tighter) or allow everything and block exceptions.
+
+---
+
+### Q1: There is a firewall on the Linux VM allowing port 22 TCP. It is allowing another TCP port; what is it?
+
+`12526`
+
+**Explanation:**  
+Found in the active firewall rules.
+
+---
+
+### Q2: What is the allowed UDP port?
+
+`14298`
+
+**Explanation:**  
+Found in the same rules.
+
+---
+
+## Task 5: Remote Access
+
+**Room Objective:**  
+Harden SSH.
+
+---
+
+Threats are sniffing, password guessing and exploiting the service. Use SSH, never Telnet, and set in `/etc/ssh/sshd_config`:
+
+```text
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+```
+
+```bash
+ssh-keygen -t rsa
+ssh-copy-id username@server
+```
+
+Confirm key login works, and keep console access, before disabling passwords.
+
+---
+
+### Q1: What flag is hidden in the sshd_config file?
+
+`THM{secure_SEA_shell}`
+
+**Explanation:**  
+Read from the configuration file.
+
+---
+
+## Task 6: Securing User Accounts
+
+**Room Objective:**  
+Limit who can become root.
+
+---
+
+```bash
+usermod -aG sudo username     # Debian, Ubuntu
+usermod -aG wheel username    # Red Hat, Fedora
+```
+
+Work as a normal user with `sudo`. Disable direct root login by setting its shell to `/sbin/nologin`, and do the same for departed users and service accounts such as `www-data`. Password rules live in `/etc/security/pwquality.conf` or PAM, with options like `minlen`, `minclass` and `difok`.
+
+---
+
+### Q1: One way to disable an account is to edit the passwd file and change the account's shell. What is the suggested value?
+
+`/sbin/nologin`
+
+**Explanation:**  
+It refuses interactive login.
+
+---
+
+### Q2: What is the name of the RedHat and Fedora systems sudoers group?
+
+`wheel`
+
+**Explanation:**  
+The traditional name on Red Hat systems.
+
+---
+
+### Q3: What is the name of the sudoers group on Debian and Ubuntu systems?
+
+`sudo`
+
+**Explanation:**  
+Debian-based systems use the command's name.
+
+---
+
+### Q4: Other than tryhackme and ubuntu, what is the username that belongs to the sudoers group?
+
+`blacksmith`
+
+**Explanation:**  
+Listed as a member of the sudo group on the VM.
+
+---
+
+## Task 7: Software and Services
+
+**Room Objective:**  
+Reduce the attack surface.
+
+---
+
+Remove or disable what is not needed, close the matching ports, replace legacy protocols (Telnet, TFTP, FTP) and hide version banners.
+
+---
+
+### Q1: Besides FTPS, what is another secure replacement for TFTP and FTP?
+
+`SFTP`
+
+**Explanation:**  
+File transfer over SSH.
+
+---
+
+## Task 8: Update and Upgrade Policies
+
+**Room Objective:**  
+Keep to supported, patched releases.
+
+---
+
+```bash
+apt update && apt upgrade   # Debian, Ubuntu
+dnf update                  # RHEL 8 and later, Fedora
+yum update                  # RHEL 7 and earlier
+```
+
+Ubuntu LTS releases get five years of free updates, extendable with a subscription. Patch the **kernel** too: Dirty COW (2016) was a race condition giving local users root. Automatic updates are worth enabling on stable distributions.
+
+---
+
+### Q1: What command would you use to update an older Red Hat system?
+
+`yum update`
+
+**Explanation:**  
+yum predates dnf.
+
+---
+
+### Q2: What command would you use to update a modern Fedora system?
+
+`dnf update`
+
+**Explanation:**  
+dnf is the current package manager.
+
+---
+
+### Q3: What two commands are required to update a Debian system? (Connect them with &&.)
+
+`apt update && apt upgrade`
+
+**Explanation:**  
+Refresh the package lists, then install upgrades.
+
+---
+
+### Q4: What does yum stand for?
+
+`Yellowdog Updater, Modified`
+
+**Explanation:**  
+It grew out of the Yellow Dog Linux updater.
+
+---
+
+### Q5: What does dnf stand for?
+
+`Dandified YUM`
+
+**Explanation:**  
+The successor to yum.
+
+---
+
+### Q6: What flag is hidden in the sources.list file?
+
+`THM{not_Advanced_Persistent_Threat}`
+
+**Explanation:**  
+Read from the APT sources file.
+
+---
+
+## Task 9: Audit and Log Configuration
+
+**Room Objective:**  
+Know where the evidence is.
+
+---
+
+| File | Contents |
+|------|----------|
+| /var/log/messages | General messages |
+| /var/log/auth.log | Authentication (Debian) |
+| /var/log/secure | Authentication (Red Hat) |
+| /var/log/wtmp, utmp | Login history, current logins |
+| /var/log/kern.log | Kernel |
+| /var/log/boot.log | Boot |
+
+The room closes with good habits: document the host, test changes before production and record what you changed.
+
+---
+
+### Q1: What command can you use to display the last 15 lines of kern.log?
+
+`tail -n 15 kern.log`
+
+**Explanation:**  
+`tail -n` sets the number of lines from the end.
+
+---
+
+### Q2: What command can you use to display the lines containing the word denied in the file secure?
+
+`grep denied secure`
+
+**Explanation:**  
+`grep` prints matching lines.
+
+---
+
+### Insight
+
+> Every package and service you remove is one you never have to patch or monitor
+
+---
+
+### Common Struggles
+
+- Adding a DROP rule before the ACCEPT rule it should follow
+- Locking yourself out of SSH
+- Mixing up the sudo and wheel groups
+
+---
+
+# Tools / Technologies Introduced
+
+- GRUB, cryptsetup (LUKS)
+- iptables, nftables, ufw
+- OpenSSH, libpwquality
+
+---
+
+# Linux Hardening Cheat Sheet
+
+| Area | Action |
+|------|--------|
+| Boot | GRUB password |
+| Disk | LUKS |
+| Network | Default deny firewall |
+| SSH | Keys only, no root |
+| Accounts | sudo, nologin for unused |
+| Patching | Supported release, kernel included |
+
+---
+
+# Reflection
+
+Working on the VM made the layering concrete: each control covers a failure of the one before it.
+
+> **Boot → Disk → Network → Access → Patch → Log**
+
+### From a SOC / DFIR POV
+
+- A new firewall rule or sudo group member is worth investigating
+- `auth.log` and `wtmp` are the first places to check for access
+- Forward logs off the host, since root can edit local ones

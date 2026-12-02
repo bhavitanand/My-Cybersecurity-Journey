@@ -1,90 +1,317 @@
 # TryHackMe Room: OWASP API Security Top 10 - 1
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Practical (API Testing)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-The first five API risks.
+This room covers the first five risks of the **OWASP API Security Top 10 (2019)** against a deliberately weak Laravel API.
+
+For the web application list, see my [OWASP Top 10 (2025) writeups](../../../Cyber-Security-101/14-owasp-top-10-2025).
+
+It covers:
+
+- Broken Object Level Authorisation
+- Broken User Authentication
+- Excessive Data Exposure
+- Lack of Resources and Rate Limiting
+- Broken Function Level Authorisation
+
+> An API must check **every** request, because the client can send anything
 
 ---
 
-## Tasks 2-3: APIs and BOLA
+# Rooms in This Module
 
-**Q:** Millions of records in the sample posted?  
-**Answer:** `1`  
-**Why:** From the case.
-
-**Q:** Is API documentation trivial and unused later?  
-**Answer:** `nay`  
-**Why:** It matters for security.
-
-**Q:** Employee total seen through the flaw?  
-**Answer:** `3`  
-**Why:** API response.
-
-**Q:** Flag for employee 2?  
-**Answer:** `THM{838123}`  
-**Why:** BOLA.
-
-**Q:** Username of employee 3?  
-**Answer:** `Bob`  
-**Why:** BOLA.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Lab setup | ✔ |
+| 2 | Understanding APIs | Role and breaches | ✔ |
+| 3 | Broken Object Level Authorisation | IDOR in APIs | ✔ |
+| 4 | Broken User Authentication | Login flaws | ✔ |
+| 5 | Excessive Data Exposure | Over-sharing responses | ✔ |
+| 6 | Lack of Resources and Rate Limiting | Abuse and DoS | ✔ |
+| 7 | Broken Function Level Authorisation | Admin functions | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-5: Authentication and data exposure
+# Key Concepts Covered
 
-**Q:** Token of hr@mht.com?  
-**Answer:** `cOC%Aonyis%H)mZ&uJkuI?_W#4&m>Y`  
-**Why:** Lab token.
-
-**Q:** Country of sales@mht.com?  
-**Answer:** `China`  
-**Why:** API response.
-
-**Q:** Credentials in a GET request OK?  
-**Answer:** `nay`  
-**Why:** They get logged.
-
-**Q:** Device ID of post 2?  
-**Answer:** `iOS15.411`  
-**Why:** Excess data.
-
-**Q:** Username of post 3?  
-**Answer:** `hacker#!`  
-**Why:** Excess data.
-
-**Q:** Leave data filtering to the client?  
-**Answer:** `nay`  
-**Why:** The API must filter.
+- Server-side authorisation on every object and function
+- Never rely on the client to filter or to declare its role
+- Limits on request rate and size
 
 ---
 
-## Tasks 6-7: Rate limiting and function authorisation
+# Room Notes & Task Breakdown
 
-**Q:** Can rate limiting be done by a firewall?  
-**Answer:** `yea`  
-**Why:** Network level control.
+---
 
-**Q:** Code for OTP to hr@mht.com?  
-**Answer:** `200`  
-**Why:** Response.
+## Task 2: Understanding APIs - A refresher
 
-**Q:** Result for sale@mht.com?  
-**Answer:** `Invalid Email`  
-**Why:** Response.
+**Room Objective:**  
+See why API security matters.
 
-**Q:** Alice's mobile?  
-**Answer:** `+1235322323`  
-**Why:** API response.
+---
 
-**Q:** Send isAdmin in hidden fields?  
-**Answer:** `nay`  
-**Why:** Client can change it.
+An **API** is the contract that lets two pieces of software exchange requests and responses, described in its documentation. API abuse has led to large leaks, including the scraping of LinkedIn data in 2021, Twitter's account lookup flaw in 2022 and PIXLR in 2021.
 
-**Q:** Admin address flag?  
-**Answer:** `THM{3432$@#2!}`  
-**Why:** API response.
+---
+
+### Q1: In the LinkedIn breach (Jun 2021), how many million records (sample) were posted by a hacker on the dark web?
+
+`1`
+
+**Explanation:**  
+A one million record sample was published as proof.
+
+---
+
+### Q2: Is the API documentation a trivial item and not used after API development (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+It describes every request and response and is needed for maintenance and testing.
+
+---
+
+## Task 3: Vulnerability I - Broken Object Level Authorisation (BOLA)
+
+**Room Objective:**  
+Reach other people's records by changing an ID.
+
+---
+
+`GET /MHT/apirule1_v/user/1` returns a record without checking who is asking, so changing the number returns someone else. The fixed endpoint, `apirule1_s`, requires a valid `Authorization-Token` and returns 403 otherwise. Check ownership on every object and prefer unpredictable identifiers.
+
+---
+
+### Q1: Can you check through the vulnerable API endpoint the total number of employees in the company?
+
+`3`
+
+**Explanation:**  
+Incrementing the ID returns records up to the third.
+
+---
+
+### Q2: What is the flag associated with employee ID 2?
+
+`THM{838123}`
+
+**Explanation:**  
+Returned in that employee's record.
+
+---
+
+### Q3: What is the username of employee ID 3?
+
+`Bob`
+
+**Explanation:**  
+Returned in that employee's record.
+
+---
+
+## Task 4: Vulnerability II - Broken User Authentication (BUA)
+
+**Room Objective:**  
+Abuse a login that skips the password.
+
+---
+
+The vulnerable `apirule2/user/login_v` looks up the user by email only, so anyone who knows an address receives a valid token, which `/apirule2/user/details` accepts. `login_s` checks both. Also use strong tokens, MFA, lockout and hashed passwords, and never put credentials in a URL.
+
+---
+
+### Q1: Can you find the token of hr@mht.com?
+
+`cOC%Aonyis%H)mZ&uJkuI?_W#4&m>Y`
+
+**Explanation:**  
+Returned by the vulnerable login for that email.
+
+---
+
+### Q2: To which country does sales@mht.com belong?
+
+`China`
+
+**Explanation:**  
+Shown in the user details fetched with that token.
+
+---
+
+### Q3: Is it a good practice to send a username and password in a GET request (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+URLs end up in logs and history.
+
+---
+
+## Task 5: Vulnerability III - Excessive Data Exposure
+
+**Room Objective:**  
+Read what the front end hides.
+
+---
+
+`apirule3/comment_v/{id}` returns every column and expects the front end to filter. `comment_s` returns only what is needed. Review responses and avoid generic serialisers that dump whole objects.
+
+---
+
+### Q1: What is the device ID value for post-ID 2?
+
+`iOS15.411`
+
+**Explanation:**  
+Present in the raw API response.
+
+---
+
+### Q2: What is the username value for post-ID 3?
+
+`hacker#!`
+
+**Explanation:**  
+Present in the raw API response.
+
+---
+
+### Q3: Should we use network-level devices to control excessive data exposure instead of managing it through APIs (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+Only the application knows which fields are sensitive.
+
+---
+
+## Task 6: Vulnerability IV - Lack of Resources & Rate Limiting
+
+**Room Objective:**  
+Abuse an endpoint with no limits.
+
+---
+
+`apirule4/sendOTP_v` sends a code on every call, so a script can burn the company's email quota or deny service. `sendOTP_s` makes the user wait two minutes. Limit request rate and payload size, and use CAPTCHA against automation.
+
+---
+
+### Q1: Can rate limiting be carried out at the network level through a firewall etc. (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Firewalls and gateways can throttle requests.
+
+---
+
+### Q2: What is the HTTP response code when you send a POST request to /apirule4/sendOTP_s using hr@mht.com?
+
+`200`
+
+**Explanation:**  
+The request was accepted.
+
+---
+
+### Q3: What is the "msg key" value after a POST to /apirule4/sendOTP_s using sale@mht.com?
+
+`Invalid Email`
+
+**Explanation:**  
+The message returned for that address.
+
+---
+
+## Task 7: Vulnerability V - Broken Function Level Authorisation
+
+**Room Objective:**  
+Call admin functions as a normal user.
+
+---
+
+`apirule5/users_v` trusts an `isAdmin` header, so the HR user Alice can set `isAdmin=1` and list everyone. `users_s` checks the role stored in the database. Deny by default and decide roles on the server.
+
+---
+
+### Q1: What is the mobile number for the username Alice?
+
+`+1235322323`
+
+**Explanation:**  
+Returned by the all-users response.
+
+---
+
+### Q2: Is it a good practice to send the isAdmin value through hidden fields in form requests (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+The user controls everything the client sends.
+
+---
+
+### Q3: What is the address flag of username admin?
+
+`THM{3432$@#2!}`
+
+**Explanation:**  
+Found in the admin record.
+
+---
+
+### Insight
+
+> Three of these five are authorisation or authentication failures, not clever exploits
+
+---
+
+### Common Struggles
+
+- Telling BOLA (which object) from BFLA (which function)
+- Assuming a token proves permission
+- Checking only what the web page shows
+
+---
+
+# Tools / Technologies Introduced
+
+- Talend API Tester
+- Laravel (target application)
+
+---
+
+# API Security Cheat Sheet (1-5)
+
+| Risk | Test | Fix |
+|------|------|-----|
+| BOLA | Change the ID | Ownership check |
+| Broken authentication | Omit or alter the password | Verify credentials properly |
+| Data exposure | Read the raw response | Return only needed fields |
+| No rate limit | Repeat quickly | Throttle |
+| BFLA | Call admin routes | Server-side role check |
+
+---
+
+# Reflection
+
+Seeing each flaw next to its fixed endpoint showed how small the missing check usually is.
+
+> **Authenticate → Authorise → Filter → Limit**
+
+### From a SOC / DFIR POV
+
+- Sequential ID requests from one token suggest object enumeration
+- Log the identity and object ID, not only the URL
+- Bursts to OTP or login endpoints should alert

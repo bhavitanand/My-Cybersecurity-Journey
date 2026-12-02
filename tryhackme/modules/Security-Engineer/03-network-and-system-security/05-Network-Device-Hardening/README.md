@@ -1,82 +1,336 @@
 # TryHackMe Room: Network Device Hardening
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Practical (OpenVPN, OpenWrt)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Securing VPNs, routers, switches and firewalls.
+This room hardens the devices that carry traffic: **VPN servers, routers, switches and firewalls**.
+
+It covers:
+
+- Threats against network devices
+- General hardening and secure protocols
+- OpenVPN configuration
+- OpenWrt settings, rules and port forwards
+- Monitoring tools
+
+> A compromised network device can see and redirect **everything** behind it
 
 ---
 
-## Tasks 2-3: Threats and techniques
+# Rooms in This Module
 
-**Q:** Device that controls network resources?  
-**Answer:** `Network device`  
-**Why:** Definition.
-
-**Q:** Making services unavailable?  
-**Answer:** `Denial of Service`  
-**Why:** Definition.
-
-**Q:** Insecure protocol option?  
-**Answer:** `B`  
-**Why:** FTP is cleartext.
-
-**Q:** Central log collection?  
-**Answer:** `Syslog`  
-**Why:** Standard.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Scope | ✔ |
+| 2 | Common Threats and Attack Vectors | What attackers do | ✔ |
+| 3 | Common Hardening Techniques | Baseline measures | ✔ |
+| 4 | Hardening VPNs | OpenVPN | ✔ |
+| 5 | Hardening Routers, Switches and Firewalls | OpenWrt | ✔ |
+| 6 | More Techniques | Rules and enterprise controls | ✔ |
+| 7 | Network Monitoring Tools | Visibility | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 4: VPN
+# Key Concepts Covered
 
-**Q:** Flag with the cipher directive?  
-**Answer:** `THM{CIPHER_UPDATED_1101}`  
-**Why:** Config file.
-
-**Q:** Flag with the auth directive?  
-**Answer:** `THM{AUTH_UPDATED_123}`  
-**Why:** Config file.
-
-**Q:** OpenVPN port?  
-**Answer:** `1194`  
-**Why:** Config file.
+- Patching and removing unused services
+- Replacing cleartext protocols
+- Strong VPN cryptography
+- Watching rules, port forwards and scheduled jobs
 
 ---
 
-## Tasks 5-7: OpenWrt and tools
+# Room Notes & Task Breakdown
 
-**Q:** Default SSH port?  
-**Answer:** `22`  
-**Why:** Settings.
+---
 
-**Q:** Notes flag?  
-**Answer:** `THM{SYSTEM101}`  
-**Why:** Admin notes.
+## Task 2: Common Threat and Attack Vectors
 
-**Q:** Default log buffer size?  
-**Answer:** `64`  
-**Why:** System settings.
+**Room Objective:**  
+Know what the devices face.
 
-**Q:** uhttpd start priority?  
-**Answer:** `50`  
-**Why:** Startup list.
+---
 
-**Q:** Rule accepting WAN ICMP?  
-**Answer:** `Allow-Ping`  
-**Why:** Firewall rules.
+| Threat | Typical vectors |
+|--------|-----------------|
+| Unauthorised access | Password attacks, exploits, phishing administrators |
+| Denial of service | Floods, logic flaws, crafted packets |
+| Man-in-the-middle | ARP or DNS spoofing, rogue access points |
+| Privilege escalation | Reused passwords, flaws, misconfiguration |
+| Bandwidth theft | Hotlinking, scraping, malware |
 
-**Q:** Rule forwarding 9001 to 9002?  
-**Answer:** `THM_PORT`  
-**Why:** Port forward.
+**Network devices** move and control traffic; **endpoint devices** create and consume it.
 
-**Q:** apk package version?  
-**Answer:** `2.12.2-1`  
-**Why:** Package list.
+---
 
-**Q:** Can monitoring tools find bandwidth bottlenecks?  
-**Answer:** `yea`  
-**Why:** That is their use.
+### Q1: The device that is used to control and manage network resources is called?
+
+`Network device`
+
+**Explanation:**  
+As opposed to an endpoint that uses them.
+
+---
+
+### Q2: A threat vector that disrupts critical devices and services to make them unavailable is called?
+
+`Denial of Service`
+
+**Explanation:**  
+It targets availability.
+
+---
+
+## Task 3: Common Hardening Techniques
+
+**Room Objective:**  
+Apply the baseline measures.
+
+---
+
+Patch, disable unused services and ports, apply least privilege, change default passwords, use MFA, back up configurations and monitor logs. Block cleartext protocols (FTP, HTTP, Telnet) in favour of HTTPS, SSH, TLS and IPsec.
+
+| Logging method | Gives |
+|----------------|-------|
+| Syslog | Central log messages |
+| SNMP traps | Event notifications |
+| NetFlow | Traffic flow records |
+| Packet capture | Full traffic |
+
+---
+
+### Q1: Which of the following could be considered an insecure protocol on a router: A: HTTPS, B: FTP, C: SSH, D: IPsec?
+
+`B`
+
+**Explanation:**  
+FTP sends credentials and data in cleartext.
+
+---
+
+### Q2: The protocol for sending log messages to a centralised server for storage and analysis is called?
+
+`Syslog`
+
+**Explanation:**  
+The standard for shipping device logs.
+
+---
+
+## Task 4: Hardening Virtual Private Networks
+
+**Room Objective:**  
+Secure an OpenVPN server.
+
+---
+
+```bash
+sudo nano /etc/openvpn/server/server.conf
+sudo systemctl restart openvpn-server@server.service
+```
+
+| Directive | Purpose |
+|-----------|---------|
+| `cipher AES-256-CBC` | Data encryption algorithm |
+| `auth SHA256` | Packet authentication hash |
+| `tls-crypt my.key` | Encrypts and authenticates the control channel with a shared key |
+| `tls-version-min 1.2` | Refuses old TLS |
+
+Also keep the software updated and run it under a dedicated low-privilege account. **Perfect forward secrecy** means a stolen key does not open past sessions; it comes from the TLS key exchange producing fresh session keys, while `tls-crypt` adds protection around that handshake.
+
+---
+
+### Q1: Update the config file to use cipher AES-128-CBC. What is the flag value linked with the cipher directive?
+
+`THM{CIPHER_UPDATED_1101}`
+
+**Explanation:**  
+Shown after the lab detects the change.
+
+---
+
+### Q2: Update the config file to use auth SHA512. What is the flag value linked with the auth directive?
+
+`THM{AUTH_UPDATED_123}`
+
+**Explanation:**  
+Shown after the lab detects the change.
+
+---
+
+### Q3: As per the config file, what is the port number for the OpenVPN server?
+
+`1194`
+
+**Explanation:**  
+The `port` directive; it is OpenVPN's default.
+
+---
+
+## Task 5: Hardening Routers, Switches & Firewalls
+
+**Room Objective:**  
+Secure an OpenWrt router.
+
+---
+
+In the web interface:
+
+- **System:** hostname, time zone and sync (so logs line up), logging
+- **Administration:** change the default password, configure SSH and keys
+- **Startup:** remove unneeded scripts and watch for added ones
+- **Wi-Fi:** WPA2 or WPA3, new passwords
+
+---
+
+### Q1: What is the default SSH port configured for OpenWrt in the attached VM?
+
+`22`
+
+**Explanation:**  
+Shown under SSH Access.
+
+---
+
+### Q2: The administrator has left a message in the Notes section of General Settings. What is the flag value?
+
+`THM{SYSTEM101}`
+
+**Explanation:**  
+Read from the Notes field.
+
+---
+
+### Q3: What is the default system log buffer size value?
+
+`64`
+
+**Explanation:**  
+Shown in the logging settings.
+
+---
+
+### Q4: What is the start priority for the script uhttpd?
+
+`50`
+
+**Explanation:**  
+Listed on the Startup page.
+
+---
+
+## Task 6: Hardening Routers, Switches & Firewalls - More Techniques
+
+**Room Objective:**  
+Review rules and add enterprise controls.
+
+---
+
+- **Traffic rules:** for example block a known command and control address
+- **Traffic graphs:** unexplained uploads can mean exfiltration
+- **Port forwards:** each one exposes an internal service
+- **Scheduled tasks:** check cron for added jobs
+- **Firmware and packages:** keep updated
+- **Enterprise:** port security (MAC limits), ARP spoofing defences, rogue DHCP prevention
+
+---
+
+### Q1: What is the name of the rule that accepts ICMP traffic from source zone WAN to this device?
+
+`Allow-Ping`
+
+**Explanation:**  
+Listed under traffic rules.
+
+---
+
+### Q2: What is the name of the rule that forwards data from WAN port 9001 to LAN port 9002?
+
+`THM_PORT`
+
+**Explanation:**  
+Listed under port forwards.
+
+---
+
+### Q3: What is the version number for the available apk package?
+
+`2.12.2-1`
+
+**Explanation:**  
+Shown in the Software page's package list.
+
+---
+
+## Task 7: Important Tools for Network Monitoring
+
+**Room Objective:**  
+Know the common monitoring tools.
+
+---
+
+Nagios, SolarWinds Network Performance Monitor, PRTG and Zabbix give real-time performance and availability views with alerting, which also surfaces security problems.
+
+---
+
+### Q1: Are network monitoring tools capable of detecting bandwidth bottlenecks? (yea/nay)
+
+`yea`
+
+**Explanation:**  
+Traffic and performance monitoring is their purpose.
+
+---
+
+### Insight
+
+> An unexplained port forward or cron job on a router is persistence until proven otherwise
+
+---
+
+### Common Struggles
+
+- Leaving default credentials on management interfaces
+- Choosing weaker ciphers or hashes for compatibility and forgetting
+- Not synchronising time
+
+---
+
+# Tools / Technologies Introduced
+
+- OpenVPN, OpenWrt
+- Syslog, SNMP, NetFlow, Wireshark
+- Nagios, PRTG, Zabbix, SolarWinds NPM
+
+---
+
+# Network Device Cheat Sheet
+
+| Item | Action |
+|------|--------|
+| Management | New credentials, SSH or HTTPS only |
+| VPN | AES, SHA-2, TLS 1.2+, MFA |
+| Exposure | Review port forwards |
+| Integrity | Check startup scripts and cron |
+| Visibility | Syslog and time sync |
+
+---
+
+# Reflection
+
+Hardening was mostly reading the configuration carefully and questioning each entry.
+
+> **Update → Restrict → Encrypt → Log → Review**
+
+### From a SOC / DFIR POV
+
+- Include network device logs in the SIEM, not only endpoints
+- Compare running configuration against a backup to spot changes
+- VPN logins from unusual places deserve review

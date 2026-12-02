@@ -1,62 +1,294 @@
 # TryHackMe Room: Risk Management
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Calculation (SLE, ALE)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Identifying, assessing, responding to and monitoring risk.
+This room covers how to **frame, assess, respond to and monitor** risk, and how to justify a control with numbers.
+
+It covers:
+
+- Threat, vulnerability, asset and risk
+- NIST SP 800-30 and other methods
+- Qualitative and quantitative analysis
+- Avoid, transfer, mitigate or accept
+- Monitoring and supply chain risk
+
+> A control is only worth buying if it saves **more than it costs**
 
 ---
 
-## Tasks 1-3: Basics
+# Rooms in This Module
 
-**Q:** Keeping a spare laptop is which response?  
-**Answer:** `Risk Reduction`  
-**Why:** Lowers impact.
-
-**Q:** Taking no extra action?  
-**Answer:** `Risk Acceptance`  
-**Why:** Live with it.
-
-**Q:** Potential harm to CIA of assets?  
-**Answer:** `Risk`  
-**Why:** Definition.
-
-**Q:** Exploitable weakness?  
-**Answer:** `Vulnerability`  
-**Why:** Definition.
-
-**Q:** A business laptop is an?  
-**Answer:** `Asset`  
-**Why:** It has value.
-
-**Q:** Ransomware groups are classed as?  
-**Answer:** `Threat`  
-**Why:** Source of harm.
-
-**Q:** NIST risk assessment methodology?  
-**Answer:** `NIST SP 800-30`  
-**Why:** Publication.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Everyday risk | ✔ |
+| 2 | Basic Terminology | Threat, vulnerability, asset | ✔ |
+| 3 | Risk Assessment Methodologies | NIST SP 800-30 and others | ✔ |
+| 4 | Frame Risk | Context and tolerance | ✔ |
+| 5 | Assess Risk | Impact and likelihood | ✔ |
+| 6 | Risk Analysis | SLE and ALE | ✔ |
+| 7 | Respond to Risk | Four responses | ✔ |
+| 8 | Monitor Risk | Effectiveness, change, compliance | ✔ |
+| 9 | Supply Chain Risk Management | Suppliers | ✔ |
+| 10 | Putting It All Together | Safeguard exercise | ✔ |
 
 ---
 
-## Tasks 7-10: Respond and monitor
+# Key Concepts Covered
 
-**Q:** Safeguard exercise flag?  
-**Answer:** `THM{Excellent_Risk_Management}`  
-**Why:** Static site.
+- Four risk responses
+- SLE, ARO, ALE and the value of a safeguard
+- Ignoring risk is not a response
+- Suppliers as a source of risk
 
-**Q:** Checking a solution reduces breach risk monitors?  
-**Answer:** `Effectiveness`  
-**Why:** Monitoring type.
+---
 
-**Q:** Watching new laws monitors?  
-**Answer:** `Compliance`  
-**Why:** Monitoring type.
+# Room Notes & Task Breakdown
 
-**Q:** Final flag?  
-**Answer:** `THM{OFFICE_RISK_MANAGED}`  
-**Why:** Static site.
+---
+
+## Task 1: Introduction
+
+**Room Objective:**  
+See risk responses in an everyday case.
+
+---
+
+Coffee near a keyboard can be handled three ways: keep it away (avoidance), drink it knowing the danger (acceptance) or buy a spill-resistant keyboard (reduction). Risk management is the same thinking applied to information systems.
+
+---
+
+### Q1: You decide to carry an extra laptop to a workshop in case your main laptop fails. What would you call this response to risk?
+
+`Risk Reduction`
+
+**Explanation:**  
+The failure can still happen, but its effect is reduced.
+
+---
+
+### Q2: You think your laptop has never failed before and decide not to take any extra actions. What do you call this response to risk?
+
+`Risk Acceptance`
+
+**Explanation:**  
+The risk is known and nothing more is done.
+
+---
+
+## Task 2: Basic Terminology
+
+**Room Objective:**  
+Define the words used throughout.
+
+---
+
+| Term | Meaning |
+|------|---------|
+| Threat | Intentional or accidental event that can compromise a system |
+| Vulnerability | Weakness that can be exploited |
+| Asset | Anything of value the organisation relies on |
+| Risk | Probability of a threat exploiting a vulnerability and harming the business |
+
+Threats are **human-made** (cyber attack, arson, unrest), **technical** (power or hardware failure) or **natural** (flood, earthquake). Assets include hardware, software, data and documentation.
+
+---
+
+### Q1: What do you call the potential for a loss or an incident that may harm the confidentiality, integrity or availability of an organisation's information assets?
+
+`Risk`
+
+**Explanation:**  
+Risk is the possibility of loss, not the cause or the weakness.
+
+---
+
+### Q2: What do you call a weakness an attacker could exploit to gain unauthorised access to a system or data?
+
+`Vulnerability`
+
+**Explanation:**  
+It is the flaw itself.
+
+---
+
+### Q3: What do you consider a business laptop?
+
+`Asset`
+
+**Explanation:**  
+It has value to the organisation.
+
+---
+
+### Q4: From the perspective of legal business, how do you classify ransomware groups?
+
+`Threat`
+
+**Explanation:**  
+They are a source of potential harm.
+
+---
+
+## Task 3: Risk Assessment Methodologies
+
+**Room Objective:**  
+Recognise the common methods.
+
+---
+
+- **NIST SP 800-30:** likelihood and impact, with a response plan
+- **FRAP:** facilitated, group-based analysis
+- **OCTAVE:** starts from the assets most critical to the mission
+- **FMEA:** failure modes and effects, from engineering
+
+The room follows four NIST steps: frame, assess, respond and monitor.
+
+---
+
+### Q1: What is the name of the risk assessment methodology developed by NIST?
+
+`NIST SP 800-30`
+
+**Explanation:**  
+The NIST publication for risk assessment.
+
+---
+
+## Task 7: Respond to Risk
+
+**Room Objective:**  
+Choose a response and justify it.
+
+---
+
+| Response | Meaning | Example |
+|----------|---------|---------|
+| Avoid | Stop the risky activity | No internet access on certain machines |
+| Transfer | Share it | Insurance |
+| Mitigate | Add controls | Antivirus |
+| Accept | Keep it, knowingly | Control costs more than the loss |
+
+Accepting is a recorded decision after analysis. Ignoring is not an option.
+
+```text
+Value of safeguard = ALE before - ALE after - annual cost
+```
+
+Antivirus costing 120 a year that drops ARO from 0.5 to 0.02 gives 4,500 - 180 - 120 = **4,200**, so it is justified. A negative value means it is not.
+
+---
+
+### Q1: Click on View Site, decide whether each suggested safeguard is justified and retrieve the flag.
+
+`THM{Excellent_Risk_Management}`
+
+**Explanation:**  
+Shown after judging each safeguard by its value.
+
+---
+
+## Task 8: Monitor Risk
+
+**Room Objective:**  
+Keep checking after responding.
+
+---
+
+| Monitoring | Watches |
+|------------|---------|
+| Effectiveness | Whether the control still works, such as users writing complex passwords on sticky notes |
+| Change | New business units or systems that bring new risks |
+| Compliance | New laws, requirements and open audit findings |
+
+---
+
+### Q1: You want to confirm whether the new policy enforcing laptop disk encryption is helping mitigate data breach risk. What are you monitoring?
+
+`Effectiveness`
+
+**Explanation:**  
+The question is whether the control does its job.
+
+---
+
+### Q2: You are keeping an eye on new regulations and laws. What are you monitoring?
+
+`Compliance`
+
+**Explanation:**  
+Legal and regulatory change is compliance monitoring.
+
+---
+
+## Task 10: Putting It All Together
+
+**Room Objective:**  
+Apply the formulas to several safeguards.
+
+---
+
+**Supply chain risk** (the previous task) comes from hardware, software and service suppliers: a hardware Trojan, code planted in accounting software or a breached email provider. Your own controls do not cover a supplier's.
+
+For each safeguard here, work out the ALE before and after, then subtract the annual cost.
+
+---
+
+### Q1: Click on View Site and follow the instructions to retrieve the flag.
+
+`THM{OFFICE_RISK_MANAGED}`
+
+**Explanation:**  
+Shown after choosing safeguards by their value to the organisation.
+
+---
+
+### Insight
+
+> The same risk can be accepted by one company and be fatal to another; tolerance depends on the business
+
+---
+
+### Common Struggles
+
+- Forgetting that ARO is per year, so once in ten years is 0.1
+- Subtracting the safeguard cost before calculating the new ALE
+- Treating acceptance as ignoring
+
+---
+
+# Tools / Technologies Introduced
+
+- NIST SP 800-30, FRAP, OCTAVE, FMEA
+- Risk matrix
+
+---
+
+# Risk Cheat Sheet
+
+| Term | Formula or meaning |
+|------|--------------------|
+| SLE | Asset value x EF |
+| ALE | SLE x ARO |
+| Safeguard value | ALE before - ALE after - cost |
+| Responses | Avoid, transfer, mitigate, accept |
+
+---
+
+# Reflection
+
+Working the numbers turned "should we buy this?" into a question with an answer, even though the inputs are estimates.
+
+> **Frame → Assess → Respond → Monitor**
+
+### From a SOC / DFIR POV
+
+- Asset value and criticality should drive alert priority
+- A control that is not monitored may already have stopped working
+- Supplier access deserves the same scrutiny in logs as internal accounts

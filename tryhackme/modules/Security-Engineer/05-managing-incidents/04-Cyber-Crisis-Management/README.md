@@ -1,82 +1,309 @@
 # TryHackMe Room: Cyber Crisis Management
 
 **Path:** Security Engineer  
+**Module Type:** Concept (CMT Process)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-The crisis management team and its process.
+This room covers the **Crisis Management Team**: who sits on it, the critical first hour, and the cyclic process that follows.
+
+It covers:
+
+- Severity classification
+- CMT roles
+- The Golden Hour
+- The ongoing CMT cycle
+- SMEs and crisis actions
+
+> A CMT runs on autocracy, not consensus, because indecision costs more than a wrong call
 
 ---
 
-## Task 2: Ratings
+# Rooms in This Module
 
-**Q:** Multiple users, medium impact?  
-**Answer:** `Moderate`  
-**Why:** Matrix.
-
-**Q:** Multiple users, low impact?  
-**Answer:** `Low`  
-**Why:** Matrix.
-
-**Q:** Business unit, high impact?  
-**Answer:** `Critical`  
-**Why:** Matrix.
-
----
-
-## Task 3: Roles
-
-**Q:** Note-taking?  
-**Answer:** `Scribe`  
-**Why:** Role.
-
-**Q:** Leads the session?  
-**Answer:** `Chair`  
-**Why:** Role.
-
-**Q:** Keeps actions lawful?  
-**Answer:** `Legal`  
-**Why:** Role.
-
-**Q:** Informs stakeholders?  
-**Answer:** `Communication`  
-**Why:** Role.
-
-**Q:** Technical information?  
-**Answer:** `Subject Matter Experts`  
-**Why:** Role.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | What is a Cyber Crisis | Severity classification | ✔ |
+| 3 | Roles and Responsibilities in a CMT | Chair, executives, SMEs | ✔ |
+| 4 | The Golden Hour | Assembly to notification | ✔ |
+| 5 | The CMT Process | Updates, triage, action, closure | ✔ |
+| 6 | The Importance of SMEs | Technical input | ✔ |
+| 7 | The Actions Available to the CMT | Communication, legal, regulators | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-7: Process
+# Key Concepts Covered
 
-**Q:** First golden hour step?  
-**Answer:** `Assembly`  
-**Why:** Gather the team.
+- Severity matrix: impact x scope
+- CMT stays static, SMEs bring information to it
+- Golden Hour steps
+- Holding statements
 
-**Q:** Who updates the CMT?  
-**Answer:** `CSIRT`  
-**Why:** Technical responders.
+---
 
-**Q:** Determining severity?  
-**Answer:** `Triage`  
-**Why:** Process.
+# Room Notes & Task Breakdown
 
-**Q:** Ensures the CMT acts?  
-**Answer:** `CMT Chair`  
-**Why:** Responsibility.
+---
 
-**Q:** Ultimately accountable?  
-**Answer:** `CEO`  
-**Why:** Responsibility.
+## Task 2: What is a Cyber Crisis
 
-**Q:** Who informs decisions in depth?  
-**Answer:** `Subject Matter Experts`  
-**Why:** Expertise.
+**Room Objective:**  
+Classify severity by impact and scope.
 
-**Q:** Flag?  
-**Answer:** `THM{The.Crisis.has.been.managed!}`  
-**Why:** Completed.
+---
+
+Only a level 4 incident invokes the CMT. Severity is usually rated against the number of users or systems affected versus the difficulty of recovery.
+
+---
+
+### Q1: What would the severity rating be where multiple users are affected and the impact is medium?
+
+`Moderate`
+
+**Explanation:**  
+Medium impact across multiple users.
+
+---
+
+### Q2: What would the severity rating be where multiple users are affected and the impact is low?
+
+`Low`
+
+**Explanation:**  
+Limited impact, limited users.
+
+---
+
+### Q3: What would the severity rating be where an entire business unit is affected and the impact is high?
+
+`Critical`
+
+**Explanation:**  
+Wide scope and high impact together.
+
+---
+
+## Task 3: The Roles and Responsibilities in a CMT
+
+**Room Objective:**  
+Know who does what.
+
+---
+
+| Role | Responsibility |
+|------|-----------------|
+| CMT Chair | Leads, usually CEO or COO, final say |
+| Executives | Vote, held accountable |
+| Communication | Internal and external messaging |
+| Legal | Confirms actions are lawful (ransom payment, contact with attackers) |
+| Operations | Keeps the business running |
+| Subject Matter Experts | Bring technical detail |
+| Scribe | Records the full timeline |
+
+---
+
+### Q1: Who is responsible for note-taking in the CMT?
+
+`Scribe`
+
+**Explanation:**  
+They build the record of events.
+
+---
+
+### Q2: Who is responsible for leading the CMT session?
+
+`Chair`
+
+**Explanation:**  
+Usually the CEO or COO.
+
+---
+
+### Q3: Who is responsible for ensuring that the actions taken by the CMT do not break the law?
+
+`Legal`
+
+**Explanation:**  
+Some actions, like paying a ransom, may be illegal.
+
+---
+
+### Q4: Who is responsible for making sure that the stakeholders are informed during the CMT?
+
+`Communication`
+
+**Explanation:**  
+They control internal and external messaging.
+
+---
+
+### Q5: Who is responsible for providing more technical information to the CMT to ensure that they can take the appropriate actions?
+
+`Subject Matter Experts`
+
+**Explanation:**  
+They translate technical detail for non-technical decision makers.
+
+---
+
+## Task 4: The Golden Hour
+
+**Room Objective:**  
+Act fast in the first critical hour.
+
+---
+
+1. **Assembly:** notify the CMT via playbook and call tree, decide in-person or remote, and out-of-band if channels may be compromised
+2. **Information gathering:** CSIRT briefing on findings, actions so far and recommended nuclear actions
+3. **Crisis triage:** weigh proposed actions and their business impact, decide who else to involve
+4. **Notifications:** prepare holding statements that reassure without over-disclosing
+
+---
+
+### Q1: What is the first step that has to be performed during the CMT golden hour?
+
+`Assembly`
+
+**Explanation:**  
+The team has to be gathered before anything else.
+
+---
+
+### Q2: In the event of a cyber crisis, who provides the update to the CMT?
+
+`CSIRT`
+
+**Explanation:**  
+They brief the CMT on findings so far.
+
+---
+
+## Task 5: The CMT Process
+
+**Room Objective:**  
+Follow the cyclic update, triage, discuss, approve and close process.
+
+---
+
+The CMT itself stays static; SMEs bring updates to it rather than members splitting off. Each cycle: information updates, triage, action discussions (weighing impact, such as cutting VPN access or switching to DR) and time-limited action approvals, usually decided by the CEO. Closure produces a documented crisis record for lessons learned.
+
+---
+
+### Q1: What is the term used to describe the process by which the CMT determines the severity of the crisis?
+
+`Triage`
+
+**Explanation:**  
+Severity is reassessed as information arrives.
+
+---
+
+### Q2: Who is ultimately responsible for ensuring that the CMT takes action?
+
+`CMT Chair`
+
+**Explanation:**  
+They keep discussion from becoming indecision.
+
+---
+
+### Q3: Who will ultimately be held accountable for the crisis?
+
+`CEO`
+
+**Explanation:**  
+Final accountability sits with the chief executive.
+
+---
+
+## Task 6: The Importance of SMEs
+
+**Room Objective:**  
+Translate technical detail for a non-technical team.
+
+---
+
+The CMT is broad but not deep; SMEs provide the depth, such as backup retention, DR feasibility and the impact of taking an asset offline, so the CMT's decisions are informed.
+
+---
+
+### Q1: Who is responsible for providing the CMT with technical and in-depth information to allow them to make an informed decision during the crisis?
+
+`Subject Matter Experts`
+
+**Explanation:**  
+They supply the depth the CMT itself lacks.
+
+---
+
+## Task 7: The Actions Available to the CMT
+
+**Room Objective:**  
+Know the non-technical actions a crisis requires.
+
+---
+
+Internal communication (including the help desk), external communication (customers, press, social media), informing regulators (financial sector, data protection authorities under laws like GDPR) and contacting law enforcement, which can also help preserve chain of custody for prosecution.
+
+---
+
+### Q1: What is the value of the flag you receive after successfully dealing with the cyber crisis?
+
+`THM{The.Crisis.has.been.managed!}`
+
+**Explanation:**  
+Shown after completing the exercise.
+
+---
+
+### Insight
+
+> A CMT works by having one person decide quickly, not by seeking agreement from everyone
+
+---
+
+### Common Struggles
+
+- Letting discussion run too long while the incident keeps spreading
+- Treating SME briefings as technical reports instead of translating them
+- Forgetting legal and regulatory obligations under crisis pressure
+
+---
+
+# Tools / Technologies Introduced
+
+- Holding statements (pre-drafted communication)
+- Crisis severity matrix
+
+---
+
+# CMT Cheat Sheet
+
+| Need | Who |
+|------|-----|
+| Final decision | Chair / CEO |
+| Legality check | Legal |
+| Technical depth | SMEs |
+| Timeline record | Scribe |
+| Golden Hour order | Assemble → Brief → Triage → Notify |
+
+---
+
+# Reflection
+
+Seeing the CMT stay in one place while SMEs rotate through explained why the model avoids wasting the Golden Hour.
+
+> **Assemble → Brief → Decide → Communicate → Close**
+
+### From a SOC / DFIR POV
+
+- Regulatory and law enforcement notification deadlines start running from discovery, not from CMT activation
+- Holding statements prepared in advance save critical minutes
+- A documented crisis record is what turns one crisis into lessons for the next
