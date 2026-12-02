@@ -1,82 +1,325 @@
 # TryHackMe Room: Becoming a First Responder
 
 **Path:** Security Engineer  
+**Module Type:** Concept (Evidence, Escalation, Containment)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Preserving evidence and containing incidents.
+This room covers what to do in the first minutes of discovering an incident, **before** the blue team takes over.
+
+It covers:
+
+- Order of volatility and chain of custody
+- Playbooks and call trees
+- Containment methods
+- Business Continuity Plan and its metrics
+- Documentation and handover
+
+> Preserve first, isolate carefully, document everything
 
 ---
 
-## Task 2: Evidence (priority numbers)
+# Rooms in This Module
 
-**Q:** Disk?  
-**Answer:** `4`  
-**Why:** Order of volatility.
-
-**Q:** Archival media?  
-**Answer:** `7`  
-**Why:** Least volatile.
-
-**Q:** Registers and cache?  
-**Answer:** `1`  
-**Why:** Most volatile.
-
-**Q:** Keeping evidence usable in court?  
-**Answer:** `Chain of Custody`  
-**Why:** Definition.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | Preservation of Evidence | Order of volatility | ✔ |
+| 3 | Alerting the Relevant Stakeholders | Playbooks, call trees | ✔ |
+| 4 | Isolation of the Incident | Containment methods | ✔ |
+| 5 | Business Continuity Plan | BCP vs DRP, metrics | ✔ |
+| 6 | Documentation of Actions | Templates | ✔ |
+| 7 | Handing Over | Final step | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 3-4: Stakeholders and isolation
+# Key Concepts Covered
 
-**Q:** Defined process during an incident?  
-**Answer:** `Playbook`  
-**Why:** Definition.
-
-**Q:** Structure for informing people?  
-**Answer:** `Call Tree`  
-**Why:** Definition.
-
-**Q:** Remote containment with EDR?  
-**Answer:** `Virtual Isolation`  
-**Why:** Method.
-
-**Q:** Containment collecting the host?  
-**Answer:** `Physical Isolation`  
-**Why:** Method.
-
-**Q:** Stopping host-to-host traffic?  
-**Answer:** `Network Segmentation`  
-**Why:** Method.
+- Order of volatility
+- Never trust the compromised host's own tools
+- Containment before eradication or recovery
+- BCP bypasses normal change control
 
 ---
 
-## Tasks 5-7: Continuity and handover
+# Room Notes & Task Breakdown
 
-**Q:** BCP?  
-**Answer:** `Business Continuity Plan`  
-**Why:** Definition.
+---
 
-**Q:** DRP?  
-**Answer:** `Disaster Recovery Plan`  
-**Why:** Definition.
+## Task 2: Preservation of Evidence
 
-**Q:** Time to recover hardware?  
-**Answer:** `Recovery Time Objective`  
-**Why:** Metric.
+**Room Objective:**  
+Capture evidence in the right order, and keep its chain of custody.
 
-**Q:** Average recovery time?  
-**Answer:** `Mean Time to Repair`  
-**Why:** Metric.
+---
 
-**Q:** Time format for notes?  
-**Answer:** `UTC`  
-**Why:** Consistency.
+Never power off the host: it destroys volatile evidence and can tip off the attacker.
 
-**Q:** Flag?  
-**Answer:** `THM{I.am.ready.to.become.a.first.responder}`  
-**Why:** Completed.
+| Order | Evidence |
+|-------|----------|
+| 1 | Registers and cache |
+| 2 | Routing table, ARP cache, process table, kernel stats, memory |
+| 3 | Temporary file systems |
+| 4 | Disk |
+| 5 | Remote logging and monitoring |
+| 6 | Physical configuration and network topology |
+| 7 | Archival media |
+
+Don't trust programs already on the host, and don't run anything that changes file access times. **Chain of custody** documents that evidence was collected and handled without tampering, which is required for it to be usable later.
+
+---
+
+### Q1: What priority order for preservation (number only) is given for the Disk?
+
+`4`
+
+**Explanation:**  
+Less volatile than memory, more volatile than remote logs.
+
+---
+
+### Q2: What priority order for preservation (number only) is given for Archival Media?
+
+`7`
+
+**Explanation:**  
+The least volatile, so captured last.
+
+---
+
+### Q3: What priority order for preservation (number only) is given for the Register and Cache?
+
+`1`
+
+**Explanation:**  
+The most volatile evidence on the host.
+
+---
+
+### Q4: What is the term used to describe ensuring that evidence can be used in legal proceedings?
+
+`Chain of Custody`
+
+**Explanation:**  
+It proves the evidence was not tampered with.
+
+---
+
+## Task 3: Alerting the Relevant Stakeholders
+
+**Room Objective:**  
+Escalate using playbooks and call trees.
+
+---
+
+A **playbook** gives predefined, repeatable steps for a known incident type. A **call tree** defines who informs whom, with backups if someone is unavailable. As a first responder, your job is to raise the alarm correctly, not to run the whole response.
+
+---
+
+### Q1: What is the term that describes a defined process that the blue team follows during an incident?
+
+`Playbook`
+
+**Explanation:**  
+It makes the response repeatable.
+
+---
+
+### Q2: What is the term that describes the structure used to inform all the relevant parties about the incident?
+
+`Call Tree`
+
+**Explanation:**  
+It defines who contacts whom.
+
+---
+
+## Task 4: Isolation of the Incident
+
+**Room Objective:**  
+Contain before eradicating or recovering.
+
+---
+
+| Method | How |
+|--------|-----|
+| Network segmentation | Move the host to a different network segment |
+| Physical isolation | Confiscate the device entirely |
+| Virtual isolation | EDR restricts what the host can reach |
+
+Sometimes rate-limiting rather than full isolation buys time to investigate without tipping off the attacker.
+
+---
+
+### Q1: What containment method can be performed remotely using the EDR?
+
+`Virtual Isolation`
+
+**Explanation:**  
+Software restricts the host's communication.
+
+---
+
+### Q2: What containment method requires the blue team to collect the infected host?
+
+`Physical Isolation`
+
+**Explanation:**  
+The device itself is confiscated.
+
+---
+
+### Q3: What containment method aims to ensure that the infected host cannot communicate with other hosts?
+
+`Network Segmentation`
+
+**Explanation:**  
+It separates the host at the network level.
+
+---
+
+## Task 5: Business Continuity Plan
+
+**Room Objective:**  
+Invoke the BCP after containment, and know its metrics.
+
+---
+
+A **BCP** lets select senior staff bypass normal change control to recover faster; it is broader than a **DRP**, which focuses on technical recovery and usually sits inside the BCP.
+
+| Metric | Meaning |
+|--------|---------|
+| Recovery Point Objective | Acceptable data loss, in time |
+| Recovery Time Objective | Time to recover hardware |
+| Work Recovery Time | Time to recover software and data |
+| Maximum Tolerable Downtime | RTO + WRT must not exceed this |
+| Mean Time Between Failures | Average time between incidents |
+| Mean Time To Repair | Average time to recover |
+
+---
+
+### Q1: What does BCP stand for?
+
+`Business Continuity Plan`
+
+**Explanation:**  
+The broader recovery plan.
+
+---
+
+### Q2: What does DRP stand for?
+
+`Disaster Recovery Plan`
+
+**Explanation:**  
+The technical recovery plan, usually part of the BCP.
+
+---
+
+### Q3: What BCP metric describes the amount of time required to recover the hardware of our system?
+
+`Recovery Time Objective`
+
+**Explanation:**  
+RTO covers hardware recovery time.
+
+---
+
+### Q4: What BCP metric describes the average amount of time required to recover our system?
+
+`Mean Time to Repair`
+
+**Explanation:**  
+An average recovery time across incidents.
+
+---
+
+## Task 6: Documentation of Actions
+
+**Room Objective:**  
+Record every action with enough detail to retrace it.
+
+---
+
+A good template records: time requested, description, reasoning, who approved it, who performed it, time performed, and the observed effect. Recording both request and performance time stops actions being assumed done when they were only discussed.
+
+---
+
+### Q1: What time format should be used in our incident notes to ensure that all times match?
+
+`UTC`
+
+**Explanation:**  
+A single time zone keeps timelines consistent across sources.
+
+---
+
+## Task 7: Handing Over
+
+**Room Objective:**  
+Complete the handover to the blue team.
+
+---
+
+A static-site exercise that puts the first responder steps into practice end to end.
+
+---
+
+### Q1: What is the value of the flag you receive after responding to the incident?
+
+`THM{I.am.ready.to.become.a.first.responder}`
+
+**Explanation:**  
+Shown after completing the exercise.
+
+---
+
+### Insight
+
+> Powering off a compromised host destroys exactly the evidence you need and can alert the attacker at the same moment
+
+---
+
+### Common Struggles
+
+- Reaching for the power switch out of instinct
+- Using the host's own tools to collect evidence
+- Discussing containment without a documented order of actions
+
+---
+
+# Tools / Technologies Introduced
+
+- EDR (for virtual isolation)
+- Documentation templates, call trees
+
+---
+
+# First Responder Cheat Sheet
+
+| Step | Action |
+|------|--------|
+| First | Preserve, don't power off |
+| Second | Alert via playbook/call tree |
+| Third | Contain |
+| Fourth | Invoke BCP if needed |
+| Always | Document in UTC |
+
+---
+
+# Reflection
+
+The order-of-volatility list turned "preserve evidence" into a concrete checklist I can follow under pressure.
+
+> **Preserve → Alert → Contain → Recover → Document**
+
+### From a SOC / DFIR POV
+
+- A still-running host, left online but isolated, keeps far more evidence than a powered-off one
+- Call trees should be tested before they are needed, not during the incident
+- Documentation gaps are themselves a finding worth raising afterward

@@ -1,46 +1,232 @@
 # TryHackMe Room: Intro to IR and IM
 
 **Path:** Security Engineer  
+**Module Type:** Concept (Incident Response and Management)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Incident response versus incident management.
+This room separates **Incident Response** (what happened) from **Incident Management** (how we respond), and introduces the levels, roles and common pitfalls.
+
+It covers:
+
+- From event to alert to incident
+- IR versus IM
+- Four incident levels
+- Roles and the four-phase NIST lifecycle
+- Common pitfalls
+
+> Not every alert is an incident, and not every incident needs the same team
 
 ---
 
-## Task 2: Levels
+# Rooms in This Module
 
-**Q:** Level placing the SOC on high alert?  
-**Answer:** `3`  
-**Why:** Severity scale.
-
-**Q:** Level that is a cyber crisis?  
-**Answer:** `4`  
-**Why:** Severity scale.
-
-**Q:** Who asks "How do we respond"?  
-**Answer:** `IM`  
-**Why:** Management.
-
-**Q:** Who asks "What happened"?  
-**Answer:** `IR`  
-**Why:** Response.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | What is Incident Response and Management | Definitions and levels | ✔ |
+| 3 | The Different Roles During an Incident | Who does what | ✔ |
+| 4 | The Process of Incident Management | NIST lifecycle | ✔ |
+| 5 | Common Pitfalls During an Incident | What goes wrong | ✔ |
+| 6 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 3-5: Exercises
+# Key Concepts Covered
 
-**Q:** Roles flag?  
-**Answer:** `THM{Roles.and.Responsibilities.of.IR.and.IM}`  
-**Why:** Matched roles.
+- Event, alert, incident
+- IR answers what happened, IM answers how we respond
+- Four incident levels
+- Containment before eradication before recovery
 
-**Q:** Process flag?  
-**Answer:** `THM{Preparation.is.Key.for.Incident.Management}`  
-**Why:** Ordered steps.
+---
 
-**Q:** Pitfalls flag?  
-**Answer:** `THM{Avoiding.the.Common.IM.Mistakes}`  
-**Why:** Completed.
+# Room Notes & Task Breakdown
+
+---
+
+## Task 2: What is Incident Response and Management
+
+**Room Objective:**  
+Follow an event from the SOC to an incident, and compare IR with IM.
+
+---
+
+The SOC monitors events; an anomaly becomes an **alert**, and a serious alert becomes an **incident** once impact is still uncertain and questions remain unanswered.
+
+| | Question | Covers |
+|---|---------|--------|
+| Incident Response | What happened? | EDR/AV, network and SIEM alerts, digital forensics |
+| Incident Management | How do we respond? | Triage, playbooks, containment/eradication/recovery decisions, communication, documentation, closure |
+
+| Level | Name | Example (phishing email) |
+|-------|------|---------------------------|
+| 1 | SOC Incident | One isolated email, block the sender |
+| 2 | CERT Incident | Several users received it, investigating |
+| 3 | CSIRT Incident | Malware confirmed, users interacted, SOC on high alert |
+| 4 | CMT Incident | Full crisis, "nuclear" actions such as taking the organisation offline |
+
+---
+
+### Q1: At what level (number only) of an incident would the SOC be placed at high alert to deal with an incident?
+
+`3`
+
+**Explanation:**  
+The whole SOC focuses on a CSIRT incident.
+
+---
+
+### Q2: At what level (number only) of an incident would it be classified as a cyber crisis?
+
+`4`
+
+**Explanation:**  
+Level 4 invokes the Crisis Management Team.
+
+---
+
+### Q3: Which component (IR or IM) answers "How do we respond to what happened?"
+
+`IM`
+
+**Explanation:**  
+Incident Management handles the response decisions.
+
+---
+
+### Q4: Which component (IR or IM) answers "What happened?"
+
+`IR`
+
+**Explanation:**  
+Incident Response investigates the technical facts.
+
+---
+
+## Task 3: The Different Roles During an Incident
+
+**Room Objective:**  
+Match roles to their responsibilities.
+
+---
+
+| Role | Focus |
+|------|-------|
+| SOC Analyst | Handles events and alerts |
+| SOC Lead | Divides tasks, escalates to incident |
+| Forensic / Malware Analyst | Investigates artefacts, uncovers IoCs |
+| Threat Hunter | Builds new detections from patterns |
+| First Responder | The non-SOC person who discovers it first |
+| Security Engineer / ISO | Subject matter expert for their system or division |
+| Incident Manager | Runs the management process and documentation |
+| Subject Matter Expert | Brought in for specific systems, such as Active Directory |
+| Crisis Manager / Executive | Leads or sits on the Crisis Management Team |
+
+---
+
+### Q1: What is the value of the flag you receive after matching the roles and responsibilities?
+
+`THM{Roles.and.Responsibilities.of.IR.and.IM}`
+
+**Explanation:**  
+Shown after completing the static site exercise.
+
+---
+
+## Task 4: The Process of Incident Management
+
+**Room Objective:**  
+Follow the NIST SP 800-61 four-phase lifecycle.
+
+---
+
+1. **Preparation:** stakeholders, call trees, playbooks, tabletop exercises, threat hunting
+2. **Detection and Analysis:** triage, review alerts, forensic investigation, malware analysis
+3. **Containment, Eradication and Recovery:** in that strict order, or the threat actor persists; cyclic as understanding improves
+4. **Post-Incident Activity:** lessons learned, process improvement
+
+NIST withdrew Revision 2 (used here) in April 2025 in favour of Revision 3, aligned with the CSF 2.0.
+
+---
+
+### Q1: What is the value of the flag you receive after correctly matching the steps of the incident management process?
+
+`THM{Preparation.is.Key.for.Incident.Management}`
+
+**Explanation:**  
+Shown after completing the exercise.
+
+---
+
+## Task 5: Common Pitfalls During an Incident
+
+**Room Objective:**  
+Recognise what commonly goes wrong.
+
+---
+
+- **Insufficient hardening:** skipped post-deployment cleanup increases incidents
+- **Insufficient logging:** cost cutting on log ingestion leaves the team blind
+- **Insufficient or over-alerting:** too little misses things, too much causes "cry wolf" fatigue
+- **Insufficient scope determination:** under- or over-estimating leads to ineffective action or needless disruption
+- **Insufficient accountability:** actions discussed but nobody assigned to actually do them
+- **Insufficient backups:** no isolated, offline backup means ransomware can reach the recovery copy too
+
+---
+
+### Q1: What is the value of the flag you receive when you overcome the common pitfalls of a cyber incident?
+
+`THM{Avoiding.the.Common.IM.Mistakes}`
+
+**Explanation:**  
+Shown after completing the exercise.
+
+---
+
+### Insight
+
+> Discussing an action is not the same as someone being responsible for doing it
+
+---
+
+### Common Struggles
+
+- Treating IR and IM as one job rather than two complementary skill sets
+- Escalating to the wrong level too early or too late
+- Over-alerting until real alerts are ignored
+
+---
+
+# Tools / Technologies Introduced
+
+- SIEM, EDR/AV, network taps
+- Playbooks, call trees
+
+---
+
+# IR/IM Cheat Sheet
+
+| Question | Owner |
+|----------|-------|
+| What happened? | Incident Response |
+| How do we respond? | Incident Management |
+| Order of IM's middle phase | Contain → Eradicate → Recover |
+
+---
+
+# Reflection
+
+Separating "what happened" from "how do we respond" clarified why both technical and management skills matter equally.
+
+> **Detect → Triage → Contain → Eradicate → Recover → Learn**
+
+### From a SOC / DFIR POV
+
+- Escalation level should be reassessed as new facts arrive, not fixed at the first guess
+- Every discussed action needs a named owner and a deadline
+- Isolated, offline backups are the real defence against ransomware reaching recovery copies

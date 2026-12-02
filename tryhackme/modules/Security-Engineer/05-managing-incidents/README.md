@@ -1,14 +1,46 @@
 # Managing Incidents (Module 05)
 
-Incident response, logging, first response and crisis management.
+This section covers **responding to and managing incidents**: incident response versus management, logging for accountability, first response and crisis management.
 
-It is part of my **TryHackMe Security Engineer journey**.
+It is part of my structured **TryHackMe Security Engineer journey**, with a focus on building a strong foundation for **SOC / DFIR roles**.
 
 ---
 
-# Rooms Covered
+# Modules Covered
 
-1. [Intro to IR and IM](./01-Intro-to-IR-and-IM): Incident response versus incident management.
-2. [Logging for Accountability](./02-Logging-for-Accountability): Logs as evidence of who did what.
-3. [Becoming a First Responder](./03-Becoming-a-First-Responder): Preserving evidence and containing incidents.
-4. [Cyber Crisis Management](./04-Cyber-Crisis-Management): The crisis management team and its process.
+---
+
+### 01 — Intro to IR and IM  
+[`01-Intro-to-IR-and-IM`](./01-Intro-to-IR-and-IM)
+
+- Incident response vs incident management, levels, roles and the NIST lifecycle  
+
+---
+
+### 02 — Logging for Accountability  
+[`02-Logging-for-Accountability`](./02-Logging-for-Accountability)
+
+- Non-repudiation, SIEM ingestion, storage and correlation  
+
+---
+
+### 03 — Becoming a First Responder  
+[`03-Becoming-a-First-Responder`](./03-Becoming-a-First-Responder)
+
+- Evidence preservation, escalation, containment and BCP  
+
+---
+
+### 04 — Cyber Crisis Management  
+[`04-Cyber-Crisis-Management`](./04-Cyber-Crisis-Management)
+
+- CMT roles, the Golden Hour and the crisis process  
+
+---
+
+# Key Skills Developed
+
+- Separating incident response from incident management  
+- Correlating log sources for accountability  
+- Preserving evidence by order of volatility  
+- Running the Golden Hour and the CMT cycle  
