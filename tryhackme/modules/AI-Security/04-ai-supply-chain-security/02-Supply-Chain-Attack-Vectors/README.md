@@ -81,4 +81,4 @@ Malicious models, dependency confusion and providers.
 **Answer:** `CommunityReview`  
 **Why:** Assistant's reply.
 
-- I am writing this up long after completing the room and do not have the text of Prompts 3 and 4.
+- I am writing this up long after completing the room and my chat history is gone, so the text of Prompts 3 and 4 is not recorded here.
