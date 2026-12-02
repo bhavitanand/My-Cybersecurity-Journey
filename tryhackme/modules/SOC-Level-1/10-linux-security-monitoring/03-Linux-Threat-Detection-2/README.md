@@ -1,78 +1,301 @@
 # TryHackMe Room: Linux Threat Detection 2
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Discovery and Cryptomining)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Discovery, ingress and a cryptominer case.
+This room follows attackers **after they get in**: discovery, downloading tools and a cryptominer infection modelled on Dota3.
+
+It covers:
+
+- Discovery commands
+- Context through process trees
+- Ingress tool transfer
+- "Hack and forget" motives
+- The Dota3 chain from login to miner
+
+> CPU and RAM checks early on often mean **mining**
 
 ---
 
-## Tasks 2-3: Discovery
+# Rooms in This Module
 
-**Q:** systemd-detect-virt output?  
-**Answer:** `Amazon`  
-**Why:** Cloud detection.
-
-**Q:** Antimalware binary?  
-**Answer:** `/var/lib/ultrasec/malscan`  
-**Why:** Process list.
-
-**Q:** Script that ran hostname?  
-**Answer:** `/home/itsupport/debug.sh`  
-**Why:** Auditd.
-
-**Q:** Last discovery command?  
-**Answer:** `ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu`  
-**Why:** Script run.
-
-**Q:** Script author's email?  
-**Answer:** `greg@tryhackme.thm`  
-**Why:** Script comments.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Discovery Overview | Commands | ✔ |
+| 3 | Detecting Discovery | Context | ✔ |
+| 4 | Motivation for Attacks | Tool transfer | ✔ |
+| 5 | Dota3: First Actions | Access and persistence | ✔ |
+| 6 | Dota3: Miner Setup | Impact | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 4: Motivation
+# Key Concepts Covered
 
-**Q:** Elastic agent source domain?  
-**Answer:** `artifacts.elastic.co`  
-**Why:** Legitimate download.
-
-**Q:** Path of helper.sh?  
-**Answer:** `/var/tmp/helper.sh`  
-**Why:** Auditd.
-
-**Q:** More likely malicious download tool here?  
-**Answer:** `curl`  
-**Why:** Compared both downloads.
+- Discovery categories
+- wget, curl, scp
+- Staging in hidden temporary folders
+- Miners, botnets and proxies
 
 ---
 
-## Tasks 5-6: Dota3
+# Room Notes & Task Breakdown
 
-**Q:** Brute-forcing IP?  
-**Answer:** `45.9.148.125`  
-**Why:** auth.log.
+---
 
-**Q:** Command listing last logins?  
-**Answer:** `last`  
-**Why:** Auditd.
+## Task 2: Discovery Overview
 
-**Q:** Strings searched with egrep?  
-**Answer:** `ds_agent,falcon,sentinel`  
-**Why:** Looking for security tools.
+**Room Objective:**  
+Run and recognise discovery commands.
 
-**Q:** Archive sent by SCP?  
-**Answer:** `kernupd.tar.gz`  
-**Why:** Auditd.
+---
 
-**Q:** Miner command line?  
-**Answer:** `nohup /tmp/.apt/kernupd/kernupd`  
-**Why:** Auditd.
+| Goal | Commands |
+|-----|----------|
+| OS and files | `uname -a`, `lsb_release -a`, `env` |
+| Users | `id`, `whoami`, `w`, `last`, `cat /etc/passwd` |
+| Processes and network | `ps aux`, `ss -tnlp`, `ip a` |
+| Cloud or sandbox | `systemd-detect-virt`, `lsmod`, `uptime` |
 
-**Q:** Range scanned for SSH?  
-**Answer:** `10.10.12.1-10.10.12.10`  
-**Why:** Auditd.
+---
+
+### Q1: Run systemd-detect-virt to detect the system's cloud. What is the command's output?
+
+`Amazon`
+
+**Explanation:**  
+The VM runs on Amazon's platform.
+
+---
+
+### Q2: What is the full path to the detected antimalware binary?
+
+`/var/lib/ultrasec/malscan`
+
+**Explanation:**  
+Found in the `ps aux` output.
+
+---
+
+## Task 3: Detecting Discovery
+
+**Room Objective:**  
+Investigate an alert for a spike of discovery commands.
+
+---
+
+```bash
+ausearch -i -x hostname
+ausearch -i --pid <ppid>
+ausearch -i --ppid <script pid>
+```
+
+The same command may be an administrator, a monitoring tool or an attacker. The parent decides.
+
+---
+
+### Q1: What is the path of the script that initiated the "hostname" command?
+
+`/home/itsupport/debug.sh`
+
+**Explanation:**  
+The parent of the `hostname` process.
+
+---
+
+### Q2: What was the last Discovery command launched by the script?
+
+`ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu`
+
+**Explanation:**  
+Last child process in time order.
+
+---
+
+### Q3: Looking at the script content, what's the email of the script author?
+
+`greg@tryhackme.thm`
+
+**Explanation:**  
+Written in the script, which points to troubleshooting use that needs confirming.
+
+---
+
+## Task 4: Motivation for Attacks
+
+**Room Objective:**  
+Find how files were brought onto the host.
+
+---
+
+Opportunistic attacks usually install a **miner**, join a **botnet** or use the host as a **proxy**.
+
+```bash
+ausearch -i -x wget
+ausearch -i -x curl
+ausearch -i -x scp
+```
+
+If the attacker pushes a file with `scp` from their own machine, the victim shows an SSH login and no transfer command.
+
+---
+
+### Q1: From which domain was the Elastic agent downloaded?
+
+`artifacts.elastic.co`
+
+**Explanation:**  
+The vendor's own domain, so likely legitimate.
+
+---
+
+### Q2: What is the full path to the downloaded "helper.sh" script?
+
+`/var/tmp/helper.sh`
+
+**Explanation:**  
+From the output path in the command.
+
+---
+
+### Q3: Which of the downloaded files is more likely to be malicious: the one downloaded with curl or wget?
+
+`curl`
+
+**Explanation:**  
+A script into a temporary folder, compared with a known vendor package.
+
+---
+
+## Task 5: Dota3: First Actions
+
+**Room Objective:**  
+Trace the start of the infection.
+
+---
+
+Dota3 brute forces SSH, then checks CPU and memory, changes the user's password and replaces SSH keys (its key comment is `mdrfckr`).
+
+```bash
+grep Accepted /home/ubuntu/scenario/auth.log
+ausearch -i -if /home/ubuntu/scenario/audit.log
+```
+
+---
+
+### Q1: Which IP address managed to brute-force the exposed SSH?
+
+`45.9.148.125`
+
+**Explanation:**  
+Accepted login after repeated failures.
+
+---
+
+### Q2: Which command did the attacker use to list the last logged-in users?
+
+`last`
+
+**Explanation:**  
+Seen in the audit log.
+
+---
+
+### Q3: Which three EDR processes did the attacker look for with "egrep"?
+
+`ds_agent,falcon,sentinel`
+
+**Explanation:**  
+Checking for security tools before continuing.
+
+---
+
+## Task 6: Dota3: Miner Setup
+
+**Room Objective:**  
+Follow the transfer, scan and miner launch.
+
+---
+
+The documented Dota3 pattern: upload an archive by SCP, unpack into a hidden folder under `/tmp`, scan the internal network for SSH, then run the miner with `nohup` so it survives logout.
+
+---
+
+### Q1: What is the name of the malicious archive that was transferred via SCP?
+
+`kernupd.tar.gz`
+
+**Explanation:**  
+A name resembling a kernel update.
+
+---
+
+### Q2: What was the full command line of the cryptominer launch?
+
+`nohup /tmp/.apt/kernupd/kernupd`
+
+**Explanation:**  
+Run from a hidden folder.
+
+---
+
+### Q3: Which IP address range did the attacker scan for an exposed SSH?
+
+`10.10.12.1-10.10.12.10`
+
+**Explanation:**  
+Targets in the scan commands.
+
+---
+
+### Insight
+
+> Changing the password and keys also locks the real owner out, so that complaint can be the first alert
+
+---
+
+### Common Struggles
+
+- Reading the live log instead of the scenario log with `-if`
+- Expecting a transfer command for every uploaded file
+- Calling all downloads malicious
+
+---
+
+# Tools / Technologies Introduced
+
+- auditd, ausearch
+- wget, curl, scp
+
+---
+
+# Dota3 Detection Cheat Sheet
+
+| Stage | Signal |
+|------|--------|
+| Access | Password login from external IP |
+| Discovery | `lscpu`, `free -m`, `last` |
+| Persistence | New SSH key, password change |
+| Tooling | Hidden folder in `/tmp` |
+| Impact | `nohup` miner, internal SSH scan |
+
+---
+
+# Reflection
+
+Seeing a whole infection in order made each small command meaningful.
+
+> **Brute Force → Discovery → Persist → Mine**
+
+### From a SOC / DFIR POV
+
+- Isolate the host, since it scans for others
+- Check every address in the scanned range for logins
+- Rebuilding is safer than only deleting the miner

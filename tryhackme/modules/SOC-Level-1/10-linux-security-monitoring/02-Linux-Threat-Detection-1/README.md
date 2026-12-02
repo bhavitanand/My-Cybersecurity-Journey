@@ -1,66 +1,278 @@
 # TryHackMe Room: Linux Threat Detection 1
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Initial Access Detection)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Initial access through SSH and exposed services.
+This room detects **Initial Access** on Linux: SSH brute force, exploited services and less direct routes.
+
+It covers:
+
+- SSH keys and passwords
+- Telling a good login from a bad one
+- Command injection in web logs
+- Process tree analysis with auditd
+- Human-led and supply chain access
+
+> When the cause is unknown, **follow the parent process**
 
 ---
 
-## Tasks 2-3: SSH
+# Rooms in This Module
 
-**Q:** First ubuntu SSH login?  
-**Answer:** `2024-10-22`  
-**Why:** auth.log.
-
-**Q:** Key used instead of password?  
-**Answer:** `Yea`  
-**Why:** Accepted publickey.
-
-**Q:** Brute force start date?  
-**Answer:** `2025-08-21`  
-**Why:** auth.log.
-
-**Q:** Users targeted?  
-**Answer:** `root, roy, sol, user`  
-**Why:** Failed attempts.
-
-**Q:** IP that breached root?  
-**Answer:** `91.224.92.79`  
-**Why:** Accepted password.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Initial Access via SSH | Risks | ✔ |
+| 3 | Detecting SSH Attacks | auth.log | ✔ |
+| 4 | Initial Access via Services | Web logs | ✔ |
+| 5 | Detecting Service Breach | Process trees | ✔ |
+| 6 | Advanced Initial Access | Supply chain | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-6: Services
+# Key Concepts Covered
 
-**Q:** Python file the attacker opened?  
-**Answer:** `/opt/trypingme/main.py`  
-**Why:** Web logs.
+- External Remote Services and T1190
+- Login red flags
+- Walking a process tree
 
-**Q:** Flag in that file?  
-**Answer:** `THM{i_am_vulnerable!}`  
-**Why:** File content.
+---
 
-**Q:** PPID of the suspicious whoami?  
-**Answer:** `1018`  
-**Why:** Auditd.
+# Room Notes & Task Breakdown
 
-**Q:** PID of TryPingMe?  
-**Answer:** `577`  
-**Why:** Process tree.
+---
 
-**Q:** Reverse shell program?  
-**Answer:** `Python`  
-**Why:** Process tree.
+## Task 2: Initial Access via SSH
 
-**Q:** Technique when a trusted app misbehaves?  
-**Answer:** `Supply Chain Compromise`  
-**Why:** Definition.
+**Room Objective:**  
+See why exposed SSH is risky.
 
-**Q:** Method covering many access techniques?  
-**Answer:** `Process Tree Analysis`  
-**Why:** Shows parents.
+---
+
+Attackers use a **stolen key** (leaked in a repository, automation server or from an infected laptop) or a **guessed password** (weak or temporary passwords left in place).
+
+```bash
+grep sshd /var/log/auth.log
+```
+
+---
+
+### Q1: When did the ubuntu user log in via SSH for the first time?
+
+`2024-10-22`
+
+**Explanation:**  
+The earliest accepted login for that user.
+
+---
+
+### Q2: Did the ubuntu user use SSH keys instead of a password for the above found date? (Yea/Nay)
+
+`Yea`
+
+**Explanation:**  
+The line shows `Accepted publickey`.
+
+---
+
+## Task 3: Detecting SSH Attacks
+
+**Room Objective:**  
+Find a brute force that succeeded.
+
+---
+
+```bash
+grep -E 'Accepted' /var/log/auth.log
+```
+
+Red flags: password authentication, an external IP and an unusual time. Then check who owns the account, the IP's reputation, any failures before the success and what happened afterwards.
+
+---
+
+### Q1: When did the SSH password brute force start?
+
+`2025-08-21`
+
+**Explanation:**  
+Date of the first burst of failures.
+
+---
+
+### Q2: Which four users did the botnet attempt to breach?
+
+`root, roy, sol, user`
+
+**Explanation:**  
+Usernames in the failed attempts.
+
+---
+
+### Q3: Which IP managed to breach the root user?
+
+`91.224.92.79`
+
+**Explanation:**  
+An accepted password for root after the failures.
+
+---
+
+## Task 4: Initial Access via Services
+
+**Room Objective:**  
+Spot exploitation of the TryPingMe web app.
+
+---
+
+TryPingMe puts user input into `ping -c 2 <input>` without filtering, which is **command injection**:
+
+```text
+GET /ping?host=whoami    500
+GET /ping?host=;whoami   200
+GET /ping?host=;ls       200
+```
+
+The semicolon ends the ping command and starts the attacker's own. Application logs help, but rarely tell the whole story.
+
+---
+
+### Q1: What is the path to the Python file the attacker attempted to open?
+
+`/opt/trypingme/main.py`
+
+**Explanation:**  
+In the injected command in `/var/log/nginx/access.log`.
+
+---
+
+### Q2: Looking inside the opened file, what's the flag you see there?
+
+`THM{i_am_vulnerable!}`
+
+**Explanation:**  
+Read from the file itself.
+
+---
+
+## Task 5: Detecting Service Breach
+
+**Room Objective:**  
+Trace a command back to the application that ran it.
+
+---
+
+```bash
+ausearch -i -x whoami        # find the suspicious command
+ausearch -i --pid <ppid>     # move up to the parent
+ausearch -i --ppid <pid>     # list everything that parent started
+```
+
+---
+
+### Q1: What is the PPID of the suspicious whoami command?
+
+`1018`
+
+**Explanation:**  
+From the `whoami` event.
+
+---
+
+### Q2: Moving up the tree, what is the PID of the TryPingMe app?
+
+`577`
+
+**Explanation:**  
+Reached by following parents upwards.
+
+---
+
+### Q3: Which program did the attacker use to open a reverse shell?
+
+`Python`
+
+**Explanation:**  
+Seen among the app's child processes.
+
+---
+
+## Task 6: Advanced Initial Access
+
+**Room Objective:**  
+Know the routes that do not start with a login.
+
+---
+
+- Piping a script from a forum straight into `bash`
+- Mistyping a package name and installing a malicious one
+- Supply chain compromise, such as the XZ Utils backdoor or the tj-actions breach
+
+---
+
+### Q1: Which Initial Access technique is likely used if a trusted app suddenly runs malicious commands?
+
+`Supply Chain Compromise`
+
+**Explanation:**  
+The trusted software itself has been altered.
+
+---
+
+### Q2: Which detection method can you use to detect a variety of Initial Access techniques?
+
+`Process Tree Analysis`
+
+**Explanation:**  
+It shows where activity started, whatever the entry point.
+
+---
+
+### Insight
+
+> A web application running `whoami` is rarely normal behaviour
+
+---
+
+### Common Struggles
+
+- Confusing `--pid` with `--ppid`
+- Stopping one level up the tree
+- Judging a login only by whether it succeeded
+
+---
+
+# Tools / Technologies Introduced
+
+- auditd, ausearch
+- Nginx access logs
+
+---
+
+# Initial Access Cheat Sheet
+
+| Entry | Evidence |
+|------|----------|
+| SSH | Failures then `Accepted password` |
+| Web app | Commands in parameters |
+| Any | Process tree back to its origin |
+
+---
+
+# Reflection
+
+The web log showed what was typed, and the process tree showed that it actually ran.
+
+> **Trigger → Parent → Origin**
+
+### From a SOC / DFIR POV
+
+- Disable password SSH where keys can be used
+- Fix the injection, not only block the IP
+- Check what the service account can read
