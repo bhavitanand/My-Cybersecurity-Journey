@@ -60,6 +60,13 @@ Find and filter events in text logs.
 
 ---
 
+### Key Learning
+
+- Logs in `/var/log` are mostly plain text
+- `grep` is the filter
+
+---
+
 Most logs are in `/var/log`. They have no event IDs or strict format, and distributions differ in what they record and where.
 
 ```bash
@@ -67,6 +74,10 @@ cat /var/log/syslog | grep CRON
 grep -v CRON /var/log/syslog
 grep -R -E "auth|login|session" /var/log
 ```
+
+---
+
+With no event IDs, I search by words, program names and users. `grep -v` removes noise such as cron entries, which is often as useful as matching.
 
 ---
 
@@ -88,10 +99,28 @@ Filtered syslog for Yama.
 
 ---
 
+### Insight
+
+> Knowing what to exclude is half of filtering
+
+---
+
+### Common Struggles
+
+- Expecting the same file names on every distribution
+
+---
+
 ## Task 3: Authentication Logs
 
 **Room Objective:**  
 Track logins and account changes.
+
+---
+
+### Key Learning
+
+- `auth.log` or `secure`: logins, sudo, user changes
 
 ---
 
@@ -109,6 +138,10 @@ An SSH line gives the result, method, user and source IP:
 ```text
 Accepted publickey for bob from 10.19.92.18 port 55050 ssh2
 ```
+
+---
+
+SSH lines state the result, the method, the user and the source, so a handful of `grep` patterns answers most login questions.
 
 ---
 
@@ -130,10 +163,29 @@ Seen in the `useradd` and `usermod` lines.
 
 ---
 
+### Insight
+
+> `COMMAND=` lines show what was done with sudo
+
+---
+
+### Common Struggles
+
+- Reading session lines and missing the SSH lines that hold the IP
+
+---
+
 ## Task 4: Common Linux Logs
 
 **Room Objective:**  
 Know the other sources and their limits.
+
+---
+
+### Key Learning
+
+- Package, application and history files add context
+- History is easy to avoid
 
 ---
 
@@ -146,6 +198,10 @@ Know the other sources and their limits.
 | Application logs | For example `/var/log/nginx/access.log` |
 
 `~/.bash_history` records typed commands per user, written at logout. It misses non-interactive commands, and can be avoided with a leading space, a script file or another shell.
+
+---
+
+Package logs show when a tool was installed, which can date an attacker's activity.
 
 ---
 
@@ -167,6 +223,18 @@ Each user's history file needs checking.
 
 ---
 
+### Insight
+
+> Absence from history proves nothing
+
+---
+
+### Common Struggles
+
+- Treating Bash history as a complete record
+
+---
+
 ## Task 5: Runtime Monitoring
 
 **Room Objective:**  
@@ -174,7 +242,18 @@ Understand why default logs are not enough.
 
 ---
 
+### Key Learning
+
+- Runtime events need extra tooling
+- Everything passes through system calls
+
+---
+
 By default Linux does not log process creation, file changes or network activity. Programs request these through **system calls**, so tools that watch system calls see them.
+
+---
+
+`execve` for programs, `openat` for files and network calls for connections are what monitoring tools hook, which is why they are hard to bypass.
 
 ---
 
@@ -196,10 +275,28 @@ The kernel mediates these actions.
 
 ---
 
+### Insight
+
+> Watching system calls sees what text logs never record
+
+---
+
+### Common Struggles
+
+- Assuming Linux logs process creation by default
+
+---
+
 ## Task 6: Using Auditd
 
 **Room Objective:**  
 Follow a threat actor through audit logs.
+
+---
+
+### Key Learning
+
+- `ausearch -i -k <key>` finds tagged events
 
 ---
 
