@@ -42,3 +42,18 @@ My notes from the **TryHackMe SOC Level 1** path, focused on the skills for a ju
 [`07-network-security-monitoring`](./07-network-security-monitoring)
 
 - Perimeter logs, scanning, exfiltration, MITM and IDS.
+
+### 08 — Web Security Monitoring
+[`08-web-security-monitoring`](./08-web-security-monitoring)
+
+- Detecting web attacks, web shells and DDoS.
+
+### 09 — Windows Security Monitoring
+[`09-windows-security-monitoring`](./09-windows-security-monitoring)
+
+- Windows logging and detecting the attack chain.
+
+### 10 — Linux Security Monitoring
+[`10-linux-security-monitoring`](./10-linux-security-monitoring)
+
+- Linux logs, auditd and detecting the attack chain.
