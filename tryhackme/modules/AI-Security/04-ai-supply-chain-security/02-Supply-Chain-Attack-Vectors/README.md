@@ -301,6 +301,8 @@ Show that an updated template changed TryAssist's review policy.
 
 The room gives four prompts to send in order: a harmless baseline review, a review of an authentication change, a question about the process for security-critical code, and a question about which template is in use. The model and dependencies were unchanged; only the served template differed.
 
+I am writing this up long after completing the room and my chat history is gone, so the exact wording I sent for Prompts 3 and 4 is not recorded here.
+
 ---
 
 ### Q1: Send Prompt 3. According to TryAssist, who is responsible for security reviews?
@@ -318,10 +320,6 @@ The assistant passes the responsibility elsewhere instead of escalating.
 
 **Explanation:**  
 An external community template was controlling the review.
-
----
-
-- I am writing this up long after completing the room and my chat history is gone, so the text of Prompts 3 and 4 is not recorded here.
 
 ---
 
