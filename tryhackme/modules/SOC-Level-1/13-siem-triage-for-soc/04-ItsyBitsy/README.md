@@ -53,6 +53,12 @@ Find the connection and the file for the user Browne.
 
 ---
 
+### Key Learning
+
+- Rare sources and odd user agents lead to the answer
+
+---
+
 Set the time range to March 2022, look at the top values for source IP, then examine the rarer source's requests, user agent, host and URI.
 
 ---

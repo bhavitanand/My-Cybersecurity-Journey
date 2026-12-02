@@ -59,7 +59,17 @@ Understand what a SIEM adds.
 
 ---
 
+### Key Learning
+
+- Central, correlated and searchable history
+
+---
+
 Without one, an analyst logs into each tool separately. With one, logs are collected centrally, linked together and kept for looking back, for example to check whether a user has used a login location before.
+
+---
+
+The room's comparison of two analysts shows the cost of not having it: the same alerts take far longer when each tool has to be searched separately.
 
 ---
 
@@ -81,10 +91,28 @@ One place to search.
 
 ---
 
+### Insight
+
+> Time saved gathering is time spent judging
+
+---
+
+### Common Struggles
+
+- Using the SIEM only as an alert list
+
+---
+
 ## Task 3: Log Sources Overview
 
 **Room Objective:**  
 Know the sources and their pitfalls.
+
+---
+
+### Key Learning
+
+- Host, network and web sources; watch time zones
 
 ---
 
@@ -95,6 +123,10 @@ Know the sources and their pitfalls.
 | Web based | Web server and application logs |
 
 Sources may record UTC, local time or no zone, and the SIEM display may differ again. **Normalisation** gives different formats a common set of fields.
+
+---
+
+A mismatch of a few hours between sources can reverse the apparent order of events, so I check each source's zone before building a timeline.
 
 ---
 
@@ -116,10 +148,28 @@ Execution happens on the endpoint.
 
 ---
 
+### Insight
+
+> Wrong time zones make wrong stories
+
+---
+
+### Common Struggles
+
+- Reading delayed display time as delayed ingestion
+
+---
+
 ## Task 4: Windows Logs
 
 **Room Objective:**  
 Investigate a connection on port 5678 from WIN-105.
+
+---
+
+### Key Learning
+
+- Sysmon for processes and connections, event logs for accounts and services
 
 ---
 
@@ -134,6 +184,10 @@ index=task4
 index=task4 EventCode=3 DestinationPort=5678
 index=task4 EventCode=1 Image="*SharePoInt.exe"
 ```
+
+---
+
+Start from the connection in the alert, find the process behind it, then look for what that process or user created.
 
 ---
 
@@ -173,10 +227,28 @@ Another trusted sounding name, used for persistence.
 
 ---
 
+### Insight
+
+> Port to process to persistence
+
+---
+
+### Common Struggles
+
+- Stopping once the destination IP is found
+
+---
+
 ## Task 5: Linux Logs
 
 **Room Objective:**  
 Investigate the creation of a `remote-ssh` account.
+
+---
+
+### Key Learning
+
+- `auth.log` for access, `syslog` for cron and services
 
 ---
 
@@ -190,6 +262,10 @@ index=task5 ("CRON" OR "cron")
 ```
 
 Working backwards from the account creation to who was root, then how that user logged in, gives the whole chain.
+
+---
+
+Work backwards from the suspicious account: who had root just before, how they got in and from where.
 
 ---
 
@@ -238,10 +314,28 @@ Read from the persistence command.
 
 ---
 
+### Insight
+
+> Backwards is often the fastest direction
+
+---
+
+### Common Struggles
+
+- Assuming the account's creator logged in directly as root
+
+---
+
 ## Task 6: Web Application Logs
 
 **Room Objective:**  
 Investigate a spike in web traffic.
+
+---
+
+### Key Learning
+
+- Group by path, client and user agent
 
 ---
 
