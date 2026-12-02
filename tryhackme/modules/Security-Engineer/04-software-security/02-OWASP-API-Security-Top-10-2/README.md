@@ -1,70 +1,271 @@
 # TryHackMe Room: OWASP API Security Top 10 - 2
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Practical (API Testing)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-The remaining five API risks.
+This room covers the remaining five risks of the **OWASP API Security Top 10 (2019)**.
+
+Related web risks are in my [OWASP Top 10 (2025) writeups](../../../Cyber-Security-101/14-owasp-top-10-2025).
+
+It covers:
+
+- Mass Assignment
+- Security Misconfiguration
+- Injection
+- Improper Assets Management
+- Insufficient Logging and Monitoring
+
+> Old versions, verbose errors and missing logs are what turn a small flaw into a **breach**
 
 ---
 
-## Tasks 2-3: Mass assignment and misconfiguration
+# Rooms in This Module
 
-**Q:** Insert user data blindly?  
-**Answer:** `nay`  
-**Why:** Allows mass assignment.
-
-**Q:** Returned credit value?  
-**Answer:** `50`  
-**Why:** Response.
-
-**Q:** Show stack traces to visitors?  
-**Answer:** `nay`  
-**Why:** Leaks internals.
-
-**Q:** Response code?  
-**Answer:** `500`  
-**Why:** Server error.
-
-**Q:** Error ID?  
-**Answer:** `1401`  
-**Why:** Response.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Quick Recap | Lab setup | ✔ |
+| 2 | Mass Assignment | Unexpected fields | ✔ |
+| 3 | Security Misconfiguration | Verbose errors | ✔ |
+| 4 | Injection | Unfiltered input | ✔ |
+| 5 | Improper Assets Management | Forgotten versions | ✔ |
+| 6 | Insufficient Logging and Monitoring | Evidence | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-6: Injection, assets, logging
+# Key Concepts Covered
 
-**Q:** Can injection extract data?  
-**Answer:** `yea`  
-**Why:** Yes.
+- Allow-list client-supplied fields
+- Handle errors without leaking internals
+- Parameterised queries
+- API inventory
 
-**Q:** Can it lead to RCE?  
-**Answer:** `yea`  
-**Why:** Yes.
+---
 
-**Q:** Code for invalid login?  
-**Answer:** `403`  
-**Why:** Response.
+# Room Notes & Task Breakdown
 
-**Q:** Host all APIs on one server?  
-**Answer:** `nay`  
-**Why:** Isolate them.
+---
 
-**Q:** Alice's balance?  
-**Answer:** `100`  
-**Why:** API response.
+## Task 2: Vulnerability VI - Mass Assignment
 
-**Q:** Alice's country?  
-**Answer:** `USA`  
-**Why:** API response.
+**Room Objective:**  
+Set a field the form never offered.
 
-**Q:** Should logs be publicly accessible?  
-**Answer:** `nay`  
-**Why:** They must be protected.
+---
 
-**Q:** Code for successful logging?  
-**Answer:** `200`  
-**Why:** Response.
+Frameworks can bind all submitted data to the database model. The signup endpoint has a `credit` column defaulting to 50, and the vulnerable version accepts whatever the client sends. The fixed `apirule6/user_s` ignores it. In Laravel, use `fillable` and `guarded`.
+
+---
+
+### Q1: Is it a good practice to blindly insert or update user-provided data in the database (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+Users could set fields such as credit or role.
+
+---
+
+### Q2: What credit value is returned after inserting a record through /apirule6/user_s with credit 1000?
+
+`50`
+
+**Explanation:**  
+The secure endpoint discards the supplied value and applies the default.
+
+---
+
+## Task 3: Vulnerability VII - Security Misconfiguration
+
+**Room Objective:**  
+Learn what error messages give away.
+
+---
+
+Defaults left on, open storage, loose CORS and verbose errors all count. `apirule7/ping_v` returns a full stack trace with file paths and routes; `ping_s` handles the error. Turn off debugging in production, disable default credentials and directory listing and restrict admin interfaces.
+
+---
+
+### Q1: Is it a good approach to show error logs from the stack trace to general visitors (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+It helps an attacker map the application.
+
+---
+
+### Q2: What is the HTTP response code from /apirule7/ping_s?
+
+`500`
+
+**Explanation:**  
+A server error, returned without internal detail.
+
+---
+
+### Q3: What is the Error ID number in the HTTP response message?
+
+`1401`
+
+**Explanation:**  
+A reference the developers can look up, instead of a stack trace.
+
+---
+
+## Task 4: Vulnerability VIII - Injection
+
+**Room Objective:**  
+Bypass a login with crafted input.
+
+---
+
+In `apirule8/user/login_v` the password `' OR 1=1--` makes the condition always true. `login_s` uses parameterised queries. Validate input on the server; client-side validation and a WAF are extra layers, not the fix.
+
+---
+
+### Q1: Can injection attacks be carried out to extract data from the database (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Crafted input can change what the query returns.
+
+---
+
+### Q2: Can injection attacks result in remote code execution (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Command injection, and some database features, run code.
+
+---
+
+### Q3: What is the HTTP response code if a user enters an invalid username or password?
+
+`403`
+
+**Explanation:**  
+The secure endpoint refuses the request.
+
+---
+
+## Task 5: Vulnerability IX - Improper Assets Management
+
+**Room Objective:**  
+Find the old version still running.
+
+---
+
+The company moved to v2 but left `apirule9/v1/user/login`, which returns balance and address that v2 does not. Keep an inventory, retire old versions, separate development, test and production, and document everything.
+
+---
+
+### Q1: Is it good practice to host all APIs on the same server (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+Environments and versions should be separated.
+
+---
+
+### Q2: What is the balance associated with user Alice (via /apirule9/v1/user/login)?
+
+`100`
+
+**Explanation:**  
+Returned only by the old endpoint.
+
+---
+
+### Q3: What is the country of the user Alice?
+
+`USA`
+
+**Explanation:**  
+Returned by the same old endpoint.
+
+---
+
+## Task 6: Vulnerability X - Insufficient Logging & Monitoring
+
+**Room Objective:**  
+Keep enough to trace an attacker.
+
+---
+
+Record timestamp, source IP, endpoint, input errors, denied access and failed logins, send them to a **SIEM**, protect their integrity and alert on suspicious patterns. `apirule10/logging` records caller metadata.
+
+---
+
+### Q1: Should API logs be publicly accessible so the attacker knows they are being logged (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+Logs contain sensitive data.
+
+---
+
+### Q2: What is the HTTP response code in case of successful logging of user information?
+
+`200`
+
+**Explanation:**  
+The request succeeded.
+
+---
+
+### Insight
+
+> You cannot secure or monitor an endpoint you have forgotten exists
+
+---
+
+### Common Struggles
+
+- Confusing mass assignment with injection
+- Relying on a WAF instead of fixing queries
+- Logging infrastructure but not API calls
+
+---
+
+# Tools / Technologies Introduced
+
+- Talend API Tester
+- Laravel (target application)
+- SIEM
+
+---
+
+# API Security Cheat Sheet (6-10)
+
+| Risk | Fix |
+|------|-----|
+| Mass assignment | Allow-list fields |
+| Misconfiguration | Harden, generic errors |
+| Injection | Parameterised queries |
+| Old assets | Inventory and decommission |
+| No logging | Log, forward, alert |
+
+---
+
+# Reflection
+
+The v1 endpoint was the clearest lesson: the fixed version did not matter while the old one answered.
+
+> **Allow-list → Harden → Parameterise → Retire → Log**
+
+### From a SOC / DFIR POV
+
+- Traffic to deprecated API paths should be reviewed
+- A rise in 500 errors can mean probing
+- SQL syntax in parameters is a strong detection

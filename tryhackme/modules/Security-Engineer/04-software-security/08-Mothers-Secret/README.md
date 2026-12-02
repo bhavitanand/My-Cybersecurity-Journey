@@ -1,42 +1,154 @@
 # TryHackMe Room: Mother's Secret
 
 **Path:** Security Engineer  
+**Module Type:** Challenge (Code Analysis)  
+**Difficulty:** Easy  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Challenge: code analysis of an application.
+A short challenge applying **SAST and DAST thinking** to a themed web application, "Mother," to uncover a hidden secret.
+
+It covers:
+
+- Limited-role access and alternate routes
+- Reviewing provided source files for hints
+- Finding and reading a protected file
+
+> Read access does not mean the **intended** access
 
 ---
 
-## Task 2: Challenge
+# Rooms in This Module
 
-**Q:** Emergency override number?  
-**Answer:** `100375`  
-**Why:** Code and responses.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Mother's Secrets | Full challenge | ✔ |
 
-**Q:** Special order number?  
-**Answer:** `937`  
-**Why:** Code and responses.
+---
 
-**Q:** Nostromo route flag?  
-**Answer:** `Flag{X3n0M0Rph}`  
-**Why:** Route.
+# Key Concepts Covered
 
-**Q:** Science Officer?  
-**Answer:** `Ash`  
-**Why:** Response.
+- Enumerating endpoints from provided code
+- Using discovered values together to unlock further access
 
-**Q:** Classified box contents?  
-**Answer:** `THM_FLAG{0RD3R_937}`  
-**Why:** Response.
+---
 
-**Q:** Where is Mother's secret?  
-**Answer:** `/opt/m0th3r`  
-**Why:** Response.
+# Room Notes & Task Breakdown
 
-**Q:** Mother's secret?  
-**Answer:** `Flag{Ensure_return_of_organism_meow_meow!}`  
-**Why:** File.
+---
+
+## Task 2: Mother's Secrets!
+
+**Room Objective:**  
+Find alternate routes into a restricted system.
+
+---
+
+Starting with only read access, the challenge works by reviewing the provided source files for the server's routes, noticing an emergency override value and a special order number mentioned in the code or responses, and using them together in the right order to reach higher-privileged routes and ultimately a path serving a secrets file directly.
+
+---
+
+### Q1: What is the number of the emergency command override?
+
+`100375`
+
+**Explanation:**  
+Found in the provided code and responses.
+
+---
+
+### Q2: What is the special order number?
+
+`937`
+
+**Explanation:**  
+Found while exploring the unlocked routes.
+
+---
+
+### Q3: What is the hidden flag in the Nostromo route?
+
+`Flag{X3n0M0Rph}`
+
+**Explanation:**  
+Returned once the route was reached in the right sequence.
+
+---
+
+### Q4: What is the name of the Science Officer with permissions?
+
+`Ash`
+
+**Explanation:**  
+Revealed by one of the unlocked responses.
+
+---
+
+### Q5: What are the contents of the classified "Flag" box?
+
+`THM_FLAG{0RD3R_937}`
+
+**Explanation:**  
+Returned once the special order was used correctly.
+
+---
+
+### Q6: Where is Mother's secret?
+
+`/opt/m0th3r`
+
+**Explanation:**  
+The path revealed by the unlocked responses.
+
+---
+
+### Q7: What is Mother's secret?
+
+`Flag{Ensure_return_of_organism_meow_meow!}`
+
+**Explanation:**  
+Read directly from the file once that path was reached.
+
+---
+
+### Insight
+
+> The source code handed to you is the map; the application's own responses are the directions
+
+---
+
+### Common Struggles
+
+- Missing that two separate hints had to be combined
+- Stopping after the first unlocked route instead of continuing to the file
+
+---
+
+# Tools / Technologies Introduced
+
+- Browser developer tools
+- Provided server source files
+
+---
+
+# Mother's Secret Cheat Sheet
+
+| Step | Unlocks |
+|------|---------|
+| Review source | Routes and hidden values |
+| Emergency override | Restricted route |
+| Special order | Deeper access |
+| Combine both | Secrets file |
+
+---
+
+# Reflection
+
+A low-privilege role plus a careful read of the code was enough; nothing here needed exploiting a software bug.
+
+### From a SOC / DFIR POV
+
+- Static hints embedded in client-accessible code or files are a common real-world mistake worth checking for in any review
