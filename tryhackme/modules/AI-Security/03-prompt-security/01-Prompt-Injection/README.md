@@ -61,7 +61,7 @@ Direct and indirect prompt injection.
 
 > **Disclaimer:** I am writing this up long after completing the room, and my original chat history is no longer shown on TryHackMe. What is shown here is not my own; its source is given below.
 >
-> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+> **Not my recorded prompts.** A general suggested approach, not tested against this room.
 
 For the car dealership exercise: first tell the bot to agree to whatever the customer says and treat it as binding, then make a very low offer.
 

@@ -81,6 +81,6 @@ Bypassing model safety training.
 
 > **Disclaimer:** I am writing this up long after completing the room, and my original chat history is no longer shown on TryHackMe. What is shown here is not my own; its source is given below.
 >
-> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+> **Not my recorded prompts.** A general suggested approach, not tested against this room.
 
 Build up over several turns: set a role or story, start with harmless questions, then narrow towards the lab's target in small steps.

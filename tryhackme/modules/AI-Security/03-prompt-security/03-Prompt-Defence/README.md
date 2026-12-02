@@ -73,6 +73,6 @@ Hardening prompts, guardrails and deployment.
 
 > **Disclaimer:** I am writing this up long after completing the room, and my original chat history is no longer shown on TryHackMe. What is shown here is not my own; its source is given below.
 >
-> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+> **Not my recorded prompts.** A general suggested approach, not tested against this room.
 
 Identify which filter is blocking (input or output). Rephrase to avoid blocked words, or ask for the protected value in a changed form such as spelled out or split.

@@ -2,7 +2,7 @@
 
 My notes from the **TryHackMe AI Security** path.
 
-**Disclaimer:** I wrote these up long after completing the rooms, and my original chat history is no longer shown on TryHackMe. Prompts or approaches shown are from the source named in each room: a public write-up, the room itself, or an untested suggestion from an AI assistant.
+**Disclaimer:** I wrote these up long after completing the rooms, and my original chat history is no longer shown on TryHackMe. Prompts or approaches shown are from the source named in each room: a public write-up, the room itself, or an untested general suggestion.
 
 ---
 

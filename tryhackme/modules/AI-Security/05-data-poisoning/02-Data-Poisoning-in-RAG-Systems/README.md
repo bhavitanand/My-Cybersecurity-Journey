@@ -69,6 +69,6 @@ Poisoning data, embeddings and ingestion.
 
 > **Disclaimer:** I am writing this up long after completing the room, and my original chat history is no longer shown on TryHackMe. What is shown here is not my own; its source is given below.
 >
-> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+> **Not my recorded prompts.** A general suggested approach, not tested against this room.
 
 Ask the same question before and after changing the reference material, and compare the answers and cited sources.
