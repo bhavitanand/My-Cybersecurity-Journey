@@ -60,6 +60,12 @@ See risk responses in an everyday case.
 
 ---
 
+### Key Learning
+
+- Avoid, accept, reduce or transfer
+
+---
+
 Coffee near a keyboard can be handled three ways: keep it away (avoidance), drink it knowing the danger (acceptance) or buy a spill-resistant keyboard (reduction). Risk management is the same thinking applied to information systems.
 
 ---
@@ -82,10 +88,28 @@ The risk is known and nothing more is done.
 
 ---
 
+### Insight
+
+> Doing nothing should be a decision, not an oversight
+
+---
+
+### Common Struggles
+
+- Confusing ignoring a risk with accepting it
+
+---
+
 ## Task 2: Basic Terminology
 
 **Room Objective:**  
 Define the words used throughout.
+
+---
+
+### Key Learning
+
+- Threat, vulnerability, asset, risk
 
 ---
 
@@ -136,10 +160,28 @@ They are a source of potential harm.
 
 ---
 
+### Insight
+
+> Risk needs a threat and a weakness meeting an asset
+
+---
+
+### Common Struggles
+
+- Using the four words interchangeably
+
+---
+
 ## Task 3: Risk Assessment Methodologies
 
 **Room Objective:**  
 Recognise the common methods.
+
+---
+
+### Key Learning
+
+- NIST SP 800-30, FRAP, OCTAVE, FMEA
 
 ---
 
@@ -161,10 +203,28 @@ The NIST publication for risk assessment.
 
 ---
 
+### Insight
+
+> The method matters less than applying it consistently
+
+---
+
+### Common Struggles
+
+- Choosing a heavy method for a small question
+
+---
+
 ## Task 7: Respond to Risk
 
 **Room Objective:**  
 Choose a response and justify it.
+
+---
+
+### Key Learning
+
+- Pick a response whose cost is justified by the loss avoided
 
 ---
 
@@ -194,10 +254,28 @@ Shown after judging each safeguard by its value.
 
 ---
 
+### Insight
+
+> A safeguard that costs more than the risk is a poor buy
+
+---
+
+### Common Struggles
+
+- Forgetting ongoing costs of a control
+
+---
+
 ## Task 8: Monitor Risk
 
 **Room Objective:**  
 Keep checking after responding.
+
+---
+
+### Key Learning
+
+- Check controls still work and still comply
 
 ---
 
@@ -227,10 +305,28 @@ Legal and regulatory change is compliance monitoring.
 
 ---
 
+### Insight
+
+> Risks change after the assessment is written
+
+---
+
+### Common Struggles
+
+- Filing the register and not revisiting it
+
+---
+
 ## Task 10: Putting It All Together
 
 **Room Objective:**  
 Apply the formulas to several safeguards.
+
+---
+
+### Key Learning
+
+- Run the whole cycle on one scenario
 
 ---
 

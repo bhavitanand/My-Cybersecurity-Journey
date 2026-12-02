@@ -57,6 +57,12 @@ Learn the core terms and the main laws.
 
 ---
 
+### Key Learning
+
+- Governance sets direction, regulation is enforced by law
+
+---
+
 - **Governance:** directing an organisation so it meets its objectives and obligations
 - **Regulation:** a rule enforced by a governing body
 - **Compliance:** actually adhering to the laws, regulations and standards that apply
@@ -92,10 +98,28 @@ It covers the sensitivity of health-related information.
 
 ---
 
+### Insight
+
+> Compliance is a floor, not the ceiling
+
+---
+
+### Common Struggles
+
+- Treating compliant as the same as secure
+
+---
+
 ## Task 3: Information Security Frameworks
 
 **Room Objective:**  
 Tell the governance documents apart.
+
+---
+
+### Key Learning
+
+- Policies, standards, guidelines and procedures form a framework
 
 ---
 
@@ -129,10 +153,28 @@ Policies say what, procedures say exactly how.
 
 ---
 
+### Insight
+
+> Documents need review or they stop describing reality
+
+---
+
+### Common Struggles
+
+- Mixing up a policy with a procedure
+
+---
+
 ## Task 4: Governance Risk and Compliance (GRC)
 
 **Room Objective:**  
 See how the three areas work together.
+
+---
+
+### Key Learning
+
+- GRC ties governance, risk and compliance together
 
 ---
 
@@ -164,10 +206,28 @@ Without measurement there is no way to know the policy works.
 
 ---
 
+### Insight
+
+> The three overlap, so running them apart duplicates work
+
+---
+
+### Common Struggles
+
+- Seeing GRC as paperwork only
+
+---
+
 ## Task 5: Privacy and Data Protection
 
 **Room Objective:**  
 Know the headline GDPR and PCI DSS points.
+
+---
+
+### Key Learning
+
+- Laws and standards such as GDPR and PCI DSS protect specific data
 
 ---
 
@@ -200,10 +260,28 @@ It is the data the standard exists to protect.
 
 ---
 
+### Insight
+
+> Know what data you hold before knowing which rules apply
+
+---
+
+### Common Struggles
+
+- Assuming rules only apply where the company is based
+
+---
+
 ## Task 6: NIST Special Publications
 
 **Room Objective:**  
 Understand what 800-53 and 800-63B provide.
+
+---
+
+### Key Learning
+
+- NIST publications give control catalogues and risk guidance
 
 ---
 
@@ -240,10 +318,28 @@ Mapping matches control families to the assets and hazards found.
 
 ---
 
+### Insight
+
+> Controls can be physical, administrative or technical
+
+---
+
+### Common Struggles
+
+- Applying every control without selecting by risk
+
+---
+
 ## Task 7: Information Security Management and Compliance
 
 **Room Objective:**  
 Compare ISO/IEC 27001 and SOC 2.
+
+---
+
+### Key Learning
+
+- An ISMS manages security as a continuing process
 
 ---
 

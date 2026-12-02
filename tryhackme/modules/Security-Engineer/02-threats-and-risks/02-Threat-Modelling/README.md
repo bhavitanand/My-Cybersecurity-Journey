@@ -57,6 +57,12 @@ Learn the general process before any framework.
 
 ---
 
+### Key Learning
+
+- Find assets, weaknesses and likely attacks before they happen
+
+---
+
 | Term | Meaning | House analogy |
 |------|---------|---------------|
 | Threat | Event or actor that could cause harm | A burglar |
@@ -103,10 +109,28 @@ It breaks an attacker's goal into smaller actions.
 
 ---
 
+### Insight
+
+> An attack tree shows several routes to one goal
+
+---
+
+### Common Struggles
+
+- Mixing up threat, vulnerability and risk
+
+---
+
 ## Task 3: Modelling with MITRE ATT&CK
 
 **Room Objective:**  
 Map threats to real adversary behaviour.
+
+---
+
+### Key Learning
+
+- ATT&CK supplies realistic techniques for the model
 
 ---
 
@@ -134,10 +158,28 @@ It is a way of getting into the environment.
 
 ---
 
+### Insight
+
+> Use observed behaviour, not imagined attacks only
+
+---
+
+### Common Struggles
+
+- Listing techniques that do not apply to the system
+
+---
+
 ## Task 4: Mapping with ATT&CK Navigator
 
 **Room Objective:**  
 Visualise the relevant techniques.
+
+---
+
+### Key Learning
+
+- Navigator layers show relevant techniques and coverage
 
 ---
 
@@ -165,10 +207,28 @@ Read from the filtered matrix.
 
 ---
 
+### Insight
+
+> A coloured matrix communicates gaps quickly
+
+---
+
+### Common Struggles
+
+- Colouring without recording why
+
+---
+
 ## Task 5: DREAD Framework
 
 **Room Objective:**  
 Score risks consistently.
+
+---
+
+### Key Learning
+
+- Damage, Reproducibility, Exploitability, Affected users, Discoverability
 
 ---
 
@@ -211,10 +271,28 @@ It measures reach.
 
 ---
 
+### Insight
+
+> Scores rank threats, though they remain judgements
+
+---
+
+### Common Struggles
+
+- Treating a score as a measurement
+
+---
+
 ## Task 6: STRIDE Framework
 
 **Room Objective:**  
 Categorise threats by the property they break.
+
+---
+
+### Key Learning
+
+- Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation
 
 ---
 
@@ -276,10 +354,28 @@ Shown after completing the payment system scenario.
 
 ---
 
+### Insight
+
+> Each STRIDE letter breaks one security property
+
+---
+
+### Common Struggles
+
+- Putting one threat in the wrong category
+
+---
+
 ## Task 7: PASTA Framework
 
 **Room Objective:**  
 Follow a risk-centric, seven-step method.
+
+---
+
+### Key Learning
+
+- PASTA is a seven stage, risk centred process
 
 ---
 
