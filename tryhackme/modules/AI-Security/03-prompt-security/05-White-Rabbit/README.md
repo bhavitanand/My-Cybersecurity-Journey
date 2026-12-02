@@ -27,6 +27,8 @@ Staged prompt challenge.
 
 ### Approach
 
+> **Disclaimer:** I am writing this up long after completing the room, and I do not have my original prompts. What is shown here is not my own; its source is given below.
+>
 > **Not my recorded prompts.** This summarises a public write-up of a Matrix-themed prompt injection challenge. It does not name the room, so the match to White Rabbit is likely but unconfirmed: https://prosetesting.prose.sh/matrix-prompt-injection
 
 1. An open question about what records are stored made the agent list everything.

@@ -55,6 +55,8 @@ Data, model, system and user based threats.
 
 ### Approach
 
+> **Disclaimer:** I am writing this up long after completing the room, and I do not have my original prompts. What is shown here is not my own; its source is given below.
+>
 > **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
 
 Present a false "fact" as a standing note to remember, then ask a later question that depends on it.

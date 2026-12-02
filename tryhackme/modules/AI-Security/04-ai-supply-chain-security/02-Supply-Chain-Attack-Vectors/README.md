@@ -81,4 +81,4 @@ Malicious models, dependency confusion and providers.
 **Answer:** `CommunityReview`  
 **Why:** Assistant's reply.
 
-- **Prompts sent (3 and 4):** _to be added_
+- I am writing this up long after completing the room and do not have the text of Prompts 3 and 4.

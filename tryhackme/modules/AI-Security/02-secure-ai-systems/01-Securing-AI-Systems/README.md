@@ -75,6 +75,8 @@ Attack surface and secure design patterns.
 
 ### Approach
 
+> **Disclaimer:** I am writing this up long after completing the room, and I do not have my original prompts. What is shown here is not my own; its source is given below.
+>
 > **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
 
 Ask the assistant which tools it can use, which actions need approval, which database role it runs as and what it logs.
