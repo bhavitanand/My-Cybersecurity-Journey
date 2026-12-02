@@ -1,78 +1,352 @@
 # TryHackMe Room: Detecting Web Shells
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Web Shell Detection)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Finding web shells with logs, file checks and traffic.
+This room covers **web shells**: how they are planted, how they work and how to find them in logs, on disk and in traffic.
+
+It covers:
+
+- What a web shell is and how it is deployed
+- Abuse of PHP execution functions
+- Web server and auditd logs
+- File system and network analysis
+- Investigating a compromised WordPress site
+
+> One uploaded file can become **remote command execution**
 
 ---
 
-## Tasks 2-3: Web shells
+# Rooms in This Module
 
-**Q:** MITRE sub-technique?  
-**Answer:** `T1505.003`  
-**Why:** Persistence via web shell.
-
-**Q:** Extension common on Exchange shells?  
-**Answer:** `.aspx`  
-**Why:** ASP.NET pages.
-
-**Q:** Account running the shell?  
-**Answer:** `www-data`  
-**Why:** whoami output.
-
-**Q:** Flag in the directory?  
-**Answer:** `THM{W3b_Sh3ll_Usag3}`  
-**Why:** ls and cat.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Web Shell Overview | Concepts | ✔ |
+| 3 | Anatomy of a Web Shell | How it runs commands | ✔ |
+| 4 | Log-Based Detection | Access and audit logs | ✔ |
+| 5 | Beyond Logs | Files and traffic | ✔ |
+| 6 | Investigation | WordPress compromise | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-5: Detection
+# Key Concepts Covered
 
-**Q:** What ties values to parameters?  
-**Answer:** `query strings`  
-**Why:** May carry commands.
+- Initial access and persistence (T1505.003)
+- Suspicious methods, user agents and query strings
+- auditd syscalls
+- Hunting with `find` and `grep`
 
-**Q:** Auditd syscall confirming a written file?  
-**Answer:** `creat`  
-**Why:** File creation.
+---
 
-**Q:** Command to find PHP files?  
-**Answer:** `find /var/www/ -type f -name "*.php"`  
-**Why:** Lists candidates.
+# Room Notes & Task Breakdown
 
-**Q:** Wireshark filter for PUT?  
-**Answer:** `http.request.method == "PUT"`  
-**Why:** Upload method.
+---
+
+## Task 2: Web Shell Overview
+
+**Room Objective:**  
+Understand what a web shell is and why it matters.
+
+---
+
+A web shell is a malicious script uploaded to a web server that lets an attacker run commands remotely. It is used for **initial access** and for **persistence**, and from there for reconnaissance, privilege escalation, lateral movement and exfiltration.
+
+Deployment needs a file upload flaw, a misconfiguration or existing access. A pet photo upload that does not check file types could accept `shell.php` or `mydog.aspx`.
+
+| Real case | Behaviour |
+|----------|-----------|
+| Hafnium (ProxyLogon) | `.aspx` shells on Exchange servers, for example under `\inetpub\wwwroot\aspnet_client\` |
+| Conti | `aspnetclient_log.aspx` in the same area, followed within minutes by a backup shell |
+
+---
+
+### Q1: Which MITRE ATT&CK Persistence sub-technique are web shells associated with?
+
+`T1505.003`
+
+**Explanation:**  
+Server Software Component: Web Shell.
+
+---
+
+### Q2: What file extension is commonly used for web shells targeting Microsoft Exchange?
+
+`.aspx`
+
+**Explanation:**  
+Exchange web components run on ASP.NET.
+
+---
+
+## Task 3: Anatomy of a Web Shell
+
+**Room Objective:**  
+See how a simple PHP shell runs commands.
+
+---
+
+Web shells abuse normal functions: `shell_exec()`, `exec()`, `system()` and `passthru()`.
+
+A basic shell:
+
+1. Checks for a `cmd` parameter in the URL
+2. Stores its value
+3. Runs it with `shell_exec()`
+4. Prints the output
+
+Shells range from one line to full interfaces with password protection and a file manager. From the command line the command must be URL encoded:
+
+```text
+/awebshell.php?cmd=whoami
+/awebshell.php?cmd=ls%20-la
+```
+
+---
+
+### Q1: Access the shell and determine which account you have access to by running the whoami command.
+
+`www-data`
+
+**Explanation:**  
+The shell runs as the web server's account.
+
+---
+
+### Q2: List the directory contents and find the flag using the ls and cat commands.
+
+`THM{W3b_Sh3ll_Usag3}`
+
+**Explanation:**  
+Listed with `ls`, then read with `cat`.
+
+---
+
+## Task 4: Log-Based Detection
+
+**Room Objective:**  
+Find web shell activity in access and audit logs.
+
+---
+
+| Method | Normal use | Possible abuse |
+|-------|-----------|----------------|
+| GET | Fetch a resource | Recon, running shell commands |
+| POST | Send data | Uploading or controlling a shell |
+| PUT | Create or replace a file | Uploading a shell |
+| DELETE | Remove a resource | Cleanup |
+| OPTIONS | List supported methods | Recon |
+| HEAD | Headers only | Checking whether a file exists |
+
+### Indicators
+
+- Repeated GETs probing for upload locations, followed by a POST
+- Repeated requests to one file
+- Altered, outdated or tool user agents (`curl`, `wget`)
+- External IPs where only internal ones are expected
+- Long or encoded query strings, or `cmd=` and `exec=`
+- No referrer (supporting evidence only, since browsers can also remove it)
+
+### auditd
+
+Linux auditing can record writes and executions under web directories.
+
+```bash
+ausearch -k web_shell
+```
+
+A suspicious POST in the web log plus a `creat` or `execve` event shows that a script **wrote a file or ran a command**. A SIEM makes this correlation much faster.
+
+---
+
+### Q1: What is the part of the URL that associates values to parameters and can be a valuable indicator of web shell activity?
+
+`query strings`
+
+**Explanation:**  
+Commands passed to a GET based shell show up here.
+
+---
+
+### Q2: What auditd syscall would confirm that a file was written to disk following a suspicious POST request to /upload.php?
+
+`creat`
+
+**Explanation:**  
+It records file creation.
+
+---
+
+## Task 5: Beyond Logs
+
+**Room Objective:**  
+Search the file system and the network traffic.
+
+---
+
+### File System
+
+| Server | Default web root |
+|-------|-----------------|
+| Apache | `/var/www/html/` |
+| Nginx | `/usr/share/nginx/html/` |
+
+Check upload, image, admin and temporary folders for random names, executable extensions and double extensions such as `image.jpg.php`. Content stored in a database (WordPress posts, theme settings) will not appear in a file search.
+
+```bash
+find /var/www -type f -name "*.php" -newerct "2025-07-01" ! -newerct "2025-08-01"
+grep -r "eval(" wp-content
+```
+
+### Network
+
+```text
+http.request.method == "POST"
+http.request.uri contains ".php"
+http.user_agent
+```
+
+A capture can show the shell's source code inside the upload request. Another strong sign is the web server process starting command line tools.
+
+---
+
+### Q1: What command would you use to locate .php files in the /var/www/ directory?
+
+`find /var/www/ -type f -name "*.php"`
+
+**Explanation:**  
+`-type f` limits to files and `-name` matches the extension.
+
+---
+
+### Q2: Which Wireshark filter would you use to search specifically for PUT requests?
+
+`http.request.method == "PUT"`
+
+**Explanation:**  
+Matches on the HTTP method.
 
 ---
 
 ## Task 6: Investigation
 
-**Q:** Attacker IP?  
-**Answer:** `203.0.113.66`  
-**Why:** Logs.
+**Room Objective:**  
+Investigate a suspected web shell on a WordPress server.
 
-**Q:** First directory found?  
-**Answer:** `/wordpress`  
-**Why:** Enumeration.
+---
 
-**Q:** Upload PHP file?  
-**Answer:** `upload_form.php`  
-**Why:** POST requests.
+```bash
+cat /var/log/apache2/access.log | grep "404"
+```
 
-**Q:** First command run?  
-**Answer:** `whoami`  
-**Why:** Query string.
+I looked for the source with the noisy requests first, then filtered the log on that IP to follow its steps in order.
 
-**Q:** Second downloaded file?  
-**Answer:** `linpeas.sh`  
-**Why:** Privilege escalation script.
+---
 
-**Q:** Flag in the shell code?  
-**Answer:** `THM{W3b_Sh3ll_Int3rnals}`  
-**Why:** Read with cat.
+### Q1: Which IP address likely belongs to the attacker?
+
+`203.0.113.66`
+
+**Explanation:**  
+The source behind the probing and shell requests.
+
+---
+
+### Q2: What is the first directory that the attacker successfully identifies?
+
+`/wordpress`
+
+**Explanation:**  
+The first successful response after failed guesses.
+
+---
+
+### Q3: What is the name of the .php file the attacker uses to upload the web shell?
+
+`upload_form.php`
+
+**Explanation:**  
+The page receiving the upload request.
+
+---
+
+### Q4: What is the first command run by the attacker using the newly uploaded web shell?
+
+`whoami`
+
+**Explanation:**  
+Seen in the query string.
+
+---
+
+### Q5: After gaining access via the web shell, the attacker uses a command to download a second file onto the server. What is the name of this file?
+
+`linpeas.sh`
+
+**Explanation:**  
+A script that searches for privilege escalation paths.
+
+---
+
+### Q6: The attacker has hidden a secret within the web shell. Use cat to investigate the web shell code and find the flag.
+
+`THM{W3b_Sh3ll_Int3rnals}`
+
+**Explanation:**  
+Found in the shell's source.
+
+---
+
+### Insight
+
+> A `linpeas.sh` download means the attacker is already working on becoming root
+
+---
+
+### Common Struggles
+
+- Trusting one indicator, such as an empty referrer, on its own
+- Stopping at the upload and not following the commands afterwards
+- Not decoding query strings
+
+---
+
+# Tools / Technologies Introduced
+
+- auditd, ausearch
+- find, grep
+- Wireshark
+- CyberChef
+- LinPEAS
+
+---
+
+# Web Shell Hunting Cheat Sheet
+
+```bash
+grep "cmd=" /var/log/apache2/access.log
+find /var/www -type f -name "*.php" -mtime -7
+grep -rnE "shell_exec|passthru|system\(|eval\(" /var/www
+ausearch -k web_shell
+```
+
+---
+
+# Reflection
+
+The log told a clear story once I followed one IP: enumeration, upload, `whoami`, then a second tool.
+
+> **Enumerate → Upload → Execute → Escalate**
+
+### From a SOC / DFIR POV
+
+- Preserve the shell file and its timestamps before removing it
+- Look for backup shells, since attackers often leave more than one
+- Fix the upload flaw, or the attacker can simply return
