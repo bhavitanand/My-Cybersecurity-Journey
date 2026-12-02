@@ -22,3 +22,13 @@ My notes from the **TryHackMe SOC Level 1** path, focused on the skills for a ju
 [`03-core-soc-solutions`](./03-core-soc-solutions)
 
 - EDR, SIEM, Splunk, Elastic and SOAR basics.
+
+### 04 — Cyber Defence Frameworks
+[`04-cyber-defence-frameworks`](./04-cyber-defence-frameworks)
+
+- Frameworks for describing and disrupting attacks.
+
+### 05 — Phishing Analysis
+[`05-phishing-analysis`](./05-phishing-analysis)
+
+- Reading email headers, bodies and attachments, and stopping phishing.
