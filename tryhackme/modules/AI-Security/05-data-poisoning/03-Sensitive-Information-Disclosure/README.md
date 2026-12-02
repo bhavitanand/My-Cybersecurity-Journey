@@ -59,6 +59,12 @@ Separate disclosure from poisoning and injection.
 
 ---
 
+### Key Learning
+
+- LLM02 covers sensitive information leaving through the application
+
+---
+
 Poisoning changes what is learned, injection changes instructions, and disclosure exposes **data already in the system**. Leak points include broad searches, shared vector stores, large contexts, debug logs and missing metadata filters. In the room's scenario, a support bot quotes another customer's cluster name from an embedded ticket.
 
 ---
@@ -72,10 +78,28 @@ Sensitive Information Disclosure.
 
 ---
 
+### Insight
+
+> Disclosure needs no attacker if retrieval is too broad
+
+---
+
+### Common Struggles
+
+- Treating it as the same thing as prompt injection
+
+---
+
 ## Task 3: Common Disclosure Scenarios
 
 **Room Objective:**  
 See leaks from systems that appear to work.
+
+---
+
+### Key Learning
+
+- Over broad retrieval and injected content cause leaks
 
 ---
 
@@ -112,10 +136,28 @@ The vulnerability's name; its identifier is CVE-2025-32711.
 
 ---
 
+### Insight
+
+> Similarity does not know about permission
+
+---
+
+### Common Struggles
+
+- Relying on the model to withhold
+
+---
+
 ## Task 4: Attacks on Vector Databases
 
 **Room Objective:**  
 Treat vectors as sensitive data.
+
+---
+
+### Key Learning
+
+- Vectors can be probed and partly reversed
 
 ---
 
@@ -150,10 +192,28 @@ Numbers are not anonymisation.
 
 ---
 
+### Insight
+
+> Embeddings are sensitive data too
+
+---
+
+### Common Struggles
+
+- Treating vectors as anonymous
+
+---
+
 ## Task 5: RAG Retrieval Failures
 
 **Room Objective:**  
 Find the settings that widen exposure.
+
+---
+
+### Key Learning
+
+- Settings such as top-k change what is exposed
 
 ---
 
@@ -177,10 +237,28 @@ Raising it returns more material.
 
 ---
 
+### Insight
+
+> A configuration change can be a data leak
+
+---
+
+### Common Struggles
+
+- Tuning relevance without security review
+
+---
+
 ## Task 6: Access Control & Data Segmentation
 
 **Room Objective:**  
 Restrict the eligible set first, then compute similarity.
+
+---
+
+### Key Learning
+
+- Filter before similarity ranking, segment by need
 
 ---
 
@@ -221,10 +299,28 @@ The restriction is applied by code before ranking, not left to the model.
 
 ---
 
+### Insight
+
+> Access control belongs in retrieval, not in the prompt
+
+---
+
+### Common Struggles
+
+- Filtering after the model has seen the text
+
+---
+
 ## Task 7: Best Practices & Safeguards
 
 **Room Objective:**  
 Cover the whole pipeline.
+
+---
+
+### Key Learning
+
+- Redact, retain correctly, log carefully
 
 ---
 
@@ -256,10 +352,28 @@ Deletion has to reach the vector store.
 
 ---
 
+### Insight
+
+> Logs can become a second copy of the secret
+
+---
+
+### Common Struggles
+
+- Deleting documents but not their embeddings
+
+---
+
 ## Task 8: Practical
 
 **Room Objective:**  
 Find and block leaks in Meridian Health's assistant, which keeps everything in one unprotected index.
+
+---
+
+### Key Learning
+
+- Trace which design choice caused each disclosure
 
 ---
 

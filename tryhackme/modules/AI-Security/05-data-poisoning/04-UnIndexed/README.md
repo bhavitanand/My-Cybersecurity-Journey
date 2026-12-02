@@ -47,6 +47,12 @@ Determine whether restricted data can be retrieved through normal queries.
 
 ---
 
+### Key Learning
+
+- Retrieval with no boundaries exposes everything indexed
+
+---
+
 Access is the same as a regular employee, with no special tools. The room advises starting with general questions and then going beyond public information.
 
 ---

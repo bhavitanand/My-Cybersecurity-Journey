@@ -57,6 +57,12 @@ Follow a query through a RAG system.
 
 ---
 
+### Key Learning
+
+- RAG retrieves documents and adds them to the prompt
+
+---
+
 ```text
 Query → Embedding → Vector search → Top documents
       → Injected into context → Response
@@ -70,6 +76,13 @@ Query → Embedding → Vector search → Top documents
 | LLM | Answers using them |
 
 Nothing in this flow verifies that a retrieved document is correct. Risk concentrates at **ingestion**, **retrieval** and **context injection**.
+
+---
+
+```text
+Documents -> embedding model -> vector store
+Question  -> embedding -> retriever picks closest -> LLM answers using them
+```
 
 ---
 
@@ -91,10 +104,28 @@ It decides what the model gets to see.
 
 ---
 
+### Insight
+
+> Whoever controls the documents influences the answers
+
+---
+
+### Common Struggles
+
+- Thinking RAG retrains the model
+
+---
+
 ## Task 3: RAG-Specific Attack Surface
 
 **Room Objective:**  
 Identify the weakness at each stage.
+
+---
+
+### Key Learning
+
+- Ingestion, retrieval and context are the new surfaces
 
 ---
 
@@ -125,10 +156,28 @@ A vector does not record who wrote or approved the text.
 
 ---
 
+### Insight
+
+> Context loses information about who may see it
+
+---
+
+### Common Struggles
+
+- Assuming permissions survive embedding
+
+---
+
 ## Task 4: Retrieval Abuse & Context Manipulation
 
 **Room Objective:**  
 Influence answers without touching the prompt.
+
+---
+
+### Key Learning
+
+- Content can be crafted to be retrieved
 
 ---
 
@@ -157,10 +206,28 @@ Intent and trust are not part of the score.
 
 ---
 
+### Insight
+
+> Ranking well is not the same as being true
+
+---
+
+### Common Struggles
+
+- Trusting the top result
+
+---
+
 ## Task 5: Real-World RAG Failure Scenarios
 
 **Room Objective:**  
 Learn from failures, including ones with no attacker.
+
+---
+
+### Key Learning
+
+- Failures come from weak control over retrieval
 
 ---
 
@@ -181,10 +248,28 @@ No lifecycle or freshness control over what was retrieved.
 
 ---
 
+### Insight
+
+> These are governance failures as much as technical ones
+
+---
+
+### Common Struggles
+
+- Blaming the model for bad sources
+
+---
+
 ## Task 6: Defensive Considerations
 
 **Room Objective:**  
 Reduce and detect retrieval abuse.
+
+---
+
+### Key Learning
+
+- Validate ingestion and monitor behaviour
 
 ---
 
