@@ -1,90 +1,342 @@
 # TryHackMe Room: Windows Logging for SOC
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Windows Log Analysis)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Security, Sysmon and PowerShell logs.
+This room covers the **Windows logs a SOC analyst reads most**: Security, Sysmon and PowerShell history, and how to link events into one story.
+
+It covers:
+
+- EVTX files and Event Viewer
+- Successful and failed logons
+- User management events
+- Sysmon process, file and network events
+- PowerShell command history
+
+> One event is a fact, a **Logon ID** turns facts into a timeline
 
 ---
 
-## Tasks 2-3: Authentication
+# Rooms in This Module
 
-**Q:** Log and ID of a successful login?  
-**Answer:** `Security / 4624`  
-**Why:** Logon event.
-
-**Q:** Brute-forcing IP?  
-**Answer:** `10.10.53.248`  
-**Why:** Failed logons.
-
-**Q:** Breached user?  
-**Answer:** `Administrator`  
-**Why:** Success after failures.
-
-**Q:** Logon ID of the malicious RDP login?  
-**Answer:** `0x183C36D`  
-**Why:** Logon Type 10.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | What Is Logged | EVTX and Event Viewer | ✔ |
+| 3 | Security Log: Authentication | 4624 and 4625 | ✔ |
+| 4 | Security Log: User Management | Accounts and groups | ✔ |
+| 5 | Sysmon: Process Monitoring | Event ID 1 | ✔ |
+| 6 | Sysmon: Files and Network | IDs 3, 11, 13, 22 | ✔ |
+| 7 | PowerShell: Logging Commands | History file | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 4: User management
+# Key Concepts Covered
 
-**Q:** User created by the attacker?  
-**Answer:** `svc_sysrestore`  
-**Why:** Account creation event.
-
-**Q:** Groups it was added to?  
-**Answer:** `Backup Operators, Remote Desktop Users`  
-**Why:** Group events.
-
-**Q:** Same Logon ID as before?  
-**Answer:** `Yea`  
-**Why:** Same session.
+- Logon types
+- Correlating by Logon ID and Process ID
+- Process trees
+- What each log source cannot see
 
 ---
 
-## Tasks 5-6: Sysmon
-
-**Q:** Sarah's browser?  
-**Answer:** `Google Chrome`  
-**Why:** Process events.
-
-**Q:** Downloaded file?  
-**Answer:** `C:\Users\sarah.miller\Downloads\ckjg.exe`  
-**Why:** File creation.
-
-**Q:** Download URL?  
-**Answer:** `http://gettsveriff.com/bgj3/ckjg.exe`  
-**Why:** Stream hash event.
-
-**Q:** Persistence file?  
-**Answer:** `C:\Users\sarah.miller\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\DeleteApp.url`  
-**Why:** Startup folder.
-
-**Q:** C2 server?  
-**Answer:** `193.46.217.4:7777`  
-**Why:** Network event.
-
-**Q:** C2 domain?  
-**Answer:** `hkfasfsafg.click`  
-**Why:** DNS event.
+# Room Notes & Task Breakdown
 
 ---
 
-## Task 7: PowerShell
+## Task 2: What Is Logged
 
-**Q:** First command in the history?  
-**Answer:** `Get-ComputerInfo`  
-**Why:** History file.
+**Room Objective:**  
+Know where Windows logs live and how to read them.
 
-**Q:** History file creation date?  
-**Answer:** `May 18, 2025`  
-**Why:** File properties.
+---
 
-**Q:** Flag in another user's history?  
-**Answer:** `THM{it_was_me!}`  
-**Why:** Checked all profiles.
+Logs are stored as binary EVTX files in `C:\Windows\System32\winevt\Logs`, one per category. Event Viewer (`eventvwr`) shows each source, its list of events and the details of each one. Timestamps are shown in **system time, not UTC**. Not everything is logged by default.
+
+---
+
+### Q1: Looking at the last screenshot, which event ID describes a successful login?
+
+`Security / 4624`
+
+**Explanation:**  
+4624 in the Security log records a successful logon.
+
+---
+
+## Task 3: Security Log: Authentication
+
+**Room Objective:**  
+Find a brute force and the login that followed.
+
+---
+
+| Event ID | Meaning | Limitation |
+|---------|---------|-----------|
+| 4624 | Successful logon | Very noisy on servers |
+| 4625 | Failed logon | Has quirks that can mislead |
+
+Both are logged on the machine being accessed. Logon type **3** is a network logon and **10** is interactive RDP. With NLA enabled, failed RDP attempts show as type 3, and a type 10 success is preceded by a type 3 that holds the real workstation name.
+
+Red flags: many different usernames (password spraying), many failures on one account (brute force), an unusual workstation name or source IP. Each successful logon gets a **Logon ID**; keep it for correlation.
+
+---
+
+### Q1: Which IP performed a brute force of the THM-PC?
+
+`10.10.53.248`
+
+**Explanation:**  
+The source of the repeated 4625 events.
+
+---
+
+### Q2: Which user has been breached as a result of the attack?
+
+`Administrator`
+
+**Explanation:**  
+A 4624 follows the failures on this account.
+
+---
+
+### Q3: What was the Logon ID of the malicious RDP login?
+
+`0x183C36D`
+
+**Explanation:**  
+Taken from the 4624 with Logon Type 10.
+
+---
+
+## Task 4: Security Log: User Management
+
+**Room Objective:**  
+See what the attacker did to accounts.
+
+---
+
+| Event ID | Action |
+|---------|--------|
+| 4720 / 4722 / 4738 | Account created / enabled / changed |
+| 4725 / 4726 | Account disabled / deleted |
+| 4723 / 4724 | Password changed / reset |
+| 4732 / 4733 | Added to / removed from a group |
+
+Each event has a **subject** (who did it), an **object** (who it was done to) and details. The subject's Logon ID links the change back to a login.
+
+---
+
+### Q1: Which user was created by the attacker soon after the RDP login?
+
+`svc_sysrestore`
+
+**Explanation:**  
+From the 4720 event. The name is chosen to look like a system account.
+
+---
+
+### Q2: Which two privileged groups was the backdoor user added to?
+
+`Backup Operators, Remote Desktop Users`
+
+**Explanation:**  
+From the 4732 events.
+
+---
+
+### Q3: Does the Logon ID field match what you saw in the previous task (Yea/Nay)?
+
+`Yea`
+
+**Explanation:**  
+The account was created inside the attacker's RDP session.
+
+---
+
+## Task 5: Sysmon: Process Monitoring
+
+**Room Objective:**  
+Trace how a malicious file arrived and ran.
+
+---
+
+| Event | Source | Note |
+|------|--------|------|
+| 4688 | Security | Process creation, disabled by default |
+| 1 | Sysmon | Adds hashes, signature and parent details |
+
+Sysmon logs are under Applications and Services → Microsoft → Windows → Sysmon → Operational.
+
+Check the image path (`C:\Temp`, `C:\Users\Public`), odd names, the hash, and whether the parent makes sense. Follow `ParentProcessId` upwards until the chain is clear.
+
+---
+
+### Q1: Which web browser does Sarah use to browse the web?
+
+`Google Chrome`
+
+**Explanation:**  
+Seen in the process creation events.
+
+---
+
+### Q2: Which file did Sarah download from the browser?
+
+`C:\Users\sarah.miller\Downloads\ckjg.exe`
+
+**Explanation:**  
+A randomly named executable in Downloads.
+
+---
+
+### Q3: Which URL was the file downloaded from?
+
+`http://gettsveriff.com/bgj3/ckjg.exe`
+
+**Explanation:**  
+Recorded by another Sysmon event tied to the downloaded file.
+
+---
+
+## Task 6: Sysmon: Files and Network
+
+**Room Objective:**  
+Find what the malware created and where it connected.
+
+---
+
+| Event ID | Records |
+|---------|---------|
+| 11 | File creation |
+| 13 | Registry value set |
+| 3 | Network connection |
+| 22 | DNS query |
+
+These do not carry the Logon ID or parent details, so take the `ProcessId` back to the matching event ID 1. Watch for connections on ports such as 4444, odd domains, and files dropped in staging or startup folders.
+
+---
+
+### Q1: Which file was created by the downloaded malware to persist on the host?
+
+`C:\Users\sarah.miller\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\DeleteApp.url`
+
+**Explanation:**  
+A file in the Startup folder runs at login.
+
+---
+
+### Q2: What is the Command & Control server malware connected to?
+
+`193.46.217.4:7777`
+
+**Explanation:**  
+From the network connection event of the same process.
+
+---
+
+### Q3: Which domain does the malicious IP correspond to?
+
+`hkfasfsafg.click`
+
+**Explanation:**  
+From the DNS query event.
+
+---
+
+## Task 7: PowerShell: Logging Commands
+
+**Room Objective:**  
+Recover commands that process logs do not show.
+
+---
+
+Process logs only show that `powershell.exe` started, not what was typed inside it. The history file does:
+
+```text
+C:\Users\<USER>\AppData\Roaming\Microsoft\Windows\PowerShell\PSReadline\ConsoleHost_history.txt
+```
+
+It is one file per user and survives reboots. It does not record output or the contents of scripts that were run.
+
+---
+
+### Q1: Which PowerShell command was executed first?
+
+`Get-ComputerInfo`
+
+**Explanation:**  
+The first line of the Administrator's history.
+
+---
+
+### Q2: When did the Administrator run the first PS command?
+
+`May 18, 2025`
+
+**Explanation:**  
+Taken from the history file's properties.
+
+---
+
+### Q3: Can you find the flag stored in the PowerShell history?
+
+`THM{it_was_me!}`
+
+**Explanation:**  
+It was in another local user's history file.
+
+---
+
+### Insight
+
+> The account name `svc_sysrestore` shows why "it looks like a Windows thing" is not a safe verdict
+
+---
+
+### Common Struggles
+
+- Reading the workstation name from the type 10 event and not the type 3 before it
+- Forgetting that Event Viewer shows local time
+- Checking only one user's PowerShell history
+
+---
+
+# Tools / Technologies Introduced
+
+- Event Viewer
+- Sysmon
+- PSReadLine history
+
+---
+
+# Windows Event ID Cheat Sheet
+
+| Question | Look for |
+|---------|----------|
+| Who logged in? | 4624, 4625 |
+| Any new accounts? | 4720, 4732 |
+| What ran? | Sysmon 1 |
+| What was written? | Sysmon 11, 13 |
+| Where did it connect? | Sysmon 3, 22 |
+
+---
+
+# Reflection
+
+The room made sense once I followed one Logon ID and one Process ID through the logs.
+
+> **Logon → Account Change → Process → Network**
+
+### From a SOC / DFIR POV
+
+- Collect these logs centrally, since an attacker can clear them locally
+- Note the time zone before building a timeline
+- Treat every account the attacker touched as compromised
