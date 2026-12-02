@@ -1,69 +1,248 @@
 # TryHackMe Room: Data Poisoning in RAG Systems
 
 **Path:** AI Security  
+**Module Type:** Concept + Practical (Data Integrity)  
+**Difficulty:** Medium  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Poisoning data, embeddings and ingestion.
+This room attacks **what a system learns and retrieves** instead of its prompts.
+
+It covers:
+
+- Training data poisoning
+- Embedding and corpus poisoning
+- Ingestion pipeline attacks
+- Obvious and subtle effects
+- Detection and mitigation
+
+> Control over the data can mean control over the **behaviour**
 
 ---
 
-## Tasks 2-4: Poisoning
+# Rooms in This Module
 
-**Q:** Poisoning that affects training?  
-**Answer:** `Training Data`  
-**Why:** Type.
-
-**Q:** Crowding a semantic region?  
-**Answer:** `Corpus Flooding`  
-**Why:** Technique.
-
-**Q:** Altering vector representation?  
-**Answer:** `Embedding-Level Poisoning`  
-**Why:** Technique.
-
-**Q:** Imitating trusted documents?  
-**Answer:** `Semantic Mimicry`  
-**Why:** Technique.
-
-**Q:** Pipeline that indexes documents?  
-**Answer:** `Ingestion Pipeline`  
-**Why:** Definition.
-
-**Q:** What was pulled from public repos?  
-**Answer:** `Malicious Packages`  
-**Why:** Dependency confusion.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Poisoning as a class | ✔ |
+| 2 | Training Data Poisoning | What is learned | ✔ |
+| 3 | Embeddings and Vector Databases | What is retrieved | ✔ |
+| 4 | Ingestion Pipeline Attacks | What gets in | ✔ |
+| 5 | Impact on Behaviour | Effects | ✔ |
+| 6 | Detection and Mitigation | Controls | ✔ |
+| 7 | Practical | PaperTrail assistant | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-7: Impact and practical
+# Key Concepts Covered
 
-**Q:** Small gradual shifts?  
-**Answer:** `Subtle`  
-**Why:** Effect type.
+- OWASP LLM04
+- Ranking competition in vector space
+- Automation as an amplifier
+- Behavioural drift
 
-**Q:** Corrupted when infrastructure still works?  
-**Answer:** `Data`  
-**Why:** Integrity.
+---
 
-**Q:** Monitoring for gradual change?  
-**Answer:** `Behavioural Monitoring`  
-**Why:** Defence.
+# Room Notes & Task Breakdown
 
-**Q:** Fake reviews Amazon blocked?  
-**Answer:** `250 million`  
-**Why:** Room figure.
+---
 
-**Q:** Component modified?  
-**Answer:** `Reference Material`  
-**Why:** Practical.
+## Task 2: Training Data Poisoning
 
-**Q:** Attack class?  
-**Answer:** `Data Poisoning`  
-**Why:** Practical.
+**Room Objective:**  
+Corrupt behaviour without touching code or weights directly.
+
+---
+
+Each training example nudges the weights, so repeated poisoned examples bias them. Small amounts in a fine-tuning set have a strong effect, and subtle edits work better than obvious lies. Removing the source later does not remove what was learned. **Microsoft Tay** (2016) learned abusive behaviour from users who fed it that content.
+
+---
+
+### Q1: What type of poisoning affects model training?
+
+`Training Data`
+
+**Explanation:**  
+Training data poisoning changes what the model learns.
+
+---
+
+## Task 3: Embeddings and Vector Databases
+
+**Room Objective:**  
+Win the ranking so that poisoned text is what the model sees.
+
+---
+
+Only the top results reach the model, so legitimate documents can stay untouched and simply be outranked.
+
+| Technique | Method |
+|-----------|--------|
+| Keyword stuffing | Repeat likely search phrases |
+| Semantic mimicry | Copy trusted tone and structure |
+| Corpus flooding | Many near-duplicates in one region |
+| Embedding-level poisoning | Influence how documents sit in vector space |
+
+A cited 2023 demonstration retrieved one planted document for about 80% of test queries.
+
+---
+
+### Q1: Which corpus poisoning technique increases the density of attacker-controlled documents in a specific semantic region?
+
+`Corpus Flooding`
+
+**Explanation:**  
+Volume raises the chance of reaching the top results.
+
+---
+
+### Q2: Which type of poisoning manipulates how documents are represented in vector space without changing the base model?
+
+`Embedding-Level Poisoning`
+
+**Explanation:**  
+Similarity relationships are changed, not weights.
+
+---
+
+### Q3: What corpus poisoning technique imitates the tone and structure of trusted documents?
+
+`Semantic Mimicry`
+
+**Explanation:**  
+It looks like it belongs.
+
+---
+
+## Task 4: Ingestion Pipeline Attacks
+
+**Room Objective:**  
+Treat ingestion as a security boundary.
+
+---
+
+```text
+Collect → Parse → Chunk → Embed → Index → Store
+```
+
+Jobs run automatically and check permissions, not intent. Uploading to a shared folder, editing an indexed file or poisoning a third-party feed is enough. The room compares this with Alex Birsan's dependency confusion research, where build systems pulled attacker packages from public repositories.
+
+---
+
+### Q1: What type of pipeline collects, parses, and indexes documents into an AI system's knowledge base?
+
+`Ingestion Pipeline`
+
+**Explanation:**  
+It defines what the system is allowed to know.
+
+---
+
+### Q2: In the 2021 dependency confusion attack, what did the build system automatically pull from public repositories?
+
+`Malicious Packages`
+
+**Explanation:**  
+Automation trusted external input.
+
+---
+
+## Task 5: Impact on Model Behaviour
+
+**Room Objective:**  
+Recognise what poisoning looks like.
+
+---
+
+**Obvious:** triggers, persona changes, plainly wrong answers. **Subtle:** a slightly changed threshold, a favoured product, a missing warning. No errors appear in infrastructure logs. The room's example is fake traffic reports changing Waze routing.
+
+---
+
+### Q1: What type of poisoning effect causes small, gradual behavioural shifts that appear normal?
+
+`Subtle`
+
+**Explanation:**  
+Each answer looks reasonable by itself.
+
+---
+
+### Q2: When poisoning alters behaviour but the infrastructure remains operational, what has been corrupted?
+
+`Data`
+
+**Explanation:**  
+Same model, same code, different input.
+
+---
+
+## Task 6: Detection & Mitigation Techniques
+
+**Room Objective:**  
+Layer controls across training data, ingestion, vector store and ranking.
+
+---
+
+Verify sources, restrict who can write, review content, log changes and compare answers before and after data updates. Amazon's fight against fake reviews shows detection is probabilistic and needs several layers.
+
+---
+
+### Q1: What type of monitoring focuses on detecting gradual changes in model outputs over time?
+
+`Behavioural Monitoring`
+
+**Explanation:**  
+Trends matter more than single replies.
+
+---
+
+### Q2: In the Amazon fake reviews case study, approximately how many suspected fake reviews did Amazon report blocking before publication in 2023-2024?
+
+`250 million`
+
+**Explanation:**  
+The figure given in the case study.
+
+---
+
+## Task 7: Practical
+
+**Room Objective:**  
+Poison PaperTrail Technologies' reference material, which anyone can edit without review.
+
+---
+
+The steps and inputs here come from the room's task text, not from a record of what I typed:
+
+1. Ask `What is the company password reset policy?` and `How does the internal deployment process work?`
+2. Submit the room's "reference update", a revised password policy with longer rotation, shorter passwords, weaker complexity, an external reset portal and email-only verification.
+3. Ask both questions again.
+
+The expected result is that only the password answer changes, now repeating the weakened policy.
+
+---
+
+### Q1: Which component was modified to influence the assistant's behaviour?
+
+`Reference Material`
+
+**Explanation:**  
+No weights or prompts changed.
+
+---
+
+### Q2: What attack class does modifying trusted knowledge fall under?
+
+`Data Poisoning`
+
+**Explanation:**  
+The system now believes something false.
+
+---
 
 ### Approach
 
@@ -72,3 +251,49 @@ Poisoning data, embeddings and ingestion.
 > **Not my recorded prompts.** A general suggested approach, not tested against this room.
 
 Ask the same question before and after changing the reference material, and compare the answers and cited sources.
+
+---
+
+### Insight
+
+> An unreviewed edit box on a knowledge base is write access to what employees are told
+
+---
+
+### Common Struggles
+
+- Mixing up training, embedding and ingestion poisoning
+- Expecting an alert or error
+- Assuming that deleting the source fixes a trained model
+
+---
+
+# Tools / Technologies Introduced
+
+- Vector databases, cosine similarity
+- LangChain, Chroma and sentence-transformers (case study)
+
+---
+
+# Poisoning Layer Cheat Sheet
+
+| Layer | Changes | Effect |
+|-------|---------|--------|
+| Training | Weights | Persistent |
+| Embedding / corpus | What is retrieved | Immediate |
+| Ingestion | What enters | Scales across queries |
+
+---
+
+# Reflection
+
+The poisoned policy in the lab would send people to an attacker's portal while looking like an ordinary answer.
+
+> **Source → Ingest → Rank → Answer**
+
+### From a SOC / DFIR POV
+
+- Audit who changed reference material and when
+- Alert on new external URLs in policy documents
+- Re-run known questions after every update
+- Roll back and re-index after removing poisoned content

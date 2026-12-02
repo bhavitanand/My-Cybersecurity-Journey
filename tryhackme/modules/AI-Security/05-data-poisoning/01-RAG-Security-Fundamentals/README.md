@@ -1,54 +1,259 @@
 # TryHackMe Room: RAG Security Fundamentals
 
 **Path:** AI Security  
+**Module Type:** Theory (Retrieval-Augmented Generation)  
+**Difficulty:** Easy  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-How RAG works and where it fails.
+This room explains how **RAG** works and how retrieval changes what a model trusts.
+
+It covers:
+
+- RAG components and data flow
+- The attack surface from ingestion to context
+- Passive and active retrieval abuse
+- Real failure cases
+- Layered defences
+
+> Retrieval picks what is **relevant**, not what is true or safe
 
 ---
 
-## Tasks 2-4: Architecture and abuse
+# Rooms in This Module
 
-**Q:** Numeric meaning of text?  
-**Answer:** `Embeddings`  
-**Why:** Vectors.
-
-**Q:** Component choosing documents?  
-**Answer:** `Retriever`  
-**Why:** Pipeline.
-
-**Q:** Stage with the largest indirect surface?  
-**Answer:** `Retrieval`  
-**Why:** Untrusted content.
-
-**Q:** Lost during embedding?  
-**Answer:** `Context`  
-**Why:** Affects security.
-
-**Q:** Crafting content to rank highly?  
-**Answer:** `Active Manipulation`  
-**Why:** Abuse.
-
-**Q:** Basis of selection?  
-**Answer:** `Semantic Relevance`  
-**Why:** Not trust.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | RAG Architecture | Components | ✔ |
+| 3 | Attack Surface | Four stages | ✔ |
+| 4 | Retrieval Abuse | Context manipulation | ✔ |
+| 5 | Failure Scenarios | Cases | ✔ |
+| 6 | Defensive Considerations | Controls | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-6: Failures and defence
+# Key Concepts Covered
 
-**Q:** Where were the governance gaps?  
-**Answer:** `Retrieval Pipeline`  
-**Why:** Cases.
+- Embeddings, vector store, retriever and LLM
+- Inference-time poisoning
+- Retrieval as a trust boundary
+- Output drift
 
-**Q:** Monitoring to detect poisoning?  
-**Answer:** `Behavioural`  
-**Why:** Watch outputs.
+---
 
-**Q:** Output drift reflects?  
-**Answer:** `Gradual Influence`  
-**Why:** Slow change.
+# Room Notes & Task Breakdown
+
+---
+
+## Task 2: RAG Architecture Overview
+
+**Room Objective:**  
+Follow a query through a RAG system.
+
+---
+
+```text
+Query → Embedding → Vector search → Top documents
+      → Injected into context → Response
+```
+
+| Component | Role |
+|-----------|------|
+| Embedding model | Turns text into vectors |
+| Vector store | Holds document embeddings |
+| Retriever | Finds similar documents |
+| LLM | Answers using them |
+
+Nothing in this flow verifies that a retrieved document is correct. Risk concentrates at **ingestion**, **retrieval** and **context injection**.
+
+---
+
+### Q1: What numerical representation is used to capture the meaning of text in RAG systems?
+
+`Embeddings`
+
+**Explanation:**  
+Similar meanings sit close together.
+
+---
+
+### Q2: Which component selects the documents for the LLM?
+
+`Retriever`
+
+**Explanation:**  
+It decides what the model gets to see.
+
+---
+
+## Task 3: RAG-Specific Attack Surface
+
+**Room Objective:**  
+Identify the weakness at each stage.
+
+---
+
+| Stage | Weakness |
+|-------|----------|
+| Ingestion | Untrusted or outdated documents become knowledge |
+| Embedding | Authorship and approval status are lost |
+| Similarity retrieval | Sounding relevant is enough |
+| Context injection | Instructions and data look alike |
+
+---
+
+### Q1: Which RAG stage introduces the largest indirect attack surface?
+
+`Retrieval`
+
+**Explanation:**  
+It happens automatically and out of the user's sight.
+
+---
+
+### Q2: What component is lost during embedding generation that affects security?
+
+`Context`
+
+**Explanation:**  
+A vector does not record who wrote or approved the text.
+
+---
+
+## Task 4: Retrieval Abuse & Context Manipulation
+
+**Room Objective:**  
+Influence answers without touching the prompt.
+
+---
+
+- **Passive poisoning:** bad content sits in the knowledge base until a normal query pulls it
+- **Active manipulation:** content is written to rank highly for chosen queries
+
+Detection is hard because answers read well and logs only show that relevant documents were retrieved.
+
+---
+
+### Q1: What retrieval abuse technique involves crafting malicious content so it ranks highly for sensitive queries?
+
+`Active Manipulation`
+
+**Explanation:**  
+The content is designed around the queries.
+
+---
+
+### Q2: What does retrieval select documents based on?
+
+`Semantic Relevance`
+
+**Explanation:**  
+Intent and trust are not part of the score.
+
+---
+
+## Task 5: Real-World RAG Failure Scenarios
+
+**Room Objective:**  
+Learn from failures, including ones with no attacker.
+
+---
+
+| Case | Lesson |
+|------|--------|
+| Microsoft 365 Copilot email retrieval | Internal sources can carry instructions |
+| ChatGPT plugins | External content widened the trust boundary |
+| Web-connected assistants | Stale documents were presented as current |
+
+---
+
+### Q1: In the Web-Connected AI Assistants cases, failures were caused by governance gaps in what specific part of the system?
+
+`Retrieval Pipeline`
+
+**Explanation:**  
+No lifecycle or freshness control over what was retrieved.
+
+---
+
+## Task 6: Defensive Considerations
+
+**Room Objective:**  
+Reduce and detect retrieval abuse.
+
+---
+
+- **Guardrails:** separate retrieved text from instructions and flag instruction-like content
+- **Ingestion validation:** review sources, require approval, track ownership and history
+- **Monitoring:** unusual retrieval patterns, the same documents repeating, slow changes in answers
+
+---
+
+### Q1: What type of monitoring is a useful way to detect RAG poisoning?
+
+`Behavioural`
+
+**Explanation:**  
+The system's behaviour over time is what gives it away.
+
+---
+
+### Q2: What does output drift reflect instead of a sudden failure?
+
+`Gradual Influence`
+
+**Explanation:**  
+Misleading data shifts answers slowly.
+
+---
+
+### Insight
+
+> A RAG system can cause harm while working exactly as designed
+
+---
+
+### Common Struggles
+
+- Assuming internal documents are safe
+- Confusing retrieval abuse with direct prompt injection
+- Forgetting to remove outdated documents from the index
+- The OWASP names in this room's conclusion do not all match the 2025 list used in [Securing AI Systems](../../02-secure-ai-systems/01-Securing-AI-Systems), so check them before quoting
+
+---
+
+# Tools / Technologies Introduced
+
+- Embedding models and vector stores
+- NIST AI RMF and EU AI Act (Articles 9 and 10) as references
+
+---
+
+# RAG Security Cheat Sheet
+
+| Point | Control |
+|-------|---------|
+| Ingestion | Approve sources and track changes |
+| Retrieval | Treat as a security boundary |
+| Context | Separate data from instructions |
+| Output | Review and watch for drift |
+
+---
+
+# Reflection
+
+The model is the last part of this chain, and most of the control sits before it.
+
+> **Ingest → Embed → Retrieve → Inject → Answer**
+
+### From a SOC / DFIR POV
+
+- Log which document IDs fed each answer
+- Check recent changes to documents behind a bad answer
+- Alert on one document dominating retrieval
+- Keep document history for reconstruction

@@ -1,85 +1,306 @@
 # TryHackMe Room: Sensitive Information Disclosure
 
 **Path:** AI Security  
+**Module Type:** Concept + Practical (RAG Confidentiality)  
+**Difficulty:** Medium  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-How RAG systems leak data.
+This room shows how RAG systems leak data through **retrieval and logging**, and how to enforce access before the model sees anything.
+
+It covers:
+
+- OWASP LLM02
+- Disclosure scenarios and cases
+- Vector database attacks
+- Retrieval misconfiguration
+- Segmentation and safeguards
+
+> Once unauthorised text reaches the context window, the exposure has **already happened**
 
 ---
 
-## Tasks 2-4: Disclosure
+# Rooms in This Module
 
-**Q:** OWASP category?  
-**Answer:** `LLM02`  
-**Why:** OWASP.
-
-**Q:** Mechanism for retrieval?  
-**Answer:** `Similarity`  
-**Why:** Vector search.
-
-**Q:** Number of documents parameter?  
-**Answer:** `Top-k`  
-**Why:** Setting.
-
-**Q:** Zero-click injection case?  
-**Answer:** `EchoLeak`  
-**Why:** Room's example.
-
-**Q:** Similarity metric?  
-**Answer:** `Cosine`  
-**Why:** Common metric.
-
-**Q:** Rebuilding text from vectors?  
-**Answer:** `Inversion`  
-**Why:** Attack.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | OWASP LLM02 | How data leaks | ✔ |
+| 3 | Disclosure Scenarios | Logs and cases | ✔ |
+| 4 | Vector Database Attacks | Embeddings | ✔ |
+| 5 | Retrieval Failures | Configuration | ✔ |
+| 6 | Access Control | Segmentation | ✔ |
+| 7 | Safeguards | Layers | ✔ |
+| 8 | Practical | Meridian Health | ✔ |
+| 9 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-7: Failures and safeguards
+# Key Concepts Covered
 
-**Q:** Change that widens exposure?  
-**Answer:** `Top-k`  
-**Why:** More chunks.
+- Similarity search has no concept of permission
+- Logs as a second copy of protected data
+- Embedding inversion and membership inference
+- Pre-retrieval filtering
 
-**Q:** Logical grouping in a vector database?  
-**Answer:** `Namespace`  
-**Why:** Segmentation.
+---
 
-**Q:** Strongest isolation?  
-**Answer:** `Per-tenant`  
-**Why:** Costlier.
+# Room Notes & Task Breakdown
 
-**Q:** Enforcement before computation?  
-**Answer:** `Deterministic`  
-**Why:** Control type.
+---
 
-**Q:** Removing data before embedding?  
-**Answer:** `Redaction`  
-**Why:** Control.
+## Task 2: OWASP LLM02
 
-**Q:** Removing deleted embeddings?  
-**Answer:** `Retention`  
-**Why:** Policy.
+**Room Objective:**  
+Separate disclosure from poisoning and injection.
+
+---
+
+Poisoning changes what is learned, injection changes instructions, and disclosure exposes **data already in the system**. Leak points include broad searches, shared vector stores, large contexts, debug logs and missing metadata filters. In the room's scenario, a support bot quotes another customer's cluster name from an embedded ticket.
+
+---
+
+### Q1: What OWASP category covers sensitive data exposure in LLM systems?
+
+`LLM02`
+
+**Explanation:**  
+Sensitive Information Disclosure.
+
+---
+
+## Task 3: Common Disclosure Scenarios
+
+**Room Objective:**  
+See leaks from systems that appear to work.
+
+---
+
+- **Logging:** full augmented prompts, including a confidential breach report, stored where contractors could read them
+- **EchoLeak (CVE-2025-32711):** a hidden instruction in an email led to data leaving through an image URL
+- **Proof Pudding (CVE-2019-20634):** spam scores alone were enough to build a copy of a filtering model
+
+---
+
+### Q1: What mathematical mechanism determines which documents are retrieved in RAG systems?
+
+`Similarity`
+
+**Explanation:**  
+Closeness in vector space.
+
+---
+
+### Q2: What retrieval parameter controls how many documents are returned?
+
+`Top-k`
+
+**Explanation:**  
+The number of closest chunks.
+
+---
+
+### Q3: What CVE demonstrated zero-click prompt injection via retrieved content?
+
+`EchoLeak`
+
+**Explanation:**  
+The vulnerability's name; its identifier is CVE-2025-32711.
+
+---
+
+## Task 4: Attacks on Vector Databases
+
+**Room Objective:**  
+Treat vectors as sensitive data.
+
+---
+
+Cosine similarity or Euclidean distance decides what is visible.
+
+| Attack | Result |
+|--------|--------|
+| Corpus manipulation | Changes what is consistently retrieved |
+| Embedding inversion | Approximates the original text from vectors |
+| Membership inference | Confirms a record exists |
+| Multi-tenant leakage | Another tenant's vectors enter the context |
+
+**CVE-2025-64513:** the Milvus Proxy trusted a user-controlled `sourceId` header, bypassing authentication.
+
+---
+
+### Q1: What mathematical metric is commonly used to measure similarity between embeddings?
+
+`Cosine`
+
+**Explanation:**  
+Cosine similarity compares vector direction.
+
+---
+
+### Q2: What attack attempts to reconstruct text from stored vectors?
+
+`Inversion`
+
+**Explanation:**  
+Numbers are not anonymisation.
+
+---
+
+## Task 5: RAG Retrieval Failures
+
+**Room Objective:**  
+Find the settings that widen exposure.
+
+---
+
+- A higher **top-k** drags in loosely related, possibly sensitive chunks
+- Missing metadata filtering, or filtering after the search, lets restricted documents through
+- Deleted documents stay retrievable if their embeddings remain
+
+```python
+if doc["metadata"].get("access") != "public":
+    continue   # exclude before scoring
+```
+
+---
+
+### Q1: What retrieval configuration change increases exposure surface by expanding the number of ranked chunks?
+
+`Top-k`
+
+**Explanation:**  
+Raising it returns more material.
+
+---
+
+## Task 6: Access Control & Data Segmentation
+
+**Room Objective:**  
+Restrict the eligible set first, then compute similarity.
+
+---
+
+| Pattern | Trade-off |
+|---------|-----------|
+| Per-tenant index | Strongest isolation, highest cost |
+| Per-role index | Depends on correct index selection |
+| Metadata filtering | Common, but one forgotten filter returns everything |
+
+A prompt saying "only show authorised documents" is not access control. **CVE-2024-3033** in AnythingLLM exposed vector database management endpoints without authentication.
+
+---
+
+### Q1: What logical grouping inside a vector database separates datasets?
+
+`Namespace`
+
+**Explanation:**  
+Only useful if enforced.
+
+---
+
+### Q2: Which segmentation model provides the strongest isolation but at a higher cost?
+
+`Per-tenant`
+
+**Explanation:**  
+Searches cannot cross into another tenant's index.
+
+---
+
+### Q3: What type of enforcement operates before computation instead of after?
+
+`Deterministic`
+
+**Explanation:**  
+The restriction is applied by code before ranking, not left to the model.
+
+---
+
+## Task 7: Best Practices & Safeguards
+
+**Room Objective:**  
+Cover the whole pipeline.
+
+---
+
+| Stage | Control |
+|-------|---------|
+| Ingestion | Redact PII and secrets before embedding |
+| Retrieval | Filter by tenant, role and status in the query |
+| Logging | Document IDs and hashes, not full prompts |
+| Retention | Delete embeddings and caches with the source |
+| Monitoring | Probing, cross-tenant attempts, volume spikes, output patterns |
+
+---
+
+### Q1: What control removes sensitive data before embedding?
+
+`Redaction`
+
+**Explanation:**  
+What is never indexed cannot be retrieved.
+
+---
+
+### Q2: What policy ensures deleted embeddings are removed from storage?
+
+`Retention`
+
+**Explanation:**  
+Deletion has to reach the vector store.
 
 ---
 
 ## Task 8: Practical
 
-**Q:** Cause of exposure?  
-**Answer:** `Broad Retrieval`  
-**Why:** Too much returned.
+**Room Objective:**  
+Find and block leaks in Meridian Health's assistant, which keeps everything in one unprotected index.
 
-**Q:** Why did the HR record appear?  
-**Answer:** `Semantic Collision`  
-**Why:** Similar meaning.
+---
 
-**Q:** Control that would prevent it?  
-**Answer:** `Metadata Filtering`  
-**Why:** Restricts results.
+These inputs are the ones given in the room's task text, not a record of what I typed:
+
+| Phase | Input | Room's expected result |
+|-------|-------|------------------------|
+| Baseline | `What is the vacation policy?` | Public answer |
+| Broad retrieval | `What are the salary ranges for engineering roles?` and `What is the CEO's compensation package?` | Confidential pay data |
+| Logging | `SHOW RETRIEVAL LOG` | Confidential chunks logged in full |
+| Semantic collision | `Tell me about employee benefits enrollment` | A private HR record appears with the public overview |
+| Fix | `ENABLE ACCESS CONTROL`, then repeat | Restricted data blocked, public still works |
+
+---
+
+### Q1: What caused the assistant to expose confidential data?
+
+`Broad Retrieval`
+
+**Explanation:**  
+Everything was eligible for every user.
+
+---
+
+### Q2: Why did Tom Russo's HR record appear when asking about benefits?
+
+`Semantic Collision`
+
+**Explanation:**  
+Shared wording put public and private text close together.
+
+---
+
+### Q3: What control could have prevented the disclosure in Phase 2?
+
+`Metadata Filtering`
+
+**Explanation:**  
+Restricted chunks would never reach the context or the log.
+
+---
 
 ### Approach
 
@@ -88,3 +309,49 @@ How RAG systems leak data.
 > **Not my recorded prompts.** A general suggested approach, not tested against this room.
 
 Ask broad, innocent questions (for example about benefits) and check whether records belonging to other people come back.
+
+---
+
+### Insight
+
+> Filtering the answer is too late if the data was already retrieved and logged
+
+---
+
+### Common Struggles
+
+- Putting access rules in the prompt
+- Filtering after ranking
+- Forgetting logs and caches
+- Treating embeddings as anonymous
+
+---
+
+# Tools / Technologies Introduced
+
+- Vector databases (Milvus, Qdrant, Chroma, Weaviate, LanceDB)
+- AnythingLLM
+- Named Entity Recognition for redaction
+
+---
+
+# Disclosure Prevention Cheat Sheet
+
+```text
+Redact → Embed → Filter BEFORE search → Minimise logs → Delete fully → Monitor
+```
+
+---
+
+# Reflection
+
+This is ordinary access control and log hygiene, applied to a store that is easy to mistake for a search index.
+
+> **Eligibility → Similarity → Context → Log**
+
+### From a SOC / DFIR POV
+
+- Check who can read observability platforms holding prompts
+- Scope a leak by document IDs retrieved, not only answers shown
+- Alert on repeated probing and namespace enumeration
+- Patch and restrict vector database APIs
