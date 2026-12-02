@@ -255,6 +255,13 @@ Look inside messages using IMF.
 
 ---
 
+```text
+smtp
+imf
+```
+
+IMF (Internet Message Format) exposes sender, recipient, content type and attachments.
+
 ---
 
 ### Q1: How many SMTP packets are available?
