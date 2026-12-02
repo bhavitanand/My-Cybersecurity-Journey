@@ -58,6 +58,12 @@ Spot suspicious names and locations.
 
 ---
 
+### Key Learning
+
+- Names and paths are early, weak but quick clues
+
+---
+
 | Heuristic | Example |
 |----------|---------|
 | Double extension | `invoice.pdf.exe` |
@@ -66,6 +72,10 @@ Spot suspicious names and locations.
 | Blending in | `backup-2300.exe` |
 
 Watch `C:\Users\Public`, `C:\Windows\Temp` and `C:\ProgramData`. These raise suspicion but do not prove anything alone.
+
+---
+
+A system file name in the wrong folder is more telling than an odd name. These clues set priority; they do not give a verdict.
 
 ---
 
@@ -78,10 +88,28 @@ Its real extension is hidden behind `.pdf`.
 
 ---
 
+### Insight
+
+> Location is part of a file's identity
+
+---
+
+### Common Struggles
+
+- Concluding from the name alone
+
+---
+
 ## Task 3: File Hash Lookup
 
 **Room Objective:**  
 Hash files and look them up.
+
+---
+
+### Key Learning
+
+- The hash links my file to everyone else's observations
 
 ---
 
@@ -95,6 +123,10 @@ sha256sum bl0gger.exe
 ```
 
 In VirusTotal, read the detection ratio, threat labels, first submission time, signature, properties, relations and behaviour. MalwareBazaar adds family and campaign tags and YARA rules (`sha256:<hash>`). A family tag can matter even with few detections.
+
+---
+
+First submission time helps judge age. A very new file with few detections is not reassuring, because vendors may not have caught up.
 
 ---
 
@@ -143,6 +175,18 @@ A legitimate program is made to load a malicious DLL.
 
 ---
 
+### Insight
+
+> Few detections can mean new, not safe
+
+---
+
+### Common Struggles
+
+- Reading only the detection ratio
+
+---
+
 ## Task 4: Sandbox Analysis
 
 **Room Objective:**  
@@ -150,7 +194,17 @@ Confirm behaviour and collect runtime IOCs.
 
 ---
 
+### Key Learning
+
+- Sandboxes give runtime indicators and ATT&CK mapping
+
+---
+
 Hybrid Analysis gives a quick behaviour tree and ATT&CK view, Joe Sandbox goes deeper. Limits: sandbox evasion, short run times, encrypted traffic and fileless techniques.
+
+---
+
+Command lines such as a silent `regsvr32` registration are behaviour that static lookups do not show.
 
 ---
 
@@ -208,10 +262,28 @@ Count shown in the report.
 
 ---
 
+### Insight
+
+> Runtime behaviour is where intent shows
+
+---
+
+### Common Struggles
+
+- Ignoring child processes
+
+---
+
 ## Task 5: Threat Intelligence Challenge
 
 **Room Objective:**  
 Investigate `Challenge.bin.sample`.
+
+---
+
+### Key Learning
+
+- Hash, label, history, dropped files, commands
 
 ---
 

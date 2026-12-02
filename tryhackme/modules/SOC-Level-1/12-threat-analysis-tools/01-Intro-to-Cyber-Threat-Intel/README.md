@@ -57,6 +57,12 @@ Understand what makes something intelligence.
 
 ---
 
+### Key Learning
+
+- Data becomes intelligence once it answers "so what"
+
+---
+
 CTI asks who or what is behind an indicator, how it behaved before and what to do now.
 
 | Layer | Example |
@@ -107,6 +113,13 @@ Follow intelligence from question to feedback.
 
 ---
 
+### Key Learning
+
+- Six phases, ending in feedback that restarts the cycle
+- TLP travels with the indicator
+
+---
+
 | Phase | What happens |
 |------|--------------|
 | Direction | Define assets, risks and questions |
@@ -138,10 +151,28 @@ It sets the requirement for everything after.
 
 ---
 
+### Insight
+
+> A clear question at the start decides what is worth collecting
+
+---
+
+### Common Struggles
+
+- Collecting first and looking for a question later
+
+---
+
 ## Task 4: CTI Standards & Frameworks
 
 **Room Objective:**  
 Learn the shared vocabulary.
+
+---
+
+### Key Learning
+
+- ATT&CK and D3FEND name behaviour, STIX and TAXII move it
 
 ---
 
@@ -176,10 +207,28 @@ Data theft is their goal being carried out.
 
 ---
 
+### Insight
+
+> STIX is the format, TAXII is the transport
+
+---
+
+### Common Struggles
+
+- Mixing up the two
+
+---
+
 ## Task 5: Practical Analysis
 
 **Room Objective:**  
 Fill in a threat profile from a security monitoring tool.
+
+---
+
+### Key Learning
+
+- Fill a threat profile from observed activity
 
 ---
 
