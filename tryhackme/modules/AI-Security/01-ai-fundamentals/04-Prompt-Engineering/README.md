@@ -79,6 +79,8 @@ How LLMs read prompts and how to write them.
 
 ### Approach
 
+> **Disclaimer:** I am writing this up long after completing the room, and I do not have my original prompts. What is shown here is not my own; its source is given below.
+>
 > **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
 
 State the instruction, context, output format and constraints explicitly, then refine one of them at a time based on the reply.

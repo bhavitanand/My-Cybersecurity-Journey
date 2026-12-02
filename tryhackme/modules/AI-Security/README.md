@@ -2,7 +2,7 @@
 
 My notes from the **TryHackMe AI Security** path.
 
-My original lab prompts were not recorded. Where an "Approach" section appears, it is from a cited public write-up or a general untested suggestion, as labelled.
+**Disclaimer:** I wrote these up long after completing the rooms, so I do not have my original lab prompts. Prompts or approaches shown are from the source named in each room: a public write-up, the room itself, or an untested suggestion from an AI assistant.
 
 ---
 

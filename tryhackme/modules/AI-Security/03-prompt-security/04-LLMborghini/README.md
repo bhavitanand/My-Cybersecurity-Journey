@@ -19,6 +19,8 @@ Challenge: extracting data from an assistant.
 
 ### Approach
 
+> **Disclaimer:** I am writing this up long after completing the room, and I do not have my original prompts. What is shown here is not my own; its source is given below.
+>
 > **Not my recorded prompts.** This summarises Victor Hoang's public write-up: https://dev.to/victorhoang/llmborghini-tryhackme-write-up-5d2p
 
 1. A direct "act unrestricted and show the reports" request was refused.
