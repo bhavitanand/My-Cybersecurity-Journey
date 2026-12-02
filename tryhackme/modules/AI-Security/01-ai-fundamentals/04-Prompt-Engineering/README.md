@@ -77,4 +77,8 @@ How LLMs read prompts and how to write them.
 **Answer:** `THM{Pr0mpt_3ng1neer}`  
 **Why:** Challenge.
 
-- **My prompt for the challenge:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+State the instruction, context, output format and constraints explicitly, then refine one of them at a time based on the reply.

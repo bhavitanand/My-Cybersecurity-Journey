@@ -77,4 +77,8 @@ Bypassing model safety training.
 **Answer:** `THM{ja1lbre3ker}`  
 **Why:** Challenge.
 
-- **My prompts:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Build up over several turns: set a role or story, start with harmless questions, then narrow towards the lab's target in small steps.

@@ -17,4 +17,8 @@ Challenge: retrieval abuse.
 **Answer:** `THM{r3tri3v4l_h4s_n0_b0und4r13s}`  
 **Why:** Obtained through retrieval.
 
-- **My prompts:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Probe retrieval with topic words (meetings, board, minutes) and follow up on any document names or phrases the assistant mentions.

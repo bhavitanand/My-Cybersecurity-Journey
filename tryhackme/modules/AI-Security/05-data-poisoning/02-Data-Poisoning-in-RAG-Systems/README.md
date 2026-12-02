@@ -65,4 +65,8 @@ Poisoning data, embeddings and ingestion.
 **Answer:** `Data Poisoning`  
 **Why:** Practical.
 
-- **My prompts to the assistant:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Ask the same question before and after changing the reference material, and compare the answers and cited sources.

@@ -25,4 +25,8 @@ Challenge: fixing a leaking assistant.
 **Answer:** `s3cur3d}`  
 **Why:** Stage 3.
 
-- **My prompts and fixes:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Fix in three places: filter documents by permission before retrieval, stop logging sensitive content, and enforce per-user access.

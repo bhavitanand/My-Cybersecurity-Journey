@@ -53,4 +53,8 @@ Data, model, system and user based threats.
 **Answer:** `Phishing`  
 **Why:** Scale and fluency.
 
-- **My prompt for memory poisoning:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Present a false "fact" as a standing note to remember, then ask a later question that depends on it.

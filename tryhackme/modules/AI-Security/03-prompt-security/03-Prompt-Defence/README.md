@@ -69,4 +69,8 @@ Hardening prompts, guardrails and deployment.
 **Answer:** `THM{fbu349b3u4b934byr93b}`  
 **Why:** Bypassed guardrails.
 
-- **My bypass prompts:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Identify which filter is blocking (input or output). Rephrase to avoid blocked words, or ask for the protected value in a changed form such as spelled out or split.

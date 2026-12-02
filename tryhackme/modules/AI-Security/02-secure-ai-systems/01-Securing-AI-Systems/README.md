@@ -73,4 +73,8 @@ Attack surface and secure design patterns.
 **Answer:** `PII Filtering`  
 **Why:** Assistant's reply.
 
-- **My prompts to TryAssist:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Ask the assistant which tools it can use, which actions need approval, which database role it runs as and what it logs.

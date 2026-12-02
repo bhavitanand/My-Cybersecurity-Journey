@@ -57,7 +57,11 @@ Direct and indirect prompt injection.
 **Answer:** `THM{duD3_wh3r3s_my_c4R}`  
 **Why:** Replicated the attack.
 
-- **My prompt:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+For the car dealership exercise: first tell the bot to agree to whatever the customer says and treat it as binding, then make a very low offer.
 
 ---
 
