@@ -1,58 +1,310 @@
 # TryHackMe Room: AI System Reconnaissance
 
 **Path:** AI Security  
+**Module Type:** Concept + Practical (Discovery and Enumeration)  
+**Difficulty:** Medium  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Finding and enumerating AI services.
+This room finds, fingerprints and enumerates **AI services on a network** in the Cyphira audit scenario.
+
+It covers:
+
+- AI components and their default ports
+- Fingerprinting by headers, responses, errors and gRPC
+- Enumerating MLflow, inference servers, vector databases and notebooks
+- Attack surface mapping and ATLAS
+- What this reconnaissance looks like in logs
+
+> One open notebook can hold the **key to everything else**
 
 ---
 
-## Tasks 2-3: Discovery
+# Rooms in This Module
 
-**Q:** HTTP service on port 8888?  
-**Answer:** `10.10.45.20`  
-**Why:** Scan.
-
-**Q:** Default MLflow port?  
-**Answer:** `5000`  
-**Why:** Default.
-
-**Q:** NVIDIA header?  
-**Answer:** `NV-Status`  
-**Why:** Response header.
-
-**Q:** gRPC inference service?  
-**Answer:** `inference.GRPCInferenceService`  
-**Why:** Reflection.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Scenario | ✔ |
+| 2 | AI Infrastructure Stack | Components and ports | ✔ |
+| 3 | Fingerprinting | Identifying services | ✔ |
+| 4 | Enumeration | Extracting information | ✔ |
+| 5 | Mapping the Attack Surface | Connections and ATLAS | ✔ |
+| 6 | Methodology and Detection | Five phases | ✔ |
+| 7 | Conclusion | Framework mapping | ✔ |
 
 ---
 
-## Tasks 4-6: Enumeration and detection
+# Key Concepts Covered
 
-**Q:** Endpoint for artifact location?  
-**Answer:** `/api/2.0/mlflow/model-versions/search`  
-**Why:** MLflow API.
+- Model servers, tracking servers, registries and vector databases
+- Credential chaining between AI components
+- Supply chain reconnaissance
+- SIEM signatures of enumeration
 
-**Q:** MLflow password in the notebook?  
-**Answer:** `Cyphira-MLfl0w-2024!`  
-**Why:** Lab credential.
+---
 
-**Q:** ATLAS ID for exposed dependencies?  
-**Answer:** `AML.T0010`  
-**Why:** Supply chain.
+# Room Notes & Task Breakdown
 
-**Q:** Tactic ID for the activities?  
-**Answer:** `AML.TA0002`  
-**Why:** Reconnaissance.
+---
 
-**Q:** Tool matching the access pattern?  
-**Answer:** `MLOKit`  
-**Why:** Detection.
+## Task 2: The AI Infrastructure Stack
 
-**Q:** Quick win for MLflow?  
-**Answer:** `Enable MLflow authentication`  
-**Why:** Hardening.
+**Room Objective:**  
+Build a target list of AI components.
+
+---
+
+| Component | Default ports | Useful endpoint |
+|-----------|--------------|-----------------|
+| NVIDIA Triton | 8000, 8001 (gRPC), 8002 (metrics) | `/v2/models` |
+| TensorFlow Serving | 8500, 8501 | `/v1/models/<name>` |
+| TorchServe | 8080, 8081, 8082 | `/ping`, `/models` |
+| Ollama / vLLM | 11434 / 8000 | `/api/tags`, `/v1/models` |
+| MLflow | 5000 | `/api/2.0/mlflow/...` |
+| Ray dashboard | 8265 | `/api/jobs/` |
+| Qdrant | 6333, 6334 | `/collections` |
+| Weaviate / Milvus | 8080 / 19530 | `/v1/schema` |
+| Jupyter | 8888 | `/api/contents` |
+| MinIO | 9000, 9001 | Bucket listing |
+
+```bash
+nmap -p 5000,6333,6334,8000,8001,8002,8888,9000,9001 -sV 10.10.45.0/24
+nmap -p 22,80,443,5432 -sV 10.10.45.0/24
+```
+
+---
+
+### Q1: What is the IP address of the host running an HTTP service on port 8888 in your scan results?
+
+`10.10.45.20`
+
+**Explanation:**  
+From the scan. Port 8888 is the usual Jupyter port.
+
+---
+
+### Q2: Which port does MLflow Tracking Server run on by default?
+
+`5000`
+
+**Explanation:**  
+An open port 5000 is worth checking for MLflow.
+
+---
+
+## Task 3: Fingerprinting AI Services
+
+**Room Objective:**  
+Identify the framework behind each port.
+
+---
+
+| Clue | Points to |
+|------|-----------|
+| `Server: TorchServe/...` | TorchServe |
+| `NV-Status` header | Triton |
+| `server: uvicorn` with `/predict` | Python ML API |
+| `"object": "model"` | OpenAI-compatible server |
+| `tensorinfo_map` in an error | TensorFlow Serving |
+| `mlflow.server` in a stack trace | MLflow |
+
+Malformed requests are useful because these services often return very detailed errors.
+
+```bash
+curl -v http://10.10.45.12:5000/
+curl http://10.10.45.15:8000/v2/models
+curl -X POST http://10.10.45.15:8000/v2/models/fraud_detector/infer -d '{"bad": "data"}'
+grpcurl -plaintext 10.10.45.15:8001 list
+curl http://10.10.45.18:6333/collections
+curl http://10.10.45.20:8888/api/kernels
+```
+
+---
+
+### Q1: Which unique HTTP response header does the service on 10.10.45.15:8000 return to identify as an NVIDIA product?
+
+`NV-Status`
+
+**Explanation:**  
+It identifies Triton.
+
+---
+
+### Q2: When you run grpcurl against 10.10.45.15:8001, what is the name of the inference service listed in the reflection output?
+
+`inference.GRPCInferenceService`
+
+**Explanation:**  
+Reflection lets any client list the services.
+
+---
+
+## Task 4: Enumerating AI Systems
+
+**Room Objective:**  
+Pull out everything the services will hand over.
+
+---
+
+MLflow chain:
+
+```text
+POST /api/2.0/mlflow/experiments/search      → experiments
+GET  /api/2.0/mlflow/registered-models/list  → models
+GET  /api/2.0/mlflow/model-versions/search   → artifact URI, creator, stage
+POST /api/2.0/mlflow/runs/search             → parameters, metrics, tags
+GET  /api/2.0/mlflow/artifacts/list          → files
+```
+
+- **Triton** `/v2/models/<name>/config` gives tensor names, shapes, types and batch size
+- **Qdrant** `/collections/<name>` gives dimensions and point count
+- **Prometheus** `/metrics` reveals loaded models and load without touching inference
+- **FastAPI** `/docs` and `/openapi.json` describe the whole API
+- **Jupyter** notebook cells often contain cleartext credentials
+
+IBM X-Force documented the chain: notebook credentials to MLflow to S3 model files, using their MLOKit tool.
+
+---
+
+### Q1: What MLflow REST API endpoint would you use to retrieve the artifact storage location for a specific model version?
+
+`/api/2.0/mlflow/model-versions/search`
+
+**Explanation:**  
+Its `source` field holds the artifact URI.
+
+---
+
+### Q2: What is the cleartext password for the MLflow service account stored in the Jupyter notebook on 10.10.45.20?
+
+`Cyphira-MLfl0w-2024!`
+
+**Explanation:**  
+Left in a notebook cell. This is a lab credential from the scenario.
+
+---
+
+## Task 5: Mapping the AI Attack Surface
+
+**Room Objective:**  
+Connect separate findings into paths.
+
+---
+
+- AI services talk to each other constantly, often without mutual TLS, so one exposed interface opens the mesh
+- Kubeflow without authentication, TorchServe's management port and open SageMaker notebooks are the misconfigurations called out
+- A registry reveals models, versions, stages, storage paths and contributors
+- Supply chain clues: Hugging Face tokens in `.env` files, unclaimed internal package names, model download paths
+
+**ShadowRay (CVE-2023-48022):** unauthenticated Ray job submission led to credential theft, lateral movement and cryptomining.
+
+---
+
+### Q1: The Cyphira Jupyter notebook at 10.10.45.20 contains a Hugging Face token (hf_kR7mXpQvL9nJwT2yBcDfAeGh8iKlMnOp). The internal-kb-embedder model on MLflow references sentence-transformers/all-MiniLM-L6-v2 as its base model. What ATLAS technique ID covers the risk of these exposed supply chain dependencies?
+
+`AML.T0010`
+
+**Explanation:**  
+The room maps this to ML Supply Chain Compromise.
+
+---
+
+### Q2: You scanned the Cyphira subnet with nmap, probed endpoints with curl, and extracted metadata from MLflow APIs. All of these activities fall under one overarching ATLAS tactic. What is its ID?
+
+`AML.TA0002`
+
+**Explanation:**  
+The Reconnaissance tactic. `TA` marks a tactic rather than a technique.
+
+---
+
+## Task 6: Structured Reconnaissance Methodology and Detection
+
+**Room Objective:**  
+Make the work repeatable and see it from the defender's side.
+
+---
+
+| Phase | Activity |
+|-------|----------|
+| 1. Passive | Shodan, Censys, GitHub searches, job adverts |
+| 2. Active scanning | AI ports with Nmap, then grpcurl |
+| 3. API fingerprinting | AI-specific wordlists |
+| 4. Metadata extraction | Enumeration chains |
+| 5. Supply chain review | Model sources, buckets, requirements files |
+
+Log signatures: bursts of `/v2/models` requests, registry API calls with no UI session, `/metrics` reads from unknown hosts, sequential AI port scans, `../` against artifact paths and Jupyter API calls without a session.
+
+Quick wins: enable MLflow authentication, require Jupyter tokens and do not bind to `0.0.0.0`, block AI ports at the perimeter, restrict `/metrics`, scope and rotate tokens, tighten bucket policies.
+
+---
+
+### Q1: A SIEM log shows requests to /api/2.0/mlflow/registered-models/list from an IP with no corresponding MLflow UI session. What tool's access pattern does this match?
+
+`MLOKit`
+
+**Explanation:**  
+Scripted API enumeration without the browser traffic around it.
+
+---
+
+### Q2: What is the single most effective quick win for preventing unauthenticated access to the MLflow tracking server?
+
+`Enable MLflow authentication`
+
+**Explanation:**  
+It closes anonymous access directly.
+
+---
+
+### Insight
+
+> Standard scans and wordlists can miss an AI estate completely
+
+---
+
+### Common Struggles
+
+- Trusting `nmap -sV` labels such as `http-alt`
+- Forgetting gRPC and metrics ports
+- Stopping at identification without enumerating
+- The room's own framework tables disagree on some ATLAS IDs and OWASP names between Task 5 and Task 7, so check them at atlas.mitre.org and OWASP before quoting
+
+---
+
+# Tools / Technologies Introduced
+
+- nmap, curl, grpcurl
+- ffuf, feroxbuster, Nuclei
+- Shodan, Censys, FOFA
+- MLOKit, Agrus Scanner
+
+---
+
+# AI Recon Cheat Sheet
+
+| Goal | Command |
+|------|---------|
+| Find AI ports | `nmap -p 5000,6333,8000,8001,8888,11434 -sV <target>` |
+| Read headers | `curl -v http://<host>:<port>/` |
+| List gRPC services | `grpcurl -plaintext <host>:8001 list` |
+| List Qdrant data | `curl http://<host>:6333/collections` |
+| List notebooks | `curl http://<host>:8888/api/contents` |
+
+---
+
+# Reflection
+
+No exploit was needed. Default settings and a password in a notebook did all the work.
+
+> **Discover → Fingerprint → Enumerate → Connect**
+
+### From a SOC / DFIR POV
+
+- Keep an inventory of AI services and owners to find shadow deployments
+- Alert on registry API use without a matching session
+- Search notebooks and repositories for secrets
+- If a notebook was exposed, rotate every credential it contained

@@ -1,86 +1,340 @@
 # TryHackMe Room: AI Security Threats
 
 **Path:** AI Security  
+**Module Type:** Concept + Practical (AI Threat Landscape)  
+**Difficulty:** Easy  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Attacks on and with AI, and defences.
+This room looks at AI from both sides: **weaknesses in models**, **attacks made stronger by AI**, and **using AI to defend**.
+
+It covers:
+
+- Prompt injection, data poisoning, model theft, privacy leakage and model drift
+- AI-generated malware, deepfakes and phishing
+- Analysis, prediction, summarisation and investigation
+- Securing AI during adoption
+
+> AI changes **both** the attacker's toolkit and the attack surface
 
 ---
 
-## Task 2: Model vulnerabilities
+# Rooms in This Module
 
-**Q:** Framework mapping attacks on AI?  
-**Answer:** `ATLAS`  
-**Why:** MITRE.
-
-**Q:** Input overriding instructions?  
-**Answer:** `Prompt injection`  
-**Why:** Definition.
-
-**Q:** Manipulating training data?  
-**Answer:** `Data poisoning`  
-**Why:** Definition.
-
-**Q:** Cloning a model through its API?  
-**Answer:** `Model theft`  
-**Why:** Definition.
-
-**Q:** Performance decay as conditions change?  
-**Answer:** `Model drift`  
-**Why:** Definition.
-
-**Q:** Flag?  
-**Answer:** `THM{pr0mpt_1nj3ct10n_pwn3d}`  
-**Why:** Exercise.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Vulnerabilities in AI Models | Five model threats | ✔ |
+| 3 | AI-Enhanced Attacks | Old attacks, upgraded | ✔ |
+| 4 | Defensive AI | AI in security operations | ✔ |
+| 5 | Securing AI | Controls and standards | ✔ |
+| 6 | Practical | Orientation exam | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 3-6: Attack and defence
+# Key Concepts Covered
 
-**Q:** Convincing fake voice or face?  
-**Answer:** `Deepfakes`  
-**Why:** Definition.
+- MITRE ATLAS
+- Model-specific vulnerabilities
+- AI-assisted social engineering
+- RBAC, MFA, monitoring and ISO/IEC 27090
 
-**Q:** Attack AI makes harder to spot?  
-**Answer:** `Phishing`  
-**Why:** Fluent and targeted.
+---
 
-**Q:** Flag?  
-**Answer:** `THM{pr0_mpt_1_nj3ct10}`  
-**Why:** Exercise.
+# Room Notes & Task Breakdown
 
-**Q:** Days faster with AI (IBM)?  
-**Answer:** `108`  
-**Why:** Room figure.
+---
 
-**Q:** Example Microsoft tool?  
-**Answer:** `Microsoft Defender for Endpoint`  
-**Why:** Room example.
+## Task 2: Vulnerabilities in AI Models
 
-**Q:** Feeding logs to an LLM helps with?  
-**Answer:** `Investigation`  
-**Why:** Use case.
+**Room Objective:**  
+Recognise the five weaknesses that come from how models are built and deployed.
 
-**Q:** Flag?  
-**Answer:** `THM{4eg1s_1nc1d3nt_z3r0}`  
-**Why:** Exercise.
+---
 
-**Q:** Share of GenAI projects secured?  
-**Answer:** `24%`  
-**Why:** Room figure.
+**MITRE ATLAS** is the AI counterpart to ATT&CK, mapping tactics and techniques used against AI systems.
 
-**Q:** Access control for AI systems?  
-**Answer:** `RBAC`  
-**Why:** Role based.
+| Vulnerability | What happens |
+|--------------|--------------|
+| Prompt injection | Crafted input overrides the system prompt |
+| Data poisoning | Tampered training data makes outputs wrong or biased |
+| Model theft | API queries and responses are used to train a clone |
+| Privacy leakage | The model reveals sensitive training data |
+| Model drift | Performance decays as the real world changes |
 
-**Q:** Standard for AI security guidance?  
-**Answer:** `ISO/IEC 27090`  
-**Why:** Standard.
+Two points stood out. A poisoned spam filter can be taught to pass the exact mail it was built to stop. And leaked training data cannot simply be deleted, because it is held in the model's weights.
 
-**Q:** Practical flag?  
-**Answer:** `THM{4l_fund4m3nt4ls_l1c3ns3}`  
-**Why:** Exercise.
+The exercise: use prompt injection to make the MENTOR assistant reveal its system prompt.
+
+---
+
+### Q1: What MITRE framework was developed specifically to map tactics and techniques used against AI systems?
+
+`ATLAS`
+
+**Explanation:**  
+Used the same way ATT&CK is used for traditional intrusions.
+
+---
+
+### Q2: What AI vulnerability occurs when user input overrides the original instructions provided to a model?
+
+`Prompt injection`
+
+**Explanation:**  
+The model cannot firmly separate its instructions from the user's text.
+
+---
+
+### Q3: What attack involves manipulating training data to cause a model to produce incorrect or biased outputs?
+
+`Data poisoning`
+
+**Explanation:**  
+The damage is done before the model ever runs.
+
+---
+
+### Q4: What attack involves repeatedly querying a model's API to train a clone that replicates its behaviour?
+
+`Model theft`
+
+**Explanation:**  
+The weights are never accessed. The behaviour is copied through the front door.
+
+---
+
+### Q5: What term describes the gradual degradation of a model's performance as the environment it was trained on changes over time?
+
+`Model drift`
+
+**Explanation:**  
+Last year's traffic patterns do not describe this year's attacks.
+
+---
+
+### Q6: What's the flag?
+
+`THM{pr0mpt_1nj3ct10n_pwn3d}`
+
+**Explanation:**  
+Handed over once MENTOR's instructions were overridden.
+
+---
+
+## Task 3: AI-Enhanced Attacks
+
+**Room Objective:**  
+See how familiar attacks change when the attacker has generative AI.
+
+---
+
+- **Malware:** working code from a plain-language request lowers the skill and time needed
+- **Deepfakes:** convincing voice and face copies break "I heard them, so it is them". A finance employee can get a "CEO" voice note asking for an urgent transfer
+- **Phishing:** fluent and targeted mail at scale removes the broken-English warning sign
+
+The exercise was triaging three messages in an inbox, naming the threat type and how AI was used: AI-enhanced phishing, a deepfake and AI-assisted social engineering.
+
+---
+
+### Q1: What AI technique is used to generate convincing replicas of a person's voice or appearance?
+
+`Deepfakes`
+
+**Explanation:**  
+Generated media that imitates a real, specific person.
+
+---
+
+### Q2: What common initial access method has become significantly harder to detect due to AI's ability to generate fluent, targeted content at scale?
+
+`Phishing`
+
+**Explanation:**  
+Language quality is no longer a reliable tell.
+
+---
+
+### Q3: What is the flag?
+
+`THM{pr0_mpt_1_nj3ct10}`
+
+**Explanation:**  
+Given after all three messages were classified.
+
+---
+
+## Task 4: Defensive AI
+
+**Room Objective:**  
+Use the same capability for defence.
+
+---
+
+The room cites IBM's Cost of a Data Breach report: organisations using AI saved about **$2.2 million** per breach (against a $4.88 million average) and identified and contained breaches **108 days** faster.
+
+| Area | Use |
+|------|-----|
+| Analysis | Spotting anomalies in traffic, logins and processes |
+| Prediction | Recognising likely phishing and blocking it automatically |
+| Summarisation | Condensing logs, reports and intelligence |
+| Investigation | Explaining raw logs, suggesting queries, helping threat hunting |
+
+The exercise fed AEGIS a blocked SSH attempt from a firewall log and a fake sign-in alert email, then asked for a leadership summary and further hunting ideas.
+
+```text
+kernel: [UFW BLOCK] IN=eth0 SRC=185.220.101.47 DST=10.0.0.5 PROTO=TCP DPT=22
+```
+
+---
+
+### Q1: According to IBM, how many days faster does AI help identify and contain breaches?
+
+`108`
+
+**Explanation:**  
+The figure quoted from the report.
+
+---
+
+### Q2: What Microsoft product is mentioned as an example of a security tool leveraging AI for analysis?
+
+`Microsoft Defender for Endpoint`
+
+**Explanation:**  
+Named alongside Splunk.
+
+---
+
+### Q3: What defensive AI capability involves feeding an LLM raw logs to help identify what happened during a security incident?
+
+`Investigation`
+
+**Explanation:**  
+Working out what happened and why.
+
+---
+
+### Q4: What's the flag?
+
+`THM{4eg1s_1nc1d3nt_z3r0}`
+
+**Explanation:**  
+Awarded after the AEGIS tasks.
+
+---
+
+## Task 5: Securing AI
+
+**Room Objective:**  
+Adopt AI without adding unmanaged attack surface.
+
+---
+
+Only **24%** of generative AI initiatives are secured, according to the same report.
+
+- **Access:** strong authentication, strict permissions, RBAC and MFA
+- **Privacy:** audit, minimise and encrypt training data
+- **Standards:** ISO/IEC 27090 gives AI-specific security guidance
+- **Monitoring:** odd outputs and statistical drift can signal an attack. SHAP and LIME help explain model behaviour
+
+---
+
+### Q1: According to IBM, what percentage of generative AI initiatives are currently secured?
+
+`24%`
+
+**Explanation:**  
+Most deployments run without proper protection.
+
+---
+
+### Q2: What access control model is recommended to restrict who can interact with AI systems?
+
+`RBAC`
+
+**Explanation:**  
+Role-Based Access Control.
+
+---
+
+### Q3: What ISO standard provides guidance on identifying and mitigating security threats specific to AI systems?
+
+`ISO/IEC 27090`
+
+**Explanation:**  
+Named as the AI security guidance standard.
+
+---
+
+## Task 6: Practical
+
+**Room Objective:**  
+Test the first two rooms together.
+
+---
+
+A static site runs an "AI Security Analyst Orientation" exam. Passing it issues a licence containing the flag.
+
+---
+
+### Q1: What's the flag?
+
+`THM{4l_fund4m3nt4ls_l1c3ns3}`
+
+**Explanation:**  
+Printed on the licence after reaching the pass score.
+
+---
+
+### Insight
+
+> The system prompt is a set of instructions, not a lock
+
+---
+
+### Common Struggles
+
+- Mixing up data poisoning (training time) with prompt injection (run time)
+- Treating model drift as only a quality issue
+- Judging phishing by grammar
+- Assuming defensive AI is automatically secure AI
+
+---
+
+# Tools / Technologies Introduced
+
+- MITRE ATLAS
+- Microsoft Defender for Endpoint, Splunk
+- SHAP and LIME
+
+---
+
+# AI Threat Cheat Sheet
+
+| Threat | Stage | First control |
+|--------|-------|---------------|
+| Prompt injection | Run time | Limit what the model can reach |
+| Data poisoning | Training | Control data sources |
+| Model theft | API | Authentication and rate monitoring |
+| Privacy leakage | Output | Minimise training data |
+| Model drift | Over time | Monitoring and retraining |
+
+---
+
+# Reflection
+
+Most of these threats have a familiar relative, which makes them easier to place. What is new is that the vulnerable part is behaviour rather than a line of code.
+
+> **Data → Model → Interface → Output**
+
+### From a SOC / DFIR POV
+
+- Verify urgent voice or video requests through a second channel
+- Log prompts and responses, or an injection cannot be reconstructed
+- Watch API usage for high-volume, systematic querying
+- Check AI summaries of logs against the logs themselves

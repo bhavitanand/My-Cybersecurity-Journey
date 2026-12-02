@@ -1,70 +1,314 @@
 # TryHackMe Room: Understanding AI Supply Chains
 
 **Path:** AI Security  
+**Module Type:** Concept + Practical (Supply Chain Foundations)  
+**Difficulty:** Easy  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Components and attack layers.
+This room explains what an AI system depends on and **where each dependency can be attacked**.
+
+It covers:
+
+- Software and AI supply chains
+- Models, datasets, frameworks and dependencies
+- Downloading models versus calling an API
+- Four attack layers and real incidents
+- Judging a model repository page
+
+> A supply chain attack exploits **trust**, it does not need to break in
 
 ---
 
-## Tasks 2-4: Basics
+# Rooms in This Module
 
-**Q:** Where was SolarWinds code injected?  
-**Answer:** `Build Process`  
-**Why:** Case.
-
-**Q:** A dependency you never listed?  
-**Answer:** `Transitive Dependency`  
-**Why:** Pulled in by another.
-
-**Q:** Four components?  
-**Answer:** `datasets, dependencies, frameworks, models`  
-**Why:** Supply chain.
-
-**Q:** What lets model files run code?  
-**Answer:** `Serialised Objects`  
-**Why:** Deserialisation.
-
-**Q:** Dominant local LLM format?  
-**Answer:** `gguf`  
-**Why:** Format.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Why it matters | ✔ |
+| 2 | What Is a Supply Chain? | Transitive trust | ✔ |
+| 3 | The AI Supply Chain | Four components | ✔ |
+| 4 | Two Ways to Consume AI | Files and APIs | ✔ |
+| 5 | Four Attack Layers | Where attacks land | ✔ |
+| 6 | Real-World Incidents | Five cases | ✔ |
+| 7 | Practical | Model page review | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-7: Layers and practical
+# Key Concepts Covered
 
-**Q:** Layer of pickle attacks?  
-**Answer:** `Model Layer`  
-**Why:** Layers.
+- Transitive dependencies
+- Serialised model files
+- Model, dependency, data and infrastructure layers
+- OWASP LLM03 and MITRE ATLAS AML.T0010
 
-**Q:** Attack level removed by SafeTensors?  
-**Answer:** `Serialisation-level`  
-**Why:** No code.
+---
 
-**Q:** Backdoor samples are which layer?  
-**Answer:** `Data Layer`  
-**Why:** Layers.
+# Room Notes & Task Breakdown
 
-**Q:** Public package over internal one?  
-**Answer:** `Dependency Layer`  
-**Why:** Layers.
+---
 
-**Q:** Malicious updates to a trusted repo?  
-**Answer:** `Infrastructure Layer`  
-**Why:** Layers.
+## Task 2: What Is a Supply Chain?
 
-**Q:** Unverified uploader?  
-**Answer:** `trustworthy-ai-models`  
-**Why:** Static site.
+**Room Objective:**  
+Understand upstream trust in ordinary software.
 
-**Q:** Downloads last month?  
-**Answer:** `127`  
-**Why:** Static site.
+---
 
-**Q:** Verified model's format?  
-**Answer:** `SafeTensors`  
-**Why:** Model card.
+`pip install` trusts the packages you name and every package they pull in, the **transitive dependencies**.
+
+| Incident | What happened |
+|----------|---------------|
+| SolarWinds (2020) | Code injected in the Orion build, shipped as a normal update to about 18,000 organisations |
+| Log4Shell (2021) | Remote code execution in a very widely used logging library |
+
+---
+
+### Q1: In the SolarWinds attack, where in the supply chain was the malicious code injected?
+
+`Build Process`
+
+**Explanation:**  
+The source looked fine to customers; the build added the backdoor.
+
+---
+
+### Q2: While installing torch Pip also pulls in filelock, which you never listed. What type of dependency is filelock?
+
+`Transitive Dependency`
+
+**Explanation:**  
+It arrives because something else needs it.
+
+---
+
+## Task 3: The AI Supply Chain
+
+**Room Objective:**  
+See what a trained model adds to the chain.
+
+---
+
+A model is the product of architecture, training data, training process and **serialised weights**. Pickle-based files can run code on load. Most teams adapt someone else's model (**transfer learning**), backdoors can survive fine-tuning, and small **LoRA** adapters add a second thing to trust.
+
+| Component | Example sources |
+|-----------|-----------------|
+| Models | Hugging Face, PyTorch Hub |
+| Datasets | Hugging Face Datasets, Kaggle |
+| Frameworks | PyTorch, TensorFlow, scikit-learn |
+| Dependencies | NumPy, SciPy, tokenizers |
+
+---
+
+### Q1: What are the four key components of an AI supply chain? (listed alphabetically)
+
+`datasets, dependencies, frameworks, models`
+
+**Explanation:**  
+Each has its own publishers and risks.
+
+---
+
+### Q2: What do model files contain that allows them to run code when loaded?
+
+`Serialised Objects`
+
+**Explanation:**  
+Deserialising them can execute instructions.
+
+---
+
+## Task 4: Two Ways to Consume AI
+
+**Room Objective:**  
+Compare the risks of hosting a model and calling one.
+
+---
+
+| Format | Note |
+|--------|------|
+| `.pkl`, `.pt`, `.bin` | Pickle based, can execute code on load |
+| `.safetensors` | Raw tensors only |
+| `.h5` | Keras, can carry code inside layers |
+| `.gguf` | Common for local LLMs, usually quantised, no pickle |
+
+With a **downloaded** model you can scan and pin the file. With an **API** you cannot inspect weights or training data, and the provider may change the model behind the same endpoint.
+
+---
+
+### Q1: What is the dominant file format for running local large language models such as LLaMA, Mistral, and Qwen?
+
+`gguf`
+
+**Explanation:**  
+Safe from pickle execution, but weight backdoors remain possible.
+
+---
+
+## Task 5: The Four Attack Layers
+
+**Room Objective:**  
+Place each attack in a layer.
+
+---
+
+| Layer | Attacks |
+|-------|---------|
+| Model | Code in the file (serialisation), logic in layers (architecture), altered weights |
+| Dependency | Dependency confusion, typosquatting, malicious packages |
+| Data | Poisoned training data (as little as 0.1% for a backdoor) |
+| Infrastructure | Stolen credentials, compromised repositories and CI/CD |
+
+Removing executable code only deals with the serialisation level.
+
+---
+
+### Q1: At which layer of the AI supply chain do pickle-based attacks occur?
+
+`Model Layer`
+
+**Explanation:**  
+The payload lives in the model file.
+
+---
+
+### Q2: Which level of model attack is eliminated by converting to SafeTensors format?
+
+`Serialisation-level`
+
+**Explanation:**  
+Architecture and weight attacks are untouched.
+
+---
+
+### Q3: Researchers find that 0.1% of a public training dataset has been replaced with crafted samples designed to introduce a backdoor. Which attack layer does this represent?
+
+`Data Layer`
+
+**Explanation:**  
+The training data is what was changed.
+
+---
+
+## Task 6: Real-World Incidents
+
+**Room Objective:**  
+Tie the layers to real events.
+
+---
+
+| Incident | Summary |
+|----------|---------|
+| `torchtriton` (Dec 2022) | Public package beat PyTorch's internal one and stole keys and files over DNS |
+| Hugging Face (2023-2024) | Exposed API tokens and about 100 malicious pickle models |
+| Ultralytics (Dec 2024) | Build workflow compromised, cryptominer shipped to PyPI |
+| `@solana/web3.js` (Dec 2024) | Stolen maintainer credentials, wallet keys exfiltrated |
+| NullifAI (Feb 2025) | Malformed pickles slipped past platform scanners |
+
+---
+
+### Q1: The torchtriton package exploited pip's version resolution to install a public package over an internal one. Which of the four attack layers does this target?
+
+`Dependency Layer`
+
+**Explanation:**  
+The attack came through package resolution.
+
+---
+
+### Q2: The @solana/web3.js attacker stole a maintainer's credentials to push malicious updates to a legitimate, high-trust repository. Which attack layer does this represent?
+
+`Infrastructure Layer`
+
+**Explanation:**  
+The distribution channel itself was taken over.
+
+---
+
+## Task 7: Practical
+
+**Room Objective:**  
+Compare a suspicious model page with a verified one.
+
+---
+
+Check the model card, file formats, security scan, publisher, downloads, age and community warnings, then compare with `google-bert/bert-base-uncased`.
+
+---
+
+### Q1: In the static site, what is the name of the unverified organisation that uploaded the model?
+
+`trustworthy-ai-models`
+
+**Explanation:**  
+A reassuring name with no verification behind it.
+
+---
+
+### Q2: How many downloads does this model have (last month)?
+
+`127`
+
+**Explanation:**  
+Very low for something heading to production.
+
+---
+
+### Q3: What file format does the verified model (google-bert/bert-base-uncased) use for its weights?
+
+`SafeTensors`
+
+**Explanation:**  
+No executable content on load.
+
+---
+
+### Insight
+
+> A model can do its advertised job perfectly and still be malicious
+
+---
+
+### Common Struggles
+
+- Treating download counts or a polished card as proof
+- Forgetting transitive dependencies
+- Thinking an API removes supply chain risk
+- Assuming a passed platform scan means safe
+
+---
+
+# Tools / Technologies Introduced
+
+- Hugging Face Hub
+- pip and PyPI
+- Pickle, SafeTensors, GGUF
+
+---
+
+# Supply Chain Layer Cheat Sheet
+
+| Layer | Ask |
+|-------|-----|
+| Model | What format, who made it? |
+| Dependency | Which packages, from which index? |
+| Data | Where did it come from? |
+| Infrastructure | Who can publish or build? |
+
+---
+
+# Reflection
+
+The layers are useful because each one leaves different evidence.
+
+> **Publisher → File → Dependencies → Data → Pipeline**
+
+### From a SOC / DFIR POV
+
+- Watch for outbound connections right after a model is loaded
+- Record which models and versions each service uses
+- Treat a leaked write token as a possible tampered release
+- Restrict egress from build and inference hosts

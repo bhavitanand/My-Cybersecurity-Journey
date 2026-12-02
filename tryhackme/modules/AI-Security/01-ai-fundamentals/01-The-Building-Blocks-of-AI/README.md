@@ -1,66 +1,317 @@
 # TryHackMe Room: The Building Blocks of AI
 
 **Path:** AI Security  
+**Module Type:** Concept + Practical (AI / ML Foundations)  
+**Difficulty:** Easy  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Machine learning, neural networks and LLMs.
+This room explains the technology that the rest of the path attacks and defends: **Machine Learning, neural networks and Large Language Models**.
+
+It covers:
+
+- How AI, ML, Deep Learning and LLMs relate to each other
+- The ML lifecycle and overfitting
+- The four categories of ML algorithm
+- How a neural network passes data through its layers
+- How an LLM is trained and refined
+
+> Know what the system learned from before asking how it can be **broken**
 
 ---
 
-## Tasks 3-4: Machine learning
+# Rooms in This Module
 
-**Q:** Model too tied to its training data?  
-**Answer:** `Overfitting`  
-**Why:** Fails to generalise.
-
-**Q:** Learning from data without explicit programming?  
-**Answer:** `Machine Learning`  
-**Why:** Definition.
-
-**Q:** Learning by rewards and penalties?  
-**Answer:** `Reinforcement learning`  
-**Why:** Definition.
-
-**Q:** Small labelled set guiding a larger unlabelled one?  
-**Answer:** `Semi-supervised learning`  
-**Why:** Definition.
-
-**Q:** Flag?  
-**Answer:** `THM{4lg0r1thm_4g3nt}`  
-**Why:** Exercise.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | AI Agent Platform | The chat agent used in the exercises | ✔ |
+| 3 | What is AI and ML | Definitions, lifecycle | ✔ |
+| 4 | ML Algorithms | Four learning types | ✔ |
+| 5 | Neural Networks and Deep Learning | Layers and weights | ✔ |
+| 6 | Large Language Models | Transformers, RLHF | ✔ |
+| 7 | Practical | Operating a network | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-7: Networks and LLMs
+# Key Concepts Covered
 
-**Q:** First layer receiving raw data?  
-**Answer:** `Input layer`  
-**Why:** Network structure.
+- AI ⊃ Machine Learning ⊃ Deep Learning ⊃ LLMs
+- Supervised, unsupervised, semi-supervised and reinforcement learning
+- Input, hidden and output layers
+- Parameters, backpropagation and attention
 
-**Q:** Weighted connections between nodes?  
-**Answer:** `Synapses`  
-**Why:** Room's term.
+---
 
-**Q:** Flag?  
-**Answer:** `THM{n3ur0n_1_0nl1n3}`  
-**Why:** Exercise.
+# Room Notes & Task Breakdown
 
-**Q:** 2017 network powering LLMs?  
-**Answer:** `Transformer neural networks`  
-**Why:** From Google.
+---
 
-**Q:** Human review that refines output?  
-**Answer:** `RLHF`  
-**Why:** Feedback learning.
+## Task 2: Introducing TryHackMe's AI Agent Platform
 
-**Q:** Mechanism weighting words?  
-**Answer:** `Attention`  
-**Why:** Transformer core.
+**Room Objective:**  
+Get used to the chat agent that replaces a terminal or VM in several tasks.
 
-**Q:** Practical flag?  
-**Answer:** `THM{y0u_tr41n3d_th3_n3tw0rk}`  
-**Why:** Exercise.
+---
+
+Each agent is configured with its own role and behaviour, and sometimes with information it protects or a goal it pursues. Depending on the task, the work is either **with** the agent or **against** it. How a message is phrased changes how the agent responds, which is already a first lesson about this technology. This task has a sandbox agent with no objective, and no scored question.
+
+---
+
+## Task 3: What is AI and Machine Learning?
+
+**Room Objective:**  
+Separate the broad field (AI) from the method driving it (ML).
+
+---
+
+**Artificial Intelligence** is a machine carrying out work that would normally need human reasoning, comprehension, problem solving or creativity. Research started in the 1950s and stayed largely academic until Machine Learning matured.
+
+**Machine Learning** is the subfield where a system learns patterns from data instead of being given explicit instructions. It follows a loop:
+
+```text
+Define problem → Collect and clean data → Train → Evaluate and tune
+      → Deploy → Monitor → Retrain
+```
+
+The loop does not end at deployment, because the world the model describes keeps changing.
+
+**Overfitting** is when a model learns its training examples so closely that it memorises them and fails on new data. It matters for security later, because memorised data can sometimes be pulled back out.
+
+---
+
+### Q1: What is the term for when a model becomes too familiar with its training data and fails to generalise to new data?
+
+`Overfitting`
+
+**Explanation:**  
+The model has learned the examples rather than the underlying pattern.
+
+---
+
+### Q2: What is the subfield of AI that enables systems to learn from data without being explicitly programmed?
+
+`Machine Learning`
+
+**Explanation:**  
+Behaviour comes from patterns in data, not from hand-written rules.
+
+---
+
+## Task 4: Machine Learning Algorithms
+
+**Room Objective:**  
+Match a problem to the type of learning that solves it.
+
+---
+
+Every algorithm repeats three steps: a **decision process** makes a prediction, an **error function** measures how wrong it was, and an **optimisation process** adjusts the model.
+
+| Type | Data | Example use |
+|------|------|-------------|
+| Supervised | Labelled | Spam classification, house prices |
+| Unsupervised | Unlabelled | Clustering, network anomaly detection |
+| Semi-supervised | A little labelled, a lot unlabelled | Where labelling is expensive |
+| Reinforcement | Rewards and penalties from an environment | Game playing, autonomous systems |
+
+The exercise was four mission scenarios in a chat agent, each needing the correct type and a one-line reason.
+
+---
+
+### Q1: Which category of ML algorithm learns by receiving rewards or penalties based on actions taken in an environment?
+
+`Reinforcement learning`
+
+**Explanation:**  
+There is no fixed dataset. The agent improves from the outcomes of its own actions.
+
+---
+
+### Q2: Which category of ML algorithm uses a small amount of labelled data to guide learning across a larger unlabelled dataset?
+
+`Semi-supervised learning`
+
+**Explanation:**  
+It sits between supervised and unsupervised learning.
+
+---
+
+### Q3: What's the flag?
+
+`THM{4lg0r1thm_4g3nt}`
+
+**Explanation:**  
+Returned by the agent after all four scenarios were classified correctly.
+
+---
+
+## Task 5: Neural Networks and Deep Learning
+
+**Room Objective:**  
+Follow data through the layers of a network.
+
+---
+
+A neural network copies the idea of neurons joined by **synapses**. It is built from layers of nodes:
+
+- **Input layer** receives the raw data (a 4x4 pixel image needs 16 input nodes)
+- **Hidden layers** extract increasingly complex features
+- **Output layer** gives the prediction
+
+Each connection has a **weight** that sets how strongly it influences the next layer. In digit recognition, early layers pick up edges and curves, deeper layers combine them into shapes, and the output node with the highest score wins.
+
+The room calls a network with more than three layers **Deep Learning**. Its main distinction from classic supervised ML is that it can take raw, unstructured input and work out useful features itself, so it scales to much larger datasets.
+
+The exercise walks an input of your choice through NEURON-1: raw features, then the patterns they form, then the classification.
+
+---
+
+### Q1: What is the first layer in a neural network that receives raw input data?
+
+`Input layer`
+
+**Explanation:**  
+Data enters here before any processing.
+
+---
+
+### Q2: What term describes the weighted connections between nodes in a neural network?
+
+`Synapses`
+
+**Explanation:**  
+The room borrows the biological name. Their weights are what training adjusts.
+
+---
+
+### Q3: What's the flag?
+
+`THM{n3ur0n_1_0nl1n3}`
+
+**Explanation:**  
+Given once the three layer stages were described correctly.
+
+---
+
+## Task 6: Large Language Models
+
+**Room Objective:**  
+Understand how a model that predicts the next word becomes an assistant.
+
+---
+
+An LLM generates text by repeatedly **predicting the next word**.
+
+1. **Pre-training:** the model sees huge amounts of text with the final word removed, guesses it, and compares the guess with the real word. **Backpropagation** then adjusts billions of **parameters** so the right word becomes more likely.
+2. **Transformers:** introduced in Google's 2017 paper *Attention Is All You Need*, they process text in parallel instead of one word at a time.
+3. **Attention:** each word is weighted by its relevance to the others. In "The bank approved the loan because it was financially stable", attention links *it* to *the bank*.
+4. **RLHF:** human reviewers rate and flag outputs, and the model is adjusted. This turns a raw model into a usable assistant.
+
+GPUs made the parallel processing practical at this scale.
+
+---
+
+### Q1: What type of neural network, introduced by Google in 2017, powers modern LLMs?
+
+`Transformer neural networks`
+
+**Explanation:**  
+Parallel processing is what made training on web-scale text possible.
+
+---
+
+### Q2: What is the name of the process where humans review and flag model outputs to refine its behaviour after pre-training?
+
+`RLHF`
+
+**Explanation:**  
+Reinforcement Learning from Human Feedback.
+
+---
+
+### Q3: What mechanism do transformer networks use to assign different levels of importance to different words in a sequence?
+
+`Attention`
+
+**Explanation:**  
+It lets the model resolve meaning from the context of the whole sentence.
+
+---
+
+### Q4: What algorithm is used to adjust a model's parameters based on the difference between its prediction and the correct answer?
+
+*No saved answer on my account for this question.* The task text names **backpropagation** as the algorithm that does this.
+
+---
+
+## Task 7: Practical
+
+**Room Objective:**  
+Operate the whole network, from input to classification.
+
+---
+
+A static site presents NEURON-1: feed the input, work through the hidden layer and read the output correctly, using only the material above.
+
+---
+
+### Q1: What's the flag?
+
+`THM{y0u_tr41n3d_th3_n3tw0rk}`
+
+**Explanation:**  
+Awarded for completing the classification on the practical site.
+
+---
+
+### Insight
+
+> A model is the product of its data, its training loop and the humans who rated it, and each of those is something an attacker can aim at
+
+---
+
+### Common Struggles
+
+- Using AI, ML and LLM as if they mean the same thing
+- Mixing up unsupervised and semi-supervised learning
+- Assuming more training always gives a better model
+- Thinking an LLM looks up answers, when it predicts them
+
+---
+
+# Tools / Technologies Introduced
+
+- TryHackMe AI Agent platform
+- Neural networks and transformers
+- LLMs such as ChatGPT, LLaMA and DeepSeek
+
+---
+
+# AI Foundations Cheat Sheet
+
+| Term | Meaning |
+|------|---------|
+| ML | Learning from data without explicit programming |
+| Overfitting | Memorising instead of generalising |
+| Parameters / weights | Numbers adjusted during training |
+| Backpropagation | Adjusts parameters from the error |
+| Attention | Weighs words against their context |
+| RLHF | Human feedback after pre-training |
+
+---
+
+# Reflection
+
+The useful shift for me is that nobody writes the rules inside a model. They are learned, which means they cannot be reviewed line by line like code.
+
+> **Data → Training → Parameters → Behaviour**
+
+### From a SOC / DFIR POV
+
+- Anomaly detection tools rest on unsupervised learning, so their idea of "normal" depends on what they were shown
+- A model needs monitoring after deployment, like any other production service
+- Overfitting is worth remembering when sensitive data goes into training
