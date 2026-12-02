@@ -58,7 +58,18 @@ Know where Windows logs live and how to read them.
 
 ---
 
+### Key Learning
+
+- EVTX files, read with Event Viewer
+- Not all events are enabled by default
+
+---
+
 Logs are stored as binary EVTX files in `C:\Windows\System32\winevt\Logs`, one per category. Event Viewer (`eventvwr`) shows each source, its list of events and the details of each one. Timestamps are shown in **system time, not UTC**. Not everything is logged by default.
+
+---
+
+Each row in Event Viewer has a time, a source and an **Event ID**; the details pane holds the fields I actually investigate. Filter Current Log narrows by ID, which matters because there are hundreds of IDs in the Security log alone.
 
 ---
 
@@ -71,10 +82,29 @@ Logs are stored as binary EVTX files in `C:\Windows\System32\winevt\Logs`, one p
 
 ---
 
+### Insight
+
+> Check what is being logged before concluding nothing happened
+
+---
+
+### Common Struggles
+
+- Looking in the wrong log channel
+
+---
+
 ## Task 3: Security Log: Authentication
 
 **Room Objective:**  
 Find a brute force and the login that followed.
+
+---
+
+### Key Learning
+
+- 4624 success, 4625 failure
+- Logon type and Logon ID are the key fields
 
 ---
 
@@ -116,10 +146,29 @@ Taken from the 4624 with Logon Type 10.
 
 ---
 
+### Insight
+
+> Failures followed by one success is the pattern to find
+
+---
+
+### Common Struggles
+
+- Reading the workstation name from the type 10 event only
+
+---
+
 ## Task 4: Security Log: User Management
 
 **Room Objective:**  
 See what the attacker did to accounts.
+
+---
+
+### Key Learning
+
+- 4720 creation, 4732 group addition
+- Subject did it, object received it
 
 ---
 
@@ -161,10 +210,29 @@ The account was created inside the attacker's RDP session.
 
 ---
 
+### Insight
+
+> The Logon ID ties a new account to the session that made it
+
+---
+
+### Common Struggles
+
+- Confusing the subject with the new account
+
+---
+
 ## Task 5: Sysmon: Process Monitoring
 
 **Room Objective:**  
 Trace how a malicious file arrived and ran.
+
+---
+
+### Key Learning
+
+- Sysmon event 1 gives command line, parent and hash
+- Walk up the tree with `ParentProcessId`
 
 ---
 
@@ -206,10 +274,29 @@ Recorded by another Sysmon event tied to the downloaded file.
 
 ---
 
+### Insight
+
+> The parent often decides the verdict
+
+---
+
+### Common Struggles
+
+- Expecting 4688 to be enabled everywhere
+
+---
+
 ## Task 6: Sysmon: Files and Network
 
 **Room Objective:**  
 Find what the malware created and where it connected.
+
+---
+
+### Key Learning
+
+- Sysmon 3, 11, 13, 22
+- Join them to event 1 by `ProcessId`
 
 ---
 
@@ -251,10 +338,29 @@ From the DNS query event.
 
 ---
 
+### Insight
+
+> One process ID links the file, the registry change and the connection
+
+---
+
+### Common Struggles
+
+- Looking for a Logon ID in events that do not carry it
+
+---
+
 ## Task 7: PowerShell: Logging Commands
 
 **Room Objective:**  
 Recover commands that process logs do not show.
+
+---
+
+### Key Learning
+
+- One history file per user
+- Records commands, not output
 
 ---
 

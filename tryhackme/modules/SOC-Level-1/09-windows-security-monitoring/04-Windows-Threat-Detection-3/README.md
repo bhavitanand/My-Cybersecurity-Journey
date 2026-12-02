@@ -57,9 +57,20 @@ Detect how a phishing victim called home.
 
 ---
 
+### Key Learning
+
+- C2 is how the attacker keeps sending commands
+- Often a second program in a quiet folder
+
+---
+
 After an RDP breach the attacker can simply type commands. After phishing or USB they need a process that **connects out and waits**. Often the attachment downloads a separate C2 program into a hidden folder, so the access survives if the attachment is deleted.
 
 Log file: `Task 2\Sysmon.evtx`.
+
+---
+
+The infected machine connects outwards and waits. A domain built to resemble a vendor service helps it blend in, so I check the process making the connection as well as the name.
 
 ---
 
@@ -90,10 +101,28 @@ Made to resemble Microsoft 365 traffic.
 
 ---
 
+### Insight
+
+> A familiar looking domain still needs checking
+
+---
+
+### Common Struggles
+
+- Deleting the attachment and thinking the C2 is gone
+
+---
+
 ## Task 3: Persistence Overview
 
 **Room Objective:**  
 Detect a backdoor user.
+
+---
+
+### Key Learning
+
+- Backdoor users: create, then add to a privileged group
 
 ---
 
@@ -109,6 +138,10 @@ net localgroup Administrators "mr.backd00r" /add
 | 4724 | Password reset (an old account being reused) |
 
 Ask who created it, from where, and what else happened in that session. Do not rely on the name looking suspicious.
+
+---
+
+For exposed services the attacker can simply return, but an extra account survives a password change on the original one.
 
 ---
 
@@ -139,6 +172,18 @@ From the 4732 event.
 
 ---
 
+### Insight
+
+> Changing the breached password does not remove a second account
+
+---
+
+### Common Struggles
+
+- Judging accounts by name alone
+
+---
+
 ## Task 4: Persistence: Tasks and Services
 
 **Room Objective:**  
@@ -146,10 +191,20 @@ Find the two backdoors that survive a reboot.
 
 ---
 
+### Key Learning
+
+- Services and scheduled tasks persist across reboots
+
+---
+
 | Method | Command | Detection |
 |-------|---------|-----------|
 | Service | `sc create "BadService" binpath= "C:\malware.exe" start= auto` | Sysmon 1 for `sc.exe`, Security 4697, System 7045, parent `services.exe` |
 | Scheduled task | `schtasks /create /tn "BadTask" /tr "C:\malware.exe" /sc onstart /ru System` | Sysmon 1 for `schtasks.exe`, Security 4698, parent `svchost.exe` (Schedule) |
+
+---
+
+Both need elevated rights for system level persistence and both leave creation events, provided auditing is enabled.
 
 ---
 
@@ -180,10 +235,28 @@ Run from the path given by the task, inside the lab VM.
 
 ---
 
+### Insight
+
+> A task that runs from a user folder deserves a look
+
+---
+
+### Common Struggles
+
+- Missing a service because its name sounds like Windows
+
+---
+
 ## Task 5: Persistence: Run Keys and Startup
 
 **Room Objective:**  
 Find persistence that starts when a user logs in.
+
+---
+
+### Key Learning
+
+- Startup folder and Run keys act at user logon
 
 ---
 
@@ -193,6 +266,10 @@ Find persistence that starts when a user logs in.
 | Run key | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | Sysmon 13 |
 
 There are all-user versions under `C:\ProgramData` and `HKLM`. Programs started this way have `explorer.exe` as the parent, so they look much like something the user opened.
+
+---
+
+These work without administrator rights when set for the current user, which makes them attractive after phishing.
 
 ---
 
@@ -223,10 +300,28 @@ Found through the autostart locations.
 
 ---
 
+### Insight
+
+> No admin rights are needed to persist
+
+---
+
+### Common Struggles
+
+- Checking `HKCU` and forgetting `HKLM`
+
+---
+
 ## Task 6: Impact and Threat Detection Recap
 
 **Room Objective:**  
 See why early detection matters.
+
+---
+
+### Key Learning
+
+- Persistence leads to botnets, spying or ransomware
 
 ---
 
