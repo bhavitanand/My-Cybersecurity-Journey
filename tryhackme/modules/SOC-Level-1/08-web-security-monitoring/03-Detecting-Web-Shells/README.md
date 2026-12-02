@@ -57,6 +57,13 @@ Understand what a web shell is and why it matters.
 
 ---
 
+### Key Learning
+
+- A web shell gives **remote command execution** through the web server
+- Used for access and persistence
+
+---
+
 A web shell is a malicious script uploaded to a web server that lets an attacker run commands remotely. It is used for **initial access** and for **persistence**, and from there for reconnaissance, privilege escalation, lateral movement and exfiltration.
 
 Deployment needs a file upload flaw, a misconfiguration or existing access. A pet photo upload that does not check file types could accept `shell.php` or `mydog.aspx`.
@@ -86,10 +93,29 @@ Exchange web components run on ASP.NET.
 
 ---
 
+### Insight
+
+> A shell is a file, so it can be found on disk
+
+---
+
+### Common Struggles
+
+- Thinking web shells are only an initial access tool
+
+---
+
 ## Task 3: Anatomy of a Web Shell
 
 **Room Objective:**  
 See how a simple PHP shell runs commands.
+
+---
+
+### Key Learning
+
+- Legitimate execution functions are the engine
+- Commands travel as request parameters
 
 ---
 
@@ -129,10 +155,29 @@ Listed with `ls`, then read with `cat`.
 
 ---
 
+### Insight
+
+> The shell runs with whatever rights the web server has
+
+---
+
+### Common Struggles
+
+- Forgetting to URL encode spaces
+
+---
+
 ## Task 4: Log-Based Detection
 
 **Room Objective:**  
 Find web shell activity in access and audit logs.
+
+---
+
+### Key Learning
+
+- Methods, query strings, user agents and referrers
+- auditd shows what the request did on the host
 
 ---
 
@@ -184,10 +229,29 @@ It records file creation.
 
 ---
 
+### Insight
+
+> Web log plus audit log shows request and consequence
+
+---
+
+### Common Struggles
+
+- Treating a missing referrer as proof
+
+---
+
 ## Task 5: Beyond Logs
 
 **Room Objective:**  
 Search the file system and the network traffic.
+
+---
+
+### Key Learning
+
+- Search the web root for new and odd scripts
+- Wireshark filters expose uploads
 
 ---
 
@@ -235,10 +299,28 @@ Matches on the HTTP method.
 
 ---
 
+### Insight
+
+> A recently modified script nobody deployed is suspicious
+
+---
+
+### Common Struggles
+
+- Missing content stored in a database
+
+---
+
 ## Task 6: Investigation
 
 **Room Objective:**  
 Investigate a suspected web shell on a WordPress server.
+
+---
+
+### Key Learning
+
+- Pick the noisy source, then follow it in order
 
 ---
 

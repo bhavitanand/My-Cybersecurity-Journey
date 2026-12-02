@@ -57,6 +57,13 @@ Understand attacks that run on the user's side.
 
 ---
 
+### Key Learning
+
+- Client-side attacks run in the **victim's browser**
+- Server side evidence may be missing entirely
+
+---
+
 These abuse the browser or the user. Because the activity happens on the user's device, server logs and captures often show **little or nothing**, so detection needs browser controls or endpoint monitoring.
 
 | Attack | What happens |
@@ -91,10 +98,29 @@ Any unfiltered input shown to other users can carry it.
 
 ---
 
+### Insight
+
+> No log entry does not mean nothing happened
+
+---
+
+### Common Struggles
+
+- Looking for XSS execution in server logs
+
+---
+
 ## Task 3: Server-Side Attacks
 
 **Room Objective:**  
 Understand attacks against the server and its backend.
+
+---
+
+### Key Learning
+
+- Server-side attacks target the application and backend
+- Brute force, SQL injection, command injection
 
 ---
 
@@ -128,10 +154,29 @@ The injected text becomes part of the query.
 
 ---
 
+### Insight
+
+> Every one of these arrives as a request I can look for
+
+---
+
+### Common Struggles
+
+- Confusing SQL injection with command injection
+
+---
+
 ## Task 4: Log-Based Detection
 
 **Room Objective:**  
 Retrace the TryBankMe breach from `access.log`.
+
+---
+
+### Key Learning
+
+- Read status codes in sequence, not one at a time
+- `POST` bodies are not in access logs
 
 ---
 
@@ -191,10 +236,29 @@ Found URL encoded in the log. The condition is always true.
 
 ---
 
+### Insight
+
+> The change from many 404s to a 200 is where the attacker found something
+
+---
+
+### Common Struggles
+
+- Forgetting to URL decode payloads
+
+---
+
 ## Task 5: Network-Based Detection
 
 **Room Objective:**  
 Use `traffic.pcap` to find what the logs could not show.
+
+---
+
+### Key Learning
+
+- Packets show bodies, cookies and responses
+- Follow the HTTP stream
 
 ---
 
@@ -206,6 +270,15 @@ http.user_agent
 ```
 
 Right click a packet and choose Follow → HTTP Stream to read the request and response together.
+
+---
+
+The log analysis in the previous task gave the order of events. The capture answers what the log could not: which password worked and what the database returned. Packet 13 in the room's example is the successful login, recognisable because the server's reply differs from the failed attempts.
+
+```text
+http.request.method == "POST"
+http.response.code == 302
+```
 
 ---
 
@@ -227,10 +300,29 @@ Visible in the server's response to the injection.
 
 ---
 
+### Insight
+
+> The response shows the impact, the request only shows the attempt
+
+---
+
+### Common Struggles
+
+- Expecting to read HTTPS bodies without keys
+
+---
+
 ## Task 6: Web Application Firewall
 
 **Room Objective:**  
 Write rules that stop the attacks seen earlier.
+
+---
+
+### Key Learning
+
+- A WAF inspects the full request before the server gets it
+- Block, challenge or rate limit
 
 ---
 
