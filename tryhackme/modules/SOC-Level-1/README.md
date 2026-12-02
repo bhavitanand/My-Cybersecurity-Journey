@@ -57,3 +57,23 @@ My notes from the **TryHackMe SOC Level 1** path, focused on the skills for a ju
 [`10-linux-security-monitoring`](./10-linux-security-monitoring)
 
 - Linux logs, auditd and detecting the attack chain.
+
+### 11 — Malware Concepts For SOC
+[`11-malware-concepts-for-soc`](./11-malware-concepts-for-soc)
+
+- Malware types, basic analysis and living-off-the-land.
+
+### 12 — Threat Analysis Tools
+[`12-threat-analysis-tools`](./12-threat-analysis-tools)
+
+- Threat intelligence for files, IPs and domains.
+
+### 13 — SIEM Triage For SOC
+[`13-siem-triage-for-soc`](./13-siem-triage-for-soc)
+
+- Investigating alerts in Splunk and Elastic.
+
+### 14 — SOC Level 1 Capstone Challenges
+[`14-capstone-challenges`](./14-capstone-challenges)
+
+- End-to-end incident investigations.
