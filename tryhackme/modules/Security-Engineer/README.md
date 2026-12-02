@@ -15,3 +15,8 @@ My notes from the **TryHackMe Security Engineer** path.
 [`02-threats-and-risks`](./02-threats-and-risks)
 
 - Governance, threat modelling, risk and vulnerability management.
+
+### 03 — Network And System Security
+[`03-network-and-system-security`](./03-network-and-system-security)
+
+- Architecture, hardening, secure protocols, containers, cloud and auditing.
