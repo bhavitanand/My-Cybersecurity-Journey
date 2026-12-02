@@ -60,6 +60,17 @@ Understand why a central log solution is needed.
 
 ---
 
+### Key Learning
+
+- **SIEM** = Security Information and Event Management
+- One place to collect, search, correlate and alert
+
+---
+
+Each device and application logs in its own place and format. Without a central system an analyst has to log into many machines and line the events up by hand. My earlier notes are under [Introduction to SIEM](../../../Cyber-Security-101/11-security-solutions/01-Introduction-to-SIEM).
+
+---
+
 ### Q1: What does SIEM stand for?
 
 `Security Information and Event Management system`
@@ -69,10 +80,29 @@ It collects, standardises and analyses security events in one place.
 
 ---
 
+### Insight
+
+> No SIEM means no practical way to monitor at scale
+
+---
+
+### Common Struggles
+
+- Thinking a SIEM is only log storage
+
+---
+
 ## Task 2: Logs Everywhere, Answers Nowhere
 
 **Room Objective:**  
 Understand the two log source types and why raw logs are hard to use.
+
+---
+
+### Key Learning
+
+- **Host-centric** logs describe activity inside a machine
+- **Network-centric** logs describe communication between machines
 
 ---
 
@@ -113,10 +143,28 @@ It is communication between systems.
 
 ---
 
+### Insight
+
+> Logs alone are not visibility
+
+---
+
+### Common Struggles
+
+- Looking at one source and missing the pattern
+
+---
+
 ## Task 3: Why SIEM?
 
 **Room Objective:**  
 Learn what a SIEM adds.
+
+---
+
+### Key Learning
+
+- Centralisation, normalisation, correlation, alerting, dashboards
 
 ---
 
@@ -151,6 +199,12 @@ Each is ordinary. Together they suggest **data exfiltration with stolen VPN cred
 
 **Room Objective:**  
 Know where logs live and how they reach the SIEM.
+
+---
+
+### Key Learning
+
+- Agents, syslog, manual upload and listening on a port
 
 ---
 
@@ -193,10 +247,23 @@ Holds request, response and error logs.
 
 ---
 
+### Insight
+
+> If a log is not ingested, the SOC cannot see it
+
+---
+
 ## Task 5: Alerting Process and Analysis
 
 **Room Objective:**  
 Understand how detection rules work and what to do with an alert.
+
+---
+
+### Key Learning
+
+- Rules are conditions over fields
+- True positives are escalated, false positives are tuned out
 
 ---
 
@@ -250,10 +317,22 @@ Tuning stops the same harmless activity from alerting again.
 
 ---
 
+### Insight
+
+> A rule is only as good as the fields it can rely on
+
+---
+
 ## Task 6: Lab Work
 
 **Room Objective:**  
 Investigate a triggered alert on a sample dashboard.
+
+---
+
+### Key Learning
+
+- Open the alert, check the rule, find the events, decide
 
 ---
 
@@ -311,9 +390,39 @@ Shown after choosing the right action.
 
 ---
 
+### Insight
+
+> The matched term explains why the alert exists
+
+---
+
+### Common Struggles
+
+- Giving a verdict before reading the rule
+
+---
+
 ## Task 7: Conclusion
 
+### Key Learning
+
+- Collect, normalise, correlate, alert, investigate
+
+---
+
 - SIEM brings collection, correlation and alerting together
+
+---
+
+### Insight
+
+> The SIEM is where I investigate, not only where alerts appear
+
+---
+
+### Common Struggles
+
+- Ignoring time zones when comparing sources
 
 ---
 

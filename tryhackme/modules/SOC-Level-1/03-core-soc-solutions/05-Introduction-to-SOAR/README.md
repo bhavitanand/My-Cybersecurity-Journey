@@ -55,10 +55,34 @@ Understand the problem SOAR is built to solve.
 
 ---
 
+### Key Learning
+
+- SOAR = **Security Orchestration, Automation and Response**
+
+---
+
+### Insight
+
+> The aim is to remove repetition, not analysts
+
+---
+
+### Common Struggles
+
+- Expecting SOAR to detect threats by itself
+
+---
+
 ## Task 2: Traditional SOC and Challenges
 
 **Room Objective:**  
 Know what slows a SOC down.
+
+---
+
+### Key Learning
+
+- Alert fatigue, too many tools, manual steps and staff shortage
 
 ---
 
@@ -82,6 +106,10 @@ Know what slows a SOC down.
 
 ---
 
+An analyst handling one alert may open a SIEM, a threat intelligence site, an email console and a ticketing tool, copying the same indicator into each. Multiplied across a shift, that is where time goes and where mistakes appear.
+
+---
+
 ### Q1: What is the overload of security events in a SOC called?
 
 `Alert Fatigue`
@@ -91,10 +119,29 @@ Volume wears analysts down and real events get missed.
 
 ---
 
+### Insight
+
+> Tired analysts close real alerts
+
+---
+
+### Common Struggles
+
+- Solving noise only by working faster
+
+---
+
 ## Task 3: Overcoming SOC Challenges with SOAR
 
 **Room Objective:**  
 Learn the three capabilities.
+
+---
+
+### Key Learning
+
+- **Orchestration** connects tools, **automation** runs steps, **response** acts
+- A **playbook** defines the steps
 
 ---
 
@@ -157,6 +204,13 @@ Follow two real playbook designs.
 
 ---
 
+### Key Learning
+
+- Automate lookups and routine actions
+- Keep humans on judgement and risky actions
+
+---
+
 ### Phishing Playbook
 
 - Create a ticket
@@ -208,8 +262,7 @@ It reduces the risk until a fix works.
 
 ### Common Struggles
 
-- Automating a process nobody has defined
-- Auto blocking without a check on false positives
+- Automating a blocking action with no check
 
 ---
 
@@ -217,6 +270,16 @@ It reduces the risk until a fix works.
 
 **Room Objective:**  
 Decide which steps of a threat intelligence workflow should be manual or automated.
+
+---
+
+### Key Learning
+
+- Collect, enrich and block automatically, review the uncertain ones
+
+---
+
+The exercise asks which steps in a threat intelligence workflow a person should keep. My rule of thumb: if the step is a lookup or a copy, automate it; if being wrong would disrupt the business, have a person confirm.
 
 ---
 
@@ -229,10 +292,40 @@ Awarded when every step was set correctly.
 
 ---
 
+### Insight
+
+> Automation repeats mistakes as reliably as it repeats good work
+
+---
+
+### Common Struggles
+
+- Treating every step as safe to automate
+
+---
+
 ## Task 6: Conclusion
+
+### Key Learning
+
+- Playbooks make response consistent and quicker
+
+---
 
 - SOAR addresses fatigue, manual work and disconnected tools
 - It supports analysts rather than replacing them
+
+---
+
+### Insight
+
+> SOAR sits on top of the SIEM and EDR and does not replace them
+
+---
+
+### Common Struggles
+
+- Building playbooks before the manual process is clear
 
 ---
 

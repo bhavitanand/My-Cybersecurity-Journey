@@ -55,10 +55,34 @@ Understand what Splunk is used for.
 
 ---
 
+### Key Learning
+
+- Splunk collects, indexes and searches machine data
+
+---
+
+### Insight
+
+> Searching is the skill, the interface is the easy part
+
+---
+
+### Common Struggles
+
+- Trying to learn every menu first
+
+---
+
 ## Task 3: Splunk Components
 
 **Room Objective:**  
 Learn how data moves through Splunk.
+
+---
+
+### Key Learning
+
+- **Forwarder** collects, **Indexer** processes and stores, **Search Head** queries
 
 ---
 
@@ -72,6 +96,14 @@ Typical sources: web servers, Windows Event Logs, PowerShell, Sysmon, Linux host
 
 ---
 
+```text
+Data source -> Forwarder -> Indexer -> Search Head (analyst)
+```
+
+The forwarder is a light agent so it does not burden the host. The indexer breaks data into events with fields and timestamps, and the search head is where I write queries.
+
+---
+
 ### Q1: Which component collects and sends data to the Splunk instance?
 
 `Forwarder`
@@ -81,10 +113,29 @@ It runs on the monitored host and uses few resources.
 
 ---
 
+### Insight
+
+> A problem in a search can really be a problem in forwarding or parsing
+
+---
+
+### Common Struggles
+
+- Mixing up the indexer and the search head
+
+---
+
 ## Task 4: Navigating Splunk
 
 **Room Objective:**  
 Find your way around the home screen.
+
+---
+
+### Key Learning
+
+- Apps on the left, search and data options from home
+- Add Data offers upload, **monitor** and forward
 
 ---
 
@@ -106,10 +157,29 @@ It keeps watching a live source, unlike a one-off upload.
 
 ---
 
+### Insight
+
+> Upload is for a one off file, monitor is for a live source
+
+---
+
+### Common Struggles
+
+- Picking Upload when the data keeps arriving
+
+---
+
 ## Task 5: Adding Data
 
 **Room Objective:**  
 Upload a VPN log into a new index and query it.
+
+---
+
+### Key Learning
+
+- Choose the source type and index when adding data
+- Filter on `field=value` and use `NOT` to exclude
 
 ---
 
@@ -136,6 +206,17 @@ index=vpn_logs | spath | search Source_ip="107.3.206.58" | stats count
 ```
 
 `spath` parses the JSON fields when they do not appear automatically.
+
+---
+
+```spl
+index=<index>
+index=<index> UserName=Maleena
+index=<index> Source_ip="107.14.182.38"
+index=<index> Source_Country!="France"
+```
+
+These are the shapes of search that answer the task. Field names must match what the upload produced, so I check the fields panel first.
 
 ---
 
@@ -200,7 +281,25 @@ Filtered on the source IP and counted.
 
 ## Task 6: Conclusion
 
+### Key Learning
+
+- Ingest, then search by index and fields
+
+---
+
 - Components, interface and ingestion form the base for investigations in Splunk
+
+---
+
+### Insight
+
+> Knowing the index and time range solves most empty results
+
+---
+
+### Common Struggles
+
+- Leaving the time range on the default
 
 ---
 

@@ -59,10 +59,35 @@ Understand why EDR matters to a SOC analyst.
 
 ---
 
+### Key Learning
+
+- Endpoints are where attacks actually execute
+
+---
+
+### Insight
+
+> Network controls cannot see everything that happens on a laptop
+
+---
+
+### Common Struggles
+
+- Thinking antivirus and EDR are the same thing
+
+---
+
 ## Task 2: What is an EDR?
 
 **Room Objective:**  
 Learn the three pillars of EDR.
+
+---
+
+### Key Learning
+
+- Three pillars: **visibility, detection, response**
+- Process trees give context to a detection
 
 ---
 
@@ -114,6 +139,13 @@ It is the parent of sc.exe in the process tree.
 
 **Room Objective:**  
 Understand why antivirus alone is not enough.
+
+---
+
+### Key Learning
+
+- Antivirus matches known files, EDR watches **behaviour**
+- Hijacked legitimate processes can look clean to antivirus
 
 ---
 
@@ -180,6 +212,12 @@ Understand the architecture.
 
 ---
 
+### Key Learning
+
+- **Agents** (sensors) collect, a console correlates and alerts
+
+---
+
 | Component | Role |
 |----------|-----|
 | Agent / sensor | Installed on the endpoint, monitors and sends activity in real time, does basic detection |
@@ -207,10 +245,28 @@ Both names describe the same component.
 
 ---
 
+### Insight
+
+> A machine without an agent is a blind spot
+
+---
+
+### Common Struggles
+
+- Assuming every endpoint is covered
+
+---
+
 ## Task 5: EDR Telemetry
 
 **Room Objective:**  
 Know what data EDR collects.
+
+---
+
+### Key Learning
+
+- Processes, network connections, command lines, files, registry
 
 ---
 
@@ -257,6 +313,13 @@ Learn how EDR detects and what it can do about it.
 
 ---
 
+### Key Learning
+
+- Behavioural detection, IOC matching, ML and ATT&CK mapping
+- Responses include isolating a host, killing a process and quarantine
+
+---
+
 ### Detection Techniques
 
 | Technique | Example |
@@ -297,10 +360,23 @@ Activity is compared with indicators already known to be bad.
 
 ---
 
+### Insight
+
+> Isolation stops spread while the evidence stays on the machine
+
+---
+
 ## Task 7: Investigate an Alert on EDR
 
 **Room Objective:**  
 Triage detections on a simulated EDR dashboard.
+
+---
+
+### Key Learning
+
+- Read the process tree before judging a file
+- Threat intelligence can also show an alert is benign
 
 ---
 
@@ -357,8 +433,26 @@ Context shows this one is benign.
 
 ## Task 8: Conclusion
 
+### Key Learning
+
+- Collect, detect, respond
+
+---
+
 - EDR gives deep visibility, detection and response on endpoints
 - It is one part of a wider security stack
+
+---
+
+### Insight
+
+> EDR gives the story of a host, a SIEM gives the story across hosts
+
+---
+
+### Common Struggles
+
+- Investigating one endpoint in isolation
 
 ---
 
