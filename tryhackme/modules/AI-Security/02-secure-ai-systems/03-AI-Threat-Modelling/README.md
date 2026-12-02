@@ -58,6 +58,12 @@ Inventory what a traditional threat model would miss.
 
 ---
 
+### Key Learning
+
+- New assets: data, weights, embeddings, prompts, registry
+
+---
+
 | Asset | Risk |
 |-------|------|
 | Training data | Poisoning corrupts behaviour at source |
@@ -89,10 +95,28 @@ The registry holds the versions that get deployed.
 
 ---
 
+### Insight
+
+> List the AI assets separately or they get missed
+
+---
+
+### Common Struggles
+
+- Modelling the web app and ignoring the model
+
+---
+
 ## Task 3: Data Supply Chain and STRIDE's Gaps
 
 **Room Objective:**  
 Follow data to production and see where STRIDE struggles.
+
+---
+
+### Key Learning
+
+- Supply chain stages open delayed attacks
 
 ---
 
@@ -130,10 +154,28 @@ It suits data in transit or at rest, not slow effects on learning.
 
 ---
 
+### Insight
+
+> Poisoning may act months after it was planted
+
+---
+
+### Common Struggles
+
+- Looking only at runtime
+
+---
+
 ## Task 4: Adapting STRIDE for AI Systems
 
 **Room Objective:**  
 Give each STRIDE letter an AI meaning.
+
+---
+
+### Key Learning
+
+- STRIDE categories gain AI specific meanings
 
 ---
 
@@ -186,10 +228,28 @@ The service stays up while the money drains.
 
 ---
 
+### Insight
+
+> The framework still works if each letter is reinterpreted
+
+---
+
+### Common Struggles
+
+- Forcing every AI threat into one letter
+
+---
+
 ## Task 5: MITRE ATLAS
 
 **Room Objective:**  
 Turn a general threat into a specific technique.
+
+---
+
+### Key Learning
+
+- ATLAS names AI adversary techniques
 
 ---
 
@@ -234,10 +294,28 @@ The ID the room gives for extraction.
 
 ---
 
+### Insight
+
+> Technique IDs make findings comparable
+
+---
+
+### Common Struggles
+
+- Using ATT&CK IDs for model attacks
+
+---
+
 ## Task 6: OWASP LLM Top 10: Mapping Risks to Components
 
 **Room Objective:**  
 Read the list in both directions: risk to component, component to risk.
+
+---
+
+### Key Learning
+
+- Map each OWASP risk to the components it affects
 
 ---
 
@@ -276,10 +354,28 @@ Third-party data and base models enter there.
 
 ---
 
+### Insight
+
+> The component with most entries gets attention first
+
+---
+
+### Common Struggles
+
+- Counting risks without weighing them
+
+---
+
 ## Task 7: Practical: Threat Modelling MegaCorp's AI Assistant
 
 **Room Objective:**  
 Choose risks, place them on components and justify each.
+
+---
+
+### Key Learning
+
+- Apply assets, STRIDE, ATLAS and OWASP to one system
 
 ---
 

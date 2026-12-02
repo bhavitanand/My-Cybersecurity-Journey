@@ -55,6 +55,12 @@ Distinguish the ways training data and hidden instructions leak.
 
 ---
 
+### Key Learning
+
+- Membership inference and training data extraction target the data
+
+---
+
 | Threat | Attacker has | Attacker gets |
 |--------|-------------|---------------|
 | Training data extraction | Prompts only | Memorised text, possibly PII or secrets |
@@ -94,10 +100,28 @@ The output is the data itself.
 
 ---
 
+### Insight
+
+> What a model memorised can come back out
+
+---
+
+### Common Struggles
+
+- Training on sensitive data without removing it
+
+---
+
 ## Task 3: Model-Based Threats
 
 **Room Objective:**  
 See the model itself as the target.
+
+---
+
+### Key Learning
+
+- Extraction and inversion target the model
 
 ---
 
@@ -132,10 +156,28 @@ It reverses the learning process.
 
 ---
 
+### Insight
+
+> Query access alone can be enough
+
+---
+
+### Common Struggles
+
+- No limits or monitoring on the API
+
+---
+
 ## Task 4: System-Based Threats
 
 **Room Objective:**  
 Abuse the way context is assembled and stored.
+
+---
+
+### Key Learning
+
+- Context window attacks and memory poisoning
 
 ---
 
@@ -179,10 +221,28 @@ Present a false "fact" as a standing note to remember, then ask a later question
 
 ---
 
+### Insight
+
+> Stored memory carries an attack into later sessions
+
+---
+
+### Common Struggles
+
+- Trusting memory because the system wrote it
+
+---
+
 ## Task 5: User-Based Threats
 
 **Room Objective:**  
 Recognise LLMs being used against people.
+
+---
+
+### Key Learning
+
+- Over trust and package hallucination target users
 
 ---
 

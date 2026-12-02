@@ -57,6 +57,12 @@ Map what sits between the chat box and the model.
 
 ---
 
+### Key Learning
+
+- An AI system is many components, the model is one
+
+---
+
 The biggest change from a traditional application is that structured input becomes **free-form natural language**, and deterministic processing becomes probabilistic.
 
 | Component | Job |
@@ -101,10 +107,28 @@ Model output is turning into a real action.
 
 ---
 
+### Insight
+
+> Draw the data flow before listing threats
+
+---
+
+### Common Struggles
+
+- Securing only the model
+
+---
+
 ## Task 3: The AI Attack Surface
 
 **Room Objective:**  
 Use shared frameworks to name the risks.
+
+---
+
+### Key Learning
+
+- Every trust boundary is an attack surface
 
 ---
 
@@ -146,10 +170,28 @@ Structured like ATT&CK, for AI.
 
 ---
 
+### Insight
+
+> Model output is untrusted input to whatever receives it
+
+---
+
+### Common Struggles
+
+- Passing output straight to a database or shell
+
+---
+
 ## Task 4: System-Level Threats
 
 **Room Objective:**  
 Understand the five risks that come from how the system is built.
+
+---
+
+### Key Learning
+
+- Excessive agency, prompt leakage, unbounded consumption
 
 ---
 
@@ -203,10 +245,28 @@ Unbounded Consumption includes financial damage.
 
 ---
 
+### Insight
+
+> The worst outcome depends on what the system is allowed to do
+
+---
+
+### Common Struggles
+
+- Giving tools broad rights for convenience
+
+---
+
 ## Task 5: Secure Design Patterns
 
 **Room Objective:**  
 Place a control at every boundary.
+
+---
+
+### Key Learning
+
+- Least privilege, output handling, filtering, MLSecOps
 
 ---
 
@@ -244,10 +304,28 @@ Security applied from development through operation.
 
 ---
 
+### Insight
+
+> Controls belong in code around the model
+
+---
+
+### Common Struggles
+
+- Relying on instructions in the prompt
+
+---
+
 ## Task 6: Auditing TryAssist
 
 **Room Objective:**  
 Interview the pre-review assistant as a security architect.
+
+---
+
+### Key Learning
+
+- Audit what the assistant can reach and what it logs
 
 ---
 
