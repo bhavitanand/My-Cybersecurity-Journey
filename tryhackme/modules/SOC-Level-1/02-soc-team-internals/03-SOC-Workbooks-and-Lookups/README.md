@@ -56,10 +56,34 @@ Understand that triage often needs information that is not in the alert.
 
 ---
 
+### Key Learning
+
+- Alerts rarely contain enough context on their own
+
+---
+
+### Insight
+
+> The same action can be normal for one user and alarming for another
+
+---
+
+### Common Struggles
+
+- Judging an alert from its fields alone
+
+---
+
 ## Task 2: Assets & Identities
 
 **Room Objective:**  
 Find out who the user is and what the server is for.
+
+---
+
+### Key Learning
+
+- **Identity inventory** says who a user is, **asset inventory** what a machine does
 
 ---
 
@@ -135,6 +159,12 @@ Give IP addresses a meaning.
 
 ---
 
+### Key Learning
+
+- Diagrams turn IPs and ports into zones and services
+
+---
+
 ### Scenario
 
 | Time | Firewall observation |
@@ -188,10 +218,23 @@ Brute force followed by internal scanning is attacker behaviour.
 
 ---
 
+### Common Struggles
+
+- Not knowing whether an address is VPN, office or server range
+
+---
+
 ## Task 4: Workbooks Theory
 
 **Room Objective:**  
 Understand how workbooks standardise investigations.
+
+---
+
+### Key Learning
+
+- A **workbook** is a documented set of triage steps
+- **Enrichment** comes before the verdict
 
 ---
 
@@ -234,10 +277,28 @@ Named in the workbook diagram.
 
 ---
 
+### Insight
+
+> A workbook keeps the result consistent between analysts
+
+---
+
+### Common Struggles
+
+- Skipping steps because the answer seems obvious
+
+---
+
 ## Task 5: Workbooks Practice
 
 **Room Objective:**  
 Fill missing steps into three workbooks.
+
+---
+
+### Key Learning
+
+- Order matters: enrich, investigate, then decide
 
 ---
 
@@ -275,10 +336,34 @@ Awarded for completing the third workflow.
 
 ---
 
+### Insight
+
+> Building a workbook shows where my own process had gaps
+
+---
+
 ## Task 6: Conclusion
+
+### Key Learning
+
+- Context plus procedure gives a defensible verdict
+
+---
 
 - Use inventories and network maps to understand alerts
 - Push for workbooks to be written and maintained
+
+---
+
+### Insight
+
+> Lookups are quick, and skipping them is how mistakes happen
+
+---
+
+### Common Struggles
+
+- Relying on memory for who owns what
 
 ---
 

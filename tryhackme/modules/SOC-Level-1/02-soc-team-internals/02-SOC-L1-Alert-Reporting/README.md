@@ -55,6 +55,12 @@ Understand what to do when an alert needs more than a verdict.
 
 ---
 
+### Key Learning
+
+- Some alerts need a report and escalation, not just a verdict
+
+---
+
 ### Prerequisites
 
 - SOC L1 Alert Triage
@@ -62,10 +68,29 @@ Understand what to do when an alert needs more than a verdict.
 
 ---
 
+### Insight
+
+> Triage ends when someone who can act understands the problem
+
+---
+
+### Common Struggles
+
+- Thinking the verdict field is enough
+
+---
+
 ## Task 2: Alert Funnel
 
 **Room Objective:**  
 See where alerts go after L1.
+
+---
+
+### Key Learning
+
+- Alerts move from L1 to L2 by **escalation**
+- **Reporting** records details and findings
 
 ---
 
@@ -99,10 +124,29 @@ The report records what was seen and why the verdict was reached.
 
 ---
 
+### Insight
+
+> The report is what travels, so it has to stand on its own
+
+---
+
+### Common Struggles
+
+- Escalating with no explanation
+
+---
+
 ## Task 3: Reporting Guide
 
 **Room Objective:**  
 Write a report another analyst can act on.
+
+---
+
+### Key Learning
+
+- Use the **Five Ws**: who, what, when, where, why
+- Write facts and indicators before opinions
 
 ---
 
@@ -176,6 +220,13 @@ Know when and how to escalate.
 
 ---
 
+### Key Learning
+
+- Escalate major incidents, anything needing remediation, outside communication or help
+- Know who the current L2 is
+
+---
+
 ### Escalate When
 
 - It indicates a major attack needing deeper investigation or DFIR
@@ -229,10 +280,23 @@ Awarded for escalating it with a detailed comment.
 
 ---
 
+### Common Struggles
+
+- Waiting too long out of fear of a false alarm
+
+---
+
 ## Task 5: SOC Communication
 
 **Room Objective:**  
 Handle situations the normal process does not cover.
+
+---
+
+### Key Learning
+
+- Some situations are outside the normal flow
+- Admitting a missed alert early limits the damage
 
 ---
 
@@ -271,11 +335,35 @@ Attackers can stay quiet for weeks before causing impact.
 
 ---
 
+### Insight
+
+> Speaking up quickly matters more than looking certain
+
+---
+
 ## Task 6: Conclusion
+
+### Key Learning
+
+- Report clearly, escalate on time, communicate honestly
+
+---
 
 - Reporting preserves context
 - Escalation gets threats remediated in time
 - Communication keeps teams coordinated
+
+---
+
+### Insight
+
+> Good reports also teach the next analyst
+
+---
+
+### Common Struggles
+
+- Writing long reports that bury the finding
 
 ---
 

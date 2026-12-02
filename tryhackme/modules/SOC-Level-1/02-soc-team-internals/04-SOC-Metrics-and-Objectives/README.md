@@ -55,10 +55,35 @@ Understand why SOC efficiency is measured.
 
 ---
 
+### Key Learning
+
+- Metrics show whether the SOC is **detecting and responding** well
+
+---
+
+### Insight
+
+> What gets measured shapes how analysts behave
+
+---
+
+### Common Struggles
+
+- Assuming fewer alerts means better security
+
+---
+
 ## Task 2: Core Metrics
 
 **Room Objective:**  
 Learn the four basic measures.
+
+---
+
+### Key Learning
+
+- Alerts count, False Positive Rate, escalation rate, threat detection rate
+- Zero alerts can mean broken logging
 
 ---
 
@@ -75,6 +100,16 @@ Learn the four basic measures.
 
 Six attacks, four detected, one missed by a broken rule and one misclassified:  
 TDR = 4 / 6 = **67%**, which is very poor.
+
+---
+
+| Metric | How it is worked out | A bad value suggests |
+|-------|----------------------|----------------------|
+| False Positive Rate | False positives divided by all alerts | Rules need tuning |
+| Alert Escalation Rate | Escalated divided by total | Too much, or too little, being passed up |
+| Threat Detection Rate | Detected threats divided by all threats | Coverage gaps |
+
+For the worked question: 10 real out of 50 leaves 40 false, and 40 / 50 is 80%.
 
 ---
 
@@ -109,6 +144,13 @@ Understand the time-based metrics usually written into an SLA.
 
 ---
 
+### Key Learning
+
+- **MTTD** to detect, **MTTA** to acknowledge, **MTTR** to respond
+- Targets are usually written into an **SLA**
+
+---
+
 A **Service Level Agreement (SLA)** is agreed between the SOC and management, or between an MSSP and its customers.
 
 | Metric | Common SLA | Meaning |
@@ -140,8 +182,7 @@ MTTR counts from when the SOC got the alert: 10 + 6 + 35 = 51.
 
 ### Common Struggles
 
-- Starting MTTR from the attack instead of from alert receipt
-- Leaving MTTA out of MTTR
+- Adding the wrong steps into MTTR
 
 ---
 
@@ -149,6 +190,13 @@ MTTR counts from when the SOC got the alert: 10 + 6 + 35 = 51.
 
 **Room Objective:**  
 Match each problem to a fix.
+
+---
+
+### Key Learning
+
+- Each bad metric has a different fix
+- Noise is solved by tuning, slowness by process and staffing
 
 ---
 
@@ -179,10 +227,28 @@ Different roles control different delays.
 
 ---
 
+### Insight
+
+> A metric is a pointer to a problem, not the problem itself
+
+---
+
+### Common Struggles
+
+- Blaming analysts for what is a tooling issue
+
+---
+
 ## Task 5: Practice Scenarios
 
 **Room Objective:**  
 As SOC manager, assign improvement tasks to three complaints.
+
+---
+
+### Key Learning
+
+- Match the complaint to the metric, then assign the fix
 
 ---
 
@@ -213,10 +279,34 @@ Resolved a high False Positive Rate.
 
 ---
 
+### Insight
+
+> "We found out too late" and "we reacted too slowly" are different failures
+
+---
+
 ## Task 6: Conclusion
+
+### Key Learning
+
+- Measure, find the weak point, improve, measure again
+
+---
 
 - Metrics make the SOC more efficient and attacks less successful
 - They are also used to evaluate analysts
+
+---
+
+### Insight
+
+> Healthy metrics also protect analysts from burnout
+
+---
+
+### Common Struggles
+
+- Gaming a number instead of improving the work
 
 ---
 
