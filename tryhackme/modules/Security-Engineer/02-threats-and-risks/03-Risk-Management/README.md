@@ -63,6 +63,8 @@ See risk responses in an everyday case.
 ### Key Learning
 
 - Avoid, accept, reduce or transfer
+- The choice depends on likelihood, impact and cost
+- Accepted risks should be recorded and owned
 
 ---
 
@@ -110,6 +112,8 @@ Define the words used throughout.
 ### Key Learning
 
 - Threat, vulnerability, asset, risk
+- Threats can be human, technical or natural
+- Assets include data and people, not only hardware
 
 ---
 
@@ -182,6 +186,8 @@ Recognise the common methods.
 ### Key Learning
 
 - NIST SP 800-30, FRAP, OCTAVE, FMEA
+- NIST SP 800-30 works from likelihood and impact
+- OCTAVE starts from critical assets
 
 ---
 
@@ -225,6 +231,8 @@ Choose a response and justify it.
 ### Key Learning
 
 - Pick a response whose cost is justified by the loss avoided
+- Annualised loss expectancy is single loss times yearly rate
+- The value of a safeguard is loss avoided minus its cost
 
 ---
 
@@ -276,6 +284,8 @@ Keep checking after responding.
 ### Key Learning
 
 - Check controls still work and still comply
+- Monitoring covers effectiveness, change and compliance
+- New assets and threats feed back into assessment
 
 ---
 
@@ -327,6 +337,8 @@ Apply the formulas to several safeguards.
 ### Key Learning
 
 - Run the whole cycle on one scenario
+- Identify, assess, respond and monitor in order
+- Justify each response against its cost
 
 ---
 

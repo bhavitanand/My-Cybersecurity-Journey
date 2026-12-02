@@ -61,6 +61,8 @@ Separate devices at layer 2 with VLANs.
 ### Key Learning
 
 - Segmentation (VLANs and subnets) limits who can reach what
+- Separating systems contains a compromise
+- Traffic between VLANs needs routing, where it can be filtered
 
 ---
 
@@ -122,6 +124,8 @@ Group assets into security zones.
 ### Key Learning
 
 - Zones such as external, DMZ and restricted carry different trust
+- The DMZ holds services that must be reachable from outside
+- Restricted zones hold the most sensitive systems
 
 ---
 
@@ -185,6 +189,8 @@ Filter traffic with access control lists.
 ### Key Learning
 
 - Policies and ACLs state what may pass
+- Rules match on source, destination, protocol and port
+- Anything not allowed should be dropped
 
 ---
 
@@ -239,6 +245,8 @@ Enforce policy in each direction between zones.
 ### Key Learning
 
 - Zone-pair policies control traffic by direction between zones
+- Zones group interfaces by trust
+- Policies are applied to a pair of zones
 
 ---
 
@@ -285,6 +293,8 @@ Understand what SSL/TLS inspection gives and costs.
 ### Key Learning
 
 - Test that the policy behaves as designed
+- Firewalls and UTM devices inspect what passes
+- Logs show whether traffic matched the intended rule
 
 ---
 
@@ -332,6 +342,8 @@ Stop rogue DHCP and ARP spoofing at the switch.
 ### Key Learning
 
 - DHCP snooping and ARP inspection stop common layer 2 attacks
+- DHCP snooping keeps a binding table of valid leases
+- Dynamic ARP inspection checks ARP against that table
 
 ---
 

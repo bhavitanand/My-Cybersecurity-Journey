@@ -58,6 +58,8 @@ Compare cleartext protocols with their secure versions.
 ### Key Learning
 
 - Many application protocols are cleartext by default
+- FTP, SMTP and HTTP expose content on the wire
+- Ports identify the expected protocol
 
 ---
 
@@ -114,6 +116,8 @@ Add authenticity to DNS and privacy to email.
 ### Key Learning
 
 - Secure versions add encryption and authentication
+- S/MIME and PGP protect email content
+- SSH and HTTPS protect sessions
 
 ---
 
@@ -186,6 +190,8 @@ Follow the TLS handshake and SOCKS5.
 ### Key Learning
 
 - TLS protects data between the application and transport layers
+- The handshake agrees keys before data flows
+- Certificates identify the server
 
 ---
 
@@ -254,6 +260,8 @@ Understand IPsec and VPNs.
 ### Key Learning
 
 - IPsec protects IP packets, the base of many VPNs
+- AH gives integrity, ESP also encrypts
+- Tunnel mode protects the whole original packet
 
 ---
 

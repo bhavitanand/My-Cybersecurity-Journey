@@ -61,6 +61,8 @@ Classify severity by impact and scope.
 ### Key Learning
 
 - Severity levels decide when an incident becomes a crisis
+- Triage rates the event before declaring a crisis
+- Impact on operations, money and reputation counts
 
 ---
 
@@ -117,6 +119,8 @@ Know who does what.
 ### Key Learning
 
 - The crisis team has a chair, scribe, legal and others
+- The chair decides, the scribe records
+- Legal and communications advise on duties
 
 ---
 
@@ -199,6 +203,8 @@ Act fast in the first critical hour.
 ### Key Learning
 
 - Early actions in the golden hour shape the outcome
+- Gather the right people quickly
+- Establish facts and secure communication
 
 ---
 
@@ -249,6 +255,8 @@ Follow the cyclic update, triage, discuss, approve and close process.
 ### Key Learning
 
 - Triage, notify, decide, act, close
+- Notification includes executives and others affected
+- Closure records decisions and follow up
 
 ---
 
@@ -305,6 +313,8 @@ Translate technical detail for a non-technical team.
 ### Key Learning
 
 - Subject matter experts inform the team's decisions
+- They bring system and business knowledge
+- Bring them in for the decision at hand
 
 ---
 
@@ -343,6 +353,8 @@ Know the non-technical actions a crisis requires.
 ### Key Learning
 
 - Actions range from containment to public communication
+- Weigh containment against business disruption
+- Decisions are logged with reasons
 
 ---
 

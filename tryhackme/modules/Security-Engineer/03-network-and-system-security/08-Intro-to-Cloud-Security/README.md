@@ -63,6 +63,8 @@ Learn the service and deployment models.
 ### Key Learning
 
 - Public, private, community and hybrid deployment models
+- Public clouds are shared, private ones dedicated
+- Hybrid mixes the two
 
 ---
 
@@ -118,6 +120,8 @@ Protect data through its lifecycle.
 ### Key Learning
 
 - Data has a lifecycle, starting at creation
+- Data is created, stored, used, shared, archived and destroyed
+- Encryption protects it at rest and in transit
 
 ---
 
@@ -176,6 +180,8 @@ Match risks to models.
 ### Key Learning
 
 - Shared infrastructure brings shared risks
+- Multi tenancy and loss of direct control are key concerns
+- Check where data physically resides
 
 ---
 
@@ -225,6 +231,8 @@ Control identities.
 ### Key Learning
 
 - IAM is the main control in the cloud
+- Least privilege applies to people and services
+- MFA protects console access
 
 ---
 
@@ -263,6 +271,8 @@ Allow or deny by policy.
 ### Key Learning
 
 - Policies set what is allowed across resources
+- Policy as code applies rules consistently
+- Audit policies as the environment grows
 
 ---
 
@@ -301,6 +311,8 @@ Layer network controls.
 ### Key Learning
 
 - Segmentation and filtering still apply in cloud networks
+- Security groups filter per resource
+- Private subnets hide internal services
 
 ---
 
@@ -343,6 +355,8 @@ Protect stored data.
 ### Key Learning
 
 - Encrypt storage and control access to it
+- Manage keys as carefully as data
+- Block public access unless intended
 
 ---
 
@@ -381,6 +395,8 @@ Plan recovery, logging and patching.
 ### Key Learning
 
 - Further concepts complete the picture
+- Availability and recovery planning still matter
+- The provider's tools help but must be configured
 
 ---
 

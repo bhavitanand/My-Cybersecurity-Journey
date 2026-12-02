@@ -59,6 +59,8 @@ Compare the two ways of reviewing.
 ### Key Learning
 
 - Manual and automated review complement each other
+- Code review looks at source before it ships
+- Automation scales, people judge context
 
 ---
 
@@ -115,6 +117,8 @@ Trace input into dangerous PHP functions.
 ### Key Learning
 
 - Find dangerous functions, then trace their input
+- Sinks such as `include()` matter when input reaches them
+- `grep` is a fast first pass
 
 ---
 
@@ -188,6 +192,8 @@ Learn how SAST tools analyse code.
 ### Key Learning
 
 - SAST uses several analysis types
+- Data flow, control flow and configuration checks differ
+- Rules decide what gets reported
 
 ---
 
@@ -261,6 +267,8 @@ Run Psalm and correct its blind spot.
 ### Key Learning
 
 - Verify tool findings against the code
+- Compare tool output with manual findings
+- Tune out confirmed false positives
 
 ---
 
@@ -322,6 +330,8 @@ Put the tools where developers work.
 ### Key Learning
 
 - Run it early, in the IDE and pipeline
+- Developers get feedback while the code is fresh
+- Pipeline gates stop serious issues merging
 
 ---
 

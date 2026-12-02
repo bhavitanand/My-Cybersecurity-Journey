@@ -102,6 +102,8 @@ See how the finding became code execution.
 ### Key Learning
 
 - The finding is turned into execution through an event driven extension
+- The script runs when the application fires the hooked event
+- Admin access was needed to register it
 
 ---
 

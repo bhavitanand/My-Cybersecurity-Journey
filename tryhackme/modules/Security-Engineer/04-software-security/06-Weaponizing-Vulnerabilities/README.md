@@ -61,6 +61,8 @@ Define an exploit and its two kinds.
 ### Key Learning
 
 - An exploit turns a weakness into an effect
+- Local and remote exploits differ in required access
+- Public exploits shorten the time to attack
 
 ---
 
@@ -99,6 +101,8 @@ Follow a flaw from release to installed patch.
 ### Key Learning
 
 - Discovery, proof of concept, disclosure, patch
+- Risk rises once proof of concept code is public
+- Patching closes the window only when installed
 
 ---
 
@@ -155,6 +159,8 @@ See when exploitation is most likely.
 ### Key Learning
 
 - Zero-day and n-day offer different opportunities
+- Zero-days have no patch yet
+- n-days target the patch gap
 
 ---
 
@@ -202,6 +208,8 @@ Know the stages of a chain.
 ### Key Learning
 
 - Chains combine smaller flaws into a serious impact
+- Each step provides what the next needs
+- Goals include privilege and persistence
 
 ---
 
@@ -258,6 +266,8 @@ Turn SQL injection into remote code execution.
 ### Key Learning
 
 - A case study shows chaining step by step
+- Review each flaw's role in the chain
+- Fix the root causes, not one symptom
 
 ---
 
@@ -323,6 +333,8 @@ Use scripts and platforms to scale security work.
 ### Key Learning
 
 - Scripts make exploitation repeatable
+- Automation handles repeated requests and decoding
+- Understand a script before running it
 
 ---
 

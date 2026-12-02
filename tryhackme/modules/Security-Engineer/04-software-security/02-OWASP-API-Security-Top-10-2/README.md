@@ -62,6 +62,8 @@ Set a field the form never offered.
 ### Key Learning
 
 - Mass assignment: extra fields are bound to the object
+- Use allow lists of writable fields
+- Keep internal properties server controlled
 
 ---
 
@@ -113,6 +115,8 @@ Learn what error messages give away.
 ### Key Learning
 
 - Defaults, verbose errors and missing headers are misconfigurations
+- Disable debug output in production
+- Review headers and default settings
 
 ---
 
@@ -173,6 +177,8 @@ Bypass a login with crafted input.
 ### Key Learning
 
 - Untrusted input becomes part of a command or query
+- Parameterise queries
+- Validate type, length and format
 
 ---
 
@@ -233,6 +239,8 @@ Find the old version still running.
 ### Key Learning
 
 - Old and undocumented versions stay reachable
+- Keep an inventory of versions and hosts
+- Retire old versions deliberately
 
 ---
 
@@ -293,6 +301,8 @@ Keep enough to trace an attacker.
 ### Key Learning
 
 - Without logs, attacks go unnoticed
+- Record authentication failures and access denials
+- Alert on patterns, not only collect
 
 ---
 

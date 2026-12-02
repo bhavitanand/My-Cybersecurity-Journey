@@ -59,6 +59,8 @@ Trace the shift from Waterfall through Agile to DevOps.
 ### Key Learning
 
 - Waterfall, then Agile, then DevOps
+- Waterfall is sequential, Agile iterative
+- DevOps removes the handover wall
 
 ---
 
@@ -124,6 +126,8 @@ Know DevOps's core practices.
 ### Key Learning
 
 - Continuous integration, delivery, monitoring and IaC
+- Infrastructure as code makes environments repeatable
+- Monitoring feeds the next plan
 
 ---
 
@@ -187,6 +191,8 @@ Move security earlier instead of testing only at the end.
 ### Key Learning
 
 - Shifting left moves testing earlier
+- Tests run during build, not after release
+- Developers get security help early
 
 ---
 
@@ -234,6 +240,8 @@ Recognise its value and common obstacles.
 ### Key Learning
 
 - Silos and low visibility hold security back
+- Late security reviews cause friction
+- Shared tools improve visibility
 
 ---
 
@@ -298,6 +306,8 @@ Build it on autonomy, visibility and empathy.
 ### Key Learning
 
 - Shared ownership and autonomy form the culture
+- Give teams autonomy with guard rails
+- Explain risk in developers' terms
 
 ---
 
@@ -356,6 +366,8 @@ Match comic scenarios to development models.
 ### Key Learning
 
 - Apply the ideas to a scenario
+- Compare how each way of working handles the same problem
+- Pick the option that keeps teams collaborating
 
 ---
 

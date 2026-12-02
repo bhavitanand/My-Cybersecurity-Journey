@@ -64,6 +64,8 @@ Know the questions the room answers.
 ### Key Learning
 
 - IAM controls who can do what
+- Covers identifying, authenticating, authorising and recording users
+- Good IAM supports both security and audit
 
 ---
 
@@ -102,6 +104,8 @@ Separate the four stages.
 ### Key Learning
 
 - Identification, Authentication, Authorisation, Accountability
+- Identification is a claim, authentication is the proof
+- Accountability needs logs tied to unique identities
 
 ---
 
@@ -163,6 +167,8 @@ Recognise what can serve as an identifier.
 ### Key Learning
 
 - Identification is claiming who you are
+- Usernames, email addresses and ID numbers are common identifiers
+- Identifiers should be unique to one person or service
 
 ---
 
@@ -285,6 +291,8 @@ Tell the policy apart from its enforcement.
 ### Key Learning
 
 - Authorisation decides what an authenticated identity may do
+- Access control enforces what authorisation decides
+- Deny by default and grant what the role needs
 
 ---
 
@@ -343,6 +351,8 @@ Understand IdM and IAM.
 ### Key Learning
 
 - Identity management covers the account lifecycle
+- Accounts are created, changed and removed over their lifetime
+- Regular access reviews catch permissions that should have gone
 
 ---
 
@@ -395,6 +405,8 @@ See why home-made protocols fail.
 ### Key Learning
 
 - Replay and similar attacks reuse captured authentication
+- Captured messages can be resent if nothing makes them unique
+- Encryption alone does not stop replay
 
 ---
 
@@ -437,6 +449,8 @@ Choose between DAC, RBAC and MAC.
 ### Key Learning
 
 - DAC, MAC, RBAC and ABAC decide access differently
+- DAC lets owners decide, MAC enforces labels centrally
+- RBAC grants by role, ABAC by attributes and context
 
 ---
 
@@ -488,6 +502,8 @@ Weigh up what SSO gives.
 ### Key Learning
 
 - One login for many services
+- One strong authentication replaces many passwords
+- A compromised SSO account opens every connected service
 
 ---
 
@@ -562,6 +578,8 @@ Apply the five steps to real situations.
 ### Key Learning
 
 - Choose the model that fits the situation
+- Match owner choice, labels or roles to the situation described
+- The requirement, not the technology, picks the model
 
 ---
 

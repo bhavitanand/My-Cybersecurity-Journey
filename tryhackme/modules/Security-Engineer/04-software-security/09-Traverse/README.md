@@ -52,6 +52,8 @@ Trace the attacker from first clue to restored site.
 ### Key Learning
 
 - Investigate a web application compromise step by step
+- Follow the clues the application exposes
+- Directory listing and leftover files give attackers information
 
 ---
 

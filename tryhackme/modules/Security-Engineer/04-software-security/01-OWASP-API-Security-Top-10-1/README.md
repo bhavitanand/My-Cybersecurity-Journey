@@ -62,6 +62,8 @@ See why API security matters.
 ### Key Learning
 
 - APIs expose data and functions directly to clients
+- Requests use methods such as GET, POST, PUT and DELETE
+- Responses carry status codes and data
 
 ---
 
@@ -113,6 +115,8 @@ Reach other people's records by changing an ID.
 ### Key Learning
 
 - BOLA: changing an object ID reaches someone else's data
+- Test by requesting another user's identifier
+- Enforce ownership checks on the server
 
 ---
 
@@ -173,6 +177,8 @@ Abuse a login that skips the password.
 ### Key Learning
 
 - Weak authentication lets an attacker act as a user
+- Verify tokens on every request
+- Rate limit and monitor login attempts
 
 ---
 
@@ -233,6 +239,8 @@ Read what the front end hides.
 ### Key Learning
 
 - The API returns more fields than the screen needs
+- Responses should be shaped for the client
+- Never rely on the interface to hide fields
 
 ---
 
@@ -293,6 +301,8 @@ Abuse an endpoint with no limits.
 ### Key Learning
 
 - No limits allow brute force and exhaustion
+- Limit requests per user and per resource
+- Return 429 when a limit is hit
 
 ---
 
@@ -353,6 +363,8 @@ Call admin functions as a normal user.
 ### Key Learning
 
 - Function level checks stop normal users calling admin actions
+- Check the caller's role for every operation
+- Changing the HTTP method or path should not grant admin actions
 
 ---
 

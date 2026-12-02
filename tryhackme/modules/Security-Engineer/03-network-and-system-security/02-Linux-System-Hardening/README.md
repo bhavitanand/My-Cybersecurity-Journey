@@ -115,6 +115,8 @@ Make a stolen disk useless.
 ### Key Learning
 
 - Disk encryption (LUKS) protects data at rest
+- Separate partitions limit the effect of a full or abused area
+- LUKS needs the passphrase before data can be read
 
 ---
 
@@ -170,6 +172,8 @@ Control what enters and leaves the host.
 ### Key Learning
 
 - Allow only needed ports, deny the rest
+- `ufw` and `iptables` manage filtering rules
+- Review open ports against the services really needed
 
 ---
 
@@ -233,6 +237,8 @@ Harden SSH.
 ### Key Learning
 
 - Harden SSH: keys, no root login
+- Key authentication resists password guessing
+- Disabling direct root login keeps actions attributable
 
 ---
 
@@ -284,6 +290,8 @@ Limit who can become root.
 ### Key Learning
 
 - Use sudo, disable unused accounts, restrict shells
+- Service accounts get `/sbin/nologin`
+- Group membership such as `sudo` or `wheel` grants elevation
 
 ---
 
@@ -354,6 +362,8 @@ Reduce the attack surface.
 ### Key Learning
 
 - Remove unneeded software and prefer secure protocols
+- Every package adds possible vulnerabilities
+- SFTP and SSH replace cleartext FTP and Telnet
 
 ---
 
@@ -392,6 +402,8 @@ Keep to supported, patched releases.
 ### Key Learning
 
 - Patch regularly with the distribution's package manager
+- `apt` and `dnf` or `yum` update by distribution
+- Long term support releases get fixes for longer
 
 ---
 
@@ -481,6 +493,8 @@ Know where the evidence is.
 ### Key Learning
 
 - Logs in `/var/log` show what happened
+- Authentication, kernel and system messages are separate files
+- `grep` and `tail` answer most first questions
 
 ---
 

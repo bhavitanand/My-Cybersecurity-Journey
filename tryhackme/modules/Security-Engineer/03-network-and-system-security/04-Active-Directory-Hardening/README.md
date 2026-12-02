@@ -60,6 +60,8 @@ Learn the structure.
 ### Key Learning
 
 - Domains, domain controllers and policies centralise control
+- Group Policy applies settings across the domain
+- Trees and forests extend the structure
 
 ---
 
@@ -105,6 +107,8 @@ Remove weak authentication behaviour.
 ### Key Learning
 
 - Strengthen protocols: signing, no weak hashes, longer passwords
+- Prefer Kerberos over NTLM where possible
+- Signing protects LDAP and SMB against tampering
 
 ---
 
@@ -149,6 +153,8 @@ Separate accounts and tiers.
 ### Key Learning
 
 - Tiered administration and least privilege
+- Separate accounts for admin and daily work
+- Tiers stop high privilege credentials reaching low trust hosts
 
 ---
 
@@ -204,6 +210,8 @@ Apply and compare baselines.
 ### Key Learning
 
 - Microsoft's toolkit compares settings with recommended baselines
+- Baselines are published by Microsoft
+- Policy Analyzer compares them with current settings
 
 ---
 
@@ -251,6 +259,8 @@ Know the common routes and their defences.
 ### Key Learning
 
 - Defend against Kerberoasting, RDP brute force and public shares
+- Strong service account passwords blunt Kerberoasting
+- RDP should not be exposed directly to the internet
 
 ---
 

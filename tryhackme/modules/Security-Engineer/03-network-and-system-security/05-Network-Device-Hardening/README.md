@@ -61,6 +61,8 @@ Know what the devices face.
 ### Key Learning
 
 - Routers, switches and firewalls are targets too
+- Attacks include default credentials, denial of service and unpatched firmware
+- Devices are often monitored less than servers
 
 ---
 
@@ -116,6 +118,8 @@ Apply the baseline measures.
 ### Key Learning
 
 - Change defaults, disable unused services, log centrally
+- Remove defaults and unused features first
+- Syslog keeps records off the device
 
 ---
 
@@ -170,6 +174,8 @@ Secure an OpenVPN server.
 ### Key Learning
 
 - Use strong ciphers and authentication on VPNs
+- Weak ciphers undermine an otherwise working tunnel
+- Add certificate or multi factor authentication
 
 ---
 
@@ -238,6 +244,8 @@ Secure an OpenWrt router.
 ### Key Learning
 
 - Restrict management and set clear rules
+- Management should use encrypted protocols
+- Name and review each rule
 
 ---
 
@@ -308,6 +316,8 @@ Review rules and add enterprise controls.
 ### Key Learning
 
 - Traffic rules and further restrictions tighten the device
+- Port forwarding and traffic rules should be narrow
+- Block by default between zones
 
 ---
 
@@ -369,6 +379,8 @@ Know the common monitoring tools.
 ### Key Learning
 
 - Monitoring tools show what devices are doing
+- Monitoring tools reveal availability and unusual traffic
+- Baselines make anomalies visible
 
 ---
 

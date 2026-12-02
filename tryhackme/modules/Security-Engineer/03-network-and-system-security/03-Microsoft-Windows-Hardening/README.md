@@ -61,6 +61,8 @@ Know the parts you will be hardening.
 ### Key Learning
 
 - Services, the registry and Event Viewer are the core areas
+- Services can start automatically with high rights
+- The registry holds system and application settings
 
 ---
 
@@ -122,6 +124,8 @@ Limit who can do what.
 ### Key Learning
 
 - Standard users for daily work, UAC kept on
+- Daily accounts should not be administrators
+- Lockout and password policy slow guessing
 
 ---
 
@@ -178,6 +182,8 @@ Close network exposure.
 ### Key Learning
 
 - Firewall profiles, host file and ARP entries matter
+- Block inbound connections that are not needed
+- Disable legacy network features that are unused
 
 ---
 
@@ -244,6 +250,8 @@ Restrict what can run.
 ### Key Learning
 
 - Control what may be installed and run
+- Install from trusted sources only
+- AppLocker style rules restrict what runs
 
 ---
 
@@ -304,6 +312,8 @@ Protect data at rest and keep it recoverable.
 ### Key Learning
 
 - Encrypt drives and keep backups
+- BitLocker protects data if the device is lost
+- Test restores as well as taking backups
 
 ---
 
@@ -363,6 +373,8 @@ Patch promptly.
 ### Key Learning
 
 - Keep Windows and applications updated
+- Updates close known flaws
+- Unsupported versions stop receiving fixes
 
 ---
 

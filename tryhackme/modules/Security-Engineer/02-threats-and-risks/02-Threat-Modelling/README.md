@@ -60,6 +60,8 @@ Learn the general process before any framework.
 ### Key Learning
 
 - Find assets, weaknesses and likely attacks before they happen
+- Asset identification comes first
+- Attack trees break a goal into the steps that reach it
 
 ---
 
@@ -131,6 +133,8 @@ Map threats to real adversary behaviour.
 ### Key Learning
 
 - ATT&CK supplies realistic techniques for the model
+- Tactics give the goal, techniques the method
+- Technique IDs make a threat model comparable
 
 ---
 
@@ -180,6 +184,8 @@ Visualise the relevant techniques.
 ### Key Learning
 
 - Navigator layers show relevant techniques and coverage
+- Layers highlight techniques used by chosen groups
+- Comparing layers shows overlap and gaps
 
 ---
 
@@ -229,6 +235,8 @@ Score risks consistently.
 ### Key Learning
 
 - Damage, Reproducibility, Exploitability, Affected users, Discoverability
+- Each factor is scored and combined
+- Useful for ordering which threat to fix first
 
 ---
 
@@ -293,6 +301,8 @@ Categorise threats by the property they break.
 ### Key Learning
 
 - Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation
+- Each category maps to a broken property such as integrity or availability
+- Applied per component or data flow of a diagram
 
 ---
 
@@ -376,6 +386,8 @@ Follow a risk-centric, seven-step method.
 ### Key Learning
 
 - PASTA is a seven stage, risk centred process
+- It starts from business objectives and technical scope
+- It ends with risk analysis and countermeasures
 
 ---
 

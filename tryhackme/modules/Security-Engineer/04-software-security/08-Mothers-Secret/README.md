@@ -50,6 +50,8 @@ Find alternate routes into a restricted system.
 ### Key Learning
 
 - A code review challenge: read the routes, then test them
+- Code shows which endpoints and parameters exist
+- Small flaws can be combined
 
 ---
 

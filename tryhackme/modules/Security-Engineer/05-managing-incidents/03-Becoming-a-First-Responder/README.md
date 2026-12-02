@@ -139,6 +139,8 @@ Escalate using playbooks and call trees.
 ### Key Learning
 
 - Playbooks and call trees say who to tell
+- Notify by agreed order and channel
+- Share facts, not guesses
 
 ---
 
@@ -186,6 +188,8 @@ Contain before eradicating or recovering.
 ### Key Learning
 
 - Isolation can be virtual or physical
+- Virtual isolation uses network controls, physical removes the cable
+- Choose with evidence and business impact in mind
 
 ---
 
@@ -248,6 +252,8 @@ Invoke the BCP after containment, and know its metrics.
 ### Key Learning
 
 - Continuity and recovery plans keep the business going
+- Continuity keeps operations going
+- Disaster recovery restores systems and data
 
 ---
 
@@ -322,6 +328,8 @@ Record every action with enough detail to retrace it.
 ### Key Learning
 
 - Record actions with times in **UTC**
+- UTC avoids time zone confusion
+- Record who did what and why
 
 ---
 
@@ -360,6 +368,8 @@ Complete the handover to the blue team.
 ### Key Learning
 
 - A clear handover keeps momentum
+- Summarise state, actions taken and open questions
+- Evidence custody must be handed over too
 
 ---
 

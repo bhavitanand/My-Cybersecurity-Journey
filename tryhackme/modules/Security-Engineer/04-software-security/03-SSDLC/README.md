@@ -62,6 +62,8 @@ Understand why security moves earlier.
 ### Key Learning
 
 - Security is built into **every phase** of development
+- Each phase has its own security activity
+- Early fixes are far cheaper than late ones
 
 ---
 
@@ -100,6 +102,8 @@ Start from where you are.
 ### Key Learning
 
 - Start by understanding the current security posture
+- Gap analysis shows what is missing
+- Plan requirements before tooling
 
 ---
 
@@ -163,6 +167,8 @@ Rate risk in words or numbers.
 ### Key Learning
 
 - Risk = severity x likelihood; qualitative or quantitative
+- Qualitative uses ratings, quantitative uses figures
+- Reassess as the design changes
 
 ---
 
@@ -217,6 +223,8 @@ Choose a method for the design phase.
 ### Key Learning
 
 - STRIDE, DREAD and PASTA structure the thinking
+- Done during design with a diagram of data flows
+- Each threat gets a mitigation or acceptance
 
 ---
 
@@ -277,6 +285,8 @@ Pick the right testing tool for the stage.
 ### Key Learning
 
 - Code review plus SAST and DAST
+- SAST runs without executing, DAST against a running app
+- Reviews catch logic that tools miss
 
 ---
 
@@ -341,6 +351,8 @@ Tell assessment from penetration testing.
 ### Key Learning
 
 - Vulnerability assessment lists, penetration testing proves
+- Assessments are broad, tests are deep
+- Scope and permission come first
 
 ---
 
@@ -401,6 +413,8 @@ Know the named approaches.
 ### Key Learning
 
 - SDL, SAMM and BSIMM are established models
+- Each model describes activities and maturity
+- Choose what suits the organisation's size
 
 ---
 
@@ -459,6 +473,8 @@ Place each process in its phase.
 ### Key Learning
 
 - Apply the phases to a scenario
+- Place each activity in the phase where it belongs
+- Security continues after release
 
 ---
 

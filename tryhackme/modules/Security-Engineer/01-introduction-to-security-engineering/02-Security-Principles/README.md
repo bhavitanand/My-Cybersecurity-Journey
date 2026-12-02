@@ -114,6 +114,8 @@ Look at the same three properties from the attacker's side.
 ### Key Learning
 
 - **Disclosure, Alteration, Destruction/Denial** oppose CIA
+- Each DAD term is the failure of one CIA property
+- Security means balancing the three, not maximising one
 
 ---
 
@@ -167,6 +169,8 @@ Compare three models for enforcing confidentiality or integrity.
 ### Key Learning
 
 - Models give formal rules for who may read and write what
+- Bell-LaPadula: no read up, no write down
+- Biba: no read down, no write up
 
 ---
 
@@ -213,6 +217,8 @@ Learn the architectural and design principles the standard lists.
 ### Key Learning
 
 - ISO/IEC 19249 lists architecture and design principles
+- Architectural ideas include layering, encapsulation and redundancy
+- Design principles include least privilege and minimising attack surface
 
 ---
 

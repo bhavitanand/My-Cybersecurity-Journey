@@ -58,6 +58,8 @@ Connect logging to non-repudiation.
 ### Key Learning
 
 - Logs give accountability and support non-repudiation
+- Central logs survive host tampering
+- Aggregation allows searching across systems
 
 ---
 
@@ -96,6 +98,8 @@ Know how data arrives and where it lives.
 ### Key Learning
 
 - Forward, index and store centrally
+- Parsing into fields makes data searchable
+- Search heads query what indexers store
 
 ---
 
@@ -151,6 +155,8 @@ Separate manual, automated and other sources.
 ### Key Learning
 
 - Different sources and data types answer different questions
+- System, application and network logs differ
+- Manual and automated sources both exist
 
 ---
 
@@ -204,6 +210,8 @@ Correlate sources into one story.
 ### Key Learning
 
 - Correlation links events across sources
+- Join on user, host, address and time
+- Dashboards and alerts make patterns visible
 
 ---
 
@@ -242,6 +250,8 @@ Correlate a real dataset in Splunk.
 ### Key Learning
 
 - Use the data to reconstruct who did what
+- Individual accounts make actions attributable
+- Records support later review and lessons
 
 ---
 

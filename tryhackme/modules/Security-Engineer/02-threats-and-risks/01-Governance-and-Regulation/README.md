@@ -60,6 +60,8 @@ Learn the core terms and the main laws.
 ### Key Learning
 
 - Governance sets direction, regulation is enforced by law
+- Regulations carry penalties for failure
+- Sectors such as healthcare and finance have their own rules
 
 ---
 
@@ -120,6 +122,8 @@ Tell the governance documents apart.
 ### Key Learning
 
 - Policies, standards, guidelines and procedures form a framework
+- Policies say what, procedures say how
+- Frameworks are reviewed and updated as risks change
 
 ---
 
@@ -175,6 +179,8 @@ See how the three areas work together.
 ### Key Learning
 
 - GRC ties governance, risk and compliance together
+- Governance sets rules, risk management prioritises, compliance verifies
+- A shared programme avoids three disconnected efforts
 
 ---
 
@@ -228,6 +234,8 @@ Know the headline GDPR and PCI DSS points.
 ### Key Learning
 
 - Laws and standards such as GDPR and PCI DSS protect specific data
+- Personal and cardholder data have specific protection duties
+- Collect only what is needed and keep it only as long as needed
 
 ---
 
@@ -282,6 +290,8 @@ Understand what 800-53 and 800-63B provide.
 ### Key Learning
 
 - NIST publications give control catalogues and risk guidance
+- SP 800-53 is a catalogue of security and privacy controls
+- Controls are selected and tailored to the system's risk
 
 ---
 
@@ -340,6 +350,8 @@ Compare ISO/IEC 27001 and SOC 2.
 ### Key Learning
 
 - An ISMS manages security as a continuing process
+- ISO 27001 sets requirements for an ISMS
+- Risks are assessed, treated and reviewed in a cycle
 
 ---
 

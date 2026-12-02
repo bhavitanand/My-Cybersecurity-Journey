@@ -63,6 +63,8 @@ Distinguish auditing from monitoring.
 ### Key Learning
 
 - Auditing checks against a standard, monitoring watches continuously
+- Auditing is periodic, monitoring is ongoing
+- Both rely on records that can be trusted
 
 ---
 
@@ -110,6 +112,8 @@ Know why audits happen and who runs them.
 ### Key Learning
 
 - Internal and external audits serve different purposes
+- Internal audits find issues early
+- External audits give independent assurance
 
 ---
 
@@ -165,6 +169,8 @@ Recognise the main frameworks.
 ### Key Learning
 
 - Frameworks give the criteria to audit against
+- PCI DSS applies to card data
+- Frameworks define scope and evidence
 
 ---
 
@@ -229,6 +235,8 @@ Follow an audit from scope to follow-up.
 ### Key Learning
 
 - Audits examine infrastructure and operations
+- Scope, plan, examine and report
+- Findings need owners and dates
 
 ---
 
@@ -291,6 +299,8 @@ Query audit logs for failed logins.
 ### Key Learning
 
 - Linux logs can be filtered for audit questions
+- `auth.log` and `kern.log` answer different questions
+- Counting with `grep -c` and `wc -l` is quick
 
 ---
 
@@ -356,6 +366,8 @@ Read logon events.
 ### Key Learning
 
 - Windows event IDs identify actions such as failed logons
+- 4625 marks failed logons
+- Filtering by ID narrows Event Viewer quickly
 
 ---
 

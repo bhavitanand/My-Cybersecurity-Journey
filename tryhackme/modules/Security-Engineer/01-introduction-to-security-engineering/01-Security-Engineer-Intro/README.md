@@ -173,6 +173,8 @@ See how posture is maintained after the first design is done.
 ### Key Learning
 
 - Awareness, change management and ongoing assessment
+- Staff awareness lowers the chance a person becomes the way in
+- Controlled changes are reviewed, tested and can be rolled back
 
 ---
 
@@ -226,6 +228,8 @@ Know the extra work the role may pick up.
 ### Key Learning
 
 - Tabletop exercises and continuity planning extend the role
+- A tabletop exercise walks through an incident without touching systems
+- Continuity planning keeps critical services running during disruption
 
 ---
 
@@ -275,6 +279,8 @@ Make decisions that balance security against the business.
 ### Key Learning
 
 - Apply the responsibilities to decisions in a scenario
+- Several answers can look reasonable, so risk decides between them
+- A good choice protects the business without stopping it working
 
 ---
 

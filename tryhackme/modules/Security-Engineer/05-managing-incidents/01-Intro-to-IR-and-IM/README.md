@@ -59,6 +59,8 @@ Follow an event from the SOC to an incident, and compare IR with IM.
 ### Key Learning
 
 - **IR** is the technical response, **IM** runs the whole process
+- IR asks what happened and how to stop it
+- IM coordinates people, communication and priorities
 
 ---
 
@@ -136,6 +138,8 @@ Match roles to their responsibilities.
 ### Key Learning
 
 - Defined roles stop people duplicating or missing work
+- Roles include a manager, technical lead and communications
+- Clear ownership avoids duplicate work
 
 ---
 
@@ -184,6 +188,8 @@ Follow the NIST SP 800-61 four-phase lifecycle.
 ### Key Learning
 
 - Prepare, detect, respond, recover, learn
+- Containment and eradication come before recovery
+- Lessons learned improve preparation
 
 ---
 
@@ -227,6 +233,8 @@ Recognise what commonly goes wrong.
 ### Key Learning
 
 - Common failures are about people and process
+- Poor communication and unclear ownership recur
+- Closing early invites reinfection
 
 ---
 

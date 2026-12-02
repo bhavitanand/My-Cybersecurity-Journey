@@ -61,6 +61,8 @@ Know what DAST does and does not do.
 ### Key Learning
 
 - DAST tests a **running** application from outside
+- No source code is needed
+- Findings reflect real behaviour
 
 ---
 
@@ -117,6 +119,8 @@ Map pages, including those built by JavaScript.
 ### Key Learning
 
 - Crawling builds the list of pages to test
+- A headless browser reaches JavaScript built pages
+- Review the site tree for missed areas
 
 ---
 
@@ -173,6 +177,8 @@ Tune the scan to the application.
 ### Key Learning
 
 - Active scanning sends attack payloads
+- Passive scanning observes, active scanning attacks
+- Review alerts before reporting
 
 ---
 
@@ -220,6 +226,8 @@ Let ZAP scan behind the login.
 ### Key Learning
 
 - Authentication opens the areas behind login
+- Sessions can be recorded or scripted
+- Confirm the scanner stays logged in
 
 ---
 
@@ -267,6 +275,8 @@ Scan an API from its description.
 ### Key Learning
 
 - APIs can be scanned from their definition
+- Import an OpenAPI definition to list endpoints
+- Authentication may need configuring
 
 ---
 
@@ -314,6 +324,8 @@ Run ZAP on every commit.
 ### Key Learning
 
 - Automate scans in the pipeline
+- Run baseline scans on each build
+- Fail builds on agreed severity only
 
 ---
 

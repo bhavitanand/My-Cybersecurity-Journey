@@ -59,6 +59,8 @@ Understand the abstraction layer and why it is used.
 ### Key Learning
 
 - Virtualisation runs many guests on one host
+- Better use of hardware and easy snapshots
+- Guests share physical resources
 
 ---
 
@@ -106,6 +108,8 @@ Tell the two types apart.
 ### Key Learning
 
 - Type 1 runs on hardware, type 2 on an operating system
+- Bare metal hypervisors suit servers
+- Hosted ones suit desktops and labs
 
 ---
 
@@ -158,6 +162,8 @@ Compare containers with virtual machines.
 ### Key Learning
 
 - Containers share the host kernel
+- They start quickly and are easy to move
+- A kernel flaw can affect every container
 
 ---
 
@@ -196,6 +202,8 @@ Run an application in a container.
 ### Key Learning
 
 - Docker builds and runs images
+- Images are built from layers
+- Pull images from trusted publishers
 
 ---
 
@@ -242,6 +250,8 @@ Inspect an orchestrated cluster.
 ### Key Learning
 
 - Kubernetes orchestrates containers into pods and services
+- Pods are the smallest unit
+- The control plane keeps the declared state
 
 ---
 

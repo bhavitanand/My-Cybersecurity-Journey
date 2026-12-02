@@ -62,6 +62,8 @@ Understand classical ciphers and why they fail.
 ### Key Learning
 
 - Cryptography protects confidentiality and integrity
+- Encryption hides content, hashing detects change
+- Classical ciphers show the idea but are easy to break
 
 ---
 
@@ -436,6 +438,8 @@ Store passwords so a breach does not hand them over.
 ### Key Learning
 
 - Store salted hashes, never plain passwords
+- A salt makes identical passwords hash differently
+- Slow hashing functions make guessing expensive
 
 ---
 
