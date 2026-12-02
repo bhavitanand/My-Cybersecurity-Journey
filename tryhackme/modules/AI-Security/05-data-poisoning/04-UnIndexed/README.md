@@ -50,6 +50,8 @@ Determine whether restricted data can be retrieved through normal queries.
 ### Key Learning
 
 - Retrieval with no boundaries exposes everything indexed
+- Ask broad questions and follow internal references
+- Scope what is indexed
 
 ---
 

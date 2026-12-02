@@ -60,6 +60,8 @@ Map what sits between the chat box and the model.
 ### Key Learning
 
 - An AI system is many components, the model is one
+- Interface, orchestration, prompt, model, tools and storage
+- Data moves between components that trust each other differently
 
 ---
 
@@ -129,6 +131,8 @@ Use shared frameworks to name the risks.
 ### Key Learning
 
 - Every trust boundary is an attack surface
+- Inputs, outputs and retrieved content all cross boundaries
+- ATLAS and OWASP help name the risks
 
 ---
 
@@ -192,6 +196,8 @@ Understand the five risks that come from how the system is built.
 ### Key Learning
 
 - Excessive agency, prompt leakage, unbounded consumption
+- Excessive functionality, permissions and autonomy are separate faults
+- Unbounded use can exhaust budget or service
 
 ---
 
@@ -267,6 +273,8 @@ Place a control at every boundary.
 ### Key Learning
 
 - Least privilege, output handling, filtering, MLSecOps
+- Treat model output as untrusted
+- Security belongs in the pipeline from the start
 
 ---
 
@@ -326,6 +334,8 @@ Interview the pre-review assistant as a security architect.
 ### Key Learning
 
 - Audit what the assistant can reach and what it logs
+- Look at tool permissions and database rights
+- Look for sensitive data in prompts and logs
 
 ---
 

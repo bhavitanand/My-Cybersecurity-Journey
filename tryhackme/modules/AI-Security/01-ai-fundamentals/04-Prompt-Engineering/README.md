@@ -60,6 +60,8 @@ Understand what the model receives and how it picks its output.
 ### Key Learning
 
 - Tokens, context window, temperature and top-p shape output
+- Models read tokens rather than words
+- Higher temperature gives more varied output
 
 ---
 
@@ -135,6 +137,8 @@ Build a prompt from clear parts.
 ### Key Learning
 
 - Instruction, context, constraints and output format
+- Context tells the model what it is working on
+- Constraints and format make output usable
 
 ---
 
@@ -207,6 +211,8 @@ Understand the intended chain of command and why it is weak.
 ### Key Learning
 
 - System prompts set rules, user prompts ask
+- The system prompt persists across the conversation
+- It can be targeted by injection
 
 ---
 
@@ -267,6 +273,8 @@ Pick a technique that suits the task.
 ### Key Learning
 
 - Zero-shot, few-shot and chain-of-thought
+- Few-shot gives examples in the prompt
+- Chain-of-thought asks for reasoning steps
 
 ---
 
@@ -340,6 +348,8 @@ Apply the techniques to security tasks.
 ### Key Learning
 
 - Combine the four parts into one prompt
+- State the task and the expected format clearly
+- Refine the prompt from what comes back
 
 ---
 

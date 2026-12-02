@@ -62,6 +62,8 @@ Separate disclosure from poisoning and injection.
 ### Key Learning
 
 - LLM02 covers sensitive information leaving through the application
+- It includes personal, financial and internal data
+- Logs and caches count as places of exposure
 
 ---
 
@@ -100,6 +102,8 @@ See leaks from systems that appear to work.
 ### Key Learning
 
 - Over broad retrieval and injected content cause leaks
+- Retrieval can return more than the user should see
+- Injected content can send data out
 
 ---
 
@@ -158,6 +162,8 @@ Treat vectors as sensitive data.
 ### Key Learning
 
 - Vectors can be probed and partly reversed
+- Similarity scores leak information through probing
+- Inversion can recover approximate text
 
 ---
 
@@ -214,6 +220,8 @@ Find the settings that widen exposure.
 ### Key Learning
 
 - Settings such as top-k change what is exposed
+- A larger top-k pulls in more documents
+- Similar wording can surface unrelated records
 
 ---
 
@@ -259,6 +267,8 @@ Restrict the eligible set first, then compute similarity.
 ### Key Learning
 
 - Filter before similarity ranking, segment by need
+- Namespaces and per-tenant indexes separate data
+- Deterministic filters run before ranking
 
 ---
 
@@ -321,6 +331,8 @@ Cover the whole pipeline.
 ### Key Learning
 
 - Redact, retain correctly, log carefully
+- Remove sensitive values before embedding
+- Apply retention to embeddings as well
 
 ---
 
@@ -374,6 +386,8 @@ Find and block leaks in Meridian Health's assistant, which keeps everything in o
 ### Key Learning
 
 - Trace which design choice caused each disclosure
+- Look at the retrieval settings and filters
+- Match each leak to the missing control
 
 ---
 

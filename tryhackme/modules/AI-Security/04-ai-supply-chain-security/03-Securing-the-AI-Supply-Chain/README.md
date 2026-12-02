@@ -63,6 +63,8 @@ Remove code execution at load time.
 ### Key Learning
 
 - Prefer SafeTensors; restrict loading with `weights_only=True`
+- SafeTensors stores weights without executable content
+- Loading options limit what pickle may do
 
 ---
 
@@ -117,6 +119,8 @@ Prove the file is the one that was published.
 ### Key Learning
 
 - Quarantine, verify, check integrity, scan, approve
+- Hashes show the file is the one reviewed
+- Provenance shows who produced it
 
 ---
 
@@ -175,6 +179,8 @@ Watch what happens when a model loads.
 ### Key Learning
 
 - Watch what a model does while loading and running
+- Unexpected file or network access is a red flag
+- Run in an isolated sandbox
 
 ---
 
@@ -213,6 +219,8 @@ Detect the payload without running it.
 ### Key Learning
 
 - Scanners flag dangerous operations
+- Tools such as Fickling report severity
+- Review findings rather than relying on the label
 
 ---
 
@@ -275,6 +283,8 @@ Find logic that runs at prediction time.
 ### Key Learning
 
 - A backdoor can live in the architecture itself
+- Custom layers can contain logic
+- Compare against the expected design
 
 ---
 
@@ -313,6 +323,8 @@ Identify the suspicious layer on the VM.
 ### Key Learning
 
 - Inspect layers for custom code
+- List layers and their types
+- Investigate anything that runs custom code
 
 ---
 
@@ -357,6 +369,8 @@ Control and record what ships with the model.
 ### Key Learning
 
 - Pin versions, audit dependencies, keep an SBOM
+- Pinning stops silent upgrades
+- `pip-audit` finds known vulnerable versions
 
 ---
 
@@ -423,6 +437,8 @@ Apply the same gates when there is no file.
 ### Key Learning
 
 - Assess hosted providers and baseline their behaviour
+- Ask about data handling, changes and incidents
+- Compare outputs with a saved baseline
 
 ---
 

@@ -60,6 +60,8 @@ Build a target list of AI components.
 ### Key Learning
 
 - AI stacks add serving, tracking and vector services
+- Model servers, registries and vector databases appear on odd ports
+- Notebooks and object storage hold the sensitive material
 
 ---
 
@@ -123,6 +125,8 @@ Identify the framework behind each port.
 ### Key Learning
 
 - Ports, headers and reflection identify services
+- Headers and error messages name products
+- gRPC reflection lists services
 
 ---
 
@@ -188,6 +192,8 @@ Pull out everything the services will hand over.
 ### Key Learning
 
 - Open APIs list models and artefact locations
+- Registries expose model names and versions
+- Stored artefact paths point to storage
 
 ---
 
@@ -251,6 +257,8 @@ Connect separate findings into paths.
 ### Key Learning
 
 - Turn findings into ATLAS techniques
+- Tactics give the goal behind each finding
+- Mapping supports a clear report
 
 ---
 
@@ -303,6 +311,8 @@ Make the work repeatable and see it from the defender's side.
 ### Key Learning
 
 - A repeatable method and the logs that reveal it
+- Work from discovery to enumeration to mapping
+- Access logs show the same requests from the defender side
 
 ---
 

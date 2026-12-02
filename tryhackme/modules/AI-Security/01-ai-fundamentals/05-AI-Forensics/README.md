@@ -59,6 +59,8 @@ Weigh what AI adds against what it gets wrong.
 ### Key Learning
 
 - AI helps find anomalies and correlate large evidence sets
+- Large volumes can be triaged faster
+- False positives and missed items both remain possible
 
 ---
 
@@ -133,6 +135,8 @@ See the techniques used in four areas.
 ### Key Learning
 
 - Different models suit images, text and logs
+- Image models suit pictures, language models suit text
+- Output is a lead to verify
 
 ---
 
@@ -201,6 +205,8 @@ Know when AI-derived findings can be challenged.
 ### Key Learning
 
 - Findings must be explainable and admissible
+- Courts expect a reliable, explainable method
+- Privacy and bias duties still apply
 
 ---
 
@@ -273,6 +279,8 @@ Use ML output to direct a manual investigation of RobbCo's server.
 ### Key Learning
 
 - Verify every AI flag against the files and timestamps
+- Order events by timestamp
+- Check suspect files directly rather than trusting a label
 
 ---
 

@@ -60,6 +60,8 @@ Follow a query through a RAG system.
 ### Key Learning
 
 - RAG retrieves documents and adds them to the prompt
+- An embedding model turns text into vectors
+- The retriever picks what the model sees
 
 ---
 
@@ -126,6 +128,8 @@ Identify the weakness at each stage.
 ### Key Learning
 
 - Ingestion, retrieval and context are the new surfaces
+- Documents may be added by many people
+- Retrieved text is treated as trusted context
 
 ---
 
@@ -178,6 +182,8 @@ Influence answers without touching the prompt.
 ### Key Learning
 
 - Content can be crafted to be retrieved
+- Passive abuse reads what should not be returned
+- Active manipulation plants content to be returned
 
 ---
 
@@ -228,6 +234,8 @@ Learn from failures, including ones with no attacker.
 ### Key Learning
 
 - Failures come from weak control over retrieval
+- Stale or unreviewed sources mislead answers
+- Ownership of each source matters
 
 ---
 
@@ -270,6 +278,8 @@ Reduce and detect retrieval abuse.
 ### Key Learning
 
 - Validate ingestion and monitor behaviour
+- Approve and track changes to documents
+- Watch for repeated retrieval and drifting answers
 
 ---
 

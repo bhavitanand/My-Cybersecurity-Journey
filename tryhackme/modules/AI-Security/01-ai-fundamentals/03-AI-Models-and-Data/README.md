@@ -60,6 +60,8 @@ Ask where training data came from and who checked it.
 ### Key Learning
 
 - Provenance records where data came from
+- An ML-BOM lists sources, licences and filtering
+- Sensitive information can be swept into training data
 
 ---
 
@@ -129,6 +131,8 @@ See the security cost of ordinary training decisions.
 ### Key Learning
 
 - Training, then often compression
+- Overfitting hurts performance on new data
+- Federated learning shares updates instead of raw data
 
 ---
 
@@ -199,6 +203,8 @@ Understand what comes with a borrowed model.
 ### Key Learning
 
 - Fine-tuned models inherit from their base
+- Pre-trained weights bring their unknowns with them
+- Document the base model and its source
 
 ---
 
@@ -253,6 +259,8 @@ Know what documentation can and cannot tell you about a model.
 ### Key Learning
 
 - Weights do not explain behaviour, model cards document it
+- Behaviour is only sampled by testing
+- Documentation states intended use and known gaps
 
 ---
 
@@ -313,6 +321,8 @@ Audit a model before it gets near production.
 ### Key Learning
 
 - Apply the checks to a model before deployment
+- Check provenance, documentation and format
+- Record why a model was accepted or rejected
 
 ---
 

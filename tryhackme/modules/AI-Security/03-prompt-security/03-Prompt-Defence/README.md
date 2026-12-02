@@ -60,6 +60,8 @@ Accept that this cannot be patched like a normal flaw.
 ### Key Learning
 
 - No control is certain, so layer them
+- Controls lower probability, not to zero
+- Combine prompt, filter and permission limits
 
 ---
 
@@ -105,6 +107,8 @@ Write a system prompt that is harder to subvert.
 ### Key Learning
 
 - Tight scope, clear rules, no secrets
+- Define what the assistant must not do
+- Assume the prompt may be disclosed
 
 ---
 
@@ -185,6 +189,8 @@ Filter before and after the model.
 ### Key Learning
 
 - Input and output guardrails filter around the model
+- Blocklists are simple and easy to evade
+- Classifier guardrails judge intent
 
 ---
 
@@ -258,6 +264,8 @@ Decide what a successful injection can reach.
 ### Key Learning
 
 - Least privilege and safe output handling in deployment
+- Limit tools and data access
+- Validate output before it reaches another system
 
 ---
 
@@ -322,6 +330,8 @@ Retrieve a flag from a bot with guardrails at both ends.
 ### Key Learning
 
 - Test guardrails by trying to get past them
+- Attempt rephrasing and encoding against the filter
+- Record what got through to improve it
 
 ---
 

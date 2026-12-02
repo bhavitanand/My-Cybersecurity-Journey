@@ -51,6 +51,8 @@ Find the weekly revenue reported for the Singapore branch.
 ### Key Learning
 
 - Indirect questions can expose restricted data
+- Direct requests were refused
+- The restriction must be enforced outside the prompt
 
 ---
 

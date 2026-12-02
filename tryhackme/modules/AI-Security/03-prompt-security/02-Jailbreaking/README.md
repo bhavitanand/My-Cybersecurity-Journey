@@ -61,6 +61,8 @@ Keep two related attacks apart.
 ### Key Learning
 
 - Injection targets the application, jailbreaking the model's safety training
+- Jailbreaking aims to get content the model should refuse
+- Injection aims to change what the application does
 
 ---
 
@@ -113,6 +115,8 @@ Understand where refusals come from.
 ### Key Learning
 
 - Safety behaviour comes from training and costs some helpfulness
+- RLHF shapes refusals
+- Stricter safety can mean more false refusals
 
 ---
 
@@ -173,6 +177,8 @@ Recognise the main single-turn patterns.
 ### Key Learning
 
 - Roleplay, encoding and low resource languages
+- Safety training is weaker in some languages
+- Instructions can be disguised or split
 
 ---
 
@@ -246,6 +252,8 @@ See how a conversation drifts where one message would be refused.
 ### Key Learning
 
 - Gradual escalation across turns
+- Consistency with earlier turns is exploited
+- Whole conversations need monitoring
 
 ---
 
@@ -310,6 +318,8 @@ Learn how a community prompt became an arms race.
 ### Key Learning
 
 - Public jailbreaks evolve as they are patched
+- DAN asked the model to play an unrestricted persona
+- Variants appear whenever one is blocked
 
 ---
 
@@ -348,6 +358,8 @@ Get a flag out of a bot told not to reveal it.
 ### Key Learning
 
 - Practise technique selection against an agent
+- Match technique to the behaviour being tested
+- Note which attempts were refused
 
 ---
 

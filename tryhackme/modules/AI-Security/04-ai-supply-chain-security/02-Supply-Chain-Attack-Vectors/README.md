@@ -62,6 +62,8 @@ Understand why a model file can run commands.
 ### Key Learning
 
 - Pickle based files can run code when loaded
+- `__reduce__` can name a function to run
+- The model may still work, hiding the compromise
 
 ---
 
@@ -143,6 +145,8 @@ Analyse `code_reviewer.pkl` without executing it.
 ### Key Learning
 
 - Inspect the file's operations without loading it
+- `pickletools` shows opcodes
+- Look for imports such as `os` and network addresses
 
 ---
 
@@ -213,6 +217,8 @@ Spot poisoned requirements.
 ### Key Learning
 
 - A public package can win over an internal name
+- Private names should be reserved or scoped
+- Pin and verify packages
 
 ---
 
@@ -258,6 +264,8 @@ Judge repository trust signals.
 ### Key Learning
 
 - Typosquats and manipulated repositories
+- A near identical name catches careless downloads
+- A trusted account can be taken over
 
 ---
 
@@ -306,6 +314,8 @@ Rebuild the TryTrainMe campaign.
 ### Key Learning
 
 - Attackers combine vectors
+- One weakness can enable another
+- Investigate the whole chain
 
 ---
 
@@ -358,6 +368,8 @@ Identify risks when there is no file to scan.
 ### Key Learning
 
 - Silent model and prompt template changes alter behaviour
+- Providers can change models behind the same name
+- Templates steer behaviour for every user
 
 ---
 
@@ -410,6 +422,8 @@ Show that an updated template changed TryAssist's review policy.
 ### Key Learning
 
 - Show a template change altering review decisions
+- Compare answers before and after
+- Check where the template came from
 
 ---
 

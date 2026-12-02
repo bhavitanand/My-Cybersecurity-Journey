@@ -61,6 +61,8 @@ Understand upstream trust in ordinary software.
 ### Key Learning
 
 - A supply chain is everything used to build and ship a product
+- It includes suppliers of suppliers
+- One weak link affects everyone downstream
 
 ---
 
@@ -113,6 +115,8 @@ See what a trained model adds to the chain.
 ### Key Learning
 
 - Data, models, code and infrastructure all enter the chain
+- Serialised model files can carry code
+- Frameworks and datasets are dependencies too
 
 ---
 
@@ -167,6 +171,8 @@ Compare the risks of hosting a model and calling one.
 ### Key Learning
 
 - Hosted API or self-run model file
+- An API keeps the weights with the provider
+- A downloaded file puts loading risk on me
 
 ---
 
@@ -212,6 +218,8 @@ Place each attack in a layer.
 ### Key Learning
 
 - Attacks can hit separate layers
+- Data, model, dependency and infrastructure layers
+- Each needs its own check
 
 ---
 
@@ -275,6 +283,8 @@ Tie the layers to real events.
 ### Key Learning
 
 - Incidents show each layer being abused
+- Compromised packages and poisoned models are both seen
+- The impact reaches every consumer
 
 ---
 
@@ -328,6 +338,8 @@ Compare a suspicious model page with a verified one.
 ### Key Learning
 
 - Judge the model's source and format
+- Check the publisher and the file format
+- Prefer formats that cannot execute code
 
 ---
 

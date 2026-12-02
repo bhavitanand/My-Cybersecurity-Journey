@@ -53,6 +53,8 @@ Pass the assessment on the room's static site using the earlier material.
 ### Key Learning
 
 - Apply the module's threat modelling to a scenario
+- Identify components, threats and mitigations
+- Rate risks consistently
 
 ---
 

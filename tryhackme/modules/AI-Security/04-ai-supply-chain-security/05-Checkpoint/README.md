@@ -52,6 +52,8 @@ Assess Candidate A and make the production call.
 ### Key Learning
 
 - Compare candidates on evidence before approving one
+- Telemetry shows what each candidate did
+- Approve only what can be explained
 
 ---
 

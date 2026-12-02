@@ -59,6 +59,8 @@ Know what the model reads before it replies.
 ### Key Learning
 
 - All input reaches the model as one token sequence
+- System, user and retrieved text are labelled by format
+- The labels are not a security boundary
 
 ---
 
@@ -136,6 +138,8 @@ Define the attack and its cause.
 ### Key Learning
 
 - Untrusted text overrides intended instructions
+- It resembles SQL injection in mixing data with commands
+- The application's access sets the damage
 
 ---
 
@@ -199,6 +203,8 @@ Study real cases and go beyond "ignore previous instructions".
 ### Key Learning
 
 - Direct injection can leak prompts or change behaviour
+- Prompts and secrets can be disclosed
+- Hidden formatting can carry instructions
 
 ---
 
@@ -276,6 +282,8 @@ See attacks where the attacker never types into the chat.
 ### Key Learning
 
 - Instructions can arrive inside content the model reads
+- Web pages, emails and documents can carry it
+- Some chains need no user action
 
 ---
 
@@ -337,6 +345,8 @@ Leak a protected value from CalBot through a calendar event.
 ### Key Learning
 
 - A calendar entry is enough to steer an assistant
+- The assistant follows text found in the event
+- A harmless question can trigger it
 
 ---
 

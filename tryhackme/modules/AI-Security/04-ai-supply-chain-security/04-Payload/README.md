@@ -53,6 +53,8 @@ Work out what ran, since when, and whether the candidate replacement is safe.
 ### Key Learning
 
 - Rebuild the timeline, then inspect the models
+- Logs give the dates and the destination
+- The model file shows the mechanism
 
 ---
 

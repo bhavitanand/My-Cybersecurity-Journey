@@ -61,6 +61,8 @@ Corrupt behaviour without touching code or weights directly.
 ### Key Learning
 
 - Poisoned examples bias what a model learns
+- Repetition strengthens the effect
+- Removing the data does not undo training
 
 ---
 
@@ -99,6 +101,8 @@ Win the ranking so that poisoned text is what the model sees.
 ### Key Learning
 
 - Flooding, mimicry and embedding manipulation win retrieval
+- Many similar documents crowd the results
+- Copying a trusted style helps content blend in
 
 ---
 
@@ -164,6 +168,8 @@ Treat ingestion as a security boundary.
 ### Key Learning
 
 - Pipelines index trusted sources automatically
+- A shared folder or feed can be the entry
+- Re-indexing repeats the exposure
 
 ---
 
@@ -215,6 +221,8 @@ Recognise what poisoning looks like.
 ### Key Learning
 
 - Subtle drift is harder to catch than obvious change
+- Obvious changes are noticed quickly
+- Small shifts accumulate over time
 
 ---
 
@@ -262,6 +270,8 @@ Layer controls across training data, ingestion, vector store and ranking.
 ### Key Learning
 
 - Validate sources and compare behaviour over time
+- Restrict who can write and log changes
+- Test known questions regularly
 
 ---
 
@@ -309,6 +319,8 @@ Poison PaperTrail Technologies' reference material, which anyone can edit withou
 ### Key Learning
 
 - Watch answers change after reference material is updated
+- Ask the same questions before and after
+- Unrelated answers staying the same shows targeting
 
 ---
 

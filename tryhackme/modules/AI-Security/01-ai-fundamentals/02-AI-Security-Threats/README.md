@@ -59,6 +59,8 @@ Recognise the five weaknesses that come from how models are built and deployed.
 ### Key Learning
 
 - Prompt injection, data poisoning, model theft, privacy leakage and drift
+- Some threats act at training time, others at use time
+- ATLAS catalogues techniques against AI systems
 
 ---
 
@@ -154,6 +156,8 @@ See how familiar attacks change when the attacker has generative AI.
 ### Key Learning
 
 - AI makes phishing, malware and deepfakes easier to produce
+- Output can be produced at scale in any language
+- Verification through a second channel matters more
 
 ---
 
@@ -214,6 +218,8 @@ Use the same capability for defence.
 ### Key Learning
 
 - AI helps analyse, predict, summarise and investigate
+- Organisations using it report faster identification and containment
+- Results still need a person to act on them
 
 ---
 
@@ -292,6 +298,8 @@ Adopt AI without adding unmanaged attack surface.
 ### Key Learning
 
 - Access control, protected data, standards and monitoring
+- ISO/IEC 27090 addresses AI security guidance
+- Monitoring should include model behaviour
 
 ---
 
@@ -353,6 +361,8 @@ Test the first two rooms together.
 ### Key Learning
 
 - Use an assistant on logs, phishing and hunting tasks
+- The tasks cover log reading, phishing review and regex writing
+- The assistant supports the analyst rather than replacing them
 
 ---
 

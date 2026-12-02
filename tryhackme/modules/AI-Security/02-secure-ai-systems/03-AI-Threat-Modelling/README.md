@@ -61,6 +61,8 @@ Inventory what a traditional threat model would miss.
 ### Key Learning
 
 - New assets: data, weights, embeddings, prompts, registry
+- Each asset can be stolen or tampered with
+- Embeddings and prompts are easy to overlook
 
 ---
 
@@ -117,6 +119,8 @@ Follow data to production and see where STRIDE struggles.
 ### Key Learning
 
 - Supply chain stages open delayed attacks
+- Data is collected, cleaned, trained on, validated and served
+- Delayed effects are hard to trace to a cause
 
 ---
 
@@ -176,6 +180,8 @@ Give each STRIDE letter an AI meaning.
 ### Key Learning
 
 - STRIDE categories gain AI specific meanings
+- Tampering covers poisoned data
+- Information disclosure covers model extraction
 
 ---
 
@@ -250,6 +256,8 @@ Turn a general threat into a specific technique.
 ### Key Learning
 
 - ATLAS names AI adversary techniques
+- It mirrors the structure of ATT&CK
+- Case studies show real use
 
 ---
 
@@ -316,6 +324,8 @@ Read the list in both directions: risk to component, component to risk.
 ### Key Learning
 
 - Map each OWASP risk to the components it affects
+- One component can carry several risks
+- The mapping guides where to harden
 
 ---
 
@@ -376,6 +386,8 @@ Choose risks, place them on components and justify each.
 ### Key Learning
 
 - Apply assets, STRIDE, ATLAS and OWASP to one system
+- Work component by component
+- Prioritise by impact and likelihood
 
 ---
 

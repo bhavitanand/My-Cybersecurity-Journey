@@ -58,6 +58,8 @@ Distinguish the ways training data and hidden instructions leak.
 ### Key Learning
 
 - Membership inference and training data extraction target the data
+- Membership inference reveals whether a record was used
+- Extraction recovers memorised text
 
 ---
 
@@ -122,6 +124,8 @@ See the model itself as the target.
 ### Key Learning
 
 - Extraction and inversion target the model
+- Extraction builds a copy from queries
+- Inversion reconstructs sensitive features
 
 ---
 
@@ -178,6 +182,8 @@ Abuse the way context is assembled and stored.
 ### Key Learning
 
 - Context window attacks and memory poisoning
+- Long input can push instructions out of the window
+- Poisoned memory persists between sessions
 
 ---
 
@@ -243,6 +249,8 @@ Recognise LLMs being used against people.
 ### Key Learning
 
 - Over trust and package hallucination target users
+- Confident wording invites trust
+- Invented package names can be registered by attackers
 
 ---
 

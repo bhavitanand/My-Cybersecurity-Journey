@@ -61,6 +61,8 @@ Get used to the chat agent that replaces a terminal or VM in several tasks.
 ### Key Learning
 
 - The path uses an AI agent inside the platform for exercises
+- Exercises run against an agent in the room
+- Answers from it should be checked against the room theory
 
 ---
 
@@ -149,6 +151,8 @@ Match a problem to the type of learning that solves it.
 ### Key Learning
 
 - Supervised, unsupervised, semi-supervised and reinforcement learning
+- Reinforcement learning is driven by rewards
+- Semi-supervised mixes a little labelled data with much unlabelled data
 
 ---
 
@@ -351,6 +355,8 @@ Operate the whole network, from input to classification.
 ### Key Learning
 
 - Put the pieces together by running a network
+- Data passes from input through hidden layers to output
+- Training adjusts weights to reduce error
 
 ---
 

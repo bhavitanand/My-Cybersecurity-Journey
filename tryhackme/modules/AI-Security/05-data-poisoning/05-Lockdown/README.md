@@ -51,6 +51,8 @@ Find three flaws and prescribe the remediation for each.
 ### Key Learning
 
 - Fix retrieval, logging and identity separately
+- Filter by permission before retrieval
+- Do not trust a user supplied identity
 
 ---
 
