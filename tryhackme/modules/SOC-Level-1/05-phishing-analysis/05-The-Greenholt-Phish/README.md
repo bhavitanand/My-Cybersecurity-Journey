@@ -49,6 +49,34 @@ Investigate `challenge.eml`.
 
 ---
 
+### Key Learning
+
+- A "known customer" with unusual behaviour: generic greeting, surprise money request, unexpected attachment
+- Check headers, then the sender domain's records, then the file
+- The extension and the real file type are separate things
+
+---
+
+The case comes from a sales executive at Greenholt PLC, escalated to the SOC. The point of the report is that the message did not match how this customer normally writes, which is exactly the signal automated checks cannot produce.
+
+### Method
+
+| Stage | What I looked at | Why |
+|------|-----------------|-----|
+| Headers | Subject, From, Reply-To, originating IP | Who it claims to be and where answers go |
+| Origin | WHOIS of the IP | Whether it fits the claimed company |
+| DNS | SPF and DMARC of the Return-Path domain | What the domain actually authorises |
+| Attachment | Name, SHA256, VirusTotal size and type | What the file really is |
+
+```bash
+sha256sum <attachment>
+file <attachment>
+```
+
+The Reply-To pointing at a free mail service means that even if the From address looked right, any answer about the payment would go to the attacker.
+
+---
+
 ### Q1: What is the Transfer Reference Number in the subject?
 
 `09674321`
@@ -167,6 +195,7 @@ The extension and name do not match the content.
 
 - Missing the different Reply-To address
 - Believing the extension
+- Looking up the From domain when the question is about the Return-Path domain
 
 ---
 

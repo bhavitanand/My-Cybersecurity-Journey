@@ -59,10 +59,49 @@ Learn how organisations reduce phishing risk.
 
 ---
 
+### Key Learning
+
+- Four email controls: **SPF, DKIM, DMARC, S/MIME**
+- Then SMTP traffic analysis and the wider defences
+- ATT&CK also tracks Phishing for Information
+
+---
+
+Analysis deals with mail that has already arrived. This room is about stopping it earlier and proving who sent what. Each control answers a different question, so they are used together.
+
+| Control | Question it answers |
+|--------|--------------------|
+| SPF | Is this server allowed to send for the domain? |
+| DKIM | Was the message signed by the domain and left unchanged? |
+| DMARC | Does the visible sender match, and what if not? |
+| S/MIME | Is this the named person, and can only I read it? |
+
+---
+
+### Insight
+
+> No single record stops phishing, they cover each other's gaps
+
+---
+
+### Common Struggles
+
+- Expecting these controls to detect look-alike domains
+
+---
+
 ## Task 2: Sender Policy Framework (SPF)
 
 **Room Objective:**  
 Understand which servers may send for a domain.
+
+---
+
+### Key Learning
+
+- SPF is a DNS TXT list of authorised senders
+- `include:` brings in a third party's allowed servers
+- The ending decides how strict it is
 
 ---
 
@@ -87,6 +126,12 @@ v=spf1 ip4:127.0.0.1 include:_spf.google.com -all
 
 ---
 
+The receiving server compares the connecting IP with the record. In TryHackMe's record no IPs appear directly; three `include` entries cover the services that send on its behalf. `-all` is a hard fail for everyone else, while `~all` gives the softer SoftFail seen in the header example, where the mail is still delivered but marked.
+
+SPF checks the envelope sender, not necessarily the From line the user reads, which is the gap DMARC closes.
+
+---
+
 ### Q1: How many domains may send email for TryHackMe in the record shown?
 
 `3`
@@ -105,10 +150,31 @@ Accept but mark as suspicious.
 
 ---
 
+### Insight
+
+> Every include is trust handed to someone else's mail servers
+
+---
+
+### Common Struggles
+
+- Reading SoftFail as blocked
+- Thinking SPF protects the visible From address by itself
+
+---
+
 ## Task 3: DKIM
 
 **Room Objective:**  
 Understand message signing.
+
+---
+
+### Key Learning
+
+- Private key signs, public key in DNS verifies
+- Survives forwarding, which SPF often does not
+- `permerror` means verification could not succeed
 
 ---
 
@@ -117,6 +183,10 @@ The sending server signs with a private key; the receiver checks with the public
 ```text
 v=DKIM1; k=rsa; p=<public_key>
 ```
+
+---
+
+The signature covers parts of the message, so a change in transit breaks it. A permanent error can come from a missing or wrong DNS record, an invalid signature, a forwarder changing the message or misconfiguration. In the sample header the reason was that no key could be found for the signature.
 
 ---
 
@@ -129,10 +199,30 @@ The public key could not be found.
 
 ---
 
+### Insight
+
+> A failed signature is a question to investigate, not automatically an attack
+
+---
+
+### Common Struggles
+
+- Confusing the roles of the private and public keys
+
+---
+
 ## Task 4: DMARC
 
 **Room Objective:**  
 Understand alignment and policy.
+
+---
+
+### Key Learning
+
+- DMARC adds **alignment** with the visible From domain
+- Policy is `none`, `quarantine` or `reject`
+- `rua` collects aggregate reports
 
 ---
 
@@ -150,12 +240,28 @@ v=DMARC1; p=quarantine; rua=mailto:postmaster@website.com
 
 ---
 
+SPF or DKIM can pass for a domain that is not the one shown to the user. DMARC requires the domain that passed to line up with the From domain. Organisations usually start at `p=none` to read the reports and find their own legitimate senders, then tighten. The room checked `microsoft.com`, which uses `p=reject`.
+
+---
+
 ### Q1: Which policy gives the most protection?
 
 `p=reject`
 
 **Explanation:**  
 Failing mail is not delivered.
+
+---
+
+### Insight
+
+> `p=none` tells me what is happening but protects nobody
+
+---
+
+### Common Struggles
+
+- Believing that having a DMARC record means mail is being rejected
 
 ---
 
@@ -166,10 +272,22 @@ Understand signing and encryption of messages.
 
 ---
 
+### Key Learning
+
+- **Signing** proves identity and integrity
+- **Encryption** keeps the content confidential
+- Both rest on certificates and public key cryptography
+
+---
+
 | Component | Uses | Provides |
 |----------|-----|---------|
 | Digital signature | Sender's private key | Authentication, integrity, non-repudiation |
 | Encryption | Recipient's public key | Confidentiality |
+
+---
+
+In the room's example Bob signs with his private key and Mary checks it with his public key. For secrecy Bob encrypts with Mary's public key and only her private key can open it. Replying works the same way in the other direction, so both need each other's certificates. My earlier notes on the underlying idea are under [Public Key Cryptography Basics](../../../Cyber-Security-101/06-cryptography/02-public-key-cryptography-basics).
 
 ---
 
@@ -179,6 +297,12 @@ Understand signing and encryption of messages.
 
 **Explanation:**  
 Only the recipient's private key can decrypt it.
+
+---
+
+### Insight
+
+> Sign with my own key, encrypt with theirs
 
 ---
 
@@ -195,11 +319,29 @@ Filter SMTP codes in `traffic.pcap`.
 
 ---
 
+### Key Learning
+
+- SMTP reply codes explain what a server did with a message
+- Wireshark filters on `smtp.response.code`
+- Blocklist rejections appear in the response text
+
+---
+
 ```text
 smtp.response.code
 smtp.response.code == 220
 smtp.response.code == 552
 ```
+
+---
+
+| Code range | Meaning in general |
+|-----------|-------------------|
+| 2xx | Success, for example 220 service ready |
+| 4xx | Temporary failure |
+| 5xx | Permanent failure, for example 552 and 553 here |
+
+Filtering by code turns a long capture into counts of what was accepted and what was refused.
 
 ---
 
@@ -248,10 +390,30 @@ Count after filtering on 552.
 
 ---
 
+### Insight
+
+> The server's own reply often says why a mail was stopped
+
+---
+
+### Common Struggles
+
+- Reading the code and not the message that comes with it
+
+---
+
 ## Task 7: Inspecting Emails and Attachments
 
 **Room Objective:**  
 Look inside messages using IMF.
+
+---
+
+### Key Learning
+
+- `imf` shows the email itself inside the capture
+- Sender, recipient, client, content type and attachments are all visible
+- This works because the traffic is unencrypted
 
 ---
 
@@ -261,6 +423,10 @@ imf
 ```
 
 IMF (Internet Message Format) exposes sender, recipient, content type and attachments.
+
+---
+
+After looking at server replies, the same capture can be read at message level. Following a packet number from the question to its details shows the attachment name, the mail client used and the encoding. An executable attachment type such as `.scr` is a strong indicator on its own.
 
 ---
 
@@ -315,10 +481,24 @@ From its transfer encoding header.
 
 ---
 
+### Common Struggles
+
+- Using only the `smtp` filter and missing the message contents
+
+---
+
 ## Task 8: How Organizations Stop Phishing
 
 **Room Objective:**  
 Combine technical and human controls.
+
+---
+
+### Key Learning
+
+- Technical controls filter, user controls report
+- Link rewriting allows a check at click time
+- Reporting turns users into sensors
 
 ---
 
@@ -331,6 +511,10 @@ Combine technical and human controls.
 
 ---
 
+Gateways and filters act before delivery, banners and training act when the user is looking at the message, and a report button gets the sample to the SOC quickly. One early report lets the team remove the same mail from every other inbox before more people click.
+
+---
+
 ### Q1: Which technique lets a team observe a file's behaviour safely?
 
 `Sandboxing`
@@ -340,9 +524,43 @@ The file runs isolated from real systems.
 
 ---
 
+### Insight
+
+> A user who reports after clicking is still helping, so blame is counterproductive
+
+---
+
+### Common Struggles
+
+- Relying on training alone or on filtering alone
+
+---
+
 ## Task 9: Conclusion
 
+### Key Learning
+
+- Authenticate, filter, inspect, train
+
+---
+
 - Authentication, analysis and user reporting work together
+
+---
+
+The room links prevention back to analysis: the headers I read in earlier rooms contain the results of these very controls.
+
+---
+
+### Insight
+
+> Authentication results are clues during triage as well as gates
+
+---
+
+### Common Struggles
+
+- Treating a pass on all three as proof the mail is safe
 
 ---
 
