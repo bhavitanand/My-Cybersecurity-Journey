@@ -229,6 +229,12 @@ Filtered the IP and added a negative filter on the state.
 
 ---
 
+### Common Struggles
+
+- Leaving an earlier filter applied to the next question
+
+---
+
 ## Task 5: KQL Overview
 
 **Room Objective:**  

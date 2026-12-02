@@ -151,6 +151,12 @@ Found by reading the report for the given SHA-256.
 
 ---
 
+### Common Struggles
+
+- Relying on a hash blocklist as the only detection
+
+---
+
 ## Task 3: IP Address (Easy)
 
 **Room Objective:**  
@@ -270,6 +276,12 @@ The look-alike characters fool the eye.
 
 **Explanation:**  
 Checked with the preview method rather than visiting directly.
+
+---
+
+### Insight
+
+> A domain that looks right is worth reading twice
 
 ---
 

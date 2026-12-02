@@ -51,6 +51,13 @@ Understand the flaw the tool found.
 
 ---
 
+### Key Learning
+
+- A sandbox blocklist can be bypassed through an exposed helper object
+- Automated findings still need to be validated
+
+---
+
 Alf.io let administrators run custom scripts in a restricted JavaScript sandbox, with a blocklist meant to stop scripts naming dangerous Java classes directly. The sandbox still exposed a helper object intended only to describe a script's expected return type. Because that object exposed a general class-loading method, a script could use it to reach arbitrary Java classes by name, sidestepping the blocklist entirely and ultimately reaching the ability to run operating system commands. The automated tool mapped the application, identified that this helper object was unusual, and confirmed end-to-end that it could be used to escape the sandbox, producing a validated finding without a human examining the source first.
 
 ---
@@ -73,10 +80,28 @@ Read from the file once command execution was achieved.
 
 ---
 
+### Insight
+
+> What the sandbox exposes matters as much as what it blocks
+
+---
+
+### Common Struggles
+
+- Trusting a blocklist as a security boundary
+
+---
+
 ## Task 3: Weaponizing the CVE
 
 **Room Objective:**  
 See how the finding became code execution.
+
+---
+
+### Key Learning
+
+- The finding is turned into execution through an event driven extension
 
 ---
 

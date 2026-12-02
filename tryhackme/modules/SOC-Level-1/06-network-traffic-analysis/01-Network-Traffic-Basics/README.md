@@ -197,6 +197,12 @@ A large unexplained jump suggests injected packets.
 
 ---
 
+### Common Struggles
+
+- Looking only at the application layer
+
+---
+
 ## Task 4: Network Traffic Sources and Flows
 
 **Room Objective:**  

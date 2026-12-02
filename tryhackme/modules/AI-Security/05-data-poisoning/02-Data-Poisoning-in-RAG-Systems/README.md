@@ -77,6 +77,18 @@ Training data poisoning changes what the model learns.
 
 ---
 
+### Insight
+
+> Poisoning changes what the model has learned, not what it is asked
+
+---
+
+### Common Struggles
+
+- Expecting removal of the source to undo training
+
+---
+
 ## Task 3: Embeddings and Vector Databases
 
 **Room Objective:**  

@@ -280,6 +280,12 @@ For user defined rules.
 
 ---
 
+### Insight
+
+> Writing a rule shows exactly what the sensor can and cannot see
+
+---
+
 ### Common Struggles
 
 - Small syntax errors in rules

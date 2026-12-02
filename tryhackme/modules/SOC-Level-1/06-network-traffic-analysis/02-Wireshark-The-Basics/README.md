@@ -244,6 +244,12 @@ From the HTTP headers.
 
 ---
 
+### Insight
+
+> Every layer answers a different question about the same packet
+
+---
+
 ### Common Struggles
 
 - Looking for a field in the wrong layer
@@ -404,6 +410,12 @@ From the same response.
 ### Insight
 
 > Follow Stream turns packets back into a conversation
+
+---
+
+### Common Struggles
+
+- Forgetting to clear a filter after following a stream
 
 ---
 

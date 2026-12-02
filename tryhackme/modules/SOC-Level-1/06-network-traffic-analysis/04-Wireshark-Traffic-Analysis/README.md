@@ -147,6 +147,18 @@ No unreachable reply for it.
 
 ---
 
+### Insight
+
+> The handshake shows which kind of scan it was
+
+---
+
+### Common Struggles
+
+- Mixing up connect and SYN scans
+
+---
+
 ## Task 3: ARP Poisoning and MITM
 
 **Room Objective:**  
@@ -321,6 +333,12 @@ The `$` marks a machine account.
 
 ---
 
+### Common Struggles
+
+- Treating computer accounts as human users
+
+---
+
 ## Task 5: Tunneling Traffic
 
 **Room Objective:**  
@@ -452,6 +470,12 @@ Makes it readable, writable and executable by all.
 ### Insight
 
 > Many failures followed by success deserves escalation
+
+---
+
+### Common Struggles
+
+- Counting server prompts as failed logins
 
 ---
 
@@ -658,6 +682,12 @@ Found in the same list.
 ### Insight
 
 > A tool's list is a starting point
+
+---
+
+### Common Struggles
+
+- Not opening the packet the tool points to
 
 ---
 

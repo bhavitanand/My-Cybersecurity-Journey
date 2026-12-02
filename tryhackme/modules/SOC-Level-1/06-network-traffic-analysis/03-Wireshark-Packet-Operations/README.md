@@ -219,6 +219,12 @@ HTTP requests by host.
 
 ---
 
+### Common Struggles
+
+- Opening the wrong statistics view for the protocol
+
+---
+
 ## Task 4: Packet Filtering | Principles
 
 **Room Objective:**  
@@ -454,6 +460,12 @@ Switched profile and counted.
 
 **Explanation:**  
 Applied the saved button.
+
+---
+
+### Insight
+
+> Converting a field to text opens up pattern matching on numbers
 
 ---
 

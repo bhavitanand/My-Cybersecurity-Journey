@@ -197,6 +197,12 @@ It tells the tool and the analyst what to do next.
 
 ---
 
+### Common Struggles
+
+- Mixing up orchestration and automation
+
+---
+
 ## Task 4: Building SOAR Playbooks
 
 **Room Objective:**  
@@ -257,6 +263,12 @@ They are the input to the playbook.
 
 **Explanation:**  
 It reduces the risk until a fix works.
+
+---
+
+### Insight
+
+> A playbook shows where a human still has to decide
 
 ---
 

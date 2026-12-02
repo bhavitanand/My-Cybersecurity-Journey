@@ -106,6 +106,18 @@ It deals with atomic indicators.
 
 ---
 
+### Insight
+
+> An indicator without context cannot drive a decision
+
+---
+
+### Common Struggles
+
+- Calling raw data intelligence
+
+---
+
 ## Task 3: CTI Lifecycle
 
 **Room Objective:**  

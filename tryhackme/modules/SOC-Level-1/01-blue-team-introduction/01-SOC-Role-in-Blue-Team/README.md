@@ -65,6 +65,18 @@ Understand where the SOC L1 role fits and what surrounds it.
 
 ---
 
+### Insight
+
+> The SOC is one part of a larger security organisation
+
+---
+
+### Common Struggles
+
+- Assuming the SOC owns every security task
+
+---
+
 ## Task 2: Security Hierarchy
 
 **Room Objective:**  

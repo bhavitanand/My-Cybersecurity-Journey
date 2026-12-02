@@ -267,6 +267,12 @@ Messages tab.
 
 ---
 
+### Common Struggles
+
+- Forgetting to reload after adding keywords
+
+---
+
 ## Task 6: Version Differences
 
 **Room Objective:**  

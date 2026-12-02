@@ -114,6 +114,18 @@ There is no separate step that checks authority.
 
 ---
 
+### Insight
+
+> Labels separate roles by convention, not by enforcement
+
+---
+
+### Common Struggles
+
+- Believing the system prompt cannot be overridden
+
+---
+
 ## Task 3: What is Prompt Injection?
 
 **Room Objective:**  

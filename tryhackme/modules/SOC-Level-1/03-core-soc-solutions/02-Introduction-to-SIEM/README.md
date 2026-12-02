@@ -195,6 +195,12 @@ Each is ordinary. Together they suggest **data exfiltration with stolen VPN cred
 
 ---
 
+### Common Struggles
+
+- Confusing normalisation with correlation
+
+---
+
 ## Task 4: Log Sources and Ingestion
 
 **Room Objective:**  
@@ -320,6 +326,12 @@ Tuning stops the same harmless activity from alerting again.
 ### Insight
 
 > A rule is only as good as the fields it can rely on
+
+---
+
+### Common Struggles
+
+- Writing rules on fields the logs do not contain
 
 ---
 

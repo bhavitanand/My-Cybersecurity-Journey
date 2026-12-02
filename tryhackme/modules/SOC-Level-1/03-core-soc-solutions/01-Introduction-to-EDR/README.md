@@ -135,6 +135,12 @@ It is the parent of sc.exe in the process tree.
 
 ---
 
+### Common Struggles
+
+- Reading an alert without opening its process tree
+
+---
+
 ## Task 3: Beyond the Antivirus
 
 **Room Objective:**  
@@ -195,6 +201,12 @@ The payload was injected into it to look normal.
 
 **Explanation:**  
 No step needed to match a known signature.
+
+---
+
+### Insight
+
+> A clean antivirus result does not clear a process
 
 ---
 
@@ -303,6 +315,12 @@ That is why registry changes are monitored closely.
 ### Insight
 
 > Actions that look harmless alone can be clearly malicious together
+
+---
+
+### Common Struggles
+
+- Ignoring command lines and looking only at process names
 
 ---
 
@@ -428,6 +446,12 @@ Context shows this one is benign.
 ### Insight
 
 > Not every detection is an attack
+
+---
+
+### Common Struggles
+
+- Judging a file as malicious before checking threat intelligence
 
 ---
 

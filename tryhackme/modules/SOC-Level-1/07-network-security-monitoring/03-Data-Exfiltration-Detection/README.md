@@ -85,6 +85,12 @@ Data leaves over network traffic.
 
 ---
 
+### Insight
+
+> The way out is usually a protocol the business already allows
+
+---
+
 ### Common Struggles
 
 - Having no idea what normal outbound volume looks like

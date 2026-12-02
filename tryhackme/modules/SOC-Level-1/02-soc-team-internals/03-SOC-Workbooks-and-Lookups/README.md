@@ -152,6 +152,12 @@ The roles of the people involved fit the data on that server.
 
 ---
 
+### Common Struggles
+
+- Looking up the user but not the server involved
+
+---
+
 ## Task 3: Network Diagrams
 
 **Room Objective:**  

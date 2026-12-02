@@ -137,6 +137,12 @@ It may mean broken logging or missing visibility.
 
 ---
 
+### Common Struggles
+
+- Dividing by the wrong total when working out a rate
+
+---
+
 ## Task 3: Triage Metrics
 
 **Room Objective:**  
@@ -177,6 +183,12 @@ Nobody is on shift over the weekend.
 
 **Explanation:**  
 MTTR counts from when the SOC got the alert: 10 + 6 + 35 = 51.
+
+---
+
+### Insight
+
+> Working hours decide when a clock effectively starts being answered
 
 ---
 
@@ -282,6 +294,12 @@ Resolved a high False Positive Rate.
 ### Insight
 
 > "We found out too late" and "we reacted too slowly" are different failures
+
+---
+
+### Common Struggles
+
+- Choosing a fix that targets a different metric
 
 ---
 
