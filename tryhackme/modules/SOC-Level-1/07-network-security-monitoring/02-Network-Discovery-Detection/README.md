@@ -1,62 +1,235 @@
 # TryHackMe Room: Network Discovery Detection
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Scan Detection)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Recognising internal, external, horizontal and vertical scans.
+This room covers how attackers **discover** a network and how to detect it in logs.
+
+It covers:
+
+- Why discovery happens
+- External vs internal scanning
+- Horizontal vs vertical scans
+- Ping sweep, SYN and UDP scans
+
+> The same scan can be an attacker or your own team: **context decides**
 
 ---
 
-## Tasks 2-3: Discovery
+# Rooms in This Module
 
-**Q:** What else is scanned to find vulnerabilities?  
-**Answer:** `Services`  
-**Why:** Versions reveal flaws.
-
-**Q:** Log with internal scanning?  
-**Answer:** `log-session-2.csv`  
-**Why:** Internal source IP.
-
-**Q:** Entries for the internal scanner?  
-**Answer:** `2276`  
-**Why:** Filtered count.
-
-**Q:** External scanning IP?  
-**Answer:** `203.0.113.25`  
-**Why:** Source field.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Network Discovery | Purpose | ✔ |
+| 3 | External vs Internal | Severity | ✔ |
+| 4 | Horizontal vs Vertical | Patterns | ✔ |
+| 5 | Mechanics of Scanning | Techniques | ✔ |
+| 6 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 4: Horizontal vs vertical
+# Key Concepts Covered
 
-**Q:** Range scanned horizontally?  
-**Answer:** `203.0.113.0/24`  
-**Why:** Many hosts.
-
-**Q:** Host scanned vertically?  
-**Answer:** `192.168.230.145`  
-**Why:** Many ports on one host.
-
-**Q:** Ports scanned?  
-**Answer:** `80, 445, 3389`  
-**Why:** Destination ports.
+- Attack surface
+- Allowlisting and threat intelligence for scanners
+- Zeek connection states
 
 ---
 
-## Task 5: Mechanics
+# Room Notes & Task Breakdown
 
-**Q:** IP performing the ping sweep?  
-**Answer:** `192.168.230.127`  
-**Why:** ICMP to many hosts.
+---
 
-**Q:** Scan type by 203.0.113.25?  
-**Answer:** `TCP SYN Scan`  
-**Why:** Connection state.
+## Task 2: Network Discovery
 
-**Q:** Any UDP scanning (Y/N)?  
-**Answer:** `N`  
-**Why:** No such entries.
+**Room Objective:**  
+Understand what is being looked for.
+
+---
+
+Attackers want reachable assets, IPs, ports, OS, services and versions. Defenders scan too, to inventory and reduce exposure. To cut noise, SOCs allowlist known scanners and use threat intelligence to set severity.
+
+---
+
+### Q1: Besides IPs, ports and OS version, what do attackers scan to find vulnerabilities?
+
+`Services`
+
+**Explanation:**  
+Running services and their versions reveal weaknesses.
+
+---
+
+## Task 3: External vs Internal Scanning
+
+**Room Objective:**  
+Judge severity from direction.
+
+---
+
+| | External | Internal |
+|--|---------|---------|
+| Source | Outside | Private IP |
+| Stage | Reconnaissance | Discovery |
+| Severity | Low | High |
+| Response | Block at the perimeter | Verify, escalate, start incident response |
+
+```bash
+head -n2 log-session-1.csv
+```
+
+---
+
+### Q1: Which file shows internal scanning?
+
+`log-session-2.csv`
+
+**Explanation:**  
+Its source is a private address.
+
+---
+
+### Q2: How many log entries belong to the internal scanning IP?
+
+`2276`
+
+**Explanation:**  
+Count of its entries.
+
+---
+
+### Q3: Which external IP is performing external scanning?
+
+`203.0.113.25`
+
+**Explanation:**  
+External source against internal hosts.
+
+---
+
+## Task 4: Horizontal vs Vertical Scanning
+
+**Room Objective:**  
+Recognise the two shapes.
+
+---
+
+| Scan | Pattern |
+|-----|--------|
+| Horizontal | Same source and port, many hosts (WannaCry on 445) |
+| Vertical | Same source and host, many ports |
+
+---
+
+### Q1: Which range was scanned horizontally?
+
+`203.0.113.0/24`
+
+**Explanation:**  
+One port across the range.
+
+---
+
+### Q2: Which IP was scanned vertically?
+
+`192.168.230.145`
+
+**Explanation:**  
+Many ports on one host.
+
+---
+
+### Q3: Which common service ports were scanned on one IP?
+
+`80, 445, 3389`
+
+**Explanation:**  
+HTTP, SMB and RDP.
+
+---
+
+## Task 5: The Mechanics of Scanning
+
+**Room Objective:**  
+Understand the packet behaviour.
+
+---
+
+| Technique | Behaviour |
+|----------|----------|
+| Ping sweep | ICMP to find live hosts, often blocked |
+| TCP SYN | SYN-ACK means open, handshake not needed to finish |
+| UDP | ICMP unreachable means closed; silence is uncertain |
+
+Kibana: Discover → All logs → entire time range. `zeek.conn.conn_state` shows the connection state.
+
+---
+
+### Q1: Which source IP performs a ping sweep?
+
+`192.168.230.127`
+
+**Explanation:**  
+ICMP to a whole subnet.
+
+---
+
+### Q2: What scan is 203.0.113.25 running against 192.168.230.145?
+
+`TCP SYN Scan`
+
+**Explanation:**  
+The connection state shows unfinished handshakes.
+
+---
+
+### Q3: Is there any UDP scanning? (Y/N)
+
+`N`
+
+**Explanation:**  
+No UDP scan pattern in the logs.
+
+---
+
+### Common Struggles
+
+- Escalating every external scan
+- Ignoring internal scans because "it might be IT"
+
+---
+
+# Tools / Technologies Introduced
+
+- Kibana, Zeek logs
+- Linux `head`
+
+---
+
+# Scan Triage Cheat Sheet
+
+1. Internal or external source?
+2. Known authorised scanner?
+3. Horizontal or vertical?
+4. Which ports?
+5. Escalate internal unknown scans
+
+---
+
+# Reflection
+
+Direction changes everything about how urgent a scan is.
+
+> **Outside = probing, inside = already in**
+
+### From a SOC / DFIR POV
+
+- Keep a schedule of authorised scans
+- An internal scanner needs root cause analysis, not just a block

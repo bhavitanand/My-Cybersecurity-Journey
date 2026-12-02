@@ -1,146 +1,480 @@
 # TryHackMe Room: Snort
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (IDS/IPS Tooling)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Sniffing, logging, IDS/IPS modes, PCAP analysis and rules.
+This room goes deep into **Snort**: IDS vs IPS, each operating mode, PCAP investigation and writing rules.
+
+It covers:
+
+- IDS and IPS types
+- Sniffer, logger, IDS/IPS and PCAP modes
+- Rule structure
+- Configuration and rule sets
+
+> Test rules before **trusting** them
 
 ---
 
-## Tasks 2-3: Concepts
+# Rooms in This Module
 
-**Q:** Output of ./.easy.sh?  
-**Answer:** `Too Easy!`  
-**Why:** Script check.
-
-**Q:** Stops threats on a local machine?  
-**Answer:** `HIPS`  
-**Why:** Host prevention.
-
-**Q:** Detects threats on a network?  
-**Answer:** `NIDS`  
-**Why:** Network detection.
-
-**Q:** Detects threats on a machine?  
-**Answer:** `HIDS`  
-**Why:** Host detection.
-
-**Q:** Stops threats on a network?  
-**Answer:** `NIPS`  
-**Why:** Network prevention.
-
-**Q:** Works by detecting anomalies?  
-**Answer:** `NBA`  
-**Why:** Behaviour analysis.
-
-**Q:** What kind of NIPS is Snort?  
-**Answer:** `full-blown`  
-**Why:** Official description.
-
-**Q:** NBA training period is called?  
-**Answer:** `baselining`  
-**Why:** Learns normal.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Snort | ✔ |
+| 2 | Interactive Material and VM | Setup | ✔ |
+| 3 | IDS/IPS | Types | ✔ |
+| 4 | First Interaction | Version and config test | ✔ |
+| 5 | Sniffer Mode | Viewing | ✔ |
+| 6 | Packet Logger Mode | Saving | ✔ |
+| 7 | IDS/IPS Mode | Alerting | ✔ |
+| 8 | PCAP Investigation | Offline analysis | ✔ |
+| 9 | Rule Structure | Writing rules | ✔ |
+| 10 | Operation Logic | Components | ✔ |
+| 11 | Conclusion | Good practice | ✔ |
 
 ---
 
-## Task 4: First run
+# Key Concepts Covered
 
-**Q:** Build number?  
-**Answer:** `149`  
-**Why:** snort -V.
-
-**Q:** Rules loaded with snort.conf?  
-**Answer:** `4151`  
-**Why:** Config test.
-
-**Q:** Rules loaded with snortv2.conf?  
-**Answer:** `1`  
-**Why:** Config test.
+- NIDS, HIDS, NIPS, HIPS, NBA
+- Baselining
+- Alert modes
+- Rule actions and options
 
 ---
 
-## Task 6: Packet logger
-
-**Q:** Source port used to reach port 53?  
-**Answer:** `3009`  
-**Why:** Log folder.
-
-**Q:** IP ID of packet 10?  
-**Answer:** `49313`  
-**Why:** snort -r.
-
-**Q:** Referer of packet 4?  
-**Answer:** `http://www.ethereal.com/development.html`  
-**Why:** Packet payload.
-
-**Q:** Ack number of packet 8?  
-**Answer:** `0x38AFFFF3`  
-**Why:** TCP header.
-
-**Q:** TCP port 80 packets?  
-**Answer:** `41`  
-**Why:** BPF filter.
+# Room Notes & Task Breakdown
 
 ---
 
-## Tasks 7-8: IDS mode and PCAPs
+## Task 2: Interactive Material and VM
 
-**Q:** HTTP GET methods detected?  
-**Answer:** `2`  
-**Why:** Summary.
-
-**Q:** Alerts for mx-1 (default config)?  
-**Answer:** `170`  
-**Why:** Summary.
-
-**Q:** TCP segments queued?  
-**Answer:** `18`  
-**Why:** Summary.
-
-**Q:** HTTP response headers extracted?  
-**Answer:** `3`  
-**Why:** Summary.
-
-**Q:** Alerts for mx-1 (v2 config)?  
-**Answer:** `68`  
-**Why:** Summary.
-
-**Q:** Alerts for mx-2?  
-**Answer:** `340`  
-**Why:** Summary.
-
-**Q:** TCP packets detected?  
-**Answer:** `82`  
-**Why:** Summary.
-
-**Q:** Alerts for mx-2 and mx-3?  
-**Answer:** `1020`  
-**Why:** Summary.
+**Room Objective:**  
+Set up `Task-Exercises` and the traffic generator.
 
 ---
 
-## Task 9: Rules
+```bash
+sudo ./traffic-generator.sh
+./.easy.sh
+```
 
-**Q:** Request name detected?  
-**Answer:** `TIMESTAMP REQUEST`  
-**Why:** Custom rule alert.
+---
 
-**Q:** Packets with SYN flag?  
-**Answer:** `1`  
-**Why:** Flag rule.
+### Q1: What is the output of `./.easy.sh`?
 
-**Q:** Packets with PSH-ACK?  
-**Answer:** `216`  
-**Why:** Flag rule.
+`Too Easy!`
 
-**Q:** Packets with same source and destination?  
-**Answer:** `7`  
-**Why:** sameip rule.
+**Explanation:**  
+Confirms the exercise folder works.
 
-**Q:** Option to change after editing a rule?  
-**Answer:** `rev`  
-**Why:** Revision number.
+---
+
+## Task 3: Introduction to IDS/IPS
+
+**Room Objective:**  
+Separate detection from prevention.
+
+---
+
+| Type | Scope | Action |
+|-----|------|-------|
+| NIDS | Network | Alert |
+| HIDS | Host | Alert |
+| NIPS | Network | Stop |
+| HIPS | Host | Stop |
+| NBA | Network | Stop anomalies, needs baselining |
+
+---
+
+### Q1: Which stops threats on a local machine?
+
+`HIPS`
+
+**Explanation:**  
+Host prevention.
+
+---
+
+### Q2: Which detects threats on a local network?
+
+`NIDS`
+
+**Explanation:**  
+Network detection.
+
+---
+
+### Q3: Which detects threats on a local machine?
+
+`HIDS`
+
+**Explanation:**  
+Host detection.
+
+---
+
+### Q4: Which stops threats on a local network?
+
+`NIPS`
+
+**Explanation:**  
+Network prevention.
+
+---
+
+### Q5: Which works by detecting anomalies?
+
+`NBA`
+
+**Explanation:**  
+Network Behaviour Analysis.
+
+---
+
+### Q6: According to the official description, what kind of NIPS is Snort?
+
+`full-blown`
+
+**Explanation:**  
+Wording from the official description.
+
+---
+
+### Q7: What is the NBA training period called?
+
+`baselining`
+
+**Explanation:**  
+Learning what normal looks like.
+
+---
+
+## Task 4: First Interaction
+
+**Room Objective:**  
+Check the install and configuration.
+
+---
+
+```bash
+snort -V
+sudo snort -c /etc/snort/snort.conf -T
+```
+
+---
+
+### Q1: What is the build number?
+
+`149`
+
+**Explanation:**  
+From `snort -V`.
+
+---
+
+### Q2: Rules loaded with snort.conf?
+
+`4151`
+
+**Explanation:**  
+From the test output.
+
+---
+
+### Q3: Rules loaded with snortv2.conf?
+
+`1`
+
+**Explanation:**  
+From the test output.
+
+---
+
+## Tasks 5-6: Sniffer and Logger Modes
+
+**Room Objective:**  
+View and save traffic.
+
+---
+
+| Flag | Purpose |
+|-----|--------|
+| `-v` `-d` `-e` `-X` | Verbose, payload, link headers, full hex |
+| `-i` | Interface |
+| `-l` | Log directory |
+| `-K ASCII` | Readable logs |
+| `-r` | Read a log |
+| `-n` | Number of packets |
+
+Logs created with sudo belong to root.
+
+---
+
+### Q1: Source port used to connect to port 53 (folder 145.254.160.237)?
+
+`3009`
+
+**Explanation:**  
+From the ASCII logs.
+
+---
+
+### Q2: IP ID of the 10th packet?
+
+`49313`
+
+**Explanation:**  
+`snort -r snort.log.1640048004 -n 10`.
+
+---
+
+### Q3: Referer of the 4th packet?
+
+`http://www.ethereal.com/development.html`
+
+**Explanation:**  
+In the payload.
+
+---
+
+### Q4: Ack number of the 8th packet?
+
+`0x38AFFFF3`
+
+**Explanation:**  
+TCP header.
+
+---
+
+### Q5: Number of TCP port 80 packets?
+
+`41`
+
+**Explanation:**  
+Read with a port filter.
+
+---
+
+## Task 7: IDS/IPS Mode
+
+**Room Objective:**  
+Alert on live traffic.
+
+---
+
+| Flag | Purpose |
+|-----|--------|
+| `-c` | Configuration |
+| `-T` | Test |
+| `-N` | No logging |
+| `-D` | Background |
+| `-A` | full, fast, console, cmg, none |
+
+```text
+alert icmp any any <> any any (msg: "ICMP Packet Found"; sid: 100001; rev:1;)
+```
+
+---
+
+### Q1: How many HTTP GET methods were detected?
+
+`2`
+
+**Explanation:**  
+From the exit summary.
+
+---
+
+## Task 8: PCAP Investigation
+
+**Room Objective:**  
+Run rules over captures.
+
+---
+
+```bash
+sudo snort -c /etc/snort/snort.conf -A full -l . -r mx-1.pcap
+sudo snort -c /etc/snort/snort.conf -A full -l . --pcap-list="mx-2.pcap mx-3.pcap"
+```
+
+---
+
+### Q1: Alerts for mx-1 with snort.conf?
+
+`170`
+
+**Explanation:**  
+Summary.
+
+---
+
+### Q2: TCP segments queued?
+
+`18`
+
+**Explanation:**  
+Summary.
+
+---
+
+### Q3: HTTP response headers extracted?
+
+`3`
+
+**Explanation:**  
+Summary.
+
+---
+
+### Q4: Alerts for mx-1 with snortv2.conf?
+
+`68`
+
+**Explanation:**  
+Different rules, different count.
+
+---
+
+### Q5: Alerts for mx-2?
+
+`340`
+
+**Explanation:**  
+Summary.
+
+---
+
+### Q6: TCP packets detected?
+
+`82`
+
+**Explanation:**  
+Summary.
+
+---
+
+### Q7: Alerts for mx-2 and mx-3 together?
+
+`1020`
+
+**Explanation:**  
+Summary.
+
+---
+
+## Task 9: Rule Structure
+
+**Room Objective:**  
+Write rules against `task9.pcap`.
+
+---
+
+| Action | Effect |
+|-------|-------|
+| alert | Alert and log |
+| log | Log |
+| drop | Block and log |
+| reject | Block, log, end session |
+
+Snort 2 protocols: IP, TCP, UDP, ICMP.
+
+---
+
+### Q1: Request name of the detected packet?
+
+`TIMESTAMP REQUEST`
+
+**Explanation:**  
+Shown in the alert.
+
+---
+
+### Q2: Packets with the SYN flag?
+
+`1`
+
+**Explanation:**  
+Flag rule.
+
+---
+
+### Q3: Packets with PSH-ACK flags?
+
+`216`
+
+**Explanation:**  
+Flag rule.
+
+---
+
+### Q4: Packets with the same source and destination IP?
+
+`7`
+
+**Explanation:**  
+`sameip` option.
+
+---
+
+### Q5: Which option must change after modifying a rule?
+
+`rev`
+
+**Explanation:**  
+Tracks revisions.
+
+---
+
+## Tasks 10-11: Operation Logic and Conclusion
+
+Components: packet decoder, pre-processors, detection engine, logging and alerting, outputs. Rule sets: community, registered, subscriber.
+
+- Add rule options one step at a time
+- Back up configuration
+- Comment out rather than delete
+- Test before production
+
+---
+
+### Common Struggles
+
+- Forgetting `-c` and getting no alerts
+- Not noticing log file ownership
+
+---
+
+# Tools / Technologies Introduced
+
+- Snort 2
+
+---
+
+# Snort Cheat Sheet
+
+```bash
+snort -V
+sudo snort -c /etc/snort/snort.conf -T
+sudo snort -v -i eth0
+sudo snort -dev -l .
+sudo snort -c local.rules -A full -l . -r file.pcap
+```
+
+---
+
+# Reflection
+
+Flags are easier to remember once grouped by mode.
+
+> **Sniff → Log → Detect → Prevent**
+
+### From a SOC / DFIR POV
+
+- Replaying PCAPs shows what a new rule would have caught
+- Rule changes should be tracked
