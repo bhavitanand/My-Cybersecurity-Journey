@@ -1,62 +1,201 @@
 # TryHackMe Room: The Greenholt Phish
 
 **Path:** SOC Level 1  
+**Module Type:** Practical (Email Investigation Challenge)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Challenge: investigate a suspicious payment email.
+A sales executive at **Greenholt PLC** reported an email from a "known customer" with a generic greeting, an unexpected money transfer topic and an unsolicited attachment. The task is to decide whether it is genuine.
+
+It covers:
+
+- Header analysis
+- SPF and DMARC lookups
+- Attachment hashing and file type
+
+> Familiar name, **unfamiliar behaviour**
 
 ---
 
-## Task 1: Investigation
+# Rooms in This Module
 
-**Q:** Transfer Reference Number?  
-**Answer:** `09674321`  
-**Why:** Subject line.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | A Message That Doesn't Add Up | Full email investigation | ✔ |
 
-**Q:** Sender display name?  
-**Answer:** `Mr. James Jackson`  
-**Why:** Header.
+---
 
-**Q:** Sender address?  
-**Answer:** `info@mutawamarine.com`  
-**Why:** Header.
+# Key Concepts Covered
 
-**Q:** Reply-to address?  
-**Answer:** `info.mutawamarine@mail.com`  
-**Why:** Differs from the sender.
+- Sender and Reply-To mismatch
+- Originating IP ownership
+- DNS authentication records
+- Disguised attachments
 
-**Q:** Originating IP?  
-**Answer:** `192.119.71.157`  
-**Why:** Message source.
+---
 
-**Q:** IP owner?  
-**Answer:** `HostPapa`  
-**Why:** WHOIS.
+# Room Notes & Task Breakdown
 
-**Q:** SPF record of the Return-Path domain?  
-**Answer:** `v=spf1 include:spf.protection.outlook.com -all`  
-**Why:** DNS lookup.
+---
 
-**Q:** DMARC record?  
-**Answer:** `v=DMARC1; p=quarantine; fo=1`  
-**Why:** DNS lookup.
+## Task 1: A Message That Doesn't Add Up
 
-**Q:** Attachment name?  
-**Answer:** `SWT_#09674321____PDF__.CAB`  
-**Why:** Poses as a PDF.
+**Room Objective:**  
+Investigate `challenge.eml`.
 
-**Q:** SHA256?  
-**Answer:** `2e91c533615a9bb8929ac4bb76707b2444597ce063d84a4b33525e25074fff3f`  
-**Why:** sha256sum.
+---
 
-**Q:** File size?  
-**Answer:** `400.26 KB`  
-**Why:** VirusTotal.
+### Q1: What is the Transfer Reference Number in the subject?
 
-**Q:** Actual file type?  
-**Answer:** `RAR`  
-**Why:** Extension is misleading.
+`09674321`
+
+**Explanation:**  
+Read from the Subject line.
+
+---
+
+### Q2: What is the sender's display name?
+
+`Mr. James Jackson`
+
+**Explanation:**  
+From the From header.
+
+---
+
+### Q3: What is the sender's email address?
+
+`info@mutawamarine[.]com`
+
+**Explanation:**  
+The address behind the name.
+
+---
+
+### Q4: Which address receives replies?
+
+`info.mutawamarine@mail[.]com`
+
+**Explanation:**  
+A free mail look-alike, so replies leave the claimed domain.
+
+---
+
+### Q5: What is the originating IP?
+
+`192.119.71.157`
+
+**Explanation:**  
+From the message source.
+
+---
+
+### Q6: Who owns that IP?
+
+`HostPapa`
+
+**Explanation:**  
+WHOIS lookup.
+
+---
+
+### Q7: What is the SPF record of the Return-Path domain?
+
+`v=spf1 include:spf.protection.outlook.com -all`
+
+**Explanation:**  
+Only Microsoft's servers are authorised.
+
+---
+
+### Q8: What is its DMARC record?
+
+`v=DMARC1; p=quarantine; fo=1`
+
+**Explanation:**  
+Failing mail should be quarantined.
+
+---
+
+### Q9: What is the attachment's file name?
+
+`SWT_#09674321____PDF__.CAB`
+
+**Explanation:**  
+It uses "PDF" in the name to mislead.
+
+---
+
+### Q10: What is the SHA256 of the attachment?
+
+`2e91c533615a9bb8929ac4bb76707b2444597ce063d84a4b33525e25074fff3f`
+
+**Explanation:**  
+Generated with `sha256sum`.
+
+---
+
+### Q11: What is the file size?
+
+`400.26 KB`
+
+**Explanation:**  
+From VirusTotal.
+
+---
+
+### Q12: What is the actual file type?
+
+`RAR`
+
+**Explanation:**  
+The extension and name do not match the content.
+
+---
+
+### Insight
+
+> Compare the sending IP with what the SPF record allows
+
+---
+
+### Common Struggles
+
+- Missing the different Reply-To address
+- Believing the extension
+
+---
+
+# Tools / Technologies Introduced
+
+- WHOIS
+- SPF and DMARC lookup tools
+- `sha256sum`
+- VirusTotal
+
+---
+
+# Investigation Cheat Sheet
+
+1. Subject and sender
+2. Reply-To
+3. Originating IP and WHOIS
+4. SPF and DMARC
+5. Hash and identify the attachment
+
+---
+
+# Reflection
+
+Several small mismatches together make the case.
+
+> **Name → Address → Origin → Attachment**
+
+### From a SOC / DFIR POV
+
+- Warn the recipient not to reply or pay
+- Block the sender, IP and hash

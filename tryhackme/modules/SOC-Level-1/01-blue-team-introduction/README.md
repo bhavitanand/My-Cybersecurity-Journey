@@ -1,35 +1,45 @@
 # Blue Team Introduction (Module 01)
 
-This section covers the **role of the Blue Team** and the two main things a SOC protects: people and systems.
+This section introduces **where the SOC sits** in an organisation and the two things it spends its time protecting: **people and systems**.
 
-It is part of my **TryHackMe SOC Level 1 journey**.
+It is part of my structured **TryHackMe SOC Level 1 journey**, with a focus on building a strong foundation for **SOC / DFIR roles**.
 
 ---
 
-# Rooms Covered
+# Modules Covered
 
-### 01 — SOC Role in Blue Team
+---
+
+### 01 — SOC Role in Blue Team  
 [`01-SOC-Role-in-Blue-Team`](./01-SOC-Role-in-Blue-Team)
 
-- Security team structure, SOC and CIRT
-- Career path from L1
+- Security team hierarchy  
+- SOC, CIRT and specialist roles  
+- Career path from L1  
 
-### 02 — Humans as Attack Vectors
+---
+
+### 02 — Humans as Attack Vectors  
 [`02-Humans-as-Attack-Vectors`](./02-Humans-as-Attack-Vectors)
 
-- Social engineering
-- Mitigation and detection
+- Social engineering techniques  
+- Mitigation vs detection  
+- Protecting employees  
 
-### 03 — Systems as Attack Vectors
+---
+
+### 03 — Systems as Attack Vectors  
 [`03-Systems-as-Attack-Vectors`](./03-Systems-as-Attack-Vectors)
 
-- Vulnerabilities, misconfigurations, supply chain
-- Patching and hardening
+- Vulnerabilities and CVEs  
+- Misconfigurations and supply chain attacks  
+- Remediation measures  
 
 ---
 
 # Key Skills Developed
 
-- Knowing who handles which kind of incident
-- Recognising attacks on people and systems
-- Choosing a suitable mitigation
+- Knowing who to escalate to  
+- Recognising attacks on people  
+- Recognising attacks on systems  
+- Choosing the right mitigation  

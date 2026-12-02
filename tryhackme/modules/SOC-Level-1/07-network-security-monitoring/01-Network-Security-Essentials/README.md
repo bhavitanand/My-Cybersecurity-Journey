@@ -1,66 +1,295 @@
 # TryHackMe Room: Network Security Essentials
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Perimeter Monitoring)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Reading firewall, WAF, VPN and IDS logs.
+This room looks at a network from a defender's side: its components, visibility, the **perimeter** and how to investigate perimeter logs.
+
+It covers:
+
+- Network building blocks
+- Host and network logs
+- Perimeter components
+- Firewall, WAF and VPN log analysis
+- A full breach investigation
+
+> The perimeter is often **where the first signs appear**
 
 ---
 
-## Task 6: Perimeter monitoring
+# Rooms in This Module
 
-**Q:** IP performing the port scan?  
-**Answer:** `203.0.113.10`  
-**Why:** Firewall logs.
-
-**Q:** Source of all blocked web attacks?  
-**Answer:** `198.51.100.12`  
-**Why:** WAF logs.
-
-**Q:** Failed VPN brute-force attempts?  
-**Answer:** `90`  
-**Why:** VPN logs.
-
-**Q:** Brute-forcing IP?  
-**Answer:** `45.137.22.13`  
-**Why:** VPN logs.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Lab Connection | Setup | ✔ |
+| 3 | A Network: Overview | Components | ✔ |
+| 4 | Network Visibility | Log types | ✔ |
+| 5 | Network Perimeter | Boundary | ✔ |
+| 6 | Monitoring and Protecting | Scenarios | ✔ |
+| 7 | Investigating the Breach | Log investigation | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 7: Investigating the breach
+# Key Concepts Covered
 
-**Q:** External IP doing the most recon?  
-**Answer:** `203.0.113.45`  
-**Why:** Firewall logs.
+- Endpoints, servers, Active Directory, routers, firewalls
+- DMZ and VPN gateways
+- Scanning, brute force and beaconing patterns
+- Lateral movement and exfiltration in logs
 
-**Q:** Internal host targeted?  
-**Answer:** `10.0.0.20`  
-**Why:** Firewall logs.
+---
 
-**Q:** Targeted VPN username?  
-**Answer:** `svc_backup`  
-**Why:** VPN logs.
+# Room Notes & Task Breakdown
 
-**Q:** Internal IP assigned after login?  
-**Answer:** `10.8.0.23`  
-**Why:** VPN logs.
+---
 
-**Q:** Port used for lateral SMB?  
-**Answer:** `445`  
-**Why:** SMB.
+## Task 3: A Network: Overview
 
-**Q:** Host beaconing to C2?  
-**Answer:** `10.0.0.60`  
-**Why:** IDS logs.
+**Room Objective:**  
+Know the assets and why attackers want them.
 
-**Q:** C2 IP?  
-**Answer:** `198.51.100.77`  
-**Why:** IDS logs.
+---
 
-**Q:** Host showing exfiltration?  
-**Answer:** `10.0.0.51`  
-**Why:** IDS logs.
+| Component | Why it matters |
+|----------|---------------|
+| Workstations | Common entry point through phishing |
+| File and database servers | Hold the data; ransomware and theft targets |
+| Web, email, VPN servers | Exposed, constantly scanned |
+| Active Directory | Controls all accounts |
+| Routers and switches | Compromise allows interception |
+| Firewalls | Control and log traffic in and out |
+
+---
+
+## Task 4: Network Visibility
+
+**Room Objective:**  
+Understand the two log families.
+
+---
+
+| Host-centric | Network-centric |
+|-------------|----------------|
+| OS, application and security tool logs | Firewall, IDS/IPS, flow, proxy, VPN logs |
+| What happened on the machine | What moved between machines |
+
+---
+
+### Insight
+
+> Host logs show inside the room, network logs show who came and went
+
+---
+
+## Task 5: Network Perimeter
+
+**Room Objective:**  
+Understand the boundary between trusted and untrusted networks.
+
+---
+
+Components: firewalls, routers/gateways, a **DMZ** for public servers, VPN gateways. A weak perimeter allows exposed RDP, SMB or databases, scanning, brute force and exfiltration.
+
+---
+
+## Task 6: Monitoring and Protecting
+
+**Room Objective:**  
+Recognise attacks in logs under `Perimeter_logs/task6/`.
+
+---
+
+| Pattern | Meaning |
+|--------|--------|
+| One source, many ports or hosts | Scanning |
+| One source, one service, many failures | Brute force |
+| Perfectly regular intervals | Beaconing |
+
+---
+
+### Q1: Which IP is performing the port scan?
+
+`203.0.113.10`
+
+**Explanation:**  
+It was blocked on many ports of one host in seconds.
+
+---
+
+### Q2: Which source IP is responsible for all blocked web attacks?
+
+`198.51.100.12`
+
+**Explanation:**  
+Filtering WAF logs on BLOCK points to it.
+
+---
+
+### Q3: How many VPN brute-force attempts failed?
+
+`90`
+
+**Explanation:**  
+Count of failed authentications.
+
+---
+
+### Q4: Which IP was brute forcing the VPN gateway?
+
+`45.137.22.13`
+
+**Explanation:**  
+The source behind the failures.
+
+---
+
+## Task 7: Investigating the Breach
+
+**Room Objective:**  
+Follow one month of Initech Corp logs through the attack.
+
+---
+
+### Assets
+
+| IP | Host | Criticality |
+|----|------|------------|
+| 10.0.0.20 | FINANCE-SRV1 | High |
+| 10.0.0.50 | VPN-GW | Critical |
+| 10.0.0.51 | APP-WEB-01 | High |
+| 10.0.0.60 | WORKSTATION-60 | Medium |
+| 10.0.1.10 | DMZ-WEB | Medium |
+
+### Commands
+
+```bash
+cat firewall.log | grep "BLOCK" | cut -d' ' -f5 | cut -d: -f1 | sort -nr | uniq -c
+cat vpn_auth.log | grep FAIL | cut -d' ' -f3 | sort -nr | uniq -c
+cat ids_alerts.log | grep C2 | head
+```
+
+Splunk alternative: `index="network_logs"`.
+
+---
+
+### Q1: Which external IP performed the most reconnaissance?
+
+`203.0.113.45`
+
+**Explanation:**  
+Most blocked probes in the firewall log.
+
+---
+
+### Q2: Which internal host was targeted by scans?
+
+`10.0.0.20`
+
+**Explanation:**  
+The finance server.
+
+---
+
+### Q3: Which username was targeted in VPN logs?
+
+`svc_backup`
+
+**Explanation:**  
+Repeated failures then success.
+
+---
+
+### Q4: What internal IP was assigned after the successful login?
+
+`10.8.0.23`
+
+**Explanation:**  
+The attacker's VPN address.
+
+---
+
+### Q5: Which port was used for lateral SMB attempts?
+
+`445`
+
+**Explanation:**  
+The SMB port.
+
+---
+
+### Q6: Which host beaconed to the C2?
+
+`10.0.0.60`
+
+**Explanation:**  
+Seen in C2 beaconing alerts.
+
+---
+
+### Q7: Which IP was associated with C2?
+
+`198.51.100.77`
+
+**Explanation:**  
+Destination of the beacons.
+
+---
+
+### Q8: Which host showed exfiltration attempts?
+
+`10.0.0.51`
+
+**Explanation:**  
+Large outbound uploads from it.
+
+---
+
+### Insight
+
+> Recon, brute force, lateral movement, C2, exfiltration: the logs told it in order
+
+---
+
+### Common Struggles
+
+- Looking at blocked traffic only and missing what was allowed
+- Analysing each log file in isolation
+
+---
+
+# Tools / Technologies Introduced
+
+- grep, cut, sort, uniq
+- Splunk
+- Firewall, IDS/WAF and VPN logs
+
+---
+
+# Perimeter Triage Cheat Sheet
+
+1. Top blocked sources
+2. Did any request from them get allowed?
+3. VPN failures then success
+4. Activity from the assigned IP
+5. C2 and upload alerts
+
+---
+
+# Reflection
+
+A good example of why one alert is rarely the whole incident.
+
+> **Probe → Access → Move → Call home → Steal**
+
+### From a SOC / DFIR POV
+
+- Pivot on one indicator across every log source
+- Service accounts need strong authentication

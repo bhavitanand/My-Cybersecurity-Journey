@@ -1,14 +1,46 @@
 # SOC Level 1 Capstone Challenges (Module 14)
 
-End-to-end incident investigations.
+This section covers **end to end incident investigations** that combine the whole path.
 
-It is part of my **TryHackMe SOC Level 1 journey**.
+It is part of my structured **TryHackMe SOC Level 1 journey**, with a focus on building a strong foundation for **SOC / DFIR roles**.
 
 ---
 
-# Rooms Covered
+# Modules Covered
 
-1. [Tempest](./01-Tempest): Full intrusion from a malicious document to domain persistence.
-2. [Boogeyman 1](./02-Boogeyman-1): Phishing to data exfiltration over DNS.
-3. [Boogeyman 2](./03-Boogeyman-2): Malicious resume traced through email and memory forensics.
-4. [Boogeyman 3](./04-Boogeyman-3): Domain-wide compromise ending in ransomware.
+---
+
+### 01 — Tempest  
+[`01-Tempest`](./01-Tempest)
+
+- Malicious document through to persistence on a host  
+
+---
+
+### 02 — Boogeyman 1  
+[`02-Boogeyman-1`](./02-Boogeyman-1)
+
+- Phishing, PowerShell logs and DNS exfiltration  
+
+---
+
+### 03 — Boogeyman 2  
+[`03-Boogeyman-2`](./03-Boogeyman-2)
+
+- Malicious macro and memory forensics  
+
+---
+
+### 04 — Boogeyman 3  
+[`04-Boogeyman-3`](./04-Boogeyman-3)
+
+- Domain compromise ending in ransomware staging  
+
+---
+
+# Key Skills Developed
+
+- Correlating email, endpoint, network and memory evidence  
+- Rebuilding attack timelines  
+- Decoding attacker commands  
+- Assessing impact  

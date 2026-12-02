@@ -1,78 +1,283 @@
 # TryHackMe Room: Alert Triage With Elastic
 
 **Path:** SOC Level 1  
+**Module Type:** Practical (Alert Triage in Kibana)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Following a web attack through to data staging.
+A guided investigation in **Kibana** for the client SomeCorp: from web exploitation to account abuse and data staging.
+
+It covers:
+
+- Data views and KQL
+- ProxyLogon and web shell requests
+- Logon and account events
+- Command and PowerShell logs
+- Activity that raised no alert
+
+> No alert does not mean **no activity**
 
 ---
 
-## Tasks 2-3: Web attack
+# Rooms in This Module
 
-**Q:** Logs in the time range?  
-**Answer:** `1467`  
-**Why:** Total hits.
-
-**Q:** client.ip in weblogs?  
-**Answer:** `203.0.113.55`  
-**Why:** Field value.
-
-**Q:** POSTs to proxyLogon.ecp?  
-**Answer:** `3`  
-**Why:** Filtered.
-
-**Q:** User-Agent used?  
-**Answer:** `python-requests/2.25.1`  
-**Why:** Field value.
-
-**Q:** Logs with cmd=?  
-**Answer:** `20`  
-**Why:** Filtered.
-
-**Q:** Command via errorEE.aspx?  
-**Answer:** `hostname`  
-**Why:** URL query.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Lab setup | ✔ |
+| 2 | Scenario Briefing | Data view | ✔ |
+| 3 | Investigating Web Attacks | IIS logs | ✔ |
+| 4 | Uncovering Account Activity | 4624, 4720 | ✔ |
+| 5 | Exposing Command Execution | Sysmon and PowerShell | ✔ |
+| 6 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 4: Accounts
+# Key Concepts Covered
 
-**Q:** record_id of the 4624 logon?  
-**Answer:** `17166`  
-**Why:** Event field.
-
-**Q:** process.pid of the Sysmon 1 event?  
-**Answer:** `964`  
-**Why:** Event field.
-
-**Q:** Event ID for account creation?  
-**Answer:** `4720`  
-**Why:** Windows event.
-
-**Q:** New account?  
-**Answer:** `svc_backup`  
-**Why:** Event field.
+- Building tables from fields
+- Correlating Sysmon with Security events
+- Timeline reconstruction
 
 ---
 
-## Task 5: Commands
+# Room Notes & Task Breakdown
 
-**Q:** Command adding to Remote Desktop Users?  
-**Answer:** `net localgroup "Remote Desktop Users" svc_backup /add`  
-**Why:** Command line.
+---
 
-**Q:** record_id of the 4732 event?  
-**Answer:** `17254`  
-**Why:** Event field.
+## Task 2: Scenario Briefing
 
-**Q:** PowerShell command at 05:16:14?  
-**Answer:** `net group "Domain Admins" /domain`  
-**Why:** Command line.
+**Room Objective:**  
+Set the data view and time range.
 
-**Q:** Archive created with Rar.exe?  
-**Answer:** `finance_it_archive.rar`  
-**Why:** Command line.
+---
+
+Data view: **Alert Triage With Elastic**. Time range: entire data range. It holds two indices; `_index:weblogs` limits to IIS logs.
+
+---
+
+### Q1: How many logs are available for analysis within the entire time range?
+
+`1467`
+
+**Explanation:**  
+Total hits with no filter.
+
+---
+
+### Q2: What is the field value for client.ip in the weblogs index?
+
+`203.0.113.55`
+
+**Explanation:**  
+The address behind the web alerts.
+
+---
+
+## Task 3: Investigating Web Attacks
+
+**Room Objective:**  
+Confirm exploitation and a web shell.
+
+---
+
+```text
+_index:weblogs and client.ip:203.0.113.55 and http.request.method:POST
+_index:weblogs and client.ip:203.0.113.55 and http.request.method:GET and errorEE.aspx
+```
+
+Automated POSTs to `proxyLogon.ecp` point to ProxyLogon. Minutes later, requests to `errorEE.aspx` carry `cmd=`, so commands are running through a web shell.
+
+---
+
+### Q1: How many POST requests did 203.0.113.55 make to proxyLogon.ecp?
+
+`3`
+
+**Explanation:**  
+Count after filtering on method and page.
+
+---
+
+### Q2: Which user.agent made the POST requests?
+
+`python-requests/2.25.1`
+
+**Explanation:**  
+A script, not a browser.
+
+---
+
+### Q3: How many logs contain the cmd= query parameter in url.path?
+
+`20`
+
+**Explanation:**  
+Each is a command sent to the shell.
+
+---
+
+### Q4: Which command was run through errorEE.aspx at Jul 20, 2025 04:45:50?
+
+`hostname`
+
+**Explanation:**  
+Read from the URL at that timestamp.
+
+---
+
+## Task 4: Uncovering Account Activity
+
+**Room Objective:**  
+Check an out of hours Administrator logon and what followed.
+
+---
+
+```text
+@timestamp >= "2025-07-20T05:11:22" and winlog.event_id:4624 and host.name:winserv2019.some.corp and winlog.event_data.TargetUserName:Administrator
+@timestamp >= "2025-07-20T05:11:22" and winlog.event_id:1 and user.name:Administrator
+@timestamp >= "2025-07-20T05:13:10.000" and winlog.channel:Security and winlog.task:User Account Management
+```
+
+The logon came from the same address as the web attack.
+
+---
+
+### Q1: What is the winlog.record_id of the Administrator 4624 logon event?
+
+`17166`
+
+**Explanation:**  
+Taken from the expanded event.
+
+---
+
+### Q2: What is the process.pid of the Sysmon 1 event at 05:11:27.996?
+
+`964`
+
+**Explanation:**  
+From the event at that time.
+
+---
+
+### Q3: What is the winlog.event_id for the new user account being created?
+
+`4720`
+
+**Explanation:**  
+User account creation.
+
+---
+
+### Q4: What is the name of the new user account?
+
+`svc_backup`
+
+**Explanation:**  
+Named like a service account.
+
+---
+
+## Task 5: Exposing Command Execution
+
+**Room Objective:**  
+Follow the commands, including those with no alert.
+
+---
+
+```text
+@timestamp >= "2025-07-20T05:13:15" and process.parent.name:cmd.exe and user.name:Administrator
+@timestamp >= "2025-07-20T05:13:15" and (winlog.event_id:4732 or process.parent.name:cmd.exe)
+@timestamp >= "2025-07-20T05:13:15" and event.module:powershell and event.code:4104
+process.name: "Rar.exe"
+```
+
+The account was added to three groups, then discovery ran in PowerShell. `Rar.exe` was used by the new account to archive data, with no alert because the software is legitimately used by the client.
+
+---
+
+### Q1: What command adds the new account to the "Remote Desktop Users" group?
+
+`net localgroup "Remote Desktop Users" svc_backup /add`
+
+**Explanation:**  
+From the command line of the child process.
+
+---
+
+### Q2: What is the winlog.record_id of the 4732 event adding the user to the Administrator group?
+
+`17254`
+
+**Explanation:**  
+The matching security group event.
+
+---
+
+### Q3: What PowerShell command was run at 05:16:14.628?
+
+`net group "Domain Admins" /domain`
+
+**Explanation:**  
+Looking for the most privileged domain accounts.
+
+---
+
+### Q4: What is the name of the archive created using Rar.exe?
+
+`finance_it_archive.rar`
+
+**Explanation:**  
+Data staged for removal.
+
+---
+
+### Insight
+
+> The most worrying step, archiving finance data, was the one without an alert
+
+---
+
+### Common Struggles
+
+- Querying with the wrong time range
+- Confusing `winlog.record_id` with the event ID
+- Sorting newest first and reading the story backwards
+
+---
+
+# Tools / Technologies Introduced
+
+- Elastic, Kibana, KQL
+- Sysmon, PowerShell logging
+
+---
+
+# Attack Timeline Cheat Sheet
+
+| Stage | Evidence |
+|------|----------|
+| Exploit | POSTs to `proxyLogon.ecp` |
+| Web shell | `errorEE.aspx?cmd=` |
+| Access | Administrator logon |
+| Persistence | `svc_backup` and group changes |
+| Discovery | PowerShell and `net` |
+| Collection | `finance_it_archive.rar` |
+
+---
+
+# Reflection
+
+Each alert alone could be argued with. Together they were one intrusion.
+
+> **Exploit → Shell → Logon → Account → Collect**
+
+### From a SOC / DFIR POV
+
+- Escalate as one incident rather than separate alerts
+- Patch Exchange, remove the shell and the account
+- Check whether the archive left the network

@@ -1,62 +1,234 @@
 # TryHackMe Room: Man-in-the-Middle Detection
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (MITM Detection)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-ARP spoofing, DNS spoofing and SSL stripping.
+This room investigates a chained attack at **Acme Corp**: ARP spoofing, then DNS spoofing, then SSL stripping to capture credentials.
+
+It covers:
+
+- How MITM works
+- ARP spoofing indicators
+- DNS spoofing indicators
+- SSL stripping
+
+> Intercept, redirect, **downgrade**
 
 ---
 
-## Task 4: ARP spoofing
+# Rooms in This Module
 
-**Q:** ARP packets from the gateway MAC?  
-**Answer:** `10`  
-**Why:** Filtered by MAC.
-
-**Q:** Attacker's impersonating MAC?  
-**Answer:** `02:fe:fe:fe:55:55`  
-**Why:** Duplicate claim.
-
-**Q:** Gratuitous replies for 192.168.10.1?  
-**Answer:** `2`  
-**Why:** Filtered count.
-
-**Q:** MACs claiming that IP?  
-**Answer:** `2`  
-**Why:** Conflict.
-
-**Q:** Total spoofing packets?  
-**Answer:** `14`  
-**Why:** Filtered count.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Lab Connection | Scenario | ✔ |
+| 3 | MITM Overview | Concepts | ✔ |
+| 4 | Detecting ARP Spoofing | Interception | ✔ |
+| 5 | Unmasking DNS Spoofing | Redirection | ✔ |
+| 6 | SSL Stripping | Credential capture | ✔ |
 
 ---
 
-## Task 5: DNS spoofing
+# Key Concepts Covered
 
-**Q:** Responses for corp-login.acme-corp.local?  
-**Answer:** `211`  
-**Why:** DNS filter.
-
-**Q:** Requests from IPs other than 8.8.8.8?  
-**Answer:** `2`  
-**Why:** DNS filter.
-
-**Q:** IP in the forged response?  
-**Answer:** `192.168.10.55`  
-**Why:** Answer record.
+- Interception and manipulation
+- Gratuitous ARP
+- Forged DNS responses
+- HTTPS downgrade
 
 ---
 
-## Task 6: SSL stripping
+# Room Notes & Task Breakdown
 
-**Q:** POST requests to the domain?  
-**Answer:** `1`  
-**Why:** HTTP in cleartext.
+---
 
-**Q:** Victim's password?  
-**Answer:** `Secret123!`  
-**Why:** POST body.
+## Task 3: MITM Attacks: An Overview
+
+**Room Objective:**  
+Understand the types.
+
+---
+
+Sniffing, session hijacking, SSL stripping, DNS spoofing, IP spoofing, rogue Wi-Fi. The room places MITM mainly in the Exploitation and Installation stages of the Cyber Kill Chain.
+
+---
+
+## Task 4: Detecting ARP Spoofing
+
+**Room Objective:**  
+Find the interception.
+
+---
+
+ARP maps IPs to MACs and has **no authentication**, so an attacker can claim the gateway's IP.
+
+Indicators: two MACs for one IP, unsolicited replies, high ARP volume.
+
+```text
+arp
+arp.opcode == 1
+arp.opcode == 2
+```
+
+---
+
+### Q1: How many ARP packets came from the gateway MAC?
+
+`10`
+
+**Explanation:**  
+Filtered on the real gateway MAC.
+
+---
+
+### Q2: Which MAC impersonated the gateway?
+
+`02:fe:fe:fe:55:55`
+
+**Explanation:**  
+A second MAC claiming the gateway IP.
+
+---
+
+### Q3: How many gratuitous replies for 192.168.10.1?
+
+`2`
+
+**Explanation:**  
+Replies with no matching request.
+
+---
+
+### Q4: How many MACs claimed 192.168.10.1?
+
+`2`
+
+**Explanation:**  
+The real one and the attacker.
+
+---
+
+### Q5: How many spoofing packets did the attacker send?
+
+`14`
+
+**Explanation:**  
+Count of the attacker's ARP spoofing packets.
+
+---
+
+## Task 5: Unmasking DNS Spoofing
+
+**Room Objective:**  
+Find the redirection.
+
+---
+
+The attacker answers the victim's query first with their own IP.
+
+Indicators: multiple answers for one query, replies from an unexpected source, very short TTLs.
+
+---
+
+### Q1: How many DNS responses were seen for corp-login.acme-corp.local?
+
+`211`
+
+**Explanation:**  
+Filtered on the domain's responses.
+
+---
+
+### Q2: How many DNS requests were observed from IPs other than 8.8.8.8?
+
+`2`
+
+**Explanation:**  
+Filtered by excluding the expected resolver.
+
+---
+
+### Q3: What IP did the forged response return?
+
+`192.168.10.55`
+
+**Explanation:**  
+An internal address in place of the real server.
+
+---
+
+## Task 6: Spotting SSL Stripping
+
+**Room Objective:**  
+Confirm credential capture.
+
+---
+
+SSL stripping keeps the victim on plain HTTP, so form data can be read. A POST over HTTP to a login that should be HTTPS is the sign.
+
+---
+
+### Q1: How many POST requests went to the domain?
+
+`1`
+
+**Explanation:**  
+Filtered HTTP POSTs for the host.
+
+---
+
+### Q2: What password was exposed?
+
+`Secret123!`
+
+**Explanation:**  
+Readable in the plaintext POST body.
+
+---
+
+### Insight
+
+> A login page on HTTP is an incident, not a glitch
+
+---
+
+### Common Struggles
+
+- Not knowing the real gateway MAC beforehand
+- Stopping after finding ARP spoofing
+
+---
+
+# Tools / Technologies Introduced
+
+- Wireshark
+- Splunk (`index=network_logs`)
+
+---
+
+# MITM Cheat Sheet
+
+| Stage | Check |
+|------|------|
+| ARP | Duplicate IP claims |
+| DNS | Unexpected responder or answer |
+| TLS | HTTP where HTTPS is expected |
+
+---
+
+# Reflection
+
+Each stage only made sense once linked to the one before.
+
+> **ARP → DNS → Credentials**
+
+### From a SOC / DFIR POV
+
+- Reset exposed credentials at once
+- Switch protections such as dynamic ARP inspection help prevent this

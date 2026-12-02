@@ -1,90 +1,306 @@
 # TryHackMe Room: IP and Domain Threat Intel
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Network Indicator Enrichment)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Enriching network indicators.
+This room enriches **domains and IP addresses** to decide whether they are malicious and what role they play.
+
+It covers:
+
+- DNS records and domain age
+- ASNs and geolocation
+- Exposed services and certificates
+- VPN detection
+- An infrastructure challenge
+
+> Correlate several sources instead of trusting **one verdict**
+
+Indicators are defanged. Intelligence changes quickly, so the answers come from the room's exported reports.
 
 ---
 
-## Tasks 2-3: Enrichment
+# Rooms in This Module
 
-**Q:** CDN for purematrixa[.]com?  
-**Answer:** `Cloudflare`  
-**Why:** Lookup.
-
-**Q:** Domain age at alert time?  
-**Answer:** `1 days old`  
-**Why:** Report.
-
-**Q:** IP country?  
-**Answer:** `Netherlands`  
-**Why:** Geolocation.
-
-**Q:** C2 behind the IP?  
-**Answer:** `Remcos`  
-**Why:** VirusTotal comments.
-
-**Q:** Autonomous System?  
-**Answer:** `1337 Services GmbH`  
-**Why:** ASN lookup.
-
-**Q:** ASN tags?  
-**Answer:** `Server Hosting, Tor Services`  
-**Why:** BGP.Tools.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Domain Enrichment | DNS and WHOIS | ✔ |
+| 3 | IP Enrichment | Reputation and ASN | ✔ |
+| 4 | Service Exposure | Shodan and Censys | ✔ |
+| 5 | VPN Detection | Anonymised logins | ✔ |
+| 6 | Challenge | Attacker infrastructure | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-5: Exposure and VPN
+# Key Concepts Covered
 
-**Q:** Remote access service exposed?  
-**Answer:** `RDP`  
-**Why:** Scan data.
+- A, AAAA and TXT records, WHOIS and RDAP
+- CDN abuse, typosquatting and IDN tricks
+- AS types
+- Banners and TLS certificates
 
-**Q:** Open ports?  
-**Answer:** `9`  
-**Why:** Scan data.
+---
 
-**Q:** C2 name?  
-**Answer:** `AsyncRAT`  
-**Why:** Service banner.
+# Room Notes & Task Breakdown
 
-**Q:** Certificate validity in days?  
-**Answer:** `3935`  
-**Why:** Certificate.
+---
 
-**Q:** Prioritise a Mullvad VPN alert?  
-**Answer:** `Yea`  
-**Why:** Anonymised source.
+## Task 2: Domain Enrichment
 
-**Q:** Close it as False Positive?  
-**Answer:** `Nay`  
-**Why:** VPN alone does not clear it.
+**Room Objective:**  
+Judge a domain from its records.
+
+---
+
+New registrations and empty TXT records are warning signs. An IP in a CDN range says little, because many sites share it. A domain starting `xn--` in Punycode contains non-ASCII characters that may imitate a brand.
+
+---
+
+### Q1: Which CDN does the purematrixa[.]com domain use?
+
+`Cloudflare`
+
+**Explanation:**  
+Its records resolve into Cloudflare.
+
+---
+
+### Q2: According to the report, how old was the domain when the SIEM raised the alert?
+
+`1 days old`
+
+**Explanation:**  
+Registered just before use.
+
+---
+
+## Task 3: IP Enrichment
+
+**Room Objective:**  
+Identify reputation, owner and location.
+
+---
+
+Start with AbuseIPDB and VirusTotal, including the comments. Check the AS on BGP.Tools: residential, hosting or cloud. Geolocation is reasonable for country and unreliable for city.
+
+---
+
+### Q1: What country does the malicious IP 2[.]58[.]56[.]50 resolve to?
+
+`Netherlands`
+
+**Explanation:**  
+From geolocation data.
+
+---
+
+### Q2: What C2 server is hosted behind the IP?
+
+`Remcos`
+
+**Explanation:**  
+Noted in VirusTotal community comments.
+
+---
+
+### Q3: What Autonomous System does the IP belong to?
+
+`1337 Services GmbH`
+
+**Explanation:**  
+From the ASN lookup.
+
+---
+
+### Q4: What two tags does BGP.Tools attribute to the ASN?
+
+`Server Hosting, Tor Services`
+
+**Explanation:**  
+A higher risk profile than a residential network.
+
+---
+
+## Task 4: Service Exposure
+
+**Room Objective:**  
+Use scan data on 64[.]89[.]160[.]44.
+
+---
+
+Shodan and Censys list open ports and banners. Certificates are worth reading: self-signed, very new or unusually long validity can indicate malicious tooling. Scan data is kept only for a limited time.
+
+---
+
+### Q1: What remote access service is exposed?
+
+`RDP`
+
+**Explanation:**  
+Listed in the scan results.
+
+---
+
+### Q2: How many ports have been identified as open?
+
+`9`
+
+**Explanation:**  
+Count from the same data.
+
+---
+
+### Q3: What is the name of the active C2 leaked by an exposed service?
+
+`AsyncRAT`
+
+**Explanation:**  
+Identified from the service details.
+
+---
+
+### Q4: For how many days is the C2 server's certificate valid?
+
+`3935`
+
+**Explanation:**  
+More than ten years, unusual for a normal website.
+
+---
+
+## Task 5: VPN Detection
+
+**Room Objective:**  
+Decide whether a normal looking login can be trusted.
+
+---
+
+IP2Proxy and Spur label VPN, proxy and Tor addresses. Behind a VPN, location proves nothing.
+
+---
+
+### Q1: A London user logs in from a London IP belonging to Mullvad VPN. Would you raise the alarm and prioritise the alert? (Yea/Nay)
+
+`Yea`
+
+**Explanation:**  
+The matching location may be chosen on purpose.
+
+---
+
+### Q2: If the IP does not match any VPN provider, would you close the alert as a False Positive? (Yea/Nay)
+
+`Nay`
+
+**Explanation:**  
+Not being a listed VPN does not clear it, for example a proxy on a compromised home device.
 
 ---
 
 ## Task 6: Challenge
 
-**Q:** Resolved IP?  
-**Answer:** `35.188.105.97`  
-**Why:** DNS.
+**Room Objective:**  
+Profile the domain raytracingengine[.]com.
 
-**Q:** Cloud provider?  
-**Answer:** `Google Cloud`  
-**Why:** ASN.
+---
 
-**Q:** Country?  
-**Answer:** `United States`  
-**Why:** Geolocation.
+Try live tools first, then fall back to the incident report, since attacker infrastructure is short lived.
 
-**Q:** Domain created?  
-**Answer:** `21.02.2026`  
-**Why:** WHOIS.
+---
 
-**Q:** Server OS?  
-**Answer:** `Linux`  
-**Why:** Exposed service.
+### Q1: What IP does the domain resolve to?
+
+`35[.]188[.]105[.]97`
+
+**Explanation:**  
+From the DNS data.
+
+---
+
+### Q2: What cloud provider did the attacker use?
+
+`Google Cloud`
+
+**Explanation:**  
+Owner of the address range.
+
+---
+
+### Q3: What country is the malicious server located in?
+
+`United States`
+
+**Explanation:**  
+From geolocation.
+
+---
+
+### Q4: When was the malicious domain name created?
+
+`21.02.2026`
+
+**Explanation:**  
+From WHOIS data.
+
+---
+
+### Q5: According to the exposed service, what is the attack server's OS?
+
+`Linux`
+
+**Explanation:**  
+Shown by the service banner.
+
+---
+
+### Insight
+
+> A reputable cloud provider hosting an address says nothing about the person renting it
+
+---
+
+### Common Struggles
+
+- Blocking a shared CDN address
+- Trusting city level geolocation
+- Querying live sources after the infrastructure has changed
+
+---
+
+# Tools / Technologies Introduced
+
+- nslookup.io, WHOIS
+- AbuseIPDB, VirusTotal, BGP.Tools
+- Shodan, Censys, IP2Proxy, Spur
+
+---
+
+# IP and Domain Cheat Sheet
+
+| Order | Check |
+|------|-------|
+| 1 | Does the domain look like a brand? |
+| 2 | Age and reputation |
+| 3 | Resolve to IP, is it a CDN? |
+| 4 | Owner, location, VPN |
+| 5 | Exposed services and certificate |
+
+---
+
+# Reflection
+
+Context decided the verdict more than any single score.
+
+> **Domain → IP → Owner → Services**
+
+### From a SOC / DFIR POV
+
+- Save lookup results with the date, since they change
+- Check proxy and DNS logs for other hosts contacting the indicator

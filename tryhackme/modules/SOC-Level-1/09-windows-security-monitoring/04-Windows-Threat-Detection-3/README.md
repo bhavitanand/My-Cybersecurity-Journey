@@ -1,82 +1,299 @@
 # TryHackMe Room: Windows Threat Detection 3
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (C2 and Persistence)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Command and control, persistence and impact.
+This room covers how attackers **keep control**: Command and Control, persistence and finally impact.
+
+It covers:
+
+- C2 setup after phishing
+- Backdoor accounts
+- Services and scheduled tasks
+- Startup folder and Run keys
+- Why persistence leads to ransomware
+
+> Deleting the first malicious file does not remove an attacker who **planted a way back**
 
 ---
 
-## Task 2: C2
+# Rooms in This Module
 
-**Q:** Downloaded archive?  
-**Answer:** `URGENT!.zip`  
-**Why:** Sysmon.
-
-**Q:** Hidden C2 file?  
-**Answer:** `C:\Users\Administrator\AppData\Roaming\update.exe`  
-**Why:** File creation.
-
-**Q:** C2 domain?  
-**Answer:** `route.m365officesync.workers.dev`  
-**Why:** DNS event.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Command and Control | C2 detection | ✔ |
+| 3 | Persistence Overview | Accounts | ✔ |
+| 4 | Persistence: Tasks and Services | System level | ✔ |
+| 5 | Persistence: Run Keys and Startup | User level | ✔ |
+| 6 | Impact and Recap | Ransomware | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 3: Accounts
+# Key Concepts Covered
 
-**Q:** Failed Administrator logins?  
-**Answer:** `6`  
-**Why:** Failed logon events.
-
-**Q:** Backdoor user?  
-**Answer:** `support`  
-**Why:** Account creation.
-
-**Q:** Group added to?  
-**Answer:** `Administrators`  
-**Why:** Group event.
+- C2 channels and second stage malware
+- T1136 and T1098
+- Persistence event IDs
+- Parent processes of persisted programs
 
 ---
 
-## Tasks 4-5: Persistence
-
-**Q:** Service for Nessie?  
-**Answer:** `Data Protection Service`  
-**Why:** Service creation.
-
-**Q:** Task for Troy?  
-**Answer:** `AmazonSync`  
-**Why:** Scheduled task.
-
-**Q:** Troy flag?  
-**Answer:** `THM{c2_is_on_schedule!}`  
-**Why:** Ran the sample.
-
-**Q:** Parent of Odin?  
-**Answer:** `C:\Windows\explorer.exe`  
-**Why:** Run key start.
-
-**Q:** Odin's last output?  
-**Answer:** `Done doing bad stuff!`  
-**Why:** Console output.
-
-**Q:** Kitten flag?  
-**Answer:** `THM{persisting_in_basket!}`  
-**Why:** Ran the sample.
+# Room Notes & Task Breakdown
 
 ---
 
-## Task 6: Impact
+## Task 2: Command and Control
 
-**Q:** Biggest threat to Windows networks?  
-**Answer:** `Ransomware`  
-**Why:** Impact.
+**Room Objective:**  
+Detect how a phishing victim called home.
 
-**Q:** Best stage to stop an attack?  
-**Answer:** `Initial Access`  
-**Why:** Earliest point.
+---
+
+After an RDP breach the attacker can simply type commands. After phishing or USB they need a process that **connects out and waits**. Often the attachment downloads a separate C2 program into a hidden folder, so the access survives if the attachment is deleted.
+
+Log file: `Task 2\Sysmon.evtx`.
+
+---
+
+### Q1: Which suspicious archive did the user download?
+
+`URGENT!.zip`
+
+**Explanation:**  
+The delivery file, named to create pressure.
+
+---
+
+### Q2: Where did the attackers hide the C2 malware file?
+
+`C:\Users\Administrator\AppData\Roaming\update.exe`
+
+**Explanation:**  
+A user writable folder and a dull name.
+
+---
+
+### Q3: What is the domain of the Command and Control server?
+
+`route.m365officesync.workers.dev`
+
+**Explanation:**  
+Made to resemble Microsoft 365 traffic.
+
+---
+
+## Task 3: Persistence Overview
+
+**Room Objective:**  
+Detect a backdoor user.
+
+---
+
+```powershell
+net user "mr.backd00r" "<password>" /add
+net localgroup Administrators "mr.backd00r" /add
+```
+
+| Event ID | Meaning |
+|---------|---------|
+| 4720 | Account created |
+| 4732 | Added to a group |
+| 4724 | Password reset (an old account being reused) |
+
+Ask who created it, from where, and what else happened in that session. Do not rely on the name looking suspicious.
+
+---
+
+### Q1: How many times did the threat actor fail to log in to the Administrator?
+
+`6`
+
+**Explanation:**  
+4625 events before the success.
+
+---
+
+### Q2: After the successful login, which backdoor user did the attacker create?
+
+`support`
+
+**Explanation:**  
+An ordinary looking name, found in the 4720 event.
+
+---
+
+### Q3: Which privileged group was the backdoor user added to?
+
+`Administrators`
+
+**Explanation:**  
+From the 4732 event.
+
+---
+
+## Task 4: Persistence: Tasks and Services
+
+**Room Objective:**  
+Find the two backdoors that survive a reboot.
+
+---
+
+| Method | Command | Detection |
+|-------|---------|-----------|
+| Service | `sc create "BadService" binpath= "C:\malware.exe" start= auto` | Sysmon 1 for `sc.exe`, Security 4697, System 7045, parent `services.exe` |
+| Scheduled task | `schtasks /create /tn "BadTask" /tr "C:\malware.exe" /sc onstart /ru System` | Sysmon 1 for `schtasks.exe`, Security 4698, parent `svchost.exe` (Schedule) |
+
+---
+
+### Q1: Which Windows service was created to persist the Nessie malware?
+
+`Data Protection Service`
+
+**Explanation:**  
+From the service creation evidence.
+
+---
+
+### Q2: Which scheduled task was created to persist the Troy malware?
+
+`AmazonSync`
+
+**Explanation:**  
+From the task creation evidence.
+
+---
+
+### Q3: What flag do you get after finding and running the Troy malware?
+
+`THM{c2_is_on_schedule!}`
+
+**Explanation:**  
+Run from the path given by the task, inside the lab VM.
+
+---
+
+## Task 5: Persistence: Run Keys and Startup
+
+**Room Objective:**  
+Find persistence that starts when a user logs in.
+
+---
+
+| Method | Location | Event |
+|-------|----------|-------|
+| Startup folder | `%AppData%\Microsoft\Windows\Start Menu\Programs\Startup\` | Sysmon 11 |
+| Run key | `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` | Sysmon 13 |
+
+There are all-user versions under `C:\ProgramData` and `HKLM`. Programs started this way have `explorer.exe` as the parent, so they look much like something the user opened.
+
+---
+
+### Q1: What is the parent process image of the "Odin" malware?
+
+`C:\Windows\explorer.exe`
+
+**Explanation:**  
+Typical of a login autostart.
+
+---
+
+### Q2: What is the last line that the "Odin" malware outputs?
+
+`Done doing bad stuff!`
+
+**Explanation:**  
+From the console output.
+
+---
+
+### Q3: What flag do you get after finding and running the "Kitten" malware?
+
+`THM{persisting_in_basket!}`
+
+**Explanation:**  
+Found through the autostart locations.
+
+---
+
+## Task 6: Impact and Threat Detection Recap
+
+**Room Objective:**  
+See why early detection matters.
+
+---
+
+Persistence lets attackers add a host to a botnet, spy for months, or use it to move through the network. In an Active Directory environment that often ends in **ransomware**.
+
+---
+
+### Q1: What is the biggest threat to most corporate Windows networks?
+
+`Ransomware`
+
+**Explanation:**  
+It can stop the whole business.
+
+---
+
+### Q2: At which stage is it best to detect and stop the attack?
+
+`Initial Access`
+
+**Explanation:**  
+Before anything has been established or taken.
+
+---
+
+### Insight
+
+> Check every autostart location, because finding one backdoor says nothing about the second
+
+---
+
+### Common Struggles
+
+- Missing a service because its name sounds like Windows
+- Checking `HKCU` and forgetting `HKLM`
+- Treating an `explorer.exe` parent as proof the user started it
+
+---
+
+# Tools / Technologies Introduced
+
+- Event Viewer, Sysmon
+- sc, schtasks
+- Registry Editor, Task Scheduler
+
+---
+
+# Persistence Cheat Sheet
+
+| Mechanism | Event IDs |
+|----------|-----------|
+| New user | 4720, 4732 |
+| Service | 4697, 7045 |
+| Scheduled task | 4698 |
+| Startup folder | Sysmon 11 |
+| Run key | Sysmon 13 |
+
+---
+
+# Reflection
+
+This completed the chain from the earlier two rooms. I now look for the way back in, not only the way in.
+
+> **Access → C2 → Persist → Impact**
+
+### From a SOC / DFIR POV
+
+- Remove all persistence together, then reset credentials
+- Block the C2 domain and search for other hosts contacting it
+- Record each mechanism so it can be checked again after cleanup

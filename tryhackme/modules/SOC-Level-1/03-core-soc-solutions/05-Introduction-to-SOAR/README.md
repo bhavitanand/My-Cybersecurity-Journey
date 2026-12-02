@@ -1,54 +1,265 @@
 # TryHackMe Room: Introduction to SOAR
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (SOC Automation)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-How orchestration and playbooks reduce SOC workload.
+This room introduces **Security Orchestration, Automation and Response (SOAR)** and how playbooks reduce repetitive SOC work.
+
+It covers:
+
+- Traditional SOC challenges
+- Orchestration, Automation, Response
+- Playbooks for phishing and CVE patching
+- A threat intelligence workflow exercise
+
+> SOAR = **connect the tools, automate the routine, keep the analyst for judgement**
 
 ---
 
-## Task 2: Traditional SOC Challenges
+# Rooms in This Module
 
-**Q:** What is the overload of security events called?  
-**Answer:** `Alert Fatigue`  
-**Why:** Volume makes analysts miss things.
-
----
-
-## Task 3: Overcoming Challenges with SOAR
-
-**Q:** Connecting security tools into workflows is called?  
-**Answer:** `Orchestration`  
-**Why:** The O in SOAR.
-
-**Q:** A predefined list of actions for an incident is a?  
-**Answer:** `Playbook`  
-**Why:** It standardises response.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Room goals | ✔ |
+| 2 | Traditional SOC and Challenges | Problems | ✔ |
+| 3 | Overcoming Challenges with SOAR | Capabilities | ✔ |
+| 4 | Building SOAR Playbooks | Examples | ✔ |
+| 5 | Threat Intel Workflow Practical | Manual vs automated | ✔ |
+| 6 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 4: Building Playbooks
+# Key Concepts Covered
 
-**Q:** Is manual analysis vital in a SOAR workflow?  
-**Answer:** `yay`  
-**Why:** Some decisions still need a person.
+- Alert fatigue
+- Orchestration and playbooks
+- Automated response
+- Where human decisions remain
 
-**Q:** Where does the CVE patching playbook get new CVEs?  
-**Answer:** `Advisory lists`  
-**Why:** Its input feed.
+---
 
-**Q:** If assets are still vulnerable after patching, what is developed next?  
-**Answer:** `mitigation plan`  
-**Why:** Reduces risk until fixed.
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Introduction
+
+**Room Objective:**  
+Understand the problem SOAR is built to solve.
+
+---
+
+## Task 2: Traditional SOC and Challenges
+
+**Room Objective:**  
+Know what slows a SOC down.
+
+---
+
+### SOC Capabilities
+
+- Monitoring and detection
+- Recovery and remediation
+- Threat intelligence
+- Communication
+
+---
+
+### Challenges
+
+| Challenge | Effect |
+|----------|-------|
+| Alert fatigue | Too many alerts, many false or incomplete |
+| Disconnected tools | Switching between firewall, EDR and others |
+| Manual processes | Undocumented knowledge, slow response |
+| Talent shortage | Overloaded analysts, longer incidents |
+
+---
+
+### Q1: What is the overload of security events in a SOC called?
+
+`Alert Fatigue`
+
+**Explanation:**  
+Volume wears analysts down and real events get missed.
+
+---
+
+## Task 3: Overcoming SOC Challenges with SOAR
+
+**Room Objective:**  
+Learn the three capabilities.
+
+---
+
+| Capability | Meaning |
+|-----------|--------|
+| Orchestration | Connects tools in one interface with defined workflows |
+| Automation | Runs those steps without manual clicks |
+| Response | Takes action: block an IP, disable a user, open a ticket |
+
+SOAR also gives ticketing and case management.
+
+---
+
+### Example: VPN Brute Force Playbook
+
+1. Receive the alert from SIEM
+2. Check whether the user normally uses the IP
+3. Check IP reputation
+4. Look for successful logins
+5. Disable the account, block the IP, open a ticket
+
+Playbooks branch: each result decides the next step.
+
+---
+
+### Do We Still Need Analysts?
+
+Yes. Complex investigations, business context and writing the playbooks all need people.
+
+---
+
+### Q1: Connecting security tools into seamless workflows is known as?
+
+`Orchestration`
+
+**Explanation:**  
+It is the coordinating part of SOAR.
+
+---
+
+### Q2: What is a predefined list of actions to handle an incident called?
+
+`Playbook`
+
+**Explanation:**  
+It tells the tool and the analyst what to do next.
+
+---
+
+### Insight
+
+> Automate the repeatable, review the risky
+
+---
+
+## Task 4: Building SOAR Playbooks
+
+**Room Objective:**  
+Follow two real playbook designs.
+
+---
+
+### Phishing Playbook
+
+- Create a ticket
+- Check for a URL or attachment
+- If neither, notify the user
+- If present, analyse and check threat intelligence
+- Remediate if confirmed
+
+---
+
+### CVE Patching Playbook
+
+- Collect new CVEs from advisory lists
+- Analyse and assess risk
+- Create a patching ticket
+- Test before production
+- If still vulnerable, build a mitigation plan
+
+Analysts still appear at key decision points in both.
+
+---
+
+### Q1: Is manual analysis vital within a SOAR workflow?
+
+`yay`
+
+**Explanation:**  
+Some verification and decisions cannot be automated.
+
+---
+
+### Q2: Where does the CVE Patching playbook fetch new CVEs?
+
+`Advisory lists`
+
+**Explanation:**  
+They are the input to the playbook.
+
+---
+
+### Q3: If assets are still vulnerable after patching, what is developed next?
+
+`mitigation plan`
+
+**Explanation:**  
+It reduces the risk until a fix works.
+
+---
+
+### Common Struggles
+
+- Automating a process nobody has defined
+- Auto blocking without a check on false positives
 
 ---
 
 ## Task 5: Threat Intel Workflow Practical
 
-**Q:** What is the flag?  
-**Answer:** `THM{AUT0M@T1N6_S3CUR1T¥}`  
-**Why:** Given on completing the workflow.
+**Room Objective:**  
+Decide which steps of a threat intelligence workflow should be manual or automated.
+
+---
+
+### Q1: What is the flag received?
+
+`THM{AUT0M@T1N6_S3CUR1T¥}`
+
+**Explanation:**  
+Awarded when every step was set correctly.
+
+---
+
+## Task 6: Conclusion
+
+- SOAR addresses fatigue, manual work and disconnected tools
+- It supports analysts rather than replacing them
+
+---
+
+# Tools / Technologies Introduced
+
+- SOAR platforms
+- SIEM, EDR, IAM, ticketing and threat intelligence integrations
+
+---
+
+# Playbook Cheat Sheet
+
+1. Trigger
+2. Enrich
+3. Decide (branch)
+4. Act
+5. Ticket and document
+
+---
+
+# Reflection
+
+Knowing the manual process comes before automating it.
+
+> **Process first, automation second**
+
+### From a SOC / DFIR POV
+
+- Playbooks make responses consistent and recorded
+- Automated actions should leave a trail for later review
