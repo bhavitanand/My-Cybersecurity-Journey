@@ -1,98 +1,340 @@
 # TryHackMe Room: Wireshark: The Basics
 
 **Path:** SOC Level 1  
+**Module Type:** Concept + Practical (Packet Analysis)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Interface, packet dissection, navigation and filtering.
+This room introduces **Wireshark**: its interface, dissecting packets, moving through captures and basic filtering.
+
+It covers:
+
+- GUI panes and capture details
+- Packet dissection by layer
+- Search, comments, exports and Expert Info
+- Display filters and streams
+
+> Wireshark reads packets; **the analysis is mine**. It is not an IDS.
 
 ---
 
-## Tasks 1-2: Overview
+# Rooms in This Module
 
-**Q:** File used for screenshots?  
-**Answer:** `http1.pcapng`  
-**Why:** Given in the room.
-
-**Q:** File used for questions?  
-**Answer:** `Exercise.pcapng`  
-**Why:** Given in the room.
-
-**Q:** Flag in the capture comments?  
-**Answer:** `TryHackMe_Wireshark_Demo`  
-**Why:** Capture properties.
-
-**Q:** Total packets?  
-**Answer:** `58620`  
-**Why:** Capture properties.
-
-**Q:** SHA256 of the capture?  
-**Answer:** `f446de335565fb0b0ee5e5a3266703c778b2f3dfad7efeaeccb2da5641a6d6eb`  
-**Why:** Capture properties.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Setup | ✔ |
+| 2 | Tool Overview | Interface | ✔ |
+| 3 | Packet Dissection | Layers | ✔ |
+| 4 | Packet Navigation | Finding things | ✔ |
+| 5 | Packet Filtering | Display filters | ✔ |
+| 6 | Conclusion | Recap | ✔ |
 
 ---
 
-## Task 3: Dissection (packet 38)
+# Key Concepts Covered
 
-**Q:** Markup language under HTTP?  
-**Answer:** `eXtensible Markup Language`  
-**Why:** Packet layers.
-
-**Q:** Arrival date?  
-**Answer:** `05/13/2004`  
-**Why:** Frame details.
-
-**Q:** TTL?  
-**Answer:** `47`  
-**Why:** IP header.
-
-**Q:** TCP payload size?  
-**Answer:** `424`  
-**Why:** TCP details.
-
-**Q:** E-tag?  
-**Answer:** `9a01a-4696-7e354b00`  
-**Why:** HTTP header.
+- Packet list, details and bytes panes
+- Capture file properties
+- Export objects
+- Apply as filter, follow stream
 
 ---
 
-## Task 4: Navigation
-
-**Q:** Name of artist 1?  
-**Answer:** `r4w8173`  
-**Why:** String search.
-
-**Q:** Answer in the packet 12 comments?  
-**Answer:** `911cd574a42865a956ccde2d04495ebf`  
-**Why:** md5sum of the extracted file.
-
-**Q:** Alien's name in the .txt file?  
-**Answer:** `PACKETMASTER`  
-**Why:** Exported object.
-
-**Q:** Number of warnings?  
-**Answer:** `1636`  
-**Why:** Expert Info.
+# Room Notes & Task Breakdown
 
 ---
 
-## Task 5: Filtering
+## Task 1: Introduction
 
-**Q:** Filter after applying HTTP?  
-**Answer:** `http`  
-**Why:** Apply as filter.
+**Room Objective:**  
+Know which capture to use.
 
-**Q:** Displayed packets?  
-**Answer:** `1089`  
-**Why:** Status bar.
+---
 
-**Q:** Total number of artists?  
-**Answer:** `3`  
-**Why:** Followed HTTP stream.
+### Q1: Which file simulates the screenshots?
 
-**Q:** Second artist?  
-**Answer:** `Blad3`  
-**Why:** Followed HTTP stream.
+`http1.pcapng`
+
+**Explanation:**  
+Used to follow along.
+
+---
+
+### Q2: Which file answers the questions?
+
+`Exercise.pcapng`
+
+**Explanation:**  
+The task capture.
+
+---
+
+## Task 2: Tool Overview
+
+**Room Objective:**  
+Understand the interface and file details.
+
+---
+
+| Pane | Shows |
+|-----|------|
+| Packet List | One line per packet |
+| Packet Details | Protocol breakdown |
+| Packet Bytes | Hex and ASCII |
+
+- Colouring rules highlight protocols
+- **File → Merge** combines captures
+- **Statistics → Capture File Properties** shows hash, times and comments
+
+---
+
+### Q1: What is the flag in the capture file comments?
+
+`TryHackMe_Wireshark_Demo`
+
+**Explanation:**  
+Read from the capture properties.
+
+---
+
+### Q2: What is the total number of packets?
+
+`58620`
+
+**Explanation:**  
+Shown in the properties and status bar.
+
+---
+
+### Q3: What is the SHA256 of the capture?
+
+`f446de335565fb0b0ee5e5a3266703c778b2f3dfad7efeaeccb2da5641a6d6eb`
+
+**Explanation:**  
+Listed in the file properties.
+
+---
+
+## Task 3: Packet Dissection
+
+**Room Objective:**  
+Break packet 38 down layer by layer.
+
+---
+
+| Layer shown | Content |
+|------------|--------|
+| Frame | Arrival time, length |
+| Ethernet | MAC addresses |
+| IP | Addresses, TTL |
+| TCP / UDP | Ports, payload |
+| Application | HTTP, FTP, SMB data |
+
+---
+
+### Q1: Which markup language is used under HTTP?
+
+`eXtensible Markup Language`
+
+**Explanation:**  
+Shown as the application data.
+
+---
+
+### Q2: What is the arrival date?
+
+`05/13/2004`
+
+**Explanation:**  
+From the Frame section.
+
+---
+
+### Q3: What is the TTL?
+
+`47`
+
+**Explanation:**  
+From the IP header.
+
+---
+
+### Q4: What is the TCP payload size?
+
+`424`
+
+**Explanation:**  
+From the TCP section.
+
+---
+
+### Q5: What is the e-tag value?
+
+`9a01a-4696-7e354b00`
+
+**Explanation:**  
+From the HTTP headers.
+
+---
+
+## Task 4: Packet Navigation
+
+**Room Objective:**  
+Find specific information in a large capture.
+
+---
+
+| Feature | Use |
+|--------|----|
+| Go menu | Jump to a packet |
+| Edit → Find Packet | Search by filter, hex, string or regex, in the right pane |
+| Mark | Temporary highlight |
+| Packet comments | Stay in the file |
+| Export packets / objects | Share a subset or extract files |
+| Expert Info | Suggested problems by severity |
+
+---
+
+### Q1: Search "r4w" in packet details. What is artist 1's name?
+
+`r4w8173`
+
+**Explanation:**  
+Found with a string search.
+
+---
+
+### Q2: What is the answer from packet 12's comment?
+
+`911cd574a42865a956ccde2d04495ebf`
+
+**Explanation:**  
+The comment leads to exporting data and taking its `md5sum`.
+
+---
+
+### Q3: What is the alien's name in the .txt file?
+
+`PACKETMASTER`
+
+**Explanation:**  
+Exported from the capture and read.
+
+---
+
+### Q4: How many warnings does Expert Info show?
+
+`1636`
+
+**Explanation:**  
+From the Warn category.
+
+---
+
+### Common Struggles
+
+- Searching the wrong pane and finding nothing
+- Treating Expert Info as proof
+
+---
+
+## Task 5: Packet Filtering
+
+**Room Objective:**  
+Narrow traffic to what matters.
+
+---
+
+| Option | Effect |
+|-------|-------|
+| Apply as Filter | Filter on the clicked value |
+| Prepare as Filter | Build without running |
+| Conversation Filter | Related packets only |
+| Colourise Conversation | Highlight without hiding |
+| Apply as Column | Compare a field across packets |
+| Follow Stream | Rebuild the conversation |
+
+```text
+http
+tcp.port == 80
+ip.addr == 192.168.1.2
+```
+
+> If you can click on it, you can filter it
+
+---
+
+### Q1: Packet 4: apply HTTP as a filter. What is the query?
+
+`http`
+
+**Explanation:**  
+Wireshark writes the protocol name.
+
+---
+
+### Q2: How many packets are displayed?
+
+`1089`
+
+**Explanation:**  
+Read from the status bar.
+
+---
+
+### Q3: Follow the HTTP stream of packet 33790. How many artists are there?
+
+`3`
+
+**Explanation:**  
+Counted in the server response.
+
+---
+
+### Q4: What is the second artist's name?
+
+`Blad3`
+
+**Explanation:**  
+From the same response.
+
+---
+
+## Task 6: Conclusion
+
+- Next: statistics and advanced filtering
+
+---
+
+# Tools / Technologies Introduced
+
+- Wireshark
+- `md5sum`
+
+---
+
+# Wireshark Cheat Sheet
+
+| Goal | Where |
+|-----|------|
+| File hash and comments | Statistics → Capture File Properties |
+| Find a string | Edit → Find Packet |
+| Extract files | File → Export Objects |
+| Rebuild a session | Follow Stream |
+
+---
+
+# Reflection
+
+Knowing where each feature lives saves time under pressure.
+
+> **Overview → Search → Filter → Follow**
+
+### From a SOC / DFIR POV
+
+- Record the capture hash for evidence integrity
+- Exported objects should be handled as potentially malicious

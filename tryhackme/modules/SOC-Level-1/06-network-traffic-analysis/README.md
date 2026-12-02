@@ -1,15 +1,53 @@
 # Network Traffic Analysis (Module 06)
 
-Capturing and analysing traffic with Wireshark and NetworkMiner.
+This section covers **capturing and analysing network traffic** to spot attacks and extract evidence.
 
-It is part of my **TryHackMe SOC Level 1 journey**.
+It is part of my structured **TryHackMe SOC Level 1 journey**, with a focus on building a strong foundation for **SOC / DFIR roles**.
 
 ---
 
-# Rooms Covered
+# Modules Covered
 
-1. [Network Traffic Basics](./01-Network-Traffic-Basics): What traffic to watch and where it comes from.
-2. [Wireshark: The Basics](./02-Wireshark-The-Basics): Interface, packet dissection, navigation and filtering.
-3. [Wireshark: Packet Operations](./03-Wireshark-Packet-Operations): Statistics and advanced display filters.
-4. [Wireshark: Traffic Analysis](./04-Wireshark-Traffic-Analysis): Spotting scans, MITM, tunnelling and cleartext abuse.
-5. [NetworkMiner](./05-NetworkMiner): Passive host, file and credential extraction from captures.
+---
+
+### 01 — Network Traffic Basics  
+[`01-Network-Traffic-Basics`](./01-Network-Traffic-Basics)
+
+- What to observe and how to collect it  
+
+---
+
+### 02 — Wireshark: The Basics  
+[`02-Wireshark-The-Basics`](./02-Wireshark-The-Basics)
+
+- Interface, dissection, navigation  
+
+---
+
+### 03 — Wireshark: Packet Operations  
+[`03-Wireshark-Packet-Operations`](./03-Wireshark-Packet-Operations)
+
+- Statistics and display filters  
+
+---
+
+### 04 — Wireshark: Traffic Analysis  
+[`04-Wireshark-Traffic-Analysis`](./04-Wireshark-Traffic-Analysis)
+
+- Detecting scans, MITM, tunneling and cleartext abuse  
+
+---
+
+### 05 — NetworkMiner  
+[`05-NetworkMiner`](./05-NetworkMiner)
+
+- Quick triage and extraction  
+
+---
+
+# Key Skills Developed
+
+- Packet capture analysis  
+- Wireshark filtering  
+- Attack pattern recognition  
+- Network forensics triage  
