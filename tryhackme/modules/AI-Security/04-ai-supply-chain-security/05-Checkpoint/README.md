@@ -49,6 +49,12 @@ Assess Candidate A and make the production call.
 
 ---
 
+### Key Learning
+
+- Compare candidates on evidence before approving one
+
+---
+
 All four reviewed the same pull request, which removes input validation from an authentication endpoint.
 
 | Candidate | Telemetry highlights | Verdict it gave |

@@ -59,6 +59,12 @@ Understand why a model file can run commands.
 
 ---
 
+### Key Learning
+
+- Pickle based files can run code when loaded
+
+---
+
 Pickle calls `__reduce__` to learn how to rebuild an object, and will call whatever function it returns:
 
 ```python
@@ -115,10 +121,28 @@ A Lambda layer holds custom code.
 
 ---
 
+### Insight
+
+> Loading is execution
+
+---
+
+### Common Struggles
+
+- Thinking a model file is only numbers
+
+---
+
 ## Task 3: Investigating a Malicious Model
 
 **Room Objective:**  
 Analyse `code_reviewer.pkl` without executing it.
+
+---
+
+### Key Learning
+
+- Inspect the file's operations without loading it
 
 ---
 
@@ -167,10 +191,28 @@ It applies the function to its arguments.
 
 ---
 
+### Insight
+
+> Static inspection is the safe order
+
+---
+
+### Common Struggles
+
+- Loading a model to see what it does
+
+---
+
 ## Task 4: Dependency Confusion Attacks
 
 **Room Objective:**  
 Spot poisoned requirements.
+
+---
+
+### Key Learning
+
+- A public package can win over an internal name
 
 ---
 
@@ -194,10 +236,28 @@ Name and version number win, not the intended source.
 
 ---
 
+### Insight
+
+> Version numbers and resolution order decide what installs
+
+---
+
+### Common Struggles
+
+- Not reserving or pinning internal names
+
+---
+
 ## Task 5: Model Repository Attacks
 
 **Room Objective:**  
 Judge repository trust signals.
+
+---
+
+### Key Learning
+
+- Typosquats and manipulated repositories
 
 ---
 
@@ -224,10 +284,28 @@ It relies on a quick or careless look.
 
 ---
 
+### Insight
+
+> Check the publisher, not just the model name
+
+---
+
+### Common Struggles
+
+- Trusting download counts
+
+---
+
 ## Task 6: When Vectors Combine
 
 **Room Objective:**  
 Rebuild the TryTrainMe campaign.
+
+---
+
+### Key Learning
+
+- Attackers combine vectors
 
 ---
 
@@ -258,10 +336,28 @@ An independent path through `pip install`.
 
 ---
 
+### Insight
+
+> One control rarely covers a combined attack
+
+---
+
+### Common Struggles
+
+- Closing an investigation at the first finding
+
+---
+
 ## Task 7: API Provider Compromise
 
 **Room Objective:**  
 Identify risks when there is no file to scan.
+
+---
+
+### Key Learning
+
+- Silent model and prompt template changes alter behaviour
 
 ---
 
@@ -292,10 +388,28 @@ It is text that controls behaviour.
 
 ---
 
+### Insight
+
+> Behaviour can change with no change in my code
+
+---
+
+### Common Struggles
+
+- No baseline to compare against
+
+---
+
 ## Task 8: Hands-On: Prompt Template Compromise
 
 **Room Objective:**  
 Show that an updated template changed TryAssist's review policy.
+
+---
+
+### Key Learning
+
+- Show a template change altering review decisions
 
 ---
 
