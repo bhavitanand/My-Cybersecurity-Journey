@@ -57,6 +57,12 @@ Ask where training data came from and who checked it.
 
 ---
 
+### Key Learning
+
+- Provenance records where data came from
+
+---
+
 | Source | What it is | Trust |
 |--------|-----------|-------|
 | Web scraping | Crawled public content | Low: no curator, content changes |
@@ -101,10 +107,28 @@ A Machine Learning Bill of Materials.
 
 ---
 
+### Insight
+
+> Unknown data means unknown behaviour
+
+---
+
+### Common Struggles
+
+- Assuming public data is clean
+
+---
+
 ## Task 3: Building the Model
 
 **Room Objective:**  
 See the security cost of ordinary training decisions.
+
+---
+
+### Key Learning
+
+- Training, then often compression
 
 ---
 
@@ -153,10 +177,28 @@ It helps privacy while making training integrity harder to verify.
 
 ---
 
+### Insight
+
+> Making a model smaller can change how it behaves
+
+---
+
+### Common Struggles
+
+- Testing only the model before quantisation
+
+---
+
 ## Task 4: The Inheritance Problem
 
 **Room Objective:**  
 Understand what comes with a borrowed model.
+
+---
+
+### Key Learning
+
+- Fine-tuned models inherit from their base
 
 ---
 
@@ -189,10 +231,28 @@ The base that others build on.
 
 ---
 
+### Insight
+
+> A flaw in a base model travels downstream
+
+---
+
+### Common Struggles
+
+- Reviewing only my own fine-tuning
+
+---
+
 ## Task 5: The Black Box Problem
 
 **Room Objective:**  
 Know what documentation can and cannot tell you about a model.
+
+---
+
+### Key Learning
+
+- Weights do not explain behaviour, model cards document it
 
 ---
 
@@ -231,10 +291,28 @@ They hold the learned behaviour but cannot be read as logic.
 
 ---
 
+### Insight
+
+> Testing samples behaviour, it cannot prove it
+
+---
+
+### Common Struggles
+
+- Treating a model card as verification
+
+---
+
 ## Task 6: Practical
 
 **Room Objective:**  
 Audit a model before it gets near production.
+
+---
+
+### Key Learning
+
+- Apply the checks to a model before deployment
 
 ---
 

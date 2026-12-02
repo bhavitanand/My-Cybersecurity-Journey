@@ -56,6 +56,12 @@ Recognise the five weaknesses that come from how models are built and deployed.
 
 ---
 
+### Key Learning
+
+- Prompt injection, data poisoning, model theft, privacy leakage and drift
+
+---
+
 **MITRE ATLAS** is the AI counterpart to ATT&CK, mapping tactics and techniques used against AI systems.
 
 | Vulnerability | What happens |
@@ -126,10 +132,28 @@ Handed over once MENTOR's instructions were overridden.
 
 ---
 
+### Insight
+
+> The model is a new asset with its own attack surface
+
+---
+
+### Common Struggles
+
+- Applying only traditional controls
+
+---
+
 ## Task 3: AI-Enhanced Attacks
 
 **Room Objective:**  
 See how familiar attacks change when the attacker has generative AI.
+
+---
+
+### Key Learning
+
+- AI makes phishing, malware and deepfakes easier to produce
 
 ---
 
@@ -168,10 +192,28 @@ Given after all three messages were classified.
 
 ---
 
+### Insight
+
+> Poor spelling can no longer be relied on as a warning
+
+---
+
+### Common Struggles
+
+- Trusting a familiar voice or face on its own
+
+---
+
 ## Task 4: Defensive AI
 
 **Room Objective:**  
 Use the same capability for defence.
+
+---
+
+### Key Learning
+
+- AI helps analyse, predict, summarise and investigate
 
 ---
 
@@ -228,10 +270,28 @@ Awarded after the AEGIS tasks.
 
 ---
 
+### Insight
+
+> It speeds the analyst up but the verdict stays with a person
+
+---
+
+### Common Struggles
+
+- Accepting a summary without checking the source events
+
+---
+
 ## Task 5: Securing AI
 
 **Room Objective:**  
 Adopt AI without adding unmanaged attack surface.
+
+---
+
+### Key Learning
+
+- Access control, protected data, standards and monitoring
 
 ---
 
@@ -271,10 +331,28 @@ Named as the AI security guidance standard.
 
 ---
 
+### Insight
+
+> Adoption runs ahead of protection
+
+---
+
+### Common Struggles
+
+- Securing the application and forgetting the data
+
+---
+
 ## Task 6: Practical
 
 **Room Objective:**  
 Test the first two rooms together.
+
+---
+
+### Key Learning
+
+- Use an assistant on logs, phishing and hunting tasks
 
 ---
 
