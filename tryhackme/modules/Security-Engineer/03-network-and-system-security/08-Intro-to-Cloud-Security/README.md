@@ -1,62 +1,317 @@
 # TryHackMe Room: Intro to Cloud Security
 
 **Path:** Security Engineer  
+**Module Type:** Concept (Cloud Models and AWS Controls)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Cloud models, risks and controls.
+This room covers cloud service and deployment models, their risks and the controls used to secure them, with **AWS** examples.
+
+It covers:
+
+- IaaS, PaaS, SaaS and deployment models
+- Data classification and lifecycle
+- IAM and policies
+- Security groups, NACLs and storage encryption
+- Disaster recovery, logging and patching
+
+> The provider secures the cloud; what you put in it is still **yours** to secure
 
 ---
 
-## Tasks 2-4: Concepts and risks
+# Rooms in This Module
 
-**Q:** In IaaS the vendor deploys?  
-**Answer:** `Hardware`  
-**Why:** Infrastructure.
-
-**Q:** Cloud for one customer?  
-**Answer:** `Private`  
-**Why:** Definition.
-
-**Q:** First data lifecycle phase?  
-**Answer:** `Create`  
-**Why:** Lifecycle.
-
-**Q:** Flag?  
-**Answer:** `THM{CLOUD_11101}`  
-**Why:** Static site.
-
-**Q:** Model with vendor lock-in risk?  
-**Answer:** `Public`  
-**Why:** Provider dependence.
-
-**Q:** Must community clouds enforce shared decisions?  
-**Answer:** `yea`  
-**Why:** Shared governance.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | Architectural Concepts | Service and deployment models | ✔ |
+| 3 | Cloud Security Concepts | Data lifecycle | ✔ |
+| 4 | Deployment Model Risks | Private, public, community | ✔ |
+| 5 | Access Management | Identities and IAM | ✔ |
+| 6 | Policies | Granting and denying | ✔ |
+| 7 | Network Management | Security groups and NACLs | ✔ |
+| 8 | Storage Management | Encryption | ✔ |
+| 9 | Additional Concepts | DR, logging, patching | ✔ |
+| 10 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 5-9: Controls
+# Key Concepts Covered
 
-**Q:** Are biometrics authentication factors?  
-**Answer:** `yea`  
-**Why:** Something you are.
+- Shared responsibility
+- Protect data in every lifecycle phase
+- Deny by default
+- Recovery options trade cost for speed
 
-**Q:** Can policy limit database access by time?  
-**Answer:** `yea`  
-**Why:** Conditional access.
+---
 
-**Q:** Security groups on deny-by-default?  
-**Answer:** `yea`  
-**Why:** Least privilege.
+# Room Notes & Task Breakdown
 
-**Q:** Is at-rest encryption unnecessary with transit encryption?  
-**Answer:** `nay`  
-**Why:** They protect different states.
+---
 
-**Q:** Keep DR backups in the same data centre?  
-**Answer:** `nay`  
-**Why:** One disaster hits both.
+## Task 2: Architectural Concepts of Cloud
+
+**Room Objective:**  
+Learn the service and deployment models.
+
+---
+
+Cloud is computing delivered over the internet and paid for as used: scalable, simple, cost effective and automated.
+
+| Model | Provider manages | Customer manages |
+|-------|------------------|------------------|
+| IaaS | Data centre and hardware | OS, software, data |
+| PaaS | Plus the OS and platform | Applications and data |
+| SaaS | The whole application | Use, accounts and data |
+
+Deployment can be **public** (shared hardware), **private** (one customer), **hybrid** (both) or **community**.
+
+---
+
+### Q1: In Infrastructure as a Service, what will be deployed by the vendor (Hardware or Software)?
+
+`Hardware`
+
+**Explanation:**  
+The customer installs and manages the software.
+
+---
+
+### Q2: What is the type of cloud dedicated to a single customer called?
+
+`Private`
+
+**Explanation:**  
+Its resources are not shared.
+
+---
+
+## Task 3: Cloud Security Concepts
+
+**Room Objective:**  
+Protect data through its lifecycle.
+
+---
+
+Classify data as confidential, internal or public, then protect each phase:
+
+| Phase | Controls |
+|-------|----------|
+| Create | Owner, classification, TLS |
+| Store | Encryption at rest, backups |
+| Use | Authentication, restricted permissions, tenant isolation |
+| Share | Data loss prevention, jurisdiction |
+| Archive | Encryption, physical security, location |
+| Destroy | Secure deletion, **crypto shredding** (destroy the key) |
+
+Common issues: confidentiality, virtualisation isolation, insecure APIs, malicious insiders, account hijacking and weak access control.
+
+---
+
+### Q1: What is the first phase in the cloud data lifecycle?
+
+`Create`
+
+**Explanation:**  
+Data is classified and given an owner there.
+
+---
+
+### Q2: What is the flag after completing the exercise?
+
+`THM{CLOUD_11101}`
+
+**Explanation:**  
+Shown after the static site exercise.
+
+---
+
+## Task 4: Cloud Security Risks Concerning Deployment Models
+
+**Room Objective:**  
+Match risks to models.
+
+---
+
+- **Private:** insiders at the provider, natural disasters, external attacks
+- **Public:** vendor lock-in, sharing a provider with competitors, privilege escalation across tenants
+- **Community:** one weak member affects others, and baselines and policy are hard to enforce
+
+---
+
+### Q1: In which cloud model does the customer become the hostage of cloud providers (vendor locked in)?
+
+`Public`
+
+**Explanation:**  
+Moving data out becomes difficult.
+
+---
+
+### Q2: Is it challenging to enforce specific business decisions and procedures in the community cloud (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Several organisations have to agree.
+
+---
+
+## Task 5: Security Through Access Management
+
+**Room Objective:**  
+Control identities.
+
+---
+
+Identities represent people, services or APIs, authenticated by factors and given roles. In AWS, **IAM** manages users, groups, roles and policies, with MFA. Grant roles instead of sharing passwords.
+
+---
+
+### Q1: Are FaceID and biometrics types of authentication factors (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Both are something you are.
+
+---
+
+## Task 6: Security Through Policies
+
+**Room Objective:**  
+Allow or deny by policy.
+
+---
+
+Policies are **identity-based**, **resource-based** or **session-based** (temporary). A policy names a service, actions, resources and conditions, so access can be limited by date or time.
+
+---
+
+### Q1: Can we create a policy to enable database access for a user at a specific time of day (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Policy conditions can include time.
+
+---
+
+## Task 7: Security Through Network Management
+
+**Room Objective:**  
+Layer network controls.
+
+---
+
+| Control | Rules | Applies to |
+|---------|-------|-----------|
+| Security group | Allow only; everything else denied | Instances |
+| Network ACL | Allow and deny | Subnets in a VPC |
+| Vendor services | For example DNS Firewall and Network Firewall | VPC |
+
+---
+
+### Q1: Is it good practice to operate security groups on "deny all unless allowed explicitly" (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Only intended traffic gets through.
+
+---
+
+## Task 8: Security Through Storage Management
+
+**Room Objective:**  
+Protect stored data.
+
+---
+
+Set geographic boundaries, use role-based access, encrypt at rest (for example server-side encryption on S3) and protect database connection strings.
+
+---
+
+### Q1: Is encryption of data at rest unnecessary if we encrypt in transit (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+Transit encryption does nothing for data sitting on disk.
+
+---
+
+## Task 9: Cloud Security - Some Additional Concepts
+
+**Room Objective:**  
+Plan recovery, logging and patching.
+
+---
+
+| DR type | Setup | Recovery time | Cost |
+|---------|-------|---------------|------|
+| Cold | Stored images and backups | Longest | Low |
+| Warm | Kept in sync, needs bringing up | Medium | Medium |
+| Hot | Runs alongside production | Near zero | High |
+
+In AWS, **CloudTrail** logs API calls, **CloudWatch** monitors resources, **GuardDuty** detects malicious activity, IAM credential reports show credential use and **Systems Manager Patch Manager** schedules patching.
+
+---
+
+### Q1: Is it good practice to keep disaster recovery backups of a server in the same data centre (yea/nay)?
+
+`nay`
+
+**Explanation:**  
+One disaster would take out both.
+
+---
+
+### Insight
+
+> Most cloud controls are configuration, so a single wrong setting can expose everything
+
+---
+
+### Common Struggles
+
+- Confusing security groups with NACLs
+- Assuming the provider secures the data
+- Mixing up warm and hot recovery
+
+---
+
+# Tools / Technologies Introduced
+
+- AWS IAM, VPC security groups and NACLs, S3
+- CloudTrail, CloudWatch, GuardDuty, Systems Manager
+
+---
+
+# Cloud Security Cheat Sheet
+
+| Need | AWS service |
+|------|-------------|
+| Identity and policy | IAM |
+| Who called which API | CloudTrail |
+| Metrics and alarms | CloudWatch |
+| Threat detection | GuardDuty |
+| Patching | Patch Manager |
+
+---
+
+# Reflection
+
+The practical steps in this room need an AWS account and are optional, so these notes cover the concepts.
+
+> **Classify → Restrict → Encrypt → Log → Recover**
+
+### From a SOC / DFIR POV
+
+- CloudTrail is the first place to look after a suspected key leak
+- Review who can change security groups and bucket policies
+- Check that logging is enabled before it is needed

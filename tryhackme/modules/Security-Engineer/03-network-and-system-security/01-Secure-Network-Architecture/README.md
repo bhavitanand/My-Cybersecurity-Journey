@@ -1,74 +1,332 @@
 # TryHackMe Room: Secure Network Architecture
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Analysis (VLANs, ACLs, Zones)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Segmentation, zones, ACLs and layer 2 defences.
+This room turns a network that merely works into one that **contains** a compromise.
+
+It covers:
+
+- VLANs, trunks and router on a stick
+- Security zones
+- ACLs, stateful firewalls and zone-pairs
+- SSL/TLS inspection
+- DHCP snooping and dynamic ARP inspection
+
+> A route between two VLANs is **not** a security boundary
 
 ---
 
-## Tasks 2-5: Segmentation and zones
+# Rooms in This Module
 
-**Q:** Trunks in the configuration?  
-**Answer:** `4`  
-**Why:** Diagram.
-
-**Q:** VLAN ID on eth12?  
-**Answer:** `30`  
-**Why:** Configuration.
-
-**Q:** Zone of a user visiting a public web server?  
-**Answer:** `External`  
-**Why:** Outside the network.
-
-**Q:** Zone for a public web server?  
-**Answer:** `DMZ`  
-**Why:** Exposed but isolated.
-
-**Q:** Zone for a domain controller?  
-**Answer:** `Restricted`  
-**Why:** Most sensitive.
-
-**Q:** First packet under the ACL?  
-**Answer:** `accept`  
-**Why:** Matches an allow rule.
-
-**Q:** Second packet?  
-**Answer:** `drop`  
-**Why:** Not allowed.
-
-**Q:** Zone-pair flag?  
-**Answer:** `THM{M05tly_53cure}`  
-**Why:** Static site.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Design goals | ✔ |
+| 2 | Network Segmentation | VLANs and trunks | ✔ |
+| 3 | Common Secure Network Architecture | Security zones | ✔ |
+| 4 | Network Security Policies and Controls | ACLs | ✔ |
+| 5 | Zone-Pair Policies and Filtering | Directional firewall rules | ✔ |
+| 6 | Validating Network Traffic | SSL inspection | ✔ |
+| 7 | Addressing Common Attacks | DHCP and ARP defences | ✔ |
+| 8 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 6-7: Validation and attacks
+# Key Concepts Covered
 
-**Q:** Does SSL inspection need a MITM proxy?  
-**Answer:** `Y`  
-**Why:** It must decrypt.
+- Layer 2 segmentation with 802.1Q
+- Zones by trust level
+- Stateless against stateful filtering
+- Default drop, then explicit allows
 
-**Q:** Platform processing the proxy data?  
-**Answer:** `Unified Threat Management`  
-**Why:** UTM.
+---
 
-**Q:** Where does DHCP snooping store leases?  
-**Answer:** `DHCP Binding Database`  
-**Why:** Used for validation.
+# Room Notes & Task Breakdown
 
-**Q:** DHCPRELEASE handling in the example?  
-**Answer:** `Drop`  
-**Why:** Fails validation.
+---
 
-**Q:** Does dynamic ARP inspection use that database?  
-**Answer:** `Y`  
-**Why:** To verify bindings.
+## Task 2: Network Segmentation
 
-**Q:** Other detail matched with the IP?  
-**Answer:** `MAC Address`  
-**Why:** ARP pairs them.
+**Room Objective:**  
+Separate devices at layer 2 with VLANs.
+
+---
+
+Subnets alone do not restrict anything if routes exist, so an infected visitor laptop can reach servers. **VLANs** tag frames with 802.1Q, a vendor-neutral standard. Untagged traffic goes to the **native VLAN**.
+
+```bash
+ovs-vsctl show
+ovs-vsctl set port eth1 tag=10
+ovs-vsctl set port eth0 tag=10 vlan_mode=native-untagged
+```
+
+To route between VLANs, **router on a stick (ROAS)** uses one trunk from switch to router, with a virtual sub-interface per VLAN:
+
+```text
+set interfaces ethernet eth0 vif 10 address '192.168.100.1/24'
+```
+
+Routing makes the VLANs reachable to each other, so filtering is still needed.
+
+---
+
+### Q1: How many trunks are present in this configuration?
+
+`4`
+
+**Explanation:**  
+The lab configures trunks as bridges, and the output shows br0 to br3.
+
+---
+
+### Q2: What is the VLAN tag ID for interface eth12?
+
+`30`
+
+**Explanation:**  
+Shown as `tag: 30` under the eth12 port.
+
+---
+
+## Task 3: Common Secure Network Architecture
+
+**Room Objective:**  
+Group assets into security zones.
+
+---
+
+| Zone | Holds | Examples |
+|------|-------|----------|
+| External | Everything outside our control | Internet clients |
+| DMZ | Buffer between untrusted and internal | Public servers, guests, BYOD |
+| Trusted | Internal devices without sensitive data | Workstations |
+| Restricted | High-risk systems and data | Domain controllers, client data |
+| Management | Infrastructure administration | Hypervisor management, backups |
+| Audit | Security monitoring | SIEM, telemetry |
+
+---
+
+### Q1: What zone would a user connecting to a public web server be in?
+
+`External`
+
+**Explanation:**  
+The visitor is outside the organisation's control.
+
+---
+
+### Q2: What zone would a public web server be in?
+
+`DMZ`
+
+**Explanation:**  
+It must be reachable from outside but kept away from internal systems.
+
+---
+
+### Q3: What zone would a core domain controller be placed in?
+
+`Restricted`
+
+**Explanation:**  
+It is among the most sensitive assets.
+
+---
+
+## Task 4: Network Security Policies and Controls
+
+**Room Objective:**  
+Filter traffic with access control lists.
+
+---
+
+An **ACL** is a list of **ACEs** (entries), each with an action and match criteria. In VyOS:
+
+```text
+set policy access-list 1 rule 1 action permit
+set policy access-list 1 rule 1 source 10.10.212.209
+```
+
+ACLs on a router are **stateless** and cannot express much beyond addresses.
+
+---
+
+### Q1: According to the corresponding ACL policy, will the first packet result in a drop or accept?
+
+`accept`
+
+**Explanation:**  
+Its source is inside the permitted 10.10.212.0/24 range.
+
+---
+
+### Q2: According to the corresponding ACL policy, will the second packet result in a drop or accept?
+
+`drop`
+
+**Explanation:**  
+The policy denies that destination address, and the packet is going to it.
+
+---
+
+## Task 5: Zone-Pair Policies and Filtering
+
+**Room Objective:**  
+Enforce policy in each direction between zones.
+
+---
+
+A **stateful** firewall tracks connections. A **zone-pair** is a one-way policy between two zones, so LAN to DMZ and DMZ to LAN are written separately.
+
+```text
+set zone-policy zone dmz default-action drop
+set zone-policy zone dmz interface eth0.30
+set zone-policy zone LAN from WAN firewall name lan-wan
+```
+
+Each ruleset starts by accepting established and related traffic and dropping invalid packets, then adds specific rules with logging. Anything not allowed hits the default drop. IPv6 needs its own rules.
+
+---
+
+### Q1: What is the flag found after filling in all blanks on the static site?
+
+`THM{M05tly_53cure}`
+
+**Explanation:**  
+Shown after completing the zone-pair table.
+
+---
+
+## Task 6: Validating Network Traffic
+
+**Room Objective:**  
+Understand what SSL/TLS inspection gives and costs.
+
+---
+
+A phishing implant beaconing over HTTPS looks like normal web traffic. **SSL/TLS inspection** has a proxy decrypt it and hand it to a **UTM** platform for web filtering and IPS. The cost is that the proxy is a deliberate man-in-the-middle that can see passwords, and attackers can still hide behind trusted cloud services.
+
+---
+
+### Q1: Does SSL inspection require a man-in-the-middle proxy? (Y/N)
+
+`Y`
+
+**Explanation:**  
+Traffic cannot be inspected without being decrypted in the middle.
+
+---
+
+### Q2: What platform processes data sent from an SSL proxy?
+
+`Unified Threat Management`
+
+**Explanation:**  
+The UTM runs the inspection services on the decrypted traffic.
+
+---
+
+## Task 7: Addressing Common Attacks
+
+**Room Objective:**  
+Stop rogue DHCP and ARP spoofing at the switch.
+
+---
+
+**DHCP snooping** treats untrusted ports with suspicion and records their leases in the **DHCP binding database**. It drops DHCP server traffic from untrusted places, mismatched MAC and client hardware addresses, DHCPRELEASE or DECLINE from the wrong interface and unexpected relay addresses.
+
+**Dynamic ARP inspection** compares the MAC and IP in each ARP packet with that database and drops and logs mismatches.
+
+```text
+show ip dhcp snooping binding
+```
+
+---
+
+### Q1: Where does DHCP snooping store leased IP addresses from untrusted hosts?
+
+`DHCP Binding Database`
+
+**Explanation:**  
+The switch keeps the lease information there for validation.
+
+---
+
+### Q2: Will a switch drop or accept a DHCPRELEASE packet?
+
+`Drop`
+
+**Explanation:**  
+In the case described, it arrives on an untrusted interface that does not match the registered one.
+
+---
+
+### Q3: Does dynamic ARP inspection use the DHCP binding database? (Y/N)
+
+`Y`
+
+**Explanation:**  
+It is the source of truth for address pairs.
+
+---
+
+### Q4: Dynamic ARP inspection will match an IP address and what other packet detail?
+
+`MAC Address`
+
+**Explanation:**  
+ARP links the two, so both are checked.
+
+---
+
+### Insight
+
+> Segmentation decides how far an attacker can go after the first host
+
+---
+
+### Common Struggles
+
+- Assuming a VLAN isolates traffic even when routes exist
+- Writing one direction of a zone-pair and forgetting the other
+- Confusing DHCP snooping with ARP inspection
+
+---
+
+# Tools / Technologies Introduced
+
+- Open vSwitch
+- VyOS
+- UTM and SSL proxy
+
+---
+
+# Network Architecture Cheat Sheet
+
+| Threat | Control |
+|--------|---------|
+| Flat network | VLANs and zones |
+| Unwanted inter-zone traffic | Zone-pairs, default drop |
+| Hidden HTTPS beacon | TLS inspection |
+| Rogue DHCP | DHCP snooping |
+| ARP spoofing | Dynamic ARP inspection |
+
+---
+
+# Reflection
+
+The point that stuck was that routing undoes segmentation unless the firewall policy puts it back.
+
+> **Segment → Zone → Filter → Inspect**
+
+### From a SOC / DFIR POV
+
+- Dropped inter-zone traffic with logging is a good source of lateral movement alerts
+- The DHCP binding table helps tie an IP to a device at a point in time
+- A visibility gap exists wherever traffic is not decrypted or logged

@@ -1,74 +1,296 @@
 # TryHackMe Room: Virtualization and Containers
 
 **Path:** Security Engineer  
+**Module Type:** Concept + Practical (Docker, Kubernetes)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Hypervisors, Docker and Kubernetes.
+This room covers how one machine is shared: **hypervisors, containers and orchestration**.
+
+It covers:
+
+- Why virtualise
+- Type 1 and type 2 hypervisors
+- Containers compared with VMs
+- Docker and Kubernetes basics
+
+> A VM brings its own operating system; a container **shares** the host's
 
 ---
 
-## Tasks 2-4: Concepts
+# Rooms in This Module
 
-**Q:** Is scalability a main benefit?  
-**Answer:** `Y`  
-**Why:** Easy to add VMs.
-
-**Q:** Name for a lab machine's OS?  
-**Answer:** `guest OS`  
-**Why:** Runs on a host.
-
-**Q:** VirtualBox hypervisor type?  
-**Answer:** `type 2`  
-**Why:** Runs on an OS.
-
-**Q:** Other name for type 1?  
-**Answer:** `bare metal hypervisors`  
-**Why:** Runs on hardware.
-
-**Q:** Are containers fully abstracted from the host?  
-**Answer:** `N`  
-**Why:** They share the kernel.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | What is Virtualization | Abstraction and benefits | ✔ |
+| 3 | Hypervisors | Type 1 and type 2 | ✔ |
+| 4 | Containers | Shared kernel isolation | ✔ |
+| 5 | Docker | Images and containers | ✔ |
+| 6 | Kubernetes | Orchestration | ✔ |
+| 7 | Conclusion | Uses | ✔ |
 
 ---
 
-## Tasks 5-6: Docker and Kubernetes
+# Key Concepts Covered
 
-**Q:** Container flag?  
-**Answer:** `THM{this_is_running_in_docker}`  
-**Why:** Web page.
+- Guest and host operating systems
+- Bare metal against hosted
+- Images, containers, pods and deployments
+- Horizontal scaling and self-healing
 
-**Q:** Running pods?  
-**Answer:** `1`  
-**Why:** kubectl.
+---
 
-**Q:** System pods?  
-**Answer:** `7`  
-**Why:** kubectl.
+# Room Notes & Task Breakdown
 
-**Q:** Pod name?  
-**Answer:** `hello-tryhackme-66c4d4d69d-gb9nz`  
-**Why:** kubectl.
+---
 
-**Q:** Deployment name?  
-**Answer:** `hello-tryhackme`  
-**Why:** kubectl.
+## Task 2: What is Virtualization
 
-**Q:** Service port?  
-**Answer:** `443`  
-**Why:** kubectl.
+**Room Objective:**  
+Understand the abstraction layer and why it is used.
 
-**Q:** Replica sets?  
-**Answer:** `1`  
-**Why:** kubectl.
+---
 
-**Q:** Replica set name?  
-**Answer:** `hello-tryhackme-66c4d4d69d`  
-**Why:** kubectl.
+Virtualisation puts a layer over hardware so one device runs several virtual machines. It cuts cost, makes scaling easier and allocates resources efficiently. The OS inside a VM is the **guest**; the one running the virtualisation is the **host**.
 
-**Q:** Delete the deployment?  
-**Answer:** `kubectl delete deployment hello-tryhackme`  
-**Why:** Command.
+---
+
+### Q1: Is scalability a primary benefit of virtualization? (Y/N)
+
+`Y`
+
+**Explanation:**  
+Resources can be added or machines created quickly.
+
+---
+
+### Q2: What is the operating system of a lab machine often referred to as?
+
+`guest OS`
+
+**Explanation:**  
+It runs on top of the host.
+
+---
+
+## Task 3: Hypervisors
+
+**Room Objective:**  
+Tell the two types apart.
+
+---
+
+| Type | Runs on | Examples |
+|------|---------|----------|
+| Type 1 (bare metal) | Directly on hardware | VMware ESXi, Proxmox, Xen, KVM |
+| Type 2 (hosted) | An application on an OS | VirtualBox, VMware Workstation and Fusion, Parallels |
+
+Type 1 is for servers at scale, often headless with web management. Type 2 suits individual users.
+
+---
+
+### Q1: What type of hypervisor is VirtualBox considered?
+
+`type 2`
+
+**Explanation:**  
+It is installed on an existing operating system.
+
+---
+
+### Q2: What are type 1 hypervisors also known as?
+
+`bare metal hypervisors`
+
+**Explanation:**  
+Nothing sits between them and the hardware.
+
+---
+
+## Task 4: Containers
+
+**Room Objective:**  
+Compare containers with virtual machines.
+
+---
+
+Running a full VM per microservice wastes resources. A **container** has its own filesystem, process space and resource share but uses the host kernel, run by a **container engine**. That makes it light and portable, with weaker isolation than a VM.
+
+---
+
+### Q1: Are containers completely abstracted from the host operating system? (Y/N)
+
+`N`
+
+**Explanation:**  
+They share the host kernel.
+
+---
+
+## Task 5: Docker
+
+**Room Objective:**  
+Run an application in a container.
+
+---
+
+An image is built from a base image (such as Alpine) using a **Dockerfile**; **Docker Hub** is the public registry.
+
+```bash
+docker pull <user>/<image>
+docker run -p 5000:5000 -d cryillic/thm_example_app
+docker ps
+```
+
+`-d` runs in the background and `-p` publishes a port.
+
+---
+
+### Q1: What flag is obtained at MACHINE_IP:5000 after running the container?
+
+`THM{this_is_running_in_docker}`
+
+**Explanation:**  
+Served by the Flask application in the container.
+
+---
+
+## Task 6: Kubernetes
+
+**Room Objective:**  
+Inspect an orchestrated cluster.
+
+---
+
+Kubernetes adds **horizontal scaling** (more instances), extensibility, **self-healing** and automated rollouts and rollbacks. A **deployment** manages a **replica set**, which keeps the wanted number of **pods** running, and a **service** exposes them.
+
+```bash
+minikube start
+kubectl get pods
+kubectl get pods -n kube-system
+kubectl get deployments,services,replicasets
+kubectl delete deployment <name>
+```
+
+---
+
+### Q1: How many pods are running on the provided cluster?
+
+`1`
+
+**Explanation:**  
+One application pod is listed.
+
+---
+
+### Q2: How many system pods are running on the provided cluster?
+
+`7`
+
+**Explanation:**  
+Counted in the `kube-system` namespace.
+
+---
+
+### Q3: What is the pod name on the provided cluster?
+
+`hello-tryhackme-66c4d4d69d-gb9nz`
+
+**Explanation:**  
+Deployment name, replica set hash and pod suffix.
+
+---
+
+### Q4: What is the deployment name on the provided cluster?
+
+`hello-tryhackme`
+
+**Explanation:**  
+Listed under deployments.
+
+---
+
+### Q5: What port is exposed by the service for that deployment?
+
+`443`
+
+**Explanation:**  
+Shown in the service listing.
+
+---
+
+### Q6: How many replica sets are deployed on the provided cluster?
+
+`1`
+
+**Explanation:**  
+One belongs to the deployment.
+
+---
+
+### Q7: What is the replica set name on the provided cluster?
+
+`hello-tryhackme-66c4d4d69d`
+
+**Explanation:**  
+The pod name without its final suffix.
+
+---
+
+### Q8: What command would be used to delete the deployment?
+
+`kubectl delete deployment hello-tryhackme`
+
+**Explanation:**  
+Deleting the deployment also removes its pods.
+
+---
+
+### Insight
+
+> Deleting a pod in a deployment does not remove it for long; the controller makes a new one
+
+---
+
+### Common Struggles
+
+- Treating containers as small VMs
+- Mixing up pod, replica set and deployment
+- Forgetting to publish the port
+
+---
+
+# Tools / Technologies Introduced
+
+- VirtualBox, VMware, Proxmox
+- Docker, Kubernetes, minikube, kubectl
+
+---
+
+# Virtualization Cheat Sheet
+
+| Term | Meaning |
+|------|---------|
+| Type 1 / type 2 | On hardware / on an OS |
+| Image / container | Template / running instance |
+| Pod | Smallest unit Kubernetes runs |
+| Deployment | Desired state for pods |
+
+---
+
+# Reflection
+
+The naming of the pod made the ownership chain from deployment to pod easy to see.
+
+> **Image → Container → Pod → Deployment**
+
+### From a SOC / DFIR POV
+
+- Containers are short-lived, so their logs must be shipped out before they disappear
+- Snapshots are useful for preserving a compromised VM
+- Exposed Docker or Kubernetes management interfaces are high-priority findings

@@ -1,66 +1,281 @@
 # TryHackMe Room: Network Security Protocols
 
 **Path:** Security Engineer  
+**Module Type:** Concept (Secure Protocols by Layer)  
+**Difficulty:** Intermediate  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-Secure protocols layer by layer.
+This room goes through the protocols that protect data in transit, **layer by layer**.
+
+It covers:
+
+- HTTPS, FTPS, SMTPS and POP3S
+- DNSSEC, OpenPGP and SSH
+- The TLS handshake and SOCKS5
+- IPsec and VPNs
+
+> Most "S" protocols are the old protocol **wrapped in TLS**
 
 ---
 
-## Tasks 2-3: Application layer
+# Rooms in This Module
 
-**Q:** Default HTTPS port?  
-**Answer:** `443`  
-**Why:** Standard.
-
-**Q:** First command on the FTP command channel here?  
-**Answer:** `PASV`  
-**Why:** Passive mode.
-
-**Q:** What does PGP stand for?  
-**Answer:** `Pretty Good Privacy`  
-**Why:** Definition.
-
-**Q:** What does GPG stand for?  
-**Answer:** `Gnu Privacy Guard`  
-**Why:** Definition.
-
-**Q:** Generate a key pair with gpg?  
-**Answer:** `gpg --gen-key`  
-**Why:** Command.
-
-**Q:** Which listed client encrypts?  
-**Answer:** `3`  
-**Why:** SSH.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Prerequisites | ✔ |
+| 2 | Application Layer | Web, file and mail protocols | ✔ |
+| 3 | More Secure Protocols | DNSSEC, OpenPGP, SSH | ✔ |
+| 4 | Presentation and Session Layers | TLS and SOCKS5 | ✔ |
+| 5 | Network Layer | IPsec and VPN | ✔ |
+| 6 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-5: Lower layers
+# Key Concepts Covered
 
-**Q:** Does the TLS hello include the version?  
-**Answer:** `yea`  
-**Why:** Needed for negotiation.
+- Cleartext protocols and their replacements
+- Transport encryption against end-to-end encryption
+- Signing for authenticity and integrity
+- Tunnel and transport modes
 
-**Q:** SOCKS version for first byte 0x05?  
-**Answer:** `5`  
-**Why:** Version byte.
+---
 
-**Q:** Flag?  
-**Answer:** `THM{GOT_THE_SSLKEY}`  
-**Why:** Static site.
+# Room Notes & Task Breakdown
 
-**Q:** What does ESP stand for?  
-**Answer:** `Encapsulating Security Payload`  
-**Why:** IPsec.
+---
 
-**Q:** Cisco VPN client protocol?  
-**Answer:** `IPsec`  
-**Why:** Standard.
+## Task 2: Application Layer
 
-**Q:** OpenVPN encryption and authentication?  
-**Answer:** `SSL/TLS`  
-**Why:** Standard.
+**Room Objective:**  
+Compare cleartext protocols with their secure versions.
+
+---
+
+| Cleartext | Port | Secure | Port |
+|-----------|------|--------|------|
+| HTTP | 80 | HTTPS | 443 |
+| FTP | 21 | FTPS explicit / implicit | 21 / 990 |
+| SMTP | 25 | SMTPS / submission with STARTTLS | 465 / 587 |
+| POP3 | 110 | POP3S | 995 |
+
+**FTP** uses a control channel and a separate data channel. In **active** mode the server connects back to the client (from port 20), which client firewalls block. In **passive** mode the client sends `PASV` and opens the data connection itself. FTPS can start encrypted (implicit) or upgrade on request (explicit).
+
+**SMTP** sends mail; **POP3** downloads it, often removing it from the server.
+
+---
+
+### Q1: What is the default port for HTTPS?
+
+`443`
+
+**Explanation:**  
+HTTP over TLS listens on 443.
+
+---
+
+### Q2: In a passive FTP connection, what command does the client first send over the command channel?
+
+`PASV`
+
+**Explanation:**  
+It asks the server for a port to connect to.
+
+---
+
+## Task 3: Application Layer - More Secure Protocols
+
+**Room Objective:**  
+Add authenticity to DNS and privacy to email.
+
+---
+
+- **DNSSEC:** zone owners sign records and publish the public key, giving authenticity and integrity. It does not encrypt queries
+- **OpenPGP** (RFC 4880): end-to-end signing and encryption; **PGP** was written by Phil Zimmermann and **GnuPG** is the free implementation. TLS only protects mail between hops, while OpenPGP keeps the body hidden from mail servers. Headers stay visible
+- **SSH:** replaces Telnet and rlogin with encrypted, integrity-protected sessions
+
+```bash
+gpg --gen-key
+gpg --encrypt --sign --armor -r recipient@example.com message.txt
+```
+
+---
+
+### Q1: What does PGP stand for?
+
+`Pretty Good Privacy`
+
+**Explanation:**  
+The original encryption program.
+
+---
+
+### Q2: What does GPG stand for?
+
+`Gnu Privacy Guard`
+
+**Explanation:**  
+The GNU implementation of OpenPGP.
+
+---
+
+### Q3: What command would you use to generate a key pair using gpg?
+
+`gpg --gen-key`
+
+**Explanation:**  
+It prompts for a name and email, then creates both keys.
+
+---
+
+### Q4: Of rlogin (1), telnet (2) and ssh (3), provide the number of the client that encrypts the traffic.
+
+`3`
+
+**Explanation:**  
+Only SSH encrypts the session.
+
+---
+
+## Task 4: Presentation and Session Layers
+
+**Room Objective:**  
+Follow the TLS handshake and SOCKS5.
+
+---
+
+The TLS handshake as the room describes it (the RSA key exchange form):
+
+1. Client Hello: version, cipher suites, random value
+2. Server Hello: chosen suite, certificate, random value
+3. Client verifies the certificate against trusted CAs
+4. Client sends a premaster secret encrypted with the server's public key
+5. Server decrypts it
+6. Both derive the same session keys
+7. Both send Finished
+
+TLS 1.3 replaces step 4 with an ephemeral Diffie-Hellman exchange.
+
+**SOCKS5** relays traffic through a proxy. The client's first byte is the version (`0x05`), followed by the authentication methods it supports; the proxy picks one, then the client names the destination host and port.
+
+---
+
+### Q1: Does the hello message during the SSL handshake include the TLS version (yea/nay)?
+
+`yea`
+
+**Explanation:**  
+Both sides need to agree on a version.
+
+---
+
+### Q2: What is the SOCKS version if the client sends the first byte 0x05?
+
+`5`
+
+**Explanation:**  
+The first byte is the version number.
+
+---
+
+### Q3: What is the flag after completing the static site exercise?
+
+`THM{GOT_THE_SSLKEY}`
+
+**Explanation:**  
+Shown after completing the exercise.
+
+---
+
+## Task 5: Network Layer
+
+**Room Objective:**  
+Understand IPsec and VPNs.
+
+---
+
+| IPsec part | Provides |
+|------------|----------|
+| AH | Authentication and integrity, no encryption |
+| ESP | Authentication, integrity and confidentiality |
+| SA / IKE | Negotiates keys and algorithms |
+
+**Transport mode** protects the payload; **tunnel mode** protects the whole original packet, hiding internal addresses. VPNs are usually built on IPsec or SSL/TLS (OpenVPN). **PPTP** is no longer considered secure.
+
+---
+
+### Q1: What does ESP stand for?
+
+`Encapsulating Security Payload`
+
+**Explanation:**  
+The IPsec protocol that encrypts.
+
+---
+
+### Q2: Which protocol does the Cisco VPN client use to establish a VPN connection?
+
+`IPsec`
+
+**Explanation:**  
+The room names Cisco VPN systems as IPsec based.
+
+---
+
+### Q3: Which protocol does the OpenVPN project use for encryption and authentication?
+
+`SSL/TLS`
+
+**Explanation:**  
+OpenVPN is built on TLS.
+
+---
+
+### Insight
+
+> Encrypted in transit does not mean hidden from the servers it passes through
+
+---
+
+### Common Struggles
+
+- Mixing up active and passive FTP
+- Confusing AH with ESP
+- Thinking DNSSEC encrypts DNS
+
+---
+
+# Tools / Technologies Introduced
+
+- OpenSSL/TLS, GnuPG, SSH
+- IPsec, OpenVPN, SOCKS5
+
+---
+
+# Secure Protocols Cheat Sheet
+
+| Instead of | Use |
+|------------|-----|
+| HTTP | HTTPS |
+| FTP | FTPS or SFTP |
+| Telnet, rlogin | SSH |
+| SMTP, POP3, IMAP | Their TLS versions |
+| Unsigned DNS | DNSSEC |
+| PPTP | IPsec or OpenVPN |
+
+---
+
+# Reflection
+
+Sorting protocols by layer showed that each protects a different stretch of the journey.
+
+> **Encrypt → Authenticate → Verify integrity**
+
+### From a SOC / DFIR POV
+
+- Cleartext protocols on the network are both a finding and a source of readable evidence
+- Encrypted traffic still shows addresses, ports, timing and often the server name
+- Unexpected SOCKS or VPN traffic can be tunnelling
