@@ -57,11 +57,21 @@ Analyse the phishing email and its attachment.
 
 ---
 
+### Key Learning
+
+- Headers identify the sender, the LNK identifies the intent
+
+---
+
 ```bash
 lnkparse <file>.lnk
 ```
 
 Open the EML in Thunderbird or decode the attachment manually, then extract the protected archive.
+
+---
+
+The password in the mail body is a deliberate way to stop gateways opening the archive.
 
 ---
 
@@ -123,10 +133,28 @@ Downloads a script and runs it in memory.
 
 ---
 
+### Insight
+
+> A password protected invoice is a warning in itself
+
+---
+
+### Common Struggles
+
+- Not extracting the LNK before reading its arguments
+
+---
+
 ## Task 3: Endpoint Security
 
 **Room Objective:**  
 Follow the activity in the PowerShell logs.
+
+---
+
+### Key Learning
+
+- Script block logs show the attacker's commands in order
 
 ---
 
@@ -136,6 +164,10 @@ cat powershell.json | jq '{ScriptBlockText}'
 ```
 
 Sorting by time first makes the sequence readable.
+
+---
+
+Sorted by time they read as a session: download a tool, survey the host, open the notes database, take the password vault.
 
 ---
 
@@ -211,10 +243,28 @@ Each query carries a chunk of data.
 
 ---
 
+### Insight
+
+> The commands explain what the packets will contain
+
+---
+
+### Common Struggles
+
+- Reading events out of order
+
+---
+
 ## Task 4: Network Traffic Analysis
 
 **Room Objective:**  
 Confirm the impact from the capture.
+
+---
+
+### Key Learning
+
+- Rebuild what left from DNS queries
 
 ---
 

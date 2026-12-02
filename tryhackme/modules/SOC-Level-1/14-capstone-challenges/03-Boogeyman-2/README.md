@@ -57,6 +57,12 @@ Assess the compromise of Maxine's workstation.
 
 ---
 
+### Key Learning
+
+- Email, macro, memory: each confirms the next
+
+---
+
 ```bash
 md5sum Resume_WesleyTaylor.doc
 olevba Resume_WesleyTaylor.doc
