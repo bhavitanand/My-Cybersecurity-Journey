@@ -59,6 +59,12 @@ Understand why security moves earlier.
 
 ---
 
+### Key Learning
+
+- Security is built into **every phase** of development
+
+---
+
 Testing only at the end finds flaws late. The IBM study the room cites puts the cost of a fix at 6 times the design-phase cost during implementation, 15 times during testing and up to 100 times in maintenance.
 
 ---
@@ -72,10 +78,28 @@ Fifteen times the cost of finding them in design.
 
 ---
 
+### Insight
+
+> Finding a flaw late costs far more
+
+---
+
+### Common Struggles
+
+- Treating security as a final test
+
+---
+
 ## Task 3: Implementing SSDLC
 
 **Room Objective:**  
 Start from where you are.
+
+---
+
+### Key Learning
+
+- Start by understanding the current security posture
 
 ---
 
@@ -117,10 +141,28 @@ Design flaws can be found before code is written.
 
 ---
 
+### Insight
+
+> Requirements are where security is cheapest to add
+
+---
+
+### Common Struggles
+
+- Adding tools before setting requirements
+
+---
+
 ## Task 4: Risk Assessment
 
 **Room Objective:**  
 Rate risk in words or numbers.
+
+---
+
+### Key Learning
+
+- Risk = severity x likelihood; qualitative or quantitative
 
 ---
 
@@ -153,10 +195,28 @@ It uses numbers instead of bands.
 
 ---
 
+### Insight
+
+> Ranking risks decides where effort goes
+
+---
+
+### Common Struggles
+
+- Treating all findings as equal
+
+---
+
 ## Task 5: Threat Modelling
 
 **Room Objective:**  
 Choose a method for the design phase.
+
+---
+
+### Key Learning
+
+- STRIDE, DREAD and PASTA structure the thinking
 
 ---
 
@@ -195,10 +255,28 @@ It starts from business objectives.
 
 ---
 
+### Insight
+
+> Do it during design
+
+---
+
+### Common Struggles
+
+- Modelling after the code is written
+
+---
+
 ## Task 6: Secure Coding
 
 **Room Objective:**  
 Pick the right testing tool for the stage.
+
+---
+
+### Key Learning
+
+- Code review plus SAST and DAST
 
 ---
 
@@ -241,10 +319,28 @@ It analyses the source directly.
 
 ---
 
+### Insight
+
+> SAST reads code, DAST tests the running app
+
+---
+
+### Common Struggles
+
+- Swapping the two
+
+---
+
 ## Task 7: Security Assessments
 
 **Room Objective:**  
 Tell assessment from penetration testing.
+
+---
+
+### Key Learning
+
+- Vulnerability assessment lists, penetration testing proves
 
 ---
 
@@ -283,10 +379,28 @@ The system has all its parts working.
 
 ---
 
+### Insight
+
+> They answer different questions
+
+---
+
+### Common Struggles
+
+- Calling a scan a pentest
+
+---
+
 ## Task 8: SSDLC Methodologies
 
 **Room Objective:**  
 Know the named approaches.
+
+---
+
+### Key Learning
+
+- SDL, SAMM and BSIMM are established models
 
 ---
 
@@ -323,10 +437,28 @@ It compares you with others.
 
 ---
 
+### Insight
+
+> SAMM and BSIMM help measure maturity
+
+---
+
+### Common Struggles
+
+- Copying a model without adapting it
+
+---
+
 ## Task 9: Secure Space Lifecycle
 
 **Room Objective:**  
 Place each process in its phase.
+
+---
+
+### Key Learning
+
+- Apply the phases to a scenario
 
 ---
 

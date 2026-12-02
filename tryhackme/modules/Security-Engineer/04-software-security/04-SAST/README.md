@@ -56,6 +56,12 @@ Compare the two ways of reviewing.
 
 ---
 
+### Key Learning
+
+- Manual and automated review complement each other
+
+---
+
 Manual review is precise but slow and tiring; automated review is fast and consistent but only finds what its rules describe. Run tools early for common flaws and schedule manual review at milestones.
 
 ---
@@ -87,10 +93,28 @@ A human understands intent and context.
 
 ---
 
+### Insight
+
+> Tools find patterns, people find intent
+
+---
+
+### Common Struggles
+
+- Expecting automation to understand business logic
+
+---
+
 ## Task 3: Manual Code Review
 
 **Room Objective:**  
 Trace input into dangerous PHP functions.
+
+---
+
+### Key Learning
+
+- Find dangerous functions, then trace their input
 
 ---
 
@@ -142,10 +166,28 @@ It is the one whose argument includes a request parameter.
 
 ---
 
+### Insight
+
+> Follow data from source to sink
+
+---
+
+### Common Struggles
+
+- Flagging a function without checking where its input comes from
+
+---
+
 ## Task 4: Automated Code Review
 
 **Room Objective:**  
 Learn how SAST tools analyse code.
+
+---
+
+### Key Learning
+
+- SAST uses several analysis types
 
 ---
 
@@ -197,10 +239,28 @@ It inspects potentially unsafe calls where they appear.
 
 ---
 
+### Insight
+
+> Different analyses catch different flaws
+
+---
+
+### Common Struggles
+
+- Trusting one tool's result as complete
+
+---
+
 ## Task 5: Rechecking our Application with SAST Tools
 
 **Room Objective:**  
 Run Psalm and correct its blind spot.
+
+---
+
+### Key Learning
+
+- Verify tool findings against the code
 
 ---
 
@@ -240,10 +300,28 @@ The total in the new output.
 
 ---
 
+### Insight
+
+> False positives and false negatives both happen
+
+---
+
+### Common Struggles
+
+- Reporting unverified output
+
+---
+
 ## Task 6: SAST in the Development Cycle
 
 **Room Objective:**  
 Put the tools where developers work.
+
+---
+
+### Key Learning
+
+- Run it early, in the IDE and pipeline
 
 ---
 

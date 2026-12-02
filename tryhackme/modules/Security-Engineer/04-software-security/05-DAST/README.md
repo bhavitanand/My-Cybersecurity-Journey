@@ -58,6 +58,12 @@ Know what DAST does and does not do.
 
 ---
 
+### Key Learning
+
+- DAST tests a **running** application from outside
+
+---
+
 DAST attacks a running instance, so it is language independent and finds deployment issues such as request smuggling, but has weaker coverage, needs a working app and cannot point to the code. It has two stages: **spidering** to map pages and parameters, then **scanning** them with payloads.
 
 ---
@@ -89,10 +95,28 @@ It only sees requests and responses.
 
 ---
 
+### Insight
+
+> It sees what an attacker would see
+
+---
+
+### Common Struggles
+
+- Expecting line numbers from DAST
+
+---
+
 ## Task 3: Spiders and Crawlers
 
 **Room Objective:**  
 Map pages, including those built by JavaScript.
+
+---
+
+### Key Learning
+
+- Crawling builds the list of pages to test
 
 ---
 
@@ -127,10 +151,28 @@ It appears only after JavaScript runs.
 
 ---
 
+### Insight
+
+> What is not found is not scanned
+
+---
+
+### Common Struggles
+
+- Relying on a basic spider for JavaScript heavy sites
+
+---
+
 ## Task 4: Scanning for Vulnerabilities
 
 **Room Objective:**  
 Tune the scan to the application.
+
+---
+
+### Key Learning
+
+- Active scanning sends attack payloads
 
 ---
 
@@ -156,10 +198,28 @@ Listed in the alerts.
 
 ---
 
+### Insight
+
+> Scan only what I am authorised to
+
+---
+
+### Common Struggles
+
+- Running active scans against production carelessly
+
+---
+
 ## Task 5: Authenticated Scans
 
 **Room Objective:**  
 Let ZAP scan behind the login.
+
+---
+
+### Key Learning
+
+- Authentication opens the areas behind login
 
 ---
 
@@ -185,10 +245,28 @@ It sits behind the login, so earlier scans missed it.
 
 ---
 
+### Insight
+
+> Unauthenticated scans miss most of an app
+
+---
+
+### Common Struggles
+
+- Not noticing the session expired mid scan
+
+---
+
 ## Task 6: Checking APIs with ZAP
 
 **Room Objective:**  
 Scan an API from its description.
+
+---
+
+### Key Learning
+
+- APIs can be scanned from their definition
 
 ---
 
@@ -214,10 +292,28 @@ The evidence shown does not demonstrate file access.
 
 ---
 
+### Insight
+
+> A spec tells the scanner what a crawler cannot
+
+---
+
+### Common Struggles
+
+- Crawling an API like a website
+
+---
+
 ## Task 7: Integrating DAST into the development pipeline
 
 **Room Objective:**  
 Run ZAP on every commit.
+
+---
+
+### Key Learning
+
+- Automate scans in the pipeline
 
 ---
 

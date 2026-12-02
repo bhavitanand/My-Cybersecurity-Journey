@@ -58,6 +58,12 @@ Define an exploit and its two kinds.
 
 ---
 
+### Key Learning
+
+- An exploit turns a weakness into an effect
+
+---
+
 An exploit is code or a method that takes advantage of a vulnerability. A **local** exploit needs existing access, often to raise privileges; a **remote** one works over a network. Developers include states, criminal groups and brokers.
 
 ---
@@ -71,10 +77,28 @@ It works across a network without prior access to the machine.
 
 ---
 
+### Insight
+
+> A vulnerability is potential, an exploit is use
+
+---
+
+### Common Struggles
+
+- Mixing up the two
+
+---
+
 ## Task 3: Vulnerability Lifecycle
 
 **Room Objective:**  
 Follow a flaw from release to installed patch.
+
+---
+
+### Key Learning
+
+- Discovery, proof of concept, disclosure, patch
 
 ---
 
@@ -109,10 +133,28 @@ The fix customers install.
 
 ---
 
+### Insight
+
+> The window between patch and installation matters
+
+---
+
+### Common Struggles
+
+- Thinking only zero-days are dangerous
+
+---
+
 ## Task 4: Opportunity for Weaponizing Vulnerabilities
 
 **Room Objective:**  
 See when exploitation is most likely.
+
+---
+
+### Key Learning
+
+- Zero-day and n-day offer different opportunities
 
 ---
 
@@ -138,10 +180,28 @@ n is the number of days since the patch.
 
 ---
 
+### Insight
+
+> n-days are cheap because many hosts stay unpatched
+
+---
+
+### Common Struggles
+
+- Delaying patches for known flaws
+
+---
+
 ## Task 5: Exploit Chaining
 
 **Room Objective:**  
 Know the stages of a chain.
+
+---
+
+### Key Learning
+
+- Chains combine smaller flaws into a serious impact
 
 ---
 
@@ -176,10 +236,28 @@ Access survives a reboot or the first flaw being fixed.
 
 ---
 
+### Insight
+
+> Low severity findings can add up
+
+---
+
+### Common Struggles
+
+- Rating each flaw in isolation
+
+---
+
 ## Task 6: Chaining Multiple Vulnerabilities - A Case Study
 
 **Room Objective:**  
 Turn SQL injection into remote code execution.
+
+---
+
+### Key Learning
+
+- A case study shows chaining step by step
 
 ---
 
@@ -223,10 +301,28 @@ Counted after browsing the directory through the gained access.
 
 ---
 
+### Insight
+
+> Breaking any link stops the chain
+
+---
+
+### Common Struggles
+
+- Fixing only the final step
+
+---
+
 ## Task 7: Automating Common Tasks
 
 **Room Objective:**  
 Use scripts and platforms to scale security work.
+
+---
+
+### Key Learning
+
+- Scripts make exploitation repeatable
 
 ---
 

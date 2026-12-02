@@ -56,6 +56,12 @@ Trace the shift from Waterfall through Agile to DevOps.
 
 ---
 
+### Key Learning
+
+- Waterfall, then Agile, then DevOps
+
+---
+
 **Waterfall** (1970s) split work into rigid roles (sysadmins, developers, QA), which led to blame-shifting when something broke. The 2001 **Agile Manifesto** valued people and working software over rigid process. **DevOps** (coined around 2008) went further by uniting those roles through automation and shared visibility, so developers can touch deployment and operations can script, instead of throwing work over a wall.
 
 ---
@@ -96,10 +102,28 @@ Its philosophy centres on trust between teams.
 
 ---
 
+### Insight
+
+> DevOps joins building and running
+
+---
+
+### Common Struggles
+
+- Treating DevOps as a tool
+
+---
+
 ## Task 3: The Infinite Loop
 
 **Room Objective:**  
 Know DevOps's core practices.
+
+---
+
+### Key Learning
+
+- Continuous integration, delivery, monitoring and IaC
 
 ---
 
@@ -141,10 +165,28 @@ Infrastructure as Code.
 
 ---
 
+### Insight
+
+> The loop never finishes, so checks must be automatic
+
+---
+
+### Common Struggles
+
+- Automating delivery without monitoring
+
+---
+
 ## Task 4: Shifting Left
 
 **Room Objective:**  
 Move security earlier instead of testing only at the end.
+
+---
+
+### Key Learning
+
+- Shifting left moves testing earlier
 
 ---
 
@@ -170,10 +212,28 @@ Security becomes continuous rather than a gate.
 
 ---
 
+### Insight
+
+> Earlier feedback is cheaper feedback
+
+---
+
+### Common Struggles
+
+- Handing developers noisy results with no help
+
+---
+
 ## Task 5: DevSecOps: Security Strikes Back
 
 **Room Objective:**  
 Recognise its value and common obstacles.
+
+---
+
+### Key Learning
+
+- Silos and low visibility hold security back
 
 ---
 
@@ -216,10 +276,28 @@ Heavy gates slow low-risk work unnecessarily.
 
 ---
 
+### Insight
+
+> Security as a separate gate slows everything
+
+---
+
+### Common Struggles
+
+- Involving security only at release
+
+---
+
 ## Task 6: DevSecOps Culture
 
 **Room Objective:**  
 Build it on autonomy, visibility and empathy.
+
+---
+
+### Key Learning
+
+- Shared ownership and autonomy form the culture
 
 ---
 
@@ -256,10 +334,28 @@ Processes must fit how each team actually works.
 
 ---
 
+### Insight
+
+> Culture decides whether tools get used
+
+---
+
+### Common Struggles
+
+- Buying tools without changing how teams work
+
+---
+
 ## Task 7: Exercise: Fuel Trouble
 
 **Room Objective:**  
 Match comic scenarios to development models.
+
+---
+
+### Key Learning
+
+- Apply the ideas to a scenario
 
 ---
 

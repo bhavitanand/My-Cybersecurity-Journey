@@ -47,6 +47,12 @@ Find alternate routes into a restricted system.
 
 ---
 
+### Key Learning
+
+- A code review challenge: read the routes, then test them
+
+---
+
 Starting with only read access, the challenge works by reviewing the provided source files for the server's routes, noticing an emergency override value and a special order number mentioned in the code or responses, and using them together in the right order to reach higher-privileged routes and ultimately a path serving a secrets file directly.
 
 ---

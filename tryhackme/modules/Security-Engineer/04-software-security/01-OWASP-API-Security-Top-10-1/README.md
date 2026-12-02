@@ -59,7 +59,17 @@ See why API security matters.
 
 ---
 
+### Key Learning
+
+- APIs expose data and functions directly to clients
+
+---
+
 An **API** is the contract that lets two pieces of software exchange requests and responses, described in its documentation. API abuse has led to large leaks, including the scraping of LinkedIn data in 2021, Twitter's account lookup flaw in 2022 and PIXLR in 2021.
+
+---
+
+Because an API is meant to be called by programs, there is no user interface limiting what gets asked for. Any check that matters has to happen on the server, on every request.
 
 ---
 
@@ -81,6 +91,18 @@ It describes every request and response and is needed for maintenance and testin
 
 ---
 
+### Insight
+
+> The client can send anything
+
+---
+
+### Common Struggles
+
+- Relying on the front end to restrict requests
+
+---
+
 ## Task 3: Vulnerability I - Broken Object Level Authorisation (BOLA)
 
 **Room Objective:**  
@@ -88,7 +110,17 @@ Reach other people's records by changing an ID.
 
 ---
 
+### Key Learning
+
+- BOLA: changing an object ID reaches someone else's data
+
+---
+
 `GET /MHT/apirule1_v/user/1` returns a record without checking who is asking, so changing the number returns someone else. The fixed endpoint, `apirule1_s`, requires a valid `Authorization-Token` and returns 403 otherwise. Check ownership on every object and prefer unpredictable identifiers.
+
+---
+
+The user is authenticated, but the server never checks that the requested object belongs to them. The fix is an ownership check on each object access, not harder to guess IDs alone.
 
 ---
 
@@ -119,6 +151,18 @@ Returned in that employee's record.
 
 ---
 
+### Insight
+
+> Logged in is not the same as allowed
+
+---
+
+### Common Struggles
+
+- Confusing it with an authentication failure
+
+---
+
 ## Task 4: Vulnerability II - Broken User Authentication (BUA)
 
 **Room Objective:**  
@@ -126,7 +170,17 @@ Abuse a login that skips the password.
 
 ---
 
+### Key Learning
+
+- Weak authentication lets an attacker act as a user
+
+---
+
 The vulnerable `apirule2/user/login_v` looks up the user by email only, so anyone who knows an address receives a valid token, which `/apirule2/user/details` accepts. `login_s` checks both. Also use strong tokens, MFA, lockout and hashed passwords, and never put credentials in a URL.
+
+---
+
+Typical causes are tokens that are not verified, no limits on login attempts and credentials accepted without proper checking.
 
 ---
 
@@ -157,6 +211,18 @@ URLs end up in logs and history.
 
 ---
 
+### Insight
+
+> A token that is never validated is decoration
+
+---
+
+### Common Struggles
+
+- Checking a token exists but not that it is valid
+
+---
+
 ## Task 5: Vulnerability III - Excessive Data Exposure
 
 **Room Objective:**  
@@ -164,7 +230,17 @@ Read what the front end hides.
 
 ---
 
+### Key Learning
+
+- The API returns more fields than the screen needs
+
+---
+
 `apirule3/comment_v/{id}` returns every column and expects the front end to filter. `comment_s` returns only what is needed. Review responses and avoid generic serialisers that dump whole objects.
+
+---
+
+Hiding fields in the interface does not remove them from the response. Return only what the caller needs.
 
 ---
 
@@ -195,6 +271,18 @@ Only the application knows which fields are sensitive.
 
 ---
 
+### Insight
+
+> Read the raw response, not the page
+
+---
+
+### Common Struggles
+
+- Filtering on the client side
+
+---
+
 ## Task 6: Vulnerability IV - Lack of Resources & Rate Limiting
 
 **Room Objective:**  
@@ -202,7 +290,17 @@ Abuse an endpoint with no limits.
 
 ---
 
+### Key Learning
+
+- No limits allow brute force and exhaustion
+
+---
+
 `apirule4/sendOTP_v` sends a code on every call, so a script can burn the company's email quota or deny service. `sendOTP_s` makes the user wait two minutes. Limit request rate and payload size, and use CAPTCHA against automation.
+
+---
+
+Rate limits, size limits and quotas protect both availability and secrets such as one time codes.
 
 ---
 
@@ -233,10 +331,28 @@ The message returned for that address.
 
 ---
 
+### Insight
+
+> Without a limit, small secrets can be guessed
+
+---
+
+### Common Struggles
+
+- Limiting by a value the client controls
+
+---
+
 ## Task 7: Vulnerability V - Broken Function Level Authorisation
 
 **Room Objective:**  
 Call admin functions as a normal user.
+
+---
+
+### Key Learning
+
+- Function level checks stop normal users calling admin actions
 
 ---
 

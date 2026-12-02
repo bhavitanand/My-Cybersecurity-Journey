@@ -59,7 +59,17 @@ Set a field the form never offered.
 
 ---
 
+### Key Learning
+
+- Mass assignment: extra fields are bound to the object
+
+---
+
 Frameworks can bind all submitted data to the database model. The signup endpoint has a `credit` column defaulting to 50, and the vulnerable version accepts whatever the client sends. The fixed `apirule6/user_s` ignores it. In Laravel, use `fillable` and `guarded`.
+
+---
+
+If a request body is copied straight into a record, a user can set properties such as a role or credit. Accept an explicit list of fields.
 
 ---
 
@@ -81,6 +91,18 @@ The secure endpoint discards the supplied value and applies the default.
 
 ---
 
+### Insight
+
+> Name what may be written
+
+---
+
+### Common Struggles
+
+- Binding the whole request body
+
+---
+
 ## Task 3: Vulnerability VII - Security Misconfiguration
 
 **Room Objective:**  
@@ -88,7 +110,17 @@ Learn what error messages give away.
 
 ---
 
+### Key Learning
+
+- Defaults, verbose errors and missing headers are misconfigurations
+
+---
+
 Defaults left on, open storage, loose CORS and verbose errors all count. `apirule7/ping_v` returns a full stack trace with file paths and routes; `ping_s` handles the error. Turn off debugging in production, disable default credentials and directory listing and restrict admin interfaces.
+
+---
+
+Detailed error messages tell an attacker about the stack and sometimes leak data.
 
 ---
 
@@ -119,6 +151,18 @@ A reference the developers can look up, instead of a stack trace.
 
 ---
 
+### Insight
+
+> Errors should help developers in logs, not attackers in responses
+
+---
+
+### Common Struggles
+
+- Leaving debug on in production
+
+---
+
 ## Task 4: Vulnerability VIII - Injection
 
 **Room Objective:**  
@@ -126,7 +170,17 @@ Bypass a login with crafted input.
 
 ---
 
+### Key Learning
+
+- Untrusted input becomes part of a command or query
+
+---
+
 In `apirule8/user/login_v` the password `' OR 1=1--` makes the condition always true. `login_s` uses parameterised queries. Validate input on the server; client-side validation and a WAF are extra layers, not the fix.
+
+---
+
+Parameterised queries and input validation keep data from being read as code.
 
 ---
 
@@ -157,6 +211,18 @@ The secure endpoint refuses the request.
 
 ---
 
+### Insight
+
+> Treat all input as hostile
+
+---
+
+### Common Struggles
+
+- Filtering a few characters and calling it done
+
+---
+
 ## Task 5: Vulnerability IX - Improper Assets Management
 
 **Room Objective:**  
@@ -164,7 +230,17 @@ Find the old version still running.
 
 ---
 
+### Key Learning
+
+- Old and undocumented versions stay reachable
+
+---
+
 The company moved to v2 but left `apirule9/v1/user/login`, which returns balance and address that v2 does not. Keep an inventory, retire old versions, separate development, test and production, and document everything.
+
+---
+
+A retired version that is still online often lacks the fixes made in the current one.
 
 ---
 
@@ -195,10 +271,28 @@ Returned by the same old endpoint.
 
 ---
 
+### Insight
+
+> You cannot protect an API you forgot
+
+---
+
+### Common Struggles
+
+- No inventory of endpoints
+
+---
+
 ## Task 6: Vulnerability X - Insufficient Logging & Monitoring
 
 **Room Objective:**  
 Keep enough to trace an attacker.
+
+---
+
+### Key Learning
+
+- Without logs, attacks go unnoticed
 
 ---
 
