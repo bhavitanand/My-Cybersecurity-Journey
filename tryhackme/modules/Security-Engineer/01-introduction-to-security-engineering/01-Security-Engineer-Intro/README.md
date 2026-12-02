@@ -1,54 +1,257 @@
 # TryHackMe Room: Security Engineer Intro
 
 **Path:** Security Engineer  
+**Module Type:** Concept (Role Overview)  
+**Difficulty:** Beginner  
 **Status:** Completed  
 
 ---
 
 # Summary
 
-What a security engineer is responsible for.
+This room introduces the **security engineer** role: why organisations hire for it, what it owns day to day and how it keeps a security posture from decaying.
+
+It covers:
+
+- Why the role exists and what is expected of an applicant
+- Asset inventory, policies and secure by design
+- Awareness, risk, change and vulnerability management
+- Tooling, tabletop exercises and crisis planning
+
+> A security engineer **owns the risk**, not just the tools
 
 ---
 
-## Tasks 2-3: Role
+# Rooms in This Module
 
-**Q:** Who keeps cyber risk minimised?  
-**Answer:** `Security engineer`  
-**Why:** Core duty.
-
-**Q:** Where are asset details stored?  
-**Answer:** `Asset inventory`  
-**Why:** Name, IP and owner.
-
-**Q:** Route for business needs that break policy?  
-**Answer:** `Exceptions`  
-**Why:** Documented risk acceptance.
-
-**Q:** Philosophy with the best return?  
-**Answer:** `Secure by design`  
-**Why:** Fixing early is cheaper.
+| Order | Section | Primary Focus | Status |
+|------|--------|--------------|--------|
+| 1 | Introduction | Learning objectives | ✔ |
+| 2 | What is a Security Engineer? | Need, role and qualifications | ✔ |
+| 3 | Core Responsibilities | Assets, policies, design, assurance | ✔ |
+| 4 | Continuous Improvement | Awareness, risk, change, compliance | ✔ |
+| 5 | Additional Roles | Tooling, exercises, crisis planning | ✔ |
+| 6 | Walking in Their Shoes | Decision exercise | ✔ |
+| 7 | Conclusion | Recap | ✔ |
 
 ---
 
-## Tasks 4-6: Improvement
+# Key Concepts Covered
 
-**Q:** Weakest link?  
-**Answer:** `humans`  
-**Why:** People make mistakes.
+- Asset inventory as the starting point of security
+- Policies, and exceptions to them
+- Secure by design
+- Risk acceptance and mitigation
+- Business objectives against security
 
-**Q:** What keeps security intact through changes?  
-**Answer:** `Change management`  
-**Why:** Controlled changes.
+---
 
-**Q:** Exercise gauging readiness?  
-**Answer:** `Tabletop exercise`  
-**Why:** Simulated discussion.
+# Room Notes & Task Breakdown
 
-**Q:** Management priority in a crisis?  
-**Answer:** `Business Continuity`  
-**Why:** Keep operating.
+---
 
-**Q:** Flag?  
-**Answer:** `THM{S3CUR1TY_3NG1N33R5_R0CK}`  
-**Why:** Static site.
+## Task 2: What is a Security Engineer?
+
+**Room Objective:**  
+Understand why the role exists and what it owns.
+
+---
+
+Organisations cannot give up technology to avoid attacks, so their digital assets need protecting the same way physical ones do. The aim is still the same: let the business reach its goals without disruption.
+
+A security engineer is typically expected to:
+
+- Own the organisation's overall security and keep cyber risk as low as possible
+- Design strategies and systems that reduce that risk
+- Test the security posture regularly, find weak points and plan mitigations
+- Build secure networks and systems
+- Coordinate with other teams on security procedures
+
+The role is broad and defined differently in each company. The usual entry requirements are 0-2 years in IT administration, helpdesk, networking or security operations, a basic grasp of networks, operating systems and programming, and familiarity with Governance, Risk and Compliance (GRC).
+
+---
+
+### Q1: Who ensures that an organization's cyber security risk is minimized at all times?
+
+`Security engineer`
+
+**Explanation:**  
+Keeping risk to a minimum is listed as a core duty of the role.
+
+---
+
+## Task 3: Core Responsibilities of a Security Engineer
+
+**Room Objective:**  
+Learn the four areas the role is usually responsible for.
+
+---
+
+| Area | What it involves |
+|------|------------------|
+| Asset management | Keeping an up-to-date inventory: name, type, IP address, location, network placement, applications, exposure and owner |
+| Security policies | Writing policies from security principles, enforcing them and judging exception requests |
+| Secure by design | Secure network architecture, hardened Windows, Linux and Active Directory, and a secure development lifecycle |
+| Assessment and assurance | Scheduling assessments, audits, red and purple teaming, then prioritising the findings |
+
+You cannot protect what you do not know you have, which is why the inventory comes first. Assessments matter because defenders have to get everything right while an attacker only needs one gap. The engineer may not run those tests personally, but often arranges them, for example by writing a Request for Quotation (RFQ) for an external firm.
+
+---
+
+### Q1: Where are details about an organization's digital assets, such as name, IP address, and owner, stored?
+
+`Asset inventory`
+
+**Explanation:**  
+The inventory is the record of what exists and who is responsible for it.
+
+---
+
+### Q2: Sometimes security policies can't be followed because of business needs. What avenue does a security engineer have to fulfil business needs in these cases?
+
+`Exceptions`
+
+**Explanation:**  
+An exception is a deliberate, reviewed departure from policy, ideally paired with steps that reduce the added risk.
+
+---
+
+### Q3: What philosophy, if followed, provides the most Return on Investment (ROI)?
+
+`Secure by design`
+
+**Explanation:**  
+Building security in from the start is cheaper than retrofitting it after problems appear.
+
+---
+
+## Task 4: Continuous Improvement
+
+**Room Objective:**  
+See how posture is maintained after the first design is done.
+
+---
+
+- **Awareness:** regular sessions, mainly against social engineering, plus targeted ones for developers or network teams
+- **Risk management:** identify risks, estimate likelihood and impact, and advise management whether to mitigate or accept
+- **Change management:** assess changes to systems before they go in, so they do not introduce weaknesses
+- **Vulnerability management:** track new vulnerabilities and patch by severity
+- **Compliance and audits:** meet standards such as PCI DSS, HIPAA, SOC 2, ISO 27001 and NIST 800-53 with internal and external auditors
+
+The room's risk example is a business-critical application stuck on a vulnerable Linux version, where upgrading would take more than a year with the vendor. The practical answer is to harden the host and put a reverse proxy in front so it is not exposed directly. The risk is reduced, not removed, and operations continue.
+
+---
+
+### Q1: What is considered the weakest link in an organization's security?
+
+`humans`
+
+**Explanation:**  
+People can be tricked or make mistakes, which is why awareness work is ongoing.
+
+---
+
+### Q2: An organization's security evolves with the organization. What helps a security engineer keep the organization secure through these changes?
+
+`Change management`
+
+**Explanation:**  
+Reviewing changes before release, such as a new e-commerce module, keeps new weaknesses out.
+
+---
+
+## Task 5: Additional Roles and Responsibilities
+
+**Room Objective:**  
+Know the extra work the role may pick up.
+
+---
+
+- **Security tooling:** configuring and tuning SIEM, firewalls, WAF and EDR, and advising on purchases
+- **Tabletop exercises:** talking through a scenario, such as a phishing-led endpoint compromise, with each member explaining their part according to the playbook
+- **Disaster recovery and crisis management:** helping plan for incidents so the business can keep running
+
+---
+
+### Q1: What is a theoretical exercise carried out to gauge the operational readiness of an organization from a security point of view?
+
+`Tabletop exercise`
+
+**Explanation:**  
+It is a discussion-based rehearsal, so gaps in roles and playbooks show up without touching live systems.
+
+---
+
+### Q2: What is the priority of the management in case of a disaster or crisis?
+
+`Business Continuity`
+
+**Explanation:**  
+Management's first concern is keeping the business operating.
+
+---
+
+## Task 6: Walking in Their Shoes
+
+**Room Objective:**  
+Make decisions that balance security against the business.
+
+---
+
+The safest system is one that is switched off, but it achieves nothing. Every decision weighs security against operations, cost, ease of implementation and ease of use. The task is a static site where those choices are made.
+
+---
+
+### Q1: What is the flag shown on the completion of the static site?
+
+`THM{S3CUR1TY_3NG1N33R5_R0CK}`
+
+**Explanation:**  
+Shown after completing the decision exercise.
+
+---
+
+### Insight
+
+> Security that stops the business working is not a successful design
+
+---
+
+### Common Struggles
+
+- Treating the role as only managing tools
+- Expecting every risk to be removed rather than mitigated or accepted
+- Writing policy exceptions with no compensating controls
+
+---
+
+# Tools / Technologies Introduced
+
+- SIEM, firewall, WAF, EDR
+- Asset inventory
+
+---
+
+# Security Engineer Cheat Sheet
+
+| Need | Practice |
+|------|----------|
+| Know what to protect | Asset inventory |
+| Business cannot follow a policy | Exception with mitigation |
+| Cheapest time to add security | Design |
+| Rehearse a response | Tabletop exercise |
+| Survive a disaster | Business continuity planning |
+
+---
+
+# Reflection
+
+This room framed the rest of the path: the job is deciding which risks matter and reducing them without stopping the work.
+
+> **Know the asset → Judge the risk → Reduce it → Keep checking**
+
+### From a SOC / DFIR POV
+
+- An accurate asset inventory is what turns an unknown IP in an alert into an owner and a priority
+- Approved exceptions should be visible to analysts, or they look like violations
+- Tabletop exercises expose missing playbooks before a real incident does
