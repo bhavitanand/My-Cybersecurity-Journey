@@ -60,6 +60,8 @@ Assess the compromise of Maxine's workstation.
 ### Key Learning
 
 - Email, macro, memory: each confirms the next
+- Note PIDs and parents
+- Record persistence for removal
 
 ---
 

@@ -59,6 +59,8 @@ Know the commands attackers run first.
 ### Key Learning
 
 - Attackers ask who, where and what is protecting this host
+- Commands cover files, users, system, network and antivirus
+- GUI tools can be used for the same aim
 
 ---
 
@@ -116,6 +118,8 @@ Find where discovery commands come from.
 ### Key Learning
 
 - Look for clusters and trace the parent
+- Use Sysmon event 1 or PowerShell history
+- Several commands close together matter
 
 ---
 
@@ -184,6 +188,8 @@ See what is worth stealing on a host.
 ### Key Learning
 
 - Targets: documents, keys, wallets, browser data
+- Browser data and SSH keys are valuable
+- Collection is followed by exfiltration
 
 ---
 
@@ -250,6 +256,8 @@ Catch manual collection and a data stealer.
 ### Key Learning
 
 - Manual collection uses normal programs, stealers use their own code
+- Watch for archives and staging folders
+- Network and DNS events show the destination
 
 ---
 
@@ -326,6 +334,8 @@ Recognise common ways of downloading tools.
 ### Key Learning
 
 - certutil, curl, PowerShell, browser
+- The process making the connection matters
+- Legitimate sites can host tools
 
 ---
 

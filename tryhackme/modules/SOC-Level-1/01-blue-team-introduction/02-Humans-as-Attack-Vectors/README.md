@@ -59,6 +59,8 @@ Understand what the SOC is protecting, starting with people.
 ### Key Learning
 
 - The SOC protects people as well as machines
+- Phishing and impersonation reach people directly
+- Training and technical controls support each other
 
 ---
 
@@ -291,6 +293,8 @@ Protect employees from a SOC security dashboard.
 ### Key Learning
 
 - Apply controls to specific people and risks, not only as policy text
+- Match each control to the risk shown
+- Prefer controls that do not rely on memory alone
 
 ---
 
@@ -341,6 +345,8 @@ Awarded after choosing the right security policies.
 ### Key Learning
 
 - Expect human error and design for it
+- Verification through a second channel defeats impersonation
+- Easy reporting turns mistakes into alerts
 
 ---
 

@@ -165,6 +165,8 @@ Learn what a SIEM adds.
 ### Key Learning
 
 - Centralisation, normalisation, correlation, alerting, dashboards
+- Correlation links events from different sources
+- Dashboards summarise for quick review
 
 ---
 
@@ -211,6 +213,8 @@ Know where logs live and how they reach the SIEM.
 ### Key Learning
 
 - Agents, syslog, manual upload and listening on a port
+- Agents suit endpoints, syslog suits network devices
+- Parsing happens as data arrives
 
 ---
 
@@ -345,6 +349,8 @@ Investigate a triggered alert on a sample dashboard.
 ### Key Learning
 
 - Open the alert, check the rule, find the events, decide
+- The matched term explains why it fired
+- Check the user and host before the verdict
 
 ---
 
@@ -419,6 +425,8 @@ Shown after choosing the right action.
 ### Key Learning
 
 - Collect, normalise, correlate, alert, investigate
+- Rules turn conditions into alerts
+- Tuning keeps noise manageable
 
 ---
 

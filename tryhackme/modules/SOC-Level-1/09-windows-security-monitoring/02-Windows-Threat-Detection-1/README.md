@@ -62,6 +62,8 @@ Group the ways attackers get in.
 ### Key Learning
 
 - Two routes: **exposed services** and **user driven** methods
+- Exposed services are scanned automatically
+- User driven methods need a person to act
 
 ---
 
@@ -253,6 +255,8 @@ Rebuild a phishing chain from Sysmon.
 ### Key Learning
 
 - Rebuild: browser, download, extract, execute, connect
+- Archive creation and extraction are separate events
+- Match them by path and process
 
 ---
 

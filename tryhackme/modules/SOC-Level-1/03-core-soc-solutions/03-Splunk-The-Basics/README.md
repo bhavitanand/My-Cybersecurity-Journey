@@ -58,6 +58,8 @@ Understand what Splunk is used for.
 ### Key Learning
 
 - Splunk collects, indexes and searches machine data
+- It is widely used for SOC searching
+- SPL is its query language
 
 ---
 
@@ -83,6 +85,8 @@ Learn how data moves through Splunk.
 ### Key Learning
 
 - **Forwarder** collects, **Indexer** processes and stores, **Search Head** queries
+- Forwarders sit on the source systems
+- Search heads present results to analysts
 
 ---
 
@@ -284,6 +288,8 @@ Filtered on the source IP and counted.
 ### Key Learning
 
 - Ingest, then search by index and fields
+- Choose a clear index and source type
+- Check the time range when results are empty
 
 ---
 

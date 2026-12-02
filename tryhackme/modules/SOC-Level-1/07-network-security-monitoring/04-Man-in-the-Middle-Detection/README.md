@@ -58,6 +58,8 @@ Understand the types.
 ### Key Learning
 
 - Types include sniffing, session hijacking, SSL stripping and DNS or IP spoofing
+- Passive types read, active types alter
+- Local network access is often needed
 
 ---
 

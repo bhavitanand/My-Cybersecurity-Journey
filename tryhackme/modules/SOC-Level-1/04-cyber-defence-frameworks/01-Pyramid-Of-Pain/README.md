@@ -531,6 +531,8 @@ Place prompts into the correct tiers.
 ### Key Learning
 
 - Sorting examples into tiers tests whether I understand the "why"
+- Hashes and IPs are cheap to change
+- Tools and TTPs are costly to change
 
 ---
 
@@ -564,6 +566,8 @@ Awarded when every item was in the right tier.
 ### Key Learning
 
 - Aim detections as high up the pyramid as the data allows
+- Combine levels for coverage
+- Review detections as attackers adapt
 
 ---
 

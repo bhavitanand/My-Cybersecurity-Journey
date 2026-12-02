@@ -541,6 +541,8 @@ The file runs isolated from real systems.
 ### Key Learning
 
 - Authenticate, filter, inspect, train
+- SPF, DKIM and DMARC authenticate
+- Gateways and users catch the rest
 
 ---
 

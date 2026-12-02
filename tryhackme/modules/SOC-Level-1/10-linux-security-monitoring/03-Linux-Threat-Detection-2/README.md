@@ -60,6 +60,8 @@ Run and recognise discovery commands.
 ### Key Learning
 
 - Discovery covers OS, users, processes, network and sandbox
+- The same commands as administrators use
+- `whoami` from a service is a strong signal
 
 ---
 
@@ -116,6 +118,8 @@ Investigate an alert for a spike of discovery commands.
 ### Key Learning
 
 - Find the parent before judging
+- Scripts can run many commands quickly
+- Read the script to judge intent
 
 ---
 
@@ -182,6 +186,8 @@ Find how files were brought onto the host.
 ### Key Learning
 
 - Downloads by wget, curl or scp
+- Check domain, path and file type
+- `scp` from outside appears as a login
 
 ---
 
@@ -250,6 +256,8 @@ Trace the start of the infection.
 ### Key Learning
 
 - Brute force, discovery, persistence by password and key
+- CPU checks suggest mining
+- Key replacement locks others out
 
 ---
 
@@ -315,6 +323,8 @@ Follow the transfer, scan and miner launch.
 ### Key Learning
 
 - Hidden temp folder, internal scan, miner with `nohup`
+- The archive is uploaded over SSH
+- The scanner looks for more victims
 
 ---
 

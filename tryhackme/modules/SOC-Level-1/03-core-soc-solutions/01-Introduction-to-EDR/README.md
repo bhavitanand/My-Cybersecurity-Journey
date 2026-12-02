@@ -62,6 +62,8 @@ Understand why EDR matters to a SOC analyst.
 ### Key Learning
 
 - Endpoints are where attacks actually execute
+- Processes, files and logins happen there
+- EDR watches them continuously
 
 ---
 
@@ -227,6 +229,8 @@ Understand the architecture.
 ### Key Learning
 
 - **Agents** (sensors) collect, a console correlates and alerts
+- Detection can happen on the agent and centrally
+- Analysts respond from the console
 
 ---
 
@@ -279,6 +283,8 @@ Know what data EDR collects.
 ### Key Learning
 
 - Processes, network connections, command lines, files, registry
+- Command lines and parent processes give context
+- Registry changes can reveal persistence
 
 ---
 
@@ -460,6 +466,8 @@ Context shows this one is benign.
 ### Key Learning
 
 - Collect, detect, respond
+- Telemetry feeds detection
+- Response actions contain the threat
 
 ---
 

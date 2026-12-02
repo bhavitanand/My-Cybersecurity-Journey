@@ -324,6 +324,8 @@ Harden the three layers of Secure-A-Site before it goes live.
 ### Key Learning
 
 - Apply the layered controls to one site before launch
+- Secure code and input checks protect the application
+- WAF, logging and hardening protect the rest
 
 ---
 

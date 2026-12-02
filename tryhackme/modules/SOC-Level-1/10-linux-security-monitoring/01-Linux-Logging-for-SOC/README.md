@@ -121,6 +121,8 @@ Track logins and account changes.
 ### Key Learning
 
 - `auth.log` or `secure`: logins, sudo, user changes
+- `session opened` marks logins
+- `useradd` and `usermod` mark account changes
 
 ---
 
@@ -297,6 +299,8 @@ Follow a threat actor through audit logs.
 ### Key Learning
 
 - `ausearch -i -k <key>` finds tagged events
+- Keys are set by audit rules
+- Add `-i` for readable output
 
 ---
 

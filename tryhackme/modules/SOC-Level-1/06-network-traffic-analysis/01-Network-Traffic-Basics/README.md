@@ -348,6 +348,8 @@ Hidden in the captured DNS data.
 ### Key Learning
 
 - Choose the data source to fit the question
+- Logs and flows give breadth
+- Packets give depth
 
 ---
 

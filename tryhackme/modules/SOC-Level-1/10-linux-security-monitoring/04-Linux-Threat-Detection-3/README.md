@@ -60,6 +60,8 @@ Spot a reverse shell and find its origin.
 ### Key Learning
 
 - A reverse shell connects from victim to attacker
+- bash, socat and Python can all create one
+- Walk the tree to the exploited application
 
 ---
 
@@ -125,6 +127,8 @@ Find how the attacker became root.
 ### Key Learning
 
 - Detect discovery before and the user change after
+- Old kernels, SUID files and leaked keys are routes
+- Success shows as a change of user
 
 ---
 
@@ -191,6 +195,8 @@ Find persistence that survives a reboot.
 ### Key Learning
 
 - Cron and systemd are plain files that can be watched
+- Monitor cron paths and unit folders
+- `crontab -e` and `systemctl enable` are signals
 
 ---
 
@@ -251,6 +257,8 @@ Find access that needs no malware.
 ### Key Learning
 
 - Extra users and SSH keys give access without malware
+- New sudo users appear in `auth.log`
+- Watch `authorized_keys` for changes
 
 ---
 
@@ -307,6 +315,8 @@ See why Linux matters even in Windows networks.
 ### Key Learning
 
 - Linux is an entry point, espionage target and ransomware target
+- Hypervisors make ransomware impact larger
+- Linux monitoring is often missing
 
 ---
 

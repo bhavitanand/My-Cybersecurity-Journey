@@ -196,6 +196,8 @@ Use Files, Images, Parameters, Keywords, Messages and Anomalies.
 ### Key Learning
 
 - Files, Images, Parameters, Keywords, Messages, Anomalies
+- Keywords must be added before they match
+- Anomalies flag possible problems
 
 ---
 
@@ -283,6 +285,8 @@ Choose the right version.
 ### Key Learning
 
 - Versions differ: **1.6** and **2.7** show different features
+- Frame handling and MAC duplication differ between them
+- Pick the version for the question
 
 ---
 
@@ -349,6 +353,8 @@ Analyse `case1` and `case2`.
 ### Key Learning
 
 - Combine tabs to answer one question at a time
+- Hosts answers OS, Sessions answers bytes
+- Images and Credentials answer content
 
 ---
 
@@ -464,6 +470,8 @@ DNS tab.
 ### Key Learning
 
 - Use it for triage and extraction
+- Good for a first overview
+- Confirm details in packets
 
 ---
 

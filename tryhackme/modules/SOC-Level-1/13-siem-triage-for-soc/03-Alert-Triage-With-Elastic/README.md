@@ -58,6 +58,8 @@ Set the data view and time range.
 ### Key Learning
 
 - Choose the data view and time range first
+- Learn the fields from the side panel
+- Narrow to one index when needed
 
 ---
 
@@ -109,6 +111,8 @@ Confirm exploitation and a web shell.
 ### Key Learning
 
 - POSTs show exploitation, `cmd=` shows the shell in use
+- Add columns to read requests
+- Sort oldest first for the story
 
 ---
 
@@ -183,6 +187,8 @@ Check an out of hours Administrator logon and what followed.
 ### Key Learning
 
 - Pivot from web evidence to host events
+- Match the logon time to the alert
+- Look at processes after the logon
 
 ---
 
@@ -258,6 +264,8 @@ Follow the commands, including those with no alert.
 ### Key Learning
 
 - Follow child processes and script blocks
+- PowerShell 4104 shows script text
+- Archive tools can raise no alert
 
 ---
 

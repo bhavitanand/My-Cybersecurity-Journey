@@ -553,6 +553,8 @@ The IDS signature that matched.
 ### Key Learning
 
 - Collect, enrich, detonate, record
+- Sandbox when lookups are not enough
+- Defang indicators in the report
 
 ---
 

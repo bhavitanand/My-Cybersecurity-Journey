@@ -59,6 +59,8 @@ Understand that triage often needs information that is not in the alert.
 ### Key Learning
 
 - Alerts rarely contain enough context on their own
+- Identity, asset and network information add meaning
+- Workbooks say which lookups to make
 
 ---
 
@@ -84,6 +86,8 @@ Find out who the user is and what the server is for.
 ### Key Learning
 
 - **Identity inventory** says who a user is, **asset inventory** what a machine does
+- Roles show whether an action fits the user
+- Server purpose shows how serious access is
 
 ---
 
@@ -168,6 +172,8 @@ Give IP addresses a meaning.
 ### Key Learning
 
 - Diagrams turn IPs and ports into zones and services
+- Subnets indicate user, server and database zones
+- An exposed port can be matched to a service
 
 ---
 
@@ -305,6 +311,8 @@ Fill missing steps into three workbooks.
 ### Key Learning
 
 - Order matters: enrich, investigate, then decide
+- A missing step changes the verdict
+- Enrichment comes before decision
 
 ---
 
@@ -353,6 +361,8 @@ Awarded for completing the third workflow.
 ### Key Learning
 
 - Context plus procedure gives a defensible verdict
+- Use inventories and diagrams for context
+- Use workbooks for consistency
 
 ---
 

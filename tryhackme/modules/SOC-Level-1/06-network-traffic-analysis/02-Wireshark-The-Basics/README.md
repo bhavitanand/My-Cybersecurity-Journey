@@ -424,6 +424,8 @@ From the same response.
 ### Key Learning
 
 - Navigate, filter, follow, record
+- Check file properties first
+- Mark and comment important packets
 
 ---
 

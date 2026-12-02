@@ -62,6 +62,8 @@ Understand what a SIEM adds.
 ### Key Learning
 
 - Central, correlated and searchable history
+- One search covers many sources
+- Past events show whether behaviour is new
 
 ---
 
@@ -113,6 +115,8 @@ Know the sources and their pitfalls.
 ### Key Learning
 
 - Host, network and web sources; watch time zones
+- Normalisation aligns field names
+- Check each source's time zone
 
 ---
 
@@ -170,6 +174,8 @@ Investigate a connection on port 5678 from WIN-105.
 ### Key Learning
 
 - Sysmon for processes and connections, event logs for accounts and services
+- Event 4720 shows new accounts
+- Event 7045 shows new services
 
 ---
 
@@ -249,6 +255,8 @@ Investigate the creation of a `remote-ssh` account.
 ### Key Learning
 
 - `auth.log` for access, `syslog` for cron and services
+- Failed then accepted logins show brute force
+- Cron entries show persistence
 
 ---
 
@@ -336,6 +344,8 @@ Investigate a spike in web traffic.
 ### Key Learning
 
 - Group by path, client and user agent
+- Thresholds separate bursts from normal use
+- User agents often name the tool
 
 ---
 

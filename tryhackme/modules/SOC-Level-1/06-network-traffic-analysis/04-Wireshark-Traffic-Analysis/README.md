@@ -260,6 +260,8 @@ Name the machines and users involved.
 ### Key Learning
 
 - DHCP, NetBIOS (NBNS) and Kerberos reveal hostnames and users
+- Kerberos computer accounts end in `$`
+- DHCP requests can include the hostname
 
 ---
 

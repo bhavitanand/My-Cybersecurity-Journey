@@ -61,6 +61,8 @@ Spot suspicious names and locations.
 ### Key Learning
 
 - Names and paths are early, weak but quick clues
+- Double extensions hide the real type
+- Unusual folders raise priority
 
 ---
 
@@ -110,6 +112,8 @@ Hash files and look them up.
 ### Key Learning
 
 - The hash links my file to everyone else's observations
+- Family labels summarise vendor views
+- First seen time indicates age
 
 ---
 
@@ -197,6 +201,8 @@ Confirm behaviour and collect runtime IOCs.
 ### Key Learning
 
 - Sandboxes give runtime indicators and ATT&CK mapping
+- Process trees show child programs
+- Extracted URLs become indicators
 
 ---
 
@@ -284,6 +290,8 @@ Investigate `Challenge.bin.sample`.
 ### Key Learning
 
 - Hash, label, history, dropped files, commands
+- Ransom notes and shadow copy deletion identify impact
+- Map behaviour to ATT&CK
 
 ---
 

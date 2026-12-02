@@ -58,6 +58,8 @@ Understand what to do when an alert needs more than a verdict.
 ### Key Learning
 
 - Some alerts need a report and escalation, not just a verdict
+- A verdict alone does not tell L2 what happened
+- Reports also serve as the record
 
 ---
 
@@ -346,6 +348,8 @@ Attackers can stay quiet for weeks before causing impact.
 ### Key Learning
 
 - Report clearly, escalate on time, communicate honestly
+- Cover who, what, when, where and why
+- Raise urgent and unclear cases early
 
 ---
 

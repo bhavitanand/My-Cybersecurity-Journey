@@ -57,6 +57,8 @@ Triage "Brute Force Activity Detection" on `tryhackme-2404` from `10.10.242.248`
 ### Key Learning
 
 - Confirm volume and, above all, whether any attempt succeeded
+- Count attempts per user
+- Escalate once success is confirmed
 
 ---
 
@@ -129,6 +131,8 @@ Triage the task `AssessmentTaskOne` on `WIN-H015`, user `oliver.thompson`.
 ### Key Learning
 
 - Get asset and user context before the verdict
+- Read the task's actions, not only its name
+- Check the process that created it
 
 ---
 
@@ -201,6 +205,8 @@ Triage "Potential Web Shell Upload" on `web.trywinme.thm` from `171.251.232.40`.
 ### Key Learning
 
 - Remove the noisy traffic to see what is left
+- Referrers can reveal the shell
+- Four requests can matter more than hundreds
 
 ---
 

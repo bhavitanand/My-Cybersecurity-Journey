@@ -162,6 +162,8 @@ Know the modes.
 ### Key Learning
 
 - Snort: sniffer, logger and **NIDS** modes
+- Sniffer shows, logger saves
+- NIDS mode applies rules and alerts
 
 ---
 
@@ -303,6 +305,8 @@ Run Snort on `Intro_to_IDS.pcap`.
 ### Key Learning
 
 - Rules can be run against a saved capture
+- Alerts show message, SID and addresses
+- Custom rules go in `local.rules`
 
 ---
 

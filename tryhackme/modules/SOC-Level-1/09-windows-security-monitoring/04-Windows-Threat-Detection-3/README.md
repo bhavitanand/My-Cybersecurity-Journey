@@ -123,6 +123,8 @@ Detect a backdoor user.
 ### Key Learning
 
 - Backdoor users: create, then add to a privileged group
+- 4720 creates, 4732 adds to a group
+- 4724 shows password resets
 
 ---
 
@@ -194,6 +196,8 @@ Find the two backdoors that survive a reboot.
 ### Key Learning
 
 - Services and scheduled tasks persist across reboots
+- 4697 and 7045 record services
+- 4698 records tasks
 
 ---
 
@@ -257,6 +261,8 @@ Find persistence that starts when a user logs in.
 ### Key Learning
 
 - Startup folder and Run keys act at user logon
+- Sysmon 11 covers startup files
+- Sysmon 13 covers registry values
 
 ---
 
@@ -322,6 +328,8 @@ See why early detection matters.
 ### Key Learning
 
 - Persistence leads to botnets, spying or ransomware
+- Long stays support espionage
+- Early detection prevents impact
 
 ---
 

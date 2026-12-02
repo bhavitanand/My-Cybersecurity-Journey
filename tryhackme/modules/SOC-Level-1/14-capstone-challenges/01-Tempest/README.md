@@ -67,6 +67,8 @@ Confirm the evidence and parse the logs.
 ### Key Learning
 
 - Hash the evidence, then parse it
+- Keep original files unchanged
+- Timeline Explorer filters quickly
 
 ---
 
@@ -132,6 +134,8 @@ Follow the children of `WinWord.exe`.
 ### Key Learning
 
 - Start at Word and follow its children
+- DNS events give the domain and address
+- The document name anchors the search
 
 ---
 
@@ -226,6 +230,8 @@ Find what ran at the next logon.
 ### Key Learning
 
 - Autostart payloads run under `explorer.exe`
+- Check file creation events too
+- The payload is downloaded then run
 
 ---
 
@@ -297,6 +303,8 @@ Examine the traffic in Brim and Wireshark.
 ### Key Learning
 
 - The capture shows what the endpoint logs cannot
+- Look at URI, parameter and method
+- The user agent identifies the build language
 
 ---
 
@@ -386,6 +394,8 @@ Decode the C2 traffic and follow the attacker.
 ### Key Learning
 
 - Decoded traffic is the attacker's session transcript
+- Passwords found in files get reused
+- A tunnel reaches internal services
 
 ---
 
@@ -475,6 +485,8 @@ Find how SYSTEM was reached.
 ### Key Learning
 
 - A privilege the account holds can be enough to reach SYSTEM
+- Check privileges after each gain
+- Note the new C2 port
 
 ---
 
@@ -549,6 +561,8 @@ List every persistence method.
 ### Key Learning
 
 - Accounts and a service: two ways back in
+- Event IDs confirm the account changes
+- The service starts automatically
 
 ---
 

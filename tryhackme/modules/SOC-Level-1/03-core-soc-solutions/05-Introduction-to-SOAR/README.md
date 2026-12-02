@@ -58,6 +58,8 @@ Understand the problem SOAR is built to solve.
 ### Key Learning
 
 - SOAR = **Security Orchestration, Automation and Response**
+- It connects tools and runs playbooks
+- It records actions in cases
 
 ---
 
@@ -83,6 +85,8 @@ Know what slows a SOC down.
 ### Key Learning
 
 - Alert fatigue, too many tools, manual steps and staff shortage
+- Copying between tools wastes time
+- Repetition leads to missed alerts
 
 ---
 
@@ -288,6 +292,8 @@ Decide which steps of a threat intelligence workflow should be manual or automat
 ### Key Learning
 
 - Collect, enrich and block automatically, review the uncertain ones
+- Lookups are safe to automate
+- Disruptive actions deserve approval
 
 ---
 
@@ -321,6 +327,8 @@ Awarded when every step was set correctly.
 ### Key Learning
 
 - Playbooks make response consistent and quicker
+- Playbooks encode the process
+- Analysts still handle judgement
 
 ---
 

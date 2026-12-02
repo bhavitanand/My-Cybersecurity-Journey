@@ -483,6 +483,8 @@ Match attacker actions to phases.
 ### Key Learning
 
 - Match each action to the goal it serves
+- Decide In, Through or Out first
+- Then pick the phase within it
 
 ---
 

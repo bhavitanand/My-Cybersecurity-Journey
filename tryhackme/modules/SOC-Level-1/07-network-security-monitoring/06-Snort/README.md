@@ -63,6 +63,8 @@ Set up `Task-Exercises` and the traffic generator.
 ### Key Learning
 
 - Exercise files and a traffic generator come with the VM
+- Run the generator before live tasks
+- The exercise folder holds rules and captures
 
 ---
 
@@ -211,6 +213,8 @@ Check the install and configuration.
 ### Key Learning
 
 - Check version and **test the configuration** before using it
+- `-V` shows the build
+- `-T` validates configuration and rules
 
 ---
 
@@ -611,6 +615,8 @@ Tracks revisions.
 ### Key Learning
 
 - Decoder, pre-processors, detection engine, logging, outputs
+- Rule sets come from community and vendor sources
+- Back up configuration before editing
 
 ---
 

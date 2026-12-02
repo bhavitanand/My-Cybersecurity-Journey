@@ -117,6 +117,8 @@ Understand why attackers do it.
 ### Key Learning
 
 - Money, extortion, activism, distraction, competition
+- Extortion and activism are common
+- Denial of wallet targets cost rather than uptime
 
 ---
 
@@ -174,6 +176,8 @@ Find a DoS attack on the shop in `access.log`.
 ### Key Learning
 
 - Rate, user agent, geography, timing, 5xx errors, logic abuse
+- Look for one page requested far more than others
+- Watch for 503 responses to normal users
 
 ---
 

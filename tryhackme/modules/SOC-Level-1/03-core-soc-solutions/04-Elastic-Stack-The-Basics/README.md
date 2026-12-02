@@ -61,6 +61,8 @@ Understand how ELK is used for investigations.
 ### Key Learning
 
 - ELK is used for search and investigation over large log sets
+- It combines storage, search and visualisation
+- Data arrives through Beats or Logstash
 
 ---
 
@@ -86,6 +88,8 @@ Learn what each component does.
 ### Key Learning
 
 - **Beats** ship, **Logstash** processes, **Elasticsearch** stores and searches, **Kibana** visualises
+- Beats are lightweight shippers
+- Kibana is the interface analysts use
 
 ---
 
@@ -245,6 +249,8 @@ Search logs with Kibana Query Language.
 ### Key Learning
 
 - KQL supports free text and `field : value` with `AND`, `OR`, `NOT`
+- Wildcards help partial matches
+- Parentheses control the logic
 
 ---
 
@@ -365,6 +371,8 @@ Combine saved searches and visualisations.
 ### Key Learning
 
 - Dashboards combine saved searches and visualisations
+- Saved searches feed dashboard panels
+- Panels should answer common questions
 
 ---
 
@@ -392,6 +400,8 @@ Combine saved searches and visualisations.
 ### Key Learning
 
 - Discover, KQL, visualise, dashboard
+- Filter the time range first
+- Build visuals from filtered data
 
 ---
 

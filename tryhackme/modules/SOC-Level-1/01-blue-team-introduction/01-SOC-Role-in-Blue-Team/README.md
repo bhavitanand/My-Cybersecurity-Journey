@@ -335,6 +335,8 @@ Apply the roles to real situations.
 ### Key Learning
 
 - Knowing who owns what is part of handling an incident
+- Different teams own different problems
+- Escalate to the right one with facts
 
 ---
 
@@ -370,6 +372,8 @@ Awarded once every role was matched to the correct incident.
 ### Key Learning
 
 - L1 is the entry point, with clear paths onward
+- L2 and L3 take deeper investigation and hunting
+- Specialisms include forensics, detection engineering and threat intelligence
 
 ---
 

@@ -59,6 +59,8 @@ See why exposed SSH is risky.
 ### Key Learning
 
 - SSH is entered with a stolen key or a guessed password
+- Leaked keys and weak passwords are the usual causes
+- Check `auth.log` for accepted logins
 
 ---
 
@@ -114,6 +116,8 @@ Find a brute force that succeeded.
 ### Key Learning
 
 - Check method, source, time and history
+- Password logins from outside deserve attention
+- Failures before success indicate guessing
 
 ---
 
@@ -178,6 +182,8 @@ Spot exploitation of the TryPingMe web app.
 ### Key Learning
 
 - Any exposed application can lead to the host
+- Command injection shows in parameters
+- Application logs may not show success
 
 ---
 
@@ -237,6 +243,8 @@ Trace a command back to the application that ran it.
 ### Key Learning
 
 - `--pid` goes up, `--ppid` lists children
+- `-x` finds by command name
+- Walk up until the origin is clear
 
 ---
 
@@ -301,6 +309,8 @@ Know the routes that do not start with a login.
 ### Key Learning
 
 - Bad packages, copied scripts and compromised dependencies
+- Typosquatted packages catch typing errors
+- Process trees still reveal the activity
 
 ---
 

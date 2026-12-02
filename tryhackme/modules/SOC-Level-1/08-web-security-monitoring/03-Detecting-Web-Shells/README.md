@@ -321,6 +321,8 @@ Investigate a suspected web shell on a WordPress server.
 ### Key Learning
 
 - Pick the noisy source, then follow it in order
+- Start with errors and odd requests
+- Read commands in the query strings
 
 ---
 

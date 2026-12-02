@@ -61,6 +61,8 @@ Understand systems as an attack vector, following on from humans.
 ### Key Learning
 
 - Systems can be attacked with or without a person's help
+- Software flaws, configuration and supply chain are separate routes
+- One exposed system can open the rest
 
 ---
 
@@ -355,6 +357,8 @@ Decide what to do with at-risk systems and plan remediation.
 ### Key Learning
 
 - Decide per system: patch, reconfigure or restrict
+- Patch software flaws, reconfigure weak settings
+- Restrict exposure while waiting for a fix
 
 ---
 
@@ -406,6 +410,8 @@ Awarded for building a sound remediation plan.
 ### Key Learning
 
 - Know what you run, then keep it patched and configured
+- Keep an asset list with owners
+- Test for weaknesses before attackers do
 
 ---
 

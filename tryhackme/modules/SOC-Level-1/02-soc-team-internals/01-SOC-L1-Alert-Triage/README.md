@@ -294,6 +294,8 @@ Work through an alert from start to finish.
 ### Key Learning
 
 - Investigate, record a verdict, add a comment, close or escalate
+- Escalate real threats with the evidence gathered
+- Close false positives with a short reason
 
 ---
 
@@ -373,6 +375,8 @@ Returned after a correct triage of the third alert.
 ### Key Learning
 
 - A repeatable triage routine beats instinct
+- Take the highest severity and oldest first
+- Write down what was checked
 
 ---
 

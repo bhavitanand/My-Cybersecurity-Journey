@@ -60,6 +60,8 @@ Analyse the phishing email and its attachment.
 ### Key Learning
 
 - Headers identify the sender, the LNK identifies the intent
+- Check relay and signing headers
+- Extract the attachment safely
 
 ---
 
@@ -155,6 +157,8 @@ Follow the activity in the PowerShell logs.
 ### Key Learning
 
 - Script block logs show the attacker's commands in order
+- Parse JSON with `jq`
+- Note each downloaded tool
 
 ---
 
@@ -265,6 +269,8 @@ Confirm the impact from the capture.
 ### Key Learning
 
 - Rebuild what left from DNS queries
+- DNS queries carry hex chunks
+- The recovered file confirms impact
 
 ---
 

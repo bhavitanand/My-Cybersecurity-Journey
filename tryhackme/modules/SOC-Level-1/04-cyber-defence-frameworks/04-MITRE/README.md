@@ -462,6 +462,8 @@ From the ATLAS matrix.
 ### Key Learning
 
 - Know which MITRE resource answers which question
+- ATT&CK describes, CAR detects
+- D3FEND defends, emulation tests
 
 ---
 

@@ -59,6 +59,8 @@ Assess the impact between 29 and 30 August 2023.
 ### Key Learning
 
 - Track each account and host as the intrusion spreads
+- Move host by host
+- Record credentials used at each step
 
 ---
 

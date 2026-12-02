@@ -173,6 +173,8 @@ Break down specific protocols.
 ### Key Learning
 
 - Protocol specific statistics exist for IPv4, DNS and HTTP
+- DNS statistics show response times
+- HTTP statistics group requests by host
 
 ---
 
@@ -287,6 +289,8 @@ Filter by protocol fields.
 ### Key Learning
 
 - Filter by protocol and then by field
+- `ip`, `tcp`, `udp`, `dns` and `http` fields can be combined
+- Count shown in the status bar answers how many
 
 ---
 

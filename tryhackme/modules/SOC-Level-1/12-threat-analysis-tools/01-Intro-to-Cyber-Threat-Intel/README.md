@@ -60,6 +60,8 @@ Understand what makes something intelligence.
 ### Key Learning
 
 - Data becomes intelligence once it answers "so what"
+- Enrichment answers who and what
+- Record the source of each fact
 
 ---
 
@@ -185,6 +187,8 @@ Learn the shared vocabulary.
 ### Key Learning
 
 - ATT&CK and D3FEND name behaviour, STIX and TAXII move it
+- Kill chain places the activity
+- STIX and TAXII support sharing
 
 ---
 
@@ -241,6 +245,8 @@ Fill in a threat profile from a security monitoring tool.
 ### Key Learning
 
 - Fill a threat profile from observed activity
+- Record sender and downloaded file
+- Link them in one profile
 
 ---
 

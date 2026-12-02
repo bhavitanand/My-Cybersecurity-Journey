@@ -244,6 +244,8 @@ Understand the packet behaviour.
 ### Key Learning
 
 - Ping sweep finds live hosts, SYN and UDP scans find ports
+- SYN scans leave handshakes unfinished
+- UDP closed ports answer with ICMP
 
 ---
 

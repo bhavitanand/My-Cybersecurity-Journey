@@ -58,6 +58,8 @@ Understand why SOC efficiency is measured.
 ### Key Learning
 
 - Metrics show whether the SOC is **detecting and responding** well
+- Numbers show alert quality and speed
+- They guide where to improve
 
 ---
 
@@ -261,6 +263,8 @@ As SOC manager, assign improvement tasks to three complaints.
 ### Key Learning
 
 - Match the complaint to the metric, then assign the fix
+- Slow detection, slow response and noise differ
+- Each needs its own action
 
 ---
 
@@ -308,6 +312,8 @@ Resolved a high False Positive Rate.
 ### Key Learning
 
 - Measure, find the weak point, improve, measure again
+- Review metrics regularly
+- Include the whole team in fixes
 
 ---
 

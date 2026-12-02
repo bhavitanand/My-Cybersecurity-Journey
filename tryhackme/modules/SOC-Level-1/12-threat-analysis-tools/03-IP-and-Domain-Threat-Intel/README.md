@@ -62,6 +62,8 @@ Judge a domain from its records.
 ### Key Learning
 
 - Records and registration age describe a domain
+- A and TXT records give clues
+- WHOIS gives registration date
 
 ---
 
@@ -113,6 +115,8 @@ Identify reputation, owner and location.
 ### Key Learning
 
 - Reputation, ASN and location
+- Check abuse reports
+- Read community comments
 
 ---
 
@@ -182,6 +186,8 @@ Use scan data on 64[.]89[.]160[.]44.
 ### Key Learning
 
 - Open ports, banners and certificates profile a host
+- RDP exposed on a suspect host is notable
+- Certificate details can point to tooling
 
 ---
 
@@ -251,6 +257,8 @@ Decide whether a normal looking login can be trusted.
 ### Key Learning
 
 - A VPN or proxy makes location unreliable
+- Check VPN and proxy databases
+- Confirm with the user
 
 ---
 
@@ -302,6 +310,8 @@ Profile the domain raytracingengine[.]com.
 ### Key Learning
 
 - Resolve, locate, date and fingerprint the infrastructure
+- Use live tools, then the report
+- Record dates with each result
 
 ---
 
