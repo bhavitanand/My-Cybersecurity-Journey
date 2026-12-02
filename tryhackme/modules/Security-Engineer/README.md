@@ -20,3 +20,18 @@ My notes from the **TryHackMe Security Engineer** path.
 [`03-network-and-system-security`](./03-network-and-system-security)
 
 - Architecture, hardening, secure protocols, containers, cloud and auditing.
+
+### 04 — Software Security
+[`04-software-security`](./04-software-security)
+
+- API security, secure development, testing, exploitation and DevSecOps.
+
+### 05 — Managing Incidents
+[`05-managing-incidents`](./05-managing-incidents)
+
+- Incident response, logging, first response and crisis management.
+
+### 06 — OWASP Top 10 (2025)
+Already written up under Cyber Security 101:
+
+- [OWASP Top 10 2025 writeups](../Cyber-Security-101/14-owasp-top-10-2025)
