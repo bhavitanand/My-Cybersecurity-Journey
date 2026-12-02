@@ -58,6 +58,12 @@ Know the parts you will be hardening.
 
 ---
 
+### Key Learning
+
+- Services, the registry and Event Viewer are the core areas
+
+---
+
 | Component | Open with | Notes |
 |-----------|-----------|-------|
 | Services | `services.msc` | Background functions run by the Service Control Manager |
@@ -94,10 +100,28 @@ Found among the telemetry log files.
 
 ---
 
+### Insight
+
+> Know what runs automatically before changing it
+
+---
+
+### Common Struggles
+
+- Editing the registry without a backup
+
+---
+
 ## Task 3: Identity & Access Management
 
 **Room Objective:**  
 Limit who can do what.
+
+---
+
+### Key Learning
+
+- Standard users for daily work, UAC kept on
 
 ---
 
@@ -132,10 +156,28 @@ No standard account is listed, only administrator access.
 
 ---
 
+### Insight
+
+> UAC makes elevation visible
+
+---
+
+### Common Struggles
+
+- Turning prompts off for convenience
+
+---
+
 ## Task 4: Network Management
 
 **Room Objective:**  
 Close network exposure.
+
+---
+
+### Key Learning
+
+- Firewall profiles, host file and ARP entries matter
 
 ---
 
@@ -180,10 +222,28 @@ Shown by `arp -a`; it is the broadcast address.
 
 ---
 
+### Insight
+
+> A changed hosts file silently redirects names
+
+---
+
+### Common Struggles
+
+- Setting an untrusted network to a trusted profile
+
+---
+
 ## Task 5: Application Management
 
 **Room Objective:**  
 Restrict what can run.
+
+---
+
+### Key Learning
+
+- Control what may be installed and run
 
 ---
 
@@ -222,10 +282,28 @@ Shown after running `office.bat` as administrator.
 
 ---
 
+### Insight
+
+> Application control stops unknown scripts as well as programs
+
+---
+
+### Common Struggles
+
+- Forgetting script file types such as `.ps1`
+
+---
+
 ## Task 6: Storage Management
 
 **Room Objective:**  
 Protect data at rest and keep it recoverable.
+
+---
+
+### Key Learning
+
+- Encrypt drives and keep backups
 
 ---
 
@@ -263,10 +341,28 @@ Shown on the file.
 
 ---
 
+### Insight
+
+> A backup only counts if it can be restored
+
+---
+
+### Common Struggles
+
+- Storing the recovery key on the same disk
+
+---
+
 ## Task 7: Updating Windows
 
 **Room Objective:**  
 Patch promptly.
+
+---
+
+### Key Learning
+
+- Keep Windows and applications updated
 
 ---
 

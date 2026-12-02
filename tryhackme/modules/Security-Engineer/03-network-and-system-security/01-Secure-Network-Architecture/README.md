@@ -58,6 +58,12 @@ Separate devices at layer 2 with VLANs.
 
 ---
 
+### Key Learning
+
+- Segmentation (VLANs and subnets) limits who can reach what
+
+---
+
 Subnets alone do not restrict anything if routes exist, so an infected visitor laptop can reach servers. **VLANs** tag frames with 802.1Q, a vendor-neutral standard. Untagged traffic goes to the **native VLAN**.
 
 ```bash
@@ -94,10 +100,28 @@ Shown as `tag: 30` under the eth12 port.
 
 ---
 
+### Insight
+
+> A flat network lets one foothold reach everything
+
+---
+
+### Common Struggles
+
+- Thinking a VLAN alone filters traffic
+
+---
+
 ## Task 3: Common Secure Network Architecture
 
 **Room Objective:**  
 Group assets into security zones.
+
+---
+
+### Key Learning
+
+- Zones such as external, DMZ and restricted carry different trust
 
 ---
 
@@ -139,10 +163,28 @@ It is among the most sensitive assets.
 
 ---
 
+### Insight
+
+> Public services belong in the DMZ, not beside internal data
+
+---
+
+### Common Struggles
+
+- Placing a database in the same zone as a public web server
+
+---
+
 ## Task 4: Network Security Policies and Controls
 
 **Room Objective:**  
 Filter traffic with access control lists.
+
+---
+
+### Key Learning
+
+- Policies and ACLs state what may pass
 
 ---
 
@@ -175,10 +217,28 @@ The policy denies that destination address, and the packet is going to it.
 
 ---
 
+### Insight
+
+> Rule order decides the outcome
+
+---
+
+### Common Struggles
+
+- Leaving a broad accept above specific drops
+
+---
+
 ## Task 5: Zone-Pair Policies and Filtering
 
 **Room Objective:**  
 Enforce policy in each direction between zones.
+
+---
+
+### Key Learning
+
+- Zone-pair policies control traffic by direction between zones
 
 ---
 
@@ -203,10 +263,28 @@ Shown after completing the zone-pair table.
 
 ---
 
+### Insight
+
+> Each direction needs its own decision
+
+---
+
+### Common Struggles
+
+- Assuming a rule covers return and reverse traffic
+
+---
+
 ## Task 6: Validating Network Traffic
 
 **Room Objective:**  
 Understand what SSL/TLS inspection gives and costs.
+
+---
+
+### Key Learning
+
+- Test that the policy behaves as designed
 
 ---
 
@@ -232,10 +310,28 @@ The UTM runs the inspection services on the decrypted traffic.
 
 ---
 
+### Insight
+
+> An untested rule set is an assumption
+
+---
+
+### Common Struggles
+
+- Only testing what should be allowed
+
+---
+
 ## Task 7: Addressing Common Attacks
 
 **Room Objective:**  
 Stop rogue DHCP and ARP spoofing at the switch.
+
+---
+
+### Key Learning
+
+- DHCP snooping and ARP inspection stop common layer 2 attacks
 
 ---
 

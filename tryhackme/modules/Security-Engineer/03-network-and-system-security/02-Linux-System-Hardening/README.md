@@ -60,6 +60,13 @@ Protect the boot process.
 
 ---
 
+### Key Learning
+
+- Physical access can bypass system controls
+- A GRUB password protects boot settings
+
+---
+
 Anyone at the keyboard can use GRUB to reset the root password, or remove the disk. Layers include locked rooms, a BIOS/UEFI boot password (impractical for servers) and a GRUB password (not relevant on cloud VMs with no console access).
 
 ```bash
@@ -86,10 +93,28 @@ It repeats hashing many times to slow guessing.
 
 ---
 
+### Insight
+
+> Whoever controls boot can often control the system
+
+---
+
+### Common Struggles
+
+- Hardening software on an unprotected machine
+
+---
+
 ## Task 3: Filesystem Partitioning and Encryption
 
 **Room Objective:**  
 Make a stolen disk useless.
+
+---
+
+### Key Learning
+
+- Disk encryption (LUKS) protects data at rest
 
 ---
 
@@ -123,10 +148,28 @@ Read from the mounted volume after `cryptsetup luksOpen` with the given passphra
 
 ---
 
+### Insight
+
+> Encryption protects a powered off disk, not a running system
+
+---
+
+### Common Struggles
+
+- Losing the passphrase with no backup
+
+---
+
 ## Task 4: Firewall
 
 **Room Objective:**  
 Control what enters and leaves the host.
+
+---
+
+### Key Learning
+
+- Allow only needed ports, deny the rest
 
 ---
 
@@ -168,10 +211,28 @@ Found in the same rules.
 
 ---
 
+### Insight
+
+> Default deny is easier to defend than a list of blocks
+
+---
+
+### Common Struggles
+
+- Enabling the firewall before allowing SSH
+
+---
+
 ## Task 5: Remote Access
 
 **Room Objective:**  
 Harden SSH.
+
+---
+
+### Key Learning
+
+- Harden SSH: keys, no root login
 
 ---
 
@@ -201,10 +262,28 @@ Read from the configuration file.
 
 ---
 
+### Insight
+
+> Keys remove password guessing
+
+---
+
+### Common Struggles
+
+- Disabling passwords before testing the key
+
+---
+
 ## Task 6: Securing User Accounts
 
 **Room Objective:**  
 Limit who can become root.
+
+---
+
+### Key Learning
+
+- Use sudo, disable unused accounts, restrict shells
 
 ---
 
@@ -253,10 +332,28 @@ Listed as a member of the sudo group on the VM.
 
 ---
 
+### Insight
+
+> `/sbin/nologin` stops interactive use of service accounts
+
+---
+
+### Common Struggles
+
+- Working as root out of habit
+
+---
+
 ## Task 7: Software and Services
 
 **Room Objective:**  
 Reduce the attack surface.
+
+---
+
+### Key Learning
+
+- Remove unneeded software and prefer secure protocols
 
 ---
 
@@ -273,10 +370,28 @@ File transfer over SSH.
 
 ---
 
+### Insight
+
+> A service that is not installed cannot be exploited
+
+---
+
+### Common Struggles
+
+- Leaving legacy cleartext services running
+
+---
+
 ## Task 8: Update and Upgrade Policies
 
 **Room Objective:**  
 Keep to supported, patched releases.
+
+---
+
+### Key Learning
+
+- Patch regularly with the distribution's package manager
 
 ---
 
@@ -344,10 +459,28 @@ Read from the APT sources file.
 
 ---
 
+### Insight
+
+> Most exploited flaws already have a fix
+
+---
+
+### Common Struggles
+
+- Updating package lists without upgrading
+
+---
+
 ## Task 9: Audit and Log Configuration
 
 **Room Objective:**  
 Know where the evidence is.
+
+---
+
+### Key Learning
+
+- Logs in `/var/log` show what happened
 
 ---
 

@@ -58,6 +58,12 @@ Know what the devices face.
 
 ---
 
+### Key Learning
+
+- Routers, switches and firewalls are targets too
+
+---
+
 | Threat | Typical vectors |
 |--------|-----------------|
 | Unauthorised access | Password attacks, exploits, phishing administrators |
@@ -88,10 +94,28 @@ It targets availability.
 
 ---
 
+### Insight
+
+> A compromised device sees all the traffic through it
+
+---
+
+### Common Struggles
+
+- Forgetting devices in patching
+
+---
+
 ## Task 3: Common Hardening Techniques
 
 **Room Objective:**  
 Apply the baseline measures.
+
+---
+
+### Key Learning
+
+- Change defaults, disable unused services, log centrally
 
 ---
 
@@ -124,10 +148,28 @@ The standard for shipping device logs.
 
 ---
 
+### Insight
+
+> Default credentials are the first thing tried
+
+---
+
+### Common Struggles
+
+- Keeping management open to the whole network
+
+---
+
 ## Task 4: Hardening Virtual Private Networks
 
 **Room Objective:**  
 Secure an OpenVPN server.
+
+---
+
+### Key Learning
+
+- Use strong ciphers and authentication on VPNs
 
 ---
 
@@ -174,10 +216,28 @@ The `port` directive; it is OpenVPN's default.
 
 ---
 
+### Insight
+
+> A VPN with weak settings gives false confidence
+
+---
+
+### Common Struggles
+
+- Leaving old cipher options enabled
+
+---
+
 ## Task 5: Hardening Routers, Switches & Firewalls
 
 **Room Objective:**  
 Secure an OpenWrt router.
+
+---
+
+### Key Learning
+
+- Restrict management and set clear rules
 
 ---
 
@@ -226,10 +286,28 @@ Listed on the Startup page.
 
 ---
 
+### Insight
+
+> Management access should come from known addresses only
+
+---
+
+### Common Struggles
+
+- Locking myself out by applying rules in the wrong order
+
+---
+
 ## Task 6: Hardening Routers, Switches & Firewalls - More Techniques
 
 **Room Objective:**  
 Review rules and add enterprise controls.
+
+---
+
+### Key Learning
+
+- Traffic rules and further restrictions tighten the device
 
 ---
 
@@ -269,10 +347,28 @@ Shown in the Software page's package list.
 
 ---
 
+### Insight
+
+> Every allowed path should have a reason
+
+---
+
+### Common Struggles
+
+- Never removing old rules
+
+---
+
 ## Task 7: Important Tools for Network Monitoring
 
 **Room Objective:**  
 Know the common monitoring tools.
+
+---
+
+### Key Learning
+
+- Monitoring tools show what devices are doing
 
 ---
 

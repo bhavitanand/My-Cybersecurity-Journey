@@ -55,6 +55,12 @@ Compare cleartext protocols with their secure versions.
 
 ---
 
+### Key Learning
+
+- Many application protocols are cleartext by default
+
+---
+
 | Cleartext | Port | Secure | Port |
 |-----------|------|--------|------|
 | HTTP | 80 | HTTPS | 443 |
@@ -86,10 +92,28 @@ It asks the server for a port to connect to.
 
 ---
 
+### Insight
+
+> Check whether a protocol protects credentials before using it
+
+---
+
+### Common Struggles
+
+- Mixing up active and passive FTP
+
+---
+
 ## Task 3: Application Layer - More Secure Protocols
 
 **Room Objective:**  
 Add authenticity to DNS and privacy to email.
+
+---
+
+### Key Learning
+
+- Secure versions add encryption and authentication
 
 ---
 
@@ -140,10 +164,28 @@ Only SSH encrypts the session.
 
 ---
 
+### Insight
+
+> HTTPS, SFTP and similar replace their plain forms
+
+---
+
+### Common Struggles
+
+- Confusing SFTP with FTPS
+
+---
+
 ## Task 4: Presentation and Session Layers
 
 **Room Objective:**  
 Follow the TLS handshake and SOCKS5.
+
+---
+
+### Key Learning
+
+- TLS protects data between the application and transport layers
 
 ---
 
@@ -190,10 +232,28 @@ Shown after completing the exercise.
 
 ---
 
+### Insight
+
+> Key logs allow decryption, so they are sensitive
+
+---
+
+### Common Struggles
+
+- Assuming TLS hides who is talking to whom
+
+---
+
 ## Task 5: Network Layer
 
 **Room Objective:**  
 Understand IPsec and VPNs.
+
+---
+
+### Key Learning
+
+- IPsec protects IP packets, the base of many VPNs
 
 ---
 
