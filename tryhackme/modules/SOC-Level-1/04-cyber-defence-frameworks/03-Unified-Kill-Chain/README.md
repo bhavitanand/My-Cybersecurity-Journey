@@ -57,6 +57,29 @@ Understand why frameworks improve security posture.
 
 ---
 
+### Key Learning
+
+- Frameworks help understand, and so defend against, attacker behaviour
+- UKC builds on earlier chains
+
+---
+
+Having a framework gives a team a common vocabulary and a way to spot gaps in coverage.
+
+---
+
+### Insight
+
+> A framework is a map, not a defence in itself
+
+---
+
+### Common Struggles
+
+- Learning framework names without using them
+
+---
+
 ## Task 2: What is a "Kill Chain"
 
 **Room Objective:**  
@@ -64,7 +87,18 @@ Understand the idea.
 
 ---
 
+### Key Learning
+
+- A kill chain is the **path of an attack**
+- Interrupting it is the defensive aim
+
+---
+
 A kill chain describes the path an attacker takes to approach and intrude a target, so defences can disrupt it.
+
+---
+
+Knowing the path means controls can be placed along it, so one failure does not hand over everything.
 
 ---
 
@@ -77,6 +111,18 @@ It described the stages of an attack.
 
 ---
 
+### Insight
+
+> Several places to break the chain beats one strong wall
+
+---
+
+### Common Struggles
+
+- Thinking only about the entry point
+
+---
+
 ## Task 3: What is "Threat Modelling"
 
 **Room Objective:**  
@@ -84,10 +130,22 @@ Understand how threat modelling reduces risk.
 
 ---
 
+### Key Learning
+
+- Threat modelling finds weaknesses **before** an attacker does
+- Start from assets and their purpose
+- It is repeated as systems change
+
+---
+
 1. Identify systems to secure and their function
 2. Assess vulnerabilities and how they could be exploited
 3. Plan how to secure them
 4. Add policies to prevent recurrence
+
+---
+
+Frameworks such as STRIDE, DREAD and CVSS can support the process. The output is a prioritised list: what matters, how it could be attacked and what will be done.
 
 ---
 
@@ -100,10 +158,30 @@ Assets are what threat modelling protects.
 
 ---
 
+### Insight
+
+> I cannot protect what I have not listed
+
+---
+
+### Common Struggles
+
+- Treating it as a one time document
+
+---
+
 ## Task 4: Introducing the Unified Kill Chain
 
 **Room Objective:**  
 Compare UKC with other frameworks.
+
+---
+
+### Key Learning
+
+- **18 phases**, released in 2017 by Paul Pols
+- Phases can repeat and do not have to be linear
+- Covers motivation as well as technique
 
 ---
 
@@ -113,6 +191,10 @@ Compare UKC with other frameworks.
 | 18 phases | A handful of phases |
 | Recon through to motivation | Limited coverage |
 | Phases can repeat | Mostly linear |
+
+---
+
+Real attackers loop: they discover, escalate, move and discover again on the next host. A model that allows repetition matches incident timelines much better. The phases are grouped into three goals, covered in the next tasks: **In**, **Through** and **Out**.
 
 ---
 
@@ -161,10 +243,30 @@ The strategic goal of the attack.
 
 ---
 
+### Insight
+
+> Intrusions loop, so my timeline should be allowed to
+
+---
+
+### Common Struggles
+
+- Forcing every event into one forward sequence
+
+---
+
 ## Task 5: Goal: In (Initial Foothold)
 
 **Room Objective:**  
 Learn the phases that get the attacker inside.
+
+---
+
+### Key Learning
+
+- The **In** goal is getting a foothold
+- Preparation, social engineering and exploitation
+- Persistence and C2 make the foothold useful
 
 ---
 
@@ -180,6 +282,10 @@ Learn the phases that get the attacker inside.
 | Pivoting | TA0008 | Reach systems not otherwise accessible |
 
 The tactic IDs are listed as the room presents them.
+
+---
+
+The aim of this group is a reliable position inside. Pivoting appears here as well, because the first system gained is often only a way to reach the ones that matter.
 
 ---
 
@@ -237,10 +343,30 @@ It keeps access over time.
 
 ---
 
+### Insight
+
+> The first host is rarely the target
+
+---
+
+### Common Struggles
+
+- Closing an incident after cleaning the entry host
+
+---
+
 ## Task 6: Goal: Through (Network Propagation)
 
 **Room Objective:**  
 Learn what happens after the foothold.
+
+---
+
+### Key Learning
+
+- The **Through** goal is widening control inside the network
+- Discovery, escalation, credentials and lateral movement
+- This is where most of the dwell time can be seen
 
 ---
 
@@ -252,6 +378,10 @@ Learn what happens after the foothold.
 | Execution | Run trojans, scripts, scheduled tasks |
 | Credential Access | Keylogging, credential dumping |
 | Lateral Movement | Move to target systems |
+
+---
+
+Each step feeds the next: discovery shows what exists, credentials open it and lateral movement gets there. Internal telemetry such as logons and process creation is what exposes this, since perimeter tools see little of it.
 
 ---
 
@@ -279,10 +409,24 @@ It steals passwords and hashes.
 
 ---
 
+### Common Struggles
+
+- Monitoring only the perimeter
+
+---
+
 ## Task 7: Goal: Out (Action on Objectives)
 
 **Room Objective:**  
 Understand the final phases.
+
+---
+
+### Key Learning
+
+- The **Out** goal is acting on the objective
+- Collection and exfiltration hit confidentiality
+- Impact hits integrity and availability
 
 ---
 
@@ -292,6 +436,10 @@ Understand the final phases.
 | Exfiltration | Steal it, often compressed and encrypted |
 | Impact | Disrupt or destroy (integrity, availability) |
 | Objectives | The strategic goal, such as ransom or reputation damage |
+
+---
+
+Mapping the final phase to the CIA triad helps describe business damage to people who do not follow the technical detail.
 
 ---
 
@@ -313,10 +461,32 @@ Data was disclosed without authorisation.
 
 ---
 
+### Insight
+
+> Say which part of CIA was affected and the impact becomes clear
+
+---
+
+### Common Struggles
+
+- Mixing up Collection with Exfiltration
+
+---
+
 ## Task 8: Practical
 
 **Room Objective:**  
 Match attacker actions to phases.
+
+---
+
+### Key Learning
+
+- Match each action to the goal it serves
+
+---
+
+I grouped first by In, Through or Out and then chose the phase, which narrows the options.
 
 ---
 
@@ -329,9 +499,44 @@ Awarded when each action was in the right phase.
 
 ---
 
+### Insight
+
+> Choose the goal first, then the phase
+
+---
+
+### Common Struggles
+
+- Confusing Pivoting with Lateral Movement
+
+---
+
 ## Task 9: Conclusion
 
+### Key Learning
+
+- UKC helps reconstruct a full attack
+- It complements ATT&CK and does not replace it
+
+---
+
 - UKC extends earlier kill chains and helps reconstruct attacks
+
+---
+
+UKC gives the order and purpose of an intrusion, and ATT&CK gives detailed techniques within each part.
+
+---
+
+### Insight
+
+> One framework for the story, another for the detail
+
+---
+
+### Common Struggles
+
+- Looking for a single framework that does everything
 
 ---
 

@@ -58,6 +58,14 @@ Learn the seven stages.
 
 ---
 
+### Key Learning
+
+- Lockheed Martin's model of an intrusion in **seven stages**
+- Breaking any stage can stop the attack
+- Gives a shared way to say how far an attacker got
+
+---
+
 1. Reconnaissance
 2. Weaponisation
 3. Delivery
@@ -65,6 +73,10 @@ Learn the seven stages.
 5. Installation
 6. Command & Control
 7. Actions on Objectives
+
+---
+
+The term comes from military use. Applied to cyber security it turns an incident into a sequence, so I can ask two things for every alert: which stage is this, and what must have happened before it. My earlier module on the layer above these frameworks is [Pyramid Of Pain](../01-Pyramid-Of-Pain).
 
 ---
 
@@ -77,10 +89,30 @@ From Reconnaissance through Actions on Objectives.
 
 ---
 
+### Insight
+
+> An alert late in the chain means earlier stages already succeeded
+
+---
+
+### Common Struggles
+
+- Treating the stages as a list to memorise and not as a story
+
+---
+
 ## Task 2: Reconnaissance
 
 **Room Objective:**  
 Understand how attackers research a target.
+
+---
+
+### Key Learning
+
+- **Passive** recon leaves no trace on the target, **active** recon does
+- Public information shapes the later lure
+- Only active recon shows up in my logs
 
 ---
 
@@ -90,6 +122,10 @@ Understand how attackers research a target.
 | Active (interaction) | Port scans, vulnerability scans, social engineering, physical visits |
 
 **Countermeasures:** limit public information, use WHOIS privacy, monitor traffic and service logs for scans.
+
+---
+
+Names, roles, email formats and technologies gathered here make a later phishing mail believable. Because passive research is invisible, the practical defence is limiting what is published and watching for the active part, such as scans.
 
 ---
 
@@ -111,10 +147,30 @@ The target's systems are never touched.
 
 ---
 
+### Insight
+
+> What the company publishes is part of its attack surface
+
+---
+
+### Common Struggles
+
+- Expecting to detect passive reconnaissance
+
+---
+
 ## Task 3: Weaponisation
 
 **Room Objective:**  
 Understand how a deliverable payload is built.
+
+---
+
+### Key Learning
+
+- The attacker pairs an **exploit** with a **payload**
+- It happens on their side, so I rarely see it directly
+- Macros and obfuscation are common choices
 
 ---
 
@@ -123,6 +179,10 @@ Understand how a deliverable payload is built.
 - Office macros are a common carrier
 
 **Countermeasures:** user training, remove unneeded software and plugins, disable macros or allow only signed ones through Group Policy.
+
+---
+
+This stage turns research into something deliverable. Defence here is mostly preparation: removing the features the payload will need, such as unrestricted macros, so the weapon fails when it arrives.
 
 ---
 
@@ -144,10 +204,30 @@ Macros run instructions when the document is opened.
 
 ---
 
+### Insight
+
+> I cannot watch the weapon being built, but I can remove what it relies on
+
+---
+
+### Common Struggles
+
+- Confusing weaponisation with delivery
+
+---
+
 ## Task 4: Delivery
 
 **Room Objective:**  
 Know the routes a payload takes.
+
+---
+
+### Key Learning
+
+- Delivery is **how the payload reaches the target**
+- Email is the usual route, but far from the only one
+- This is one of the best places to block
 
 ---
 
@@ -163,6 +243,10 @@ Know the routes a payload takes.
 | Physical | USB drives, discs |
 
 **Countermeasures:** awareness training, email and web filtering, WAF, network monitoring, patching.
+
+---
+
+It is the first stage where the attacker has to touch something I control, so mail gateways, web filters and user reporting all get a chance. A user who reports a message here prevents every later stage.
 
 ---
 
@@ -184,10 +268,30 @@ SMS plus phishing.
 
 ---
 
+### Insight
+
+> Stopping delivery is cheaper than cleaning up installation
+
+---
+
+### Common Struggles
+
+- Only thinking about email and forgetting USB and SMS
+
+---
+
 ## Task 5: Exploitation
 
 **Room Objective:**  
 Understand what gets abused.
+
+---
+
+### Key Learning
+
+- Exploitation is the moment **code runs or access is gained**
+- It can abuse software, configuration or weak passwords
+- Patching and MFA close most of the easy routes
 
 ---
 
@@ -197,6 +301,10 @@ Understand what gets abused.
 - **Zero-day:** exploited before the vendor knows
 
 **Countermeasures:** password policy and MFA, patching, vulnerability scanning, IPS, WAF.
+
+---
+
+Not every exploitation needs a software flaw. A reused password with no second factor gets the attacker in without any exploit code, which is why identity controls belong at this stage next to patching.
 
 ---
 
@@ -218,10 +326,30 @@ A second factor is still required.
 
 ---
 
+### Insight
+
+> Logging in with a stolen password is still exploitation
+
+---
+
+### Common Struggles
+
+- Thinking only of zero-days
+
+---
+
 ## Task 6: Installation
 
 **Room Objective:**  
 Understand persistence.
+
+---
+
+### Key Learning
+
+- Installation is about **staying**: persistence
+- Services, scheduled tasks, startup entries, web shells
+- LOLBins hide it among normal tools
 
 ---
 
@@ -231,6 +359,10 @@ Understand persistence.
 - **Web shell:** runs OS commands through a web interface
 
 **Countermeasures:** monitor new processes and services with parent context, EDR, baseline audits, application allowlisting.
+
+---
+
+Without persistence a reboot or a closed session can end the attack, so the attacker plants a way back. These changes are fairly rare on a healthy host, which makes new services and tasks good things to monitor with their parent process. [Windows Threat Detection 3](../../09-windows-security-monitoring/04-Windows-Threat-Detection-3) shows the event IDs.
 
 ---
 
@@ -252,10 +384,30 @@ Anything not on the list does not run.
 
 ---
 
+### Insight
+
+> New autostart entries deserve an explanation
+
+---
+
+### Common Struggles
+
+- Removing the malware but leaving the persistence
+
+---
+
 ## Task 7: Command and Control (C2)
 
 **Room Objective:**  
 Understand covert communication and its resilience.
+
+---
+
+### Key Learning
+
+- **C2** is the channel for sending commands
+- It hides in protocols that are normally allowed
+- DGA and Fast Flux make blocking harder
 
 ---
 
@@ -268,6 +420,10 @@ Understand covert communication and its resilience.
 | Fast Flux | One domain, constantly changing IPs |
 
 **Countermeasures:** firewall/IDS/IPS monitoring, DNS analysis, web filtering, encrypted traffic inspection, honeypots.
+
+---
+
+The infected host usually connects outwards, since inbound connections are normally blocked. That means outbound monitoring matters: regular beaconing, new domains and unusual DNS volume are the signals.
 
 ---
 
@@ -295,6 +451,12 @@ It looks like normal browsing.
 
 ---
 
+### Common Struggles
+
+- Only watching inbound traffic
+
+---
+
 ## Task 8: Actions on Objectives
 
 **Room Objective:**  
@@ -302,9 +464,21 @@ Understand what the attacker was after.
 
 ---
 
+### Key Learning
+
+- The final stage is the **actual goal**
+- Theft, encryption, destruction or fraud
+- DLP, backups, segmentation and least privilege limit damage
+
+---
+
 Goals include destruction, ransomware, fraud, data theft, lateral movement and tampering with industrial control systems.
 
 **Countermeasures:** DLP, backups and recovery plans, segmentation, least privilege, user activity monitoring, EDR.
+
+---
+
+By now several defences have failed, so the aim changes from prevention to containment. How much the attacker can reach was decided long before, by permissions and network design.
 
 ---
 
@@ -335,9 +509,32 @@ Payment is asked for the decryption key.
 
 ---
 
+### Insight
+
+> Least privilege decides how bad the last stage can be
+
+---
+
+### Common Struggles
+
+- Assuming ransomware is the first thing that happened
+
+---
+
 ## Task 9: Conclusion
 
+### Key Learning
+
+- Place an action by **what the attacker is trying to achieve** with it
+- The chain is linear, which is also its limit
+
+---
+
 Final sorting exercise: for each action, ask what the attacker is trying to achieve at that moment.
+
+---
+
+The model is simple and good for explaining incidents, but it centres on getting in and says less about movement inside a network. The next room, Unified Kill Chain, addresses that.
 
 ---
 
@@ -347,6 +544,18 @@ Final sorting exercise: for each action, ask what the attacker is trying to achi
 
 **Explanation:**  
 Awarded when every action sat in the right stage.
+
+---
+
+### Insight
+
+> Same tool, different stage, depending on the intent
+
+---
+
+### Common Struggles
+
+- Placing actions by tool name
 
 ---
 

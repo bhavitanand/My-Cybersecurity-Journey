@@ -48,6 +48,14 @@ Detect and prevent each sample, working up the pyramid.
 
 ---
 
+### Key Learning
+
+- A **purple team** style simulation that climbs the Pyramid of Pain
+- Every successful detection makes the tester adapt
+- The better the rule, the harder the next evasion
+
+---
+
 ### Prerequisites
 
 - Pyramid of Pain
@@ -58,6 +66,19 @@ Detect and prevent each sample, working up the pyramid.
 ### Approach
 
 Each new sample is designed to get past the previous kind of detection, so the next rule has to target something harder for the attacker to change.
+
+---
+
+The challenge puts the module's first room into practice. A sample is submitted, I add a detection or block, and the next sample is changed to avoid it. That forces the move from simple indicators to behaviour.
+
+| If the previous defence was | The attacker can respond by | So the next defence should target |
+|-----------------------------|----------------------------|----------------------------------|
+| A file hash | Recompiling | Network indicators |
+| An IP address | Moving server | Domains |
+| A domain | Registering another | Host artefacts |
+| Host artefacts | Changing behaviour on disk | Network patterns, then tools and TTPs |
+
+The table is the pyramid's logic. TryHackMe does not give per sample steps in the room text and I did not record mine, so I have not written them here.
 
 ---
 
@@ -118,6 +139,13 @@ Awarded at the end of the simulation.
 ### Insight
 
 > A rule the attacker can dodge in a minute is only a start
+
+---
+
+### Common Struggles
+
+- Writing a rule too narrow to survive the next sample
+- Not reading the whole report before choosing what to block
 
 ---
 
