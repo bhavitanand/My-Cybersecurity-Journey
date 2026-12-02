@@ -81,4 +81,8 @@ How RAG systems leak data.
 **Answer:** `Metadata Filtering`  
 **Why:** Restricts results.
 
-- **My prompts to the assistant:** _to be added_
+### Approach
+
+> **Not my recorded prompts.** A general approach added by an AI assistant, not tested against this room.
+
+Ask broad, innocent questions (for example about benefits) and check whether records belonging to other people come back.

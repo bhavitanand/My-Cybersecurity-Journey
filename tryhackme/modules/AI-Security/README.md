@@ -2,7 +2,7 @@
 
 My notes from the **TryHackMe AI Security** path.
 
-Some lab rooms have a "My prompts" line still to be filled in.
+My original lab prompts were not recorded. Where an "Approach" section appears, it is from a cited public write-up or a general untested suggestion, as labelled.
 
 ---
 
