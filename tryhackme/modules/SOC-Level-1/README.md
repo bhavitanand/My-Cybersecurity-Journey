@@ -17,3 +17,8 @@ My notes from the **TryHackMe SOC Level 1** path, focused on the skills for a ju
 
 - Alert triage, reporting and escalation
 - Workbooks, lookups and SOC metrics
+
+### 03 — Core SOC Solutions
+[`03-core-soc-solutions`](./03-core-soc-solutions)
+
+- EDR, SIEM, Splunk, Elastic and SOAR basics.
