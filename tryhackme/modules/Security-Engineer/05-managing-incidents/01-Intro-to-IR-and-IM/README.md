@@ -56,6 +56,12 @@ Follow an event from the SOC to an incident, and compare IR with IM.
 
 ---
 
+### Key Learning
+
+- **IR** is the technical response, **IM** runs the whole process
+
+---
+
 The SOC monitors events; an anomaly becomes an **alert**, and a serious alert becomes an **incident** once impact is still uncertain and questions remain unanswered.
 
 | | Question | Covers |
@@ -108,10 +114,28 @@ Incident Response investigates the technical facts.
 
 ---
 
+### Insight
+
+> Both run at the same time and need each other
+
+---
+
+### Common Struggles
+
+- Treating them as one role
+
+---
+
 ## Task 3: The Different Roles During an Incident
 
 **Room Objective:**  
 Match roles to their responsibilities.
+
+---
+
+### Key Learning
+
+- Defined roles stop people duplicating or missing work
 
 ---
 
@@ -138,10 +162,28 @@ Shown after completing the static site exercise.
 
 ---
 
+### Insight
+
+> Decide roles before the incident
+
+---
+
+### Common Struggles
+
+- Everyone investigating and nobody communicating
+
+---
+
 ## Task 4: The Process of Incident Management
 
 **Room Objective:**  
 Follow the NIST SP 800-61 four-phase lifecycle.
+
+---
+
+### Key Learning
+
+- Prepare, detect, respond, recover, learn
 
 ---
 
@@ -163,10 +205,28 @@ Shown after completing the exercise.
 
 ---
 
+### Insight
+
+> Preparation decides how the rest goes
+
+---
+
+### Common Struggles
+
+- Skipping lessons learned
+
+---
+
 ## Task 5: Common Pitfalls During an Incident
 
 **Room Objective:**  
 Recognise what commonly goes wrong.
+
+---
+
+### Key Learning
+
+- Common failures are about people and process
 
 ---
 

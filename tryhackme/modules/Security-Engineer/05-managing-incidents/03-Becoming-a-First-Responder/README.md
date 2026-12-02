@@ -58,6 +58,13 @@ Capture evidence in the right order, and keep its chain of custody.
 
 ---
 
+### Key Learning
+
+- Collect the most volatile evidence first
+- Chain of custody records every handover
+
+---
+
 Never power off the host: it destroys volatile evidence and can tip off the attacker.
 
 | Order | Evidence |
@@ -110,10 +117,28 @@ It proves the evidence was not tampered with.
 
 ---
 
+### Insight
+
+> Evidence handled badly may be useless later
+
+---
+
+### Common Struggles
+
+- Rebooting before capturing memory
+
+---
+
 ## Task 3: Alerting the Relevant Stakeholders
 
 **Room Objective:**  
 Escalate using playbooks and call trees.
+
+---
+
+### Key Learning
+
+- Playbooks and call trees say who to tell
 
 ---
 
@@ -139,10 +164,28 @@ It defines who contacts whom.
 
 ---
 
+### Insight
+
+> Having contacts ready saves the first hour
+
+---
+
+### Common Struggles
+
+- Alerting too late for fear of being wrong
+
+---
+
 ## Task 4: Isolation of the Incident
 
 **Room Objective:**  
 Contain before eradicating or recovering.
+
+---
+
+### Key Learning
+
+- Isolation can be virtual or physical
 
 ---
 
@@ -183,10 +226,28 @@ It separates the host at the network level.
 
 ---
 
+### Insight
+
+> Contain without destroying evidence
+
+---
+
+### Common Struggles
+
+- Powering off as the first reaction
+
+---
+
 ## Task 5: Business Continuity Plan
 
 **Room Objective:**  
 Invoke the BCP after containment, and know its metrics.
+
+---
+
+### Key Learning
+
+- Continuity and recovery plans keep the business going
 
 ---
 
@@ -239,10 +300,28 @@ An average recovery time across incidents.
 
 ---
 
+### Insight
+
+> Continuity is about the service, recovery about the systems
+
+---
+
+### Common Struggles
+
+- Mixing up the two plans
+
+---
+
 ## Task 6: Documentation of Actions
 
 **Room Objective:**  
 Record every action with enough detail to retrace it.
+
+---
+
+### Key Learning
+
+- Record actions with times in **UTC**
 
 ---
 
@@ -259,10 +338,28 @@ A single time zone keeps timelines consistent across sources.
 
 ---
 
+### Insight
+
+> Notes written at the time beat memory
+
+---
+
+### Common Struggles
+
+- Reconstructing the timeline afterwards from recall
+
+---
+
 ## Task 7: Handing Over
 
 **Room Objective:**  
 Complete the handover to the blue team.
+
+---
+
+### Key Learning
+
+- A clear handover keeps momentum
 
 ---
 

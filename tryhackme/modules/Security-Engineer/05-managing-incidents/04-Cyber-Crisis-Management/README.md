@@ -58,6 +58,12 @@ Classify severity by impact and scope.
 
 ---
 
+### Key Learning
+
+- Severity levels decide when an incident becomes a crisis
+
+---
+
 Only a level 4 incident invokes the CMT. Severity is usually rated against the number of users or systems affected versus the difficulty of recovery.
 
 ---
@@ -89,10 +95,28 @@ Wide scope and high impact together.
 
 ---
 
+### Insight
+
+> A crisis threatens the business, not only a system
+
+---
+
+### Common Struggles
+
+- Escalating too slowly
+
+---
+
 ## Task 3: The Roles and Responsibilities in a CMT
 
 **Room Objective:**  
 Know who does what.
+
+---
+
+### Key Learning
+
+- The crisis team has a chair, scribe, legal and others
 
 ---
 
@@ -153,10 +177,28 @@ They translate technical detail for non-technical decision makers.
 
 ---
 
+### Insight
+
+> Decisions need an owner and a record
+
+---
+
+### Common Struggles
+
+- Technical staff left to make business decisions
+
+---
+
 ## Task 4: The Golden Hour
 
 **Room Objective:**  
 Act fast in the first critical hour.
+
+---
+
+### Key Learning
+
+- Early actions in the golden hour shape the outcome
 
 ---
 
@@ -185,10 +227,28 @@ They brief the CMT on findings so far.
 
 ---
 
+### Insight
+
+> Assemble first, then act together
+
+---
+
+### Common Struggles
+
+- Acting alone before the team is gathered
+
+---
+
 ## Task 5: The CMT Process
 
 **Room Objective:**  
 Follow the cyclic update, triage, discuss, approve and close process.
+
+---
+
+### Key Learning
+
+- Triage, notify, decide, act, close
 
 ---
 
@@ -223,10 +283,28 @@ Final accountability sits with the chief executive.
 
 ---
 
+### Insight
+
+> A process keeps pressure from steering decisions
+
+---
+
+### Common Struggles
+
+- Skipping triage
+
+---
+
 ## Task 6: The Importance of SMEs
 
 **Room Objective:**  
 Translate technical detail for a non-technical team.
+
+---
+
+### Key Learning
+
+- Subject matter experts inform the team's decisions
 
 ---
 
@@ -243,10 +321,28 @@ They supply the depth the CMT itself lacks.
 
 ---
 
+### Insight
+
+> The team decides, experts advise
+
+---
+
+### Common Struggles
+
+- Deciding without asking those who know the system
+
+---
+
 ## Task 7: The Actions Available to the CMT
 
 **Room Objective:**  
 Know the non-technical actions a crisis requires.
+
+---
+
+### Key Learning
+
+- Actions range from containment to public communication
 
 ---
 
