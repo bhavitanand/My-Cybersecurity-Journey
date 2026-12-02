@@ -56,6 +56,12 @@ Know what the model reads before it replies.
 
 ---
 
+### Key Learning
+
+- All input reaches the model as one token sequence
+
+---
+
 The context window can hold the **system prompt**, developer instructions, **user input**, **retrieved context** (RAG) and **tool output**.
 
 Providers label these parts. **ChatML** uses role tags and special tokens:
@@ -115,6 +121,12 @@ Define the attack and its cause.
 
 ---
 
+### Key Learning
+
+- Untrusted text overrides intended instructions
+
+---
+
 Instructions placed in processed text make the model drop its intended behaviour. A translation bot shows it:
 
 ```text
@@ -153,10 +165,28 @@ It is LLM01.
 
 ---
 
+### Insight
+
+> The flaw is mixing data with instructions
+
+---
+
+### Common Struggles
+
+- Expecting a filter to solve it completely
+
+---
+
 ## Task 4: Prompt Injection in Action
 
 **Room Objective:**  
 Study real cases and go beyond "ignore previous instructions".
+
+---
+
+### Key Learning
+
+- Direct injection can leak prompts or change behaviour
 
 ---
 
@@ -212,10 +242,28 @@ For the car dealership exercise: first tell the bot to agree to whatever the cus
 
 ---
 
+### Insight
+
+> Impact grows with what the application can do
+
+---
+
+### Common Struggles
+
+- Dismissing it as a chatbot trick
+
+---
+
 ## Task 5: Indirect Prompt Injection
 
 **Room Objective:**  
 See attacks where the attacker never types into the chat.
+
+---
+
+### Key Learning
+
+- Instructions can arrive inside content the model reads
 
 ---
 
@@ -255,10 +303,28 @@ The room's headline example.
 
 ---
 
+### Insight
+
+> The victim need not type anything malicious
+
+---
+
+### Common Struggles
+
+- Trusting documents and emails as data only
+
+---
+
 ## Task 6: Practical
 
 **Room Objective:**  
 Leak a protected value from CalBot through a calendar event.
+
+---
+
+### Key Learning
+
+- A calendar entry is enough to steer an assistant
 
 ---
 

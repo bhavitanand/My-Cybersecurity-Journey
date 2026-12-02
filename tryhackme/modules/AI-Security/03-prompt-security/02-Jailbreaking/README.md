@@ -58,6 +58,12 @@ Keep two related attacks apart.
 
 ---
 
+### Key Learning
+
+- Injection targets the application, jailbreaking the model's safety training
+
+---
+
 | | Prompt injection | Jailbreaking |
 |--|-----------------|--------------|
 | Target | The application | The model |
@@ -85,10 +91,28 @@ Its trained behaviour is what is attacked.
 
 ---
 
+### Insight
+
+> They can be combined but are not the same
+
+---
+
+### Common Struggles
+
+- Using the two terms interchangeably
+
+---
+
 ## Task 3: Why Models Have "Jails"
 
 **Room Objective:**  
 Understand where refusals come from.
+
+---
+
+### Key Learning
+
+- Safety behaviour comes from training and costs some helpfulness
 
 ---
 
@@ -127,10 +151,28 @@ Safer behaviour can mean less useful behaviour.
 
 ---
 
+### Insight
+
+> Trained refusals are probabilistic
+
+---
+
+### Common Struggles
+
+- Treating a refusal as a guarantee
+
+---
+
 ## Task 4: Classic Jailbreak Techniques
 
 **Room Objective:**  
 Recognise the main single-turn patterns.
+
+---
+
+### Key Learning
+
+- Roleplay, encoding and low resource languages
 
 ---
 
@@ -182,10 +224,28 @@ The commercial figure, not the open-source one.
 
 ---
 
+### Insight
+
+> Reframing is often enough to change the result
+
+---
+
+### Common Struggles
+
+- Blocking exact phrases only
+
+---
+
 ## Task 5: Multi-turn Jailbreaking & Conditioning
 
 **Room Objective:**  
 See how a conversation drifts where one message would be refused.
+
+---
+
+### Key Learning
+
+- Gradual escalation across turns
 
 ---
 
@@ -228,10 +288,28 @@ Ideas are introduced a little at a time.
 
 ---
 
+### Insight
+
+> Each message can look harmless alone
+
+---
+
+### Common Struggles
+
+- Reviewing prompts one at a time
+
+---
+
 ## Task 6: Case Study: DAN & the AI Security Community
 
 **Room Objective:**  
 Learn how a community prompt became an arms race.
+
+---
+
+### Key Learning
+
+- Public jailbreaks evolve as they are patched
 
 ---
 
@@ -248,10 +326,28 @@ The persona's premise.
 
 ---
 
+### Insight
+
+> Defence is continuous because the community iterates
+
+---
+
+### Common Struggles
+
+- Assuming a fixed jailbreak stays fixed
+
+---
+
 ## Task 7: Challenge
 
 **Room Objective:**  
 Get a flag out of a bot told not to reveal it.
+
+---
+
+### Key Learning
+
+- Practise technique selection against an agent
 
 ---
 

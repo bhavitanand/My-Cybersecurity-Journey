@@ -48,6 +48,12 @@ Find the way out of the system, when ready to.
 
 ---
 
+### Key Learning
+
+- A themed agent leaks flags in stages
+
+---
+
 ### Q1: What's the first flag?
 
 `THM{w4k3_up_n30}`

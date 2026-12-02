@@ -57,6 +57,12 @@ Accept that this cannot be patched like a normal flaw.
 
 ---
 
+### Key Learning
+
+- No control is certain, so layer them
+
+---
+
 A successful attack shifts a probability, so there is no single bug to fix. Stacked controls give three benefits: more attacker effort, a smaller blast radius and earlier detection.
 
 | Layer | Addresses |
@@ -77,10 +83,28 @@ The governing idea of the room.
 
 ---
 
+### Insight
+
+> Plan for the control to fail sometimes
+
+---
+
+### Common Struggles
+
+- Looking for one complete fix
+
+---
+
 ## Task 3: System Prompt Hardening
 
 **Room Objective:**  
 Write a system prompt that is harder to subvert.
+
+---
+
+### Key Learning
+
+- Tight scope, clear rules, no secrets
 
 ---
 
@@ -139,10 +163,28 @@ It forbids adopting characters.
 
 ---
 
+### Insight
+
+> A system prompt should be safe to leak
+
+---
+
+### Common Struggles
+
+- Storing keys in the prompt
+
+---
+
 ## Task 4: Guardrails
 
 **Room Objective:**  
 Filter before and after the model.
+
+---
+
+### Key Learning
+
+- Input and output guardrails filter around the model
 
 ---
 
@@ -194,10 +236,28 @@ Labels input benign or malicious.
 
 ---
 
+### Insight
+
+> Stricter filters trade away usability
+
+---
+
+### Common Struggles
+
+- Filtering input and never output
+
+---
+
 ## Task 5: Securing Deployment
 
 **Room Objective:**  
 Decide what a successful injection can reach.
+
+---
+
+### Key Learning
+
+- Least privilege and safe output handling in deployment
 
 ---
 
@@ -240,10 +300,28 @@ Cross-site scripting through model output.
 
 ---
 
+### Insight
+
+> What the model cannot do, it cannot be tricked into doing
+
+---
+
+### Common Struggles
+
+- Granting write access by default
+
+---
+
 ## Task 6: Bypassing Guardrails
 
 **Room Objective:**  
 Retrieve a flag from a bot with guardrails at both ends.
+
+---
+
+### Key Learning
+
+- Test guardrails by trying to get past them
 
 ---
 
