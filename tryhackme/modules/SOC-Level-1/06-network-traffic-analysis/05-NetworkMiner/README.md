@@ -56,6 +56,14 @@ Know what the tool is good and bad at.
 
 ---
 
+### Key Learning
+
+- NetworkMiner is a passive **network forensics** tool
+- Strong at quick overviews and extracting artefacts
+- Weak for large captures and detailed filtering
+
+---
+
 | Strengths | Weaknesses |
 |----------|-----------|
 | OS fingerprinting (Satori, p0f) | Not a good primary sniffer |
@@ -71,6 +79,22 @@ Know what the tool is good and bad at.
 
 ---
 
+It reorganises a capture around hosts and objects instead of packets. I would use it for a first look at who is there and what files and credentials moved, then Wireshark for the detail.
+
+---
+
+### Insight
+
+> Overview in NetworkMiner, detail in Wireshark
+
+---
+
+### Common Struggles
+
+- Expecting Wireshark style filtering
+
+---
+
 ## Task 4: Tool Overview 1
 
 **Room Objective:**  
@@ -78,10 +102,21 @@ Use Hosts, Sessions, DNS and Credentials on `mx-3` and `mx-4`.
 
 ---
 
+### Key Learning
+
+- Hosts, Sessions, DNS and Credentials tabs
+- Extracted hashes are sensitive material
+
+---
+
 - **Hosts:** IP, MAC, OS, ports, sessions
 - **Sessions:** frame, endpoints, ports, searchable
 - **DNS:** queries and answers
 - **Credentials:** hashes and logins (Kerberos, NTLM, cookies, IMAP, FTP, SMTP)
+
+---
+
+Hosts shows addresses, MACs, OS guesses and traffic counts. Credentials collects hashes and logins, including NTLM challenge responses, which can be cracked offline, so a capture containing them needs protecting like any secret.
 
 ---
 
@@ -139,6 +174,18 @@ Copied from the Credentials tab; the full value is not needed in notes.
 
 ---
 
+### Insight
+
+> A capture file can itself be a credential leak
+
+---
+
+### Common Struggles
+
+- Looking for host details in the packet-level tabs
+
+---
+
 ## Task 5: Tool Overview 2
 
 **Room Objective:**  
@@ -146,7 +193,17 @@ Use Files, Images, Parameters, Keywords, Messages and Anomalies.
 
 ---
 
+### Key Learning
+
+- Files, Images, Parameters, Keywords, Messages, Anomalies
+
+---
+
 Reload the case after adding keywords. The Anomalies tab includes some EternalBlue and spoofing detections, but the tool is not an IDS.
+
+---
+
+These tabs pull content out of the traffic: carved files and pictures, web parameters, email and chat messages. Keywords have to be added and the capture reloaded before results appear.
 
 ---
 
@@ -204,10 +261,22 @@ Messages tab.
 
 ---
 
+### Insight
+
+> Seeing the transferred image is faster than rebuilding it by hand
+
+---
+
 ## Task 6: Version Differences
 
 **Room Objective:**  
 Choose the right version.
+
+---
+
+### Key Learning
+
+- Versions differ: **1.6** and **2.7** show different features
 
 ---
 
@@ -218,6 +287,10 @@ Choose the right version.
 | Frames | Yes | No |
 | Richer parameters | No | Yes |
 | Cleartext tab | Yes | No |
+
+---
+
+Newer versions add some analysis, while the older one handles frame level detail, so the right version depends on the question.
 
 ---
 
@@ -248,10 +321,32 @@ Removed later.
 
 ---
 
+### Insight
+
+> Check which version is open before deciding a feature is missing
+
+---
+
+### Common Struggles
+
+- Searching a version for a tab it does not have
+
+---
+
 ## Task 7: Exercises
 
 **Room Objective:**  
 Analyse `case1` and `case2`.
+
+---
+
+### Key Learning
+
+- Combine tabs to answer one question at a time
+
+---
+
+For each exercise I picked the tab that matched the object asked about: host for OS, sessions for byte counts, images or credentials for content.
 
 ---
 
@@ -352,9 +447,37 @@ DNS tab.
 
 ---
 
+### Insight
+
+> Knowing which tab holds what is most of the skill
+
+---
+
 ## Task 8: Conclusion
 
+### Key Learning
+
+- Use it for triage and extraction
+
+---
+
 - Use it to find leads, then move to Wireshark or tcpdump
+
+---
+
+It complements packet analysis and does not replace it.
+
+---
+
+### Insight
+
+> Two views of one capture catch more than one
+
+---
+
+### Common Struggles
+
+- Reporting extracted data without confirming it in packets
 
 ---
 
