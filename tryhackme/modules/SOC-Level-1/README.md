@@ -32,3 +32,13 @@ My notes from the **TryHackMe SOC Level 1** path, focused on the skills for a ju
 [`05-phishing-analysis`](./05-phishing-analysis)
 
 - Reading email headers, bodies and attachments, and stopping phishing.
+
+### 06 — Network Traffic Analysis
+[`06-network-traffic-analysis`](./06-network-traffic-analysis)
+
+- Capturing and analysing traffic with Wireshark and NetworkMiner.
+
+### 07 — Network Security Monitoring
+[`07-network-security-monitoring`](./07-network-security-monitoring)
+
+- Perimeter logs, scanning, exfiltration, MITM and IDS.
