@@ -1,0 +1,248 @@
+# TryHackMe Room: SQL Injection Introduction
+
+**Path:** Stand-alone room (Web security)  
+**Module Type:** Hands-on  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+SQL injection happens when user input is joined into a query and treated as code. The room covers the SQL features involved, the injection types, how each leaks information, a four-level lab and the fixes. Payload strings are intentionally not reproduced; the notes describe the method.
+
+> **If input can change the structure of a query, the database no longer belongs only to the application.**
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1-2 | Introduction, SQL essentials | Building blocks | ✔ |
+| 3 | What is SQL Injection | Cause, types, detection | ✔ |
+| 4 | In-band | Error and UNION | ✔ |
+| 5 | Authentication bypass | Blind, login | ✔ |
+| 6 | Boolean and time-based | Inference | ✔ |
+| 7 | Out-of-band | Separate channel | ✔ |
+| 8 | Remediation | Defences | ✔ |
+| 9 | Practical | Four levels | ✔ |
+| 10 | Conclusion | Recap | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Comments, UNION, LIKE, LIMIT, aggregation functions
+- `information_schema`
+- In-band, blind and out-of-band
+- Prepared statements and least privilege
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Introduction
+
+**Key Learning:** Part of OWASP's injection category; impact ranges from data theft and login bypass to server compromise.
+
+### Q1: Ready to learn
+
+No answer needed.
+
+---
+
+## Task 2: SQL Essentials for Injection
+
+### Key Learning
+
+| Feature | Normal use | Why it matters to security |
+|---------|------------|----------------------------|
+| Comments | Annotate | Can discard the rest of a query |
+| UNION | Combine results (same column count) | Can append another table's data |
+| LIKE with `%` and `_` | Pattern match | Allows guessing values piece by piece |
+| LIMIT | Restrict rows | Selects a particular row |
+| CONCAT / group_concat | Join values | Fits many values into one field |
+| information_schema | Metadata | Describes every database, table and column |
+
+### Q1: Statement combining two SELECT results?
+
+UNION
+
+### Q2: Built-in metadata database?
+
+information_schema
+
+---
+
+## Task 3: What is SQL Injection?
+
+### Key Learning
+
+A value such as an article ID goes into a query; if concatenated, the value can rewrite it.
+
+| Type | Feedback |
+|------|----------|
+| In-band (error, union) | Directly in the page |
+| Blind (login, boolean, time) | Behaviour or timing |
+| Out-of-band | Database makes an outbound request |
+
+Inputs to test: URL parameters, forms, cookies and headers.
+
+### Q1: Common first test character?
+
+'
+
+### Q2: Type returning results in the page?
+
+In-band
+
+---
+
+## Task 4: In-Band SQL Injection
+
+### Key Learning
+
+Error messages reveal the engine and quoting style. The UNION method is a sequence: find the column count, find which columns are displayed, read the database name, list tables, list columns, then read rows.
+
+### Q1: Subtype relying on error messages?
+
+Error-based
+
+### Q2: MySQL function returning the current database?
+
+database()
+
+---
+
+## Task 5: Authentication Bypass
+
+### Key Learning
+
+A login that only checks whether a query returns a row can be satisfied by changing the condition or commenting out the password check.
+
+### Q1: Boolean condition commonly injected to make WHERE always true?
+
+An always-true OR condition (the exact string is not reproduced here).
+
+---
+
+## Task 6: Boolean and Time-Based Blind
+
+### Key Learning
+
+**Boolean:** a two-state response (for example "username taken") answers yes or no questions, one character at a time. **Time-based:** identical pages, so a conditional delay is the signal. Network jitter can mislead.
+
+### Q1: MySQL function causing a delay?
+
+SLEEP
+
+---
+
+## Task 7: Out-of-Band
+
+### Key Learning
+
+Used when nothing comes back in the response but the database server can connect out. Data is carried in DNS or HTTP requests; MySQL on Windows and MSSQL have engine-specific ways. Blocking database egress removes the channel.
+
+### Q1: Protocol commonly used to exfiltrate?
+
+DNS
+
+### Q2: MSSQL procedure that triggers DNS lookups?
+
+xp_dirtree
+
+---
+
+## Task 8: Remediation and Prevention
+
+### Key Learning
+
+| Defence | Role |
+|---------|------|
+| Prepared statements | The actual fix: code and data are sent separately |
+| Allow-list validation | Second layer |
+| Escaping | Fragile last resort for legacy code |
+| Least privilege | Limits damage; never connect as root or sa |
+| WAF | Extra filter, can be bypassed |
+
+```python
+cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
+```
+
+### Q1: Primary defence?
+
+Prepared statements
+
+---
+
+## Task 9: Practical
+
+**Room Objective:** One lab level per technique, with the live query shown.
+
+### Key Learning
+
+- Level 1: UNION against a blog article ID
+- Level 2: login bypass
+- Level 3: boolean inference through a username check
+- Level 4: time-based inference through a request header, with no visible difference
+
+### Q1: Flag after Level 1?
+
+THM{SQL_INJECTION_3840}
+
+### Q2: Flag after Level 2?
+
+THM{SQL_INJECTION_9581}
+
+### Q3: Flag after Level 3?
+
+THM{SQL_INJECTION_1093}
+
+### Q4: Flag after Level 4?
+
+THM{SQL_INJECTION_MASTER}
+
+### Insight
+
+The final level showed credentials can be recovered without the application ever returning data. Headers are inputs too.
+
+---
+
+## Task 10: Conclusion
+
+### Q1: Completed
+
+No answer needed.
+
+---
+
+# Tools / Technologies Introduced
+
+- MySQL, SQLMap (mentioned for automation), Burp Collaborator, Interactsh
+
+---
+
+# Cheat Sheet
+
+| Symptom in logs | Possible technique |
+|-----------------|--------------------|
+| Database errors after quote characters | Probing |
+| Requests with incrementing column counts | UNION setup |
+| Many near-identical requests | Boolean inference |
+| Regular multi-second responses | Time-based |
+
+---
+
+# Reflection
+
+Blind techniques are slow and noisy, which gives defenders time if anyone is looking.
+
+### From a SOC / DFIR POV
+
+- Alert on database errors, request bursts and unusual latency from one client
+- Monitor outbound connections from database servers
+- Scope an incident by what the application's database account could read
