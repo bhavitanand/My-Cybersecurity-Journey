@@ -118,6 +118,15 @@ First understand your **security posture** with a gap analysis, then set achieva
 
 ---
 
+Before adding anything, understand the current **security posture**:
+
+1. **Gap analysis:** which policies (what we do) and procedures (how) exist and work
+2. **Software Security Initiatives:** realistic goals with metrics, such as a secure coding standard
+3. **Formalise** the processes, with a period for engineers to adjust before enforcing
+4. **Train** and tool up, ideally before the tool is onboarded
+
+---
+
 ### Q1: What should you understand before implementing Secure SDLC processes?
 
 `Security Posture`
@@ -183,6 +192,10 @@ The room's example: 20,000 dollars per customer, 100 customers and an ARO of 0.0
 
 ---
 
+Start by assuming the software **will be attacked** and consider what motivates the attacker: the value of the data, the security of suppliers the code depends on, who the clients are and how widely it is distributed. Then agree an acceptable level of risk. The room's trade off is a data loss costing millions against removing every bug for perhaps $40,000. **Risk evaluation** looks at the worst case.
+
+---
+
 ### Q1: What is a formula to assign a Qualitative Risk level?
 
 `Severity x Likelihood`
@@ -233,6 +246,21 @@ Choose a method for the design phase.
 - **PASTA:** seven stages linking threats to business objectives
 
 More detail is in [Threat Modelling](../../02-threats-and-risks/02-Threat-Modelling).
+
+---
+
+Threat modelling fits the **design phase**, before code is written. **STRIDE** (Microsoft) is applied to each node of a data flow diagram:
+
+| Letter | Threat | Property broken |
+|--------|--------|----------------|
+| S | Spoofing | Authentication |
+| T | Tampering | Integrity |
+| R | Repudiation | Accountability |
+| I | Information disclosure | Confidentiality |
+| D | Denial of service | Availability |
+| E | Elevation of privilege | Authorisation |
+
+DREAD and PASTA are the other methods the room names.
 
 ---
 
@@ -302,6 +330,10 @@ Code review can be manual (thorough) or automated (fast). Use more than one tool
 
 ---
 
+**Static** analysis reads source code without running it and finds implementation bugs. **Dynamic** analysis watches the running program. **SAST** is automated, white box static testing. Manual review goes line by line and needs conversation with the developers to understand intent; reviewing during development is cheaper than patching later.
+
+---
+
 ### Q1: Is it recommended to use SAST at the beginning of the SDLC? (y/n)
 
 `y`
@@ -364,6 +396,16 @@ Tell assessment from penetration testing.
 
 ---
 
+| | Vulnerability assessment | Penetration test |
+|-|-------------------------|------------------|
+| Goal | Find weaknesses | Validate and exploit them |
+| Method | Mostly automated (OpenVAS, Nessus) | Manual testing on top of scanning |
+| Output | List with severity ratings | Demonstrated impact and countermeasures |
+
+A finding that looks low risk alone can matter when it gives leverage for something bigger.
+
+---
+
 ### Q1: Which form of assessment is more budget-friendly and takes less time?
 
 `Vulnerability Assessment`
@@ -421,6 +463,10 @@ Know the named approaches.
 - **Microsoft SDL:** mandatory security activities by phase (training, requirements, metrics, threat modelling, cryptography standards, third-party risk, approved tools, testing, response). Principles: secure by design, by default, in deployment, and communications
 - **OWASP S-SDLC:** agile security sprints as quality gates, built on **SAMM**, a maturity model tailored to your risks
 - **BSIMM:** observes what real security programmes do, as a comparison
+
+---
+
+The room names Microsoft's **SDL**, OWASP's S-SDLC and **Software Security Touchpoints**. Microsoft's principles are secure by **design**, by **default**, in **deployment**, plus **communications**. SDL is a set of mandatory activities grouped by development phase, with training measured and metrics before and after release.
 
 ---
 

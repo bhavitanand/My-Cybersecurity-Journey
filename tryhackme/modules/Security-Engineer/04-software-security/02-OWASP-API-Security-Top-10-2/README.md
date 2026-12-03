@@ -128,6 +128,10 @@ Detailed error messages tell an attacker about the stack and sometimes leak data
 
 ---
 
+Misconfiguration covers incomplete default settings, public cloud storage, permissive CORS and error messages that say too much. The lab's `apirule7/ping_v` has no error handling and returns a full **stack trace** with function names, controller and route details and file paths, which is reconnaissance handed over. `ping_s` handles the error and returns only what is needed. Documentation, endpoint lists and logs should not be public.
+
+---
+
 ### Q1: Is it a good approach to show error logs from the stack trace to general visitors (yea/nay)?
 
 `nay`
@@ -187,6 +191,16 @@ In `apirule8/user/login_v` the password `' OR 1=1--` makes the condition always 
 ---
 
 Parameterised queries and input validation keep data from being read as code.
+
+---
+
+Unfiltered input is processed as part of a query or command (SQL, OS, XML). In the lab, `apirule8/user/login_v` accepts `' OR 1=1--` as the password and issues a token for the named user.
+
+| Mitigation | Note |
+|-----------|------|
+| Parameterised queries | Used in `login_s`; keeps data separate from the query |
+| Server side validation and sanitising | Client side checks can be bypassed |
+| WAF rules | An extra layer, not the fix |
 
 ---
 
@@ -252,6 +266,10 @@ A retired version that is still online often lacks the fixes made in the current
 
 ---
 
+Old API versions left running often lack newer protections while sharing the same database. In the lab `apirule9/v1/user/login` still returns more, such as balance and address, than `v2`. The defence is an accurate **inventory**: block deprecated calls, separate R&D, QA and production, and document versions, authentication, CORS and rate limits.
+
+---
+
 ### Q1: Is it good practice to host all APIs on the same server (yea/nay)?
 
 `nay`
@@ -307,6 +325,10 @@ Keep enough to trace an attacker.
 ---
 
 Record timestamp, source IP, endpoint, input errors, denied access and failed logins, send them to a **SIEM**, protect their integrity and alert on suspicious patterns. `apirule10/logging` records caller metadata.
+
+---
+
+Without API level logging there is nothing to investigate after an attack, even if network and server logs exist. Record source address, endpoint, input, outcome and timestamp, especially denied access, failed authentication and validation errors, in a format a **SIEM** can import. Treat logs as sensitive, protect their integrity and add alerts.
 
 ---
 

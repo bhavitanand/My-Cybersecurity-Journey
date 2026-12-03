@@ -128,6 +128,15 @@ The user is authenticated, but the server never checks that the requested object
 
 ---
 
+APIs commonly fetch and change data by **object identifier**. BOLA, the API form of IDOR, happens when the server never checks that the caller may have that particular object. The result ranges from data leaks to account takeover.
+
+| Endpoint in the lab | Behaviour |
+|--------------------|-----------|
+| `/apirule1_v/user/1` | Returns any employee's record for the ID asked |
+| `/apirule1_s/user/1` | Requires a valid `Authorization-Token`; invalid ones get 403 |
+
+---
+
 ### Q1: Can you check through the vulnerable API endpoint the total number of employees in the company?
 
 `3`
@@ -187,6 +196,10 @@ The vulnerable `apirule2/user/login_v` looks up the user by email only, so anyon
 ---
 
 Typical causes are tokens that are not verified, no limits on login attempts and credentials accepted without proper checking.
+
+---
+
+Broken authentication comes from a faulty implementation or missing protections. In the lab, `apirule2/user/login_v` checks only the **email** and ignores the password in its query, so knowing a victim's address is enough to get a token. That token then works on `apirule2/user/details`.
 
 ---
 
@@ -252,6 +265,17 @@ Hiding fields in the interface does not remove them from the response. Return on
 
 ---
 
+The API returns every property of an object and trusts the front end to hide what it should not show. Anyone reading the raw response sees it all. Scanners can flag it but cannot tell which fields were meant to be returned.
+
+| Endpoint | Returns |
+|---------|---------|
+| `apirule3/comment_v/{id}` | Everything stored about the comment, including location and device data |
+| `apirule3/comment_s/{id}` | Only the fields the page needs |
+
+Mitigation: filter on the server and review responses periodically.
+
+---
+
 ### Q1: What is the device ID value for post-ID 2?
 
 `iOS15.411`
@@ -314,6 +338,10 @@ Rate limits, size limits and quotas protect both availability and secrets such a
 
 ---
 
+Without limits on request rate or size, a client can exhaust network, storage and compute, so the main casualty is **availability**. There can also be a direct bill: the room's `sendOTP_v` endpoint sends a 4 digit code with no limit, which can burn through a 20,000 email monthly plan. The fixed `sendOTP_s` makes the user wait 2 minutes. A CAPTCHA also slows automated requests.
+
+---
+
 ### Q1: Can rate limiting be carried out at the network level through a firewall etc. (yea/nay)?
 
 `yea`
@@ -369,6 +397,15 @@ Call admin functions as a normal user.
 ---
 
 `apirule5/users_v` trusts an `isAdmin` header, so the HR user Alice can set `isAdmin=1` and list everyone. `users_s` checks the role stored in the database. Deny by default and decide roles on the server.
+
+---
+
+Here the problem is **which functions** a role may call, not which objects. `apirule5/users_v` trusts a client supplied `isAdmin` header, so the HR user Alice sets it to `1` and reads every employee. `users_s` checks the caller's role in the database. Anything the client sends about its own privileges has to be treated as untrusted.
+
+| | BOLA | BFLA |
+|-|------|------|
+| Failure | Access to another user's object | Access to a function above your role |
+| Example | Change the ID | Call the admin endpoint or flag |
 
 ---
 
