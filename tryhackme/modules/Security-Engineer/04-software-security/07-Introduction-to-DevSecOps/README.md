@@ -142,6 +142,18 @@ Know DevOps's core practices.
 
 ---
 
+DevOps is drawn as an **infinite loop** because the phases keep feeding each other.
+
+| Practice | Purpose |
+|---------|---------|
+| CI/CD | Merge small changes often, test automatically, roll back reliably |
+| Infrastructure as Code | Provision repeatably from code (Terraform, Vagrant) |
+| Configuration management | Keep infrastructure state consistent and visible |
+| Orchestration | Automate workflows, such as reacting to failed health checks |
+| Monitoring | Collect performance and stability data |
+
+---
+
 ### Q1: What helps add tests automatically and deals with frequent merging of small code changes?
 
 `CI/CD`
@@ -197,6 +209,10 @@ Move security earlier instead of testing only at the end.
 ---
 
 Testing only before release causes late-stage rejections, rollbacks and friction. **Shifting left** means adding code analysis and automated security tests throughout development, so flaws are cheaper to fix and releases do not stall.
+
+---
+
+**Shifting left** moves security from the end of the cycle to every stage. When testing came last, its result was a pass or a rejection back to developers, causing delay and friction. Cloud infrastructure that once took weeks now appears automatically, so a review after development cannot keep pace: even found problems are not fixed before the next release.
 
 ---
 
@@ -257,6 +273,16 @@ Sandboxes (isolated test environments with no customer data) let developers expe
 
 ---
 
+DevSecOps makes security a **shared, automated responsibility**.
+
+| Challenge | What goes wrong | Better |
+|----------|----------------|--------|
+| Security silos | Security seen as someone else's job | Share responsibility; security supports |
+| Lack of visibility and priority | Blame and policing | Treat security as a normal part of the application |
+| Stringent processes | Every experiment faces heavy review | Match the process to the risk and give test environments |
+
+---
+
 ### Q1: What DevSecOps challenge can lead to a siloed culture?
 
 `Security Silos`
@@ -314,6 +340,13 @@ Build it on autonomy, visibility and empathy.
 - **Autonomy:** automate security checks so they feel like any other test, and teach teams to fix flaws themselves
 - **Visibility and transparency:** dashboards and clear, actionable tool output so teams understand their own risk
 - **Understanding and empathy:** accept that other teams define risk and priority differently, and build processes that fit how they actually work
+
+---
+
+- **Autonomy:** automate so security tests are just another kind of test, and give playbooks so engineers can decide well without a security person present
+- **Visibility:** for example a dashboard of findings by severity for each service, so teams can prioritise
+- **Transparency:** developers can open the tool that blocked their merge and see the line, the explanation and a fix
+- **Empathy:** adapt the process to how each team works
 
 ---
 
