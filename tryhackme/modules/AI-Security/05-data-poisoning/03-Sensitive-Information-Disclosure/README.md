@@ -71,6 +71,14 @@ Poisoning changes what is learned, injection changes instructions, and disclosur
 
 ---
 
+| | Acts on |
+|-|--------|
+| Poisoning | What the system learns or retrieves |
+| Prompt injection | Instructions at run time |
+| Sensitive information disclosure (LLM02) | Data already in the system |
+
+---
+
 ### Q1: What OWASP category covers sensitive data exposure in LLM systems?
 
 `LLM02`
@@ -110,6 +118,10 @@ See leaks from systems that appear to work.
 - **Logging:** full augmented prompts, including a confidential breach report, stored where contractors could read them
 - **EchoLeak (CVE-2025-32711):** a hidden instruction in an email led to data leaving through an image URL
 - **Proof Pudding (CVE-2019-20634):** spam scores alone were enough to build a copy of a filtering model
+
+---
+
+Leak points include broad retrieval, shared vector stores, large context windows, weak metadata filtering and **debug logging**. In the room's scenario, verbose logging in production records the query, every retrieved chunk, the full prompt and the answer, so the logs become a second copy of confidential data.
 
 ---
 
@@ -177,6 +189,10 @@ Cosine similarity or Euclidean distance decides what is visible.
 | Multi-tenant leakage | Another tenant's vectors enter the context |
 
 **CVE-2025-64513:** the Milvus Proxy trusted a user-controlled `sourceId` header, bypassing authentication.
+
+---
+
+The database returns the **top k** vectors by cosine similarity or distance. Authorisation is not part of the calculation, and a small change in wording can change which document wins.
 
 ---
 
@@ -282,6 +298,10 @@ A prompt saying "only show authorised documents" is not access control. **CVE-20
 
 ---
 
+Filtering must happen **before** the similarity search: restrict the eligible set, then rank. Use namespaces, per tenant stores and pre query checks. Asking the model in the prompt to respect permissions is not access control.
+
+---
+
 ### Q1: What logical grouping inside a vector database separates datasets?
 
 `Namespace`
@@ -343,6 +363,10 @@ Cover the whole pipeline.
 | Logging | Document IDs and hashes, not full prompts |
 | Retention | Delete embeddings and caches with the source |
 | Monitoring | Probing, cross-tenant attempts, volume spikes, output patterns |
+
+---
+
+Redact before embedding (mask identifiers, replace secrets with placeholders, run named entity recognition), because embedded content cannot be removed without re-indexing. Over redaction hurts retrieval quality, so it is a balance, layered with retrieval, logging and monitoring controls.
 
 ---
 

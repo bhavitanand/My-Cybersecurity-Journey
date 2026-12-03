@@ -88,6 +88,10 @@ Question  -> embedding -> retriever picks closest -> LLM answers using them
 
 ---
 
+The application hands retrieved text to the model alongside the user's input, and the model does not check whether it is true, safe or appropriate. Because retrieval happens when the question is asked, a bad document changes answers **without retraining** (inference time poisoning).
+
+---
+
 ### Q1: What numerical representation is used to capture the meaning of text in RAG systems?
 
 `Embeddings`
@@ -142,6 +146,15 @@ Identify the weakness at each stage.
 
 ---
 
+| Stage | Why it is exposed |
+|-------|------------------|
+| Document ingestion | Untrusted or outdated files can enter from drives, wikis and feeds |
+| Embedding | Authorship and approval status are lost, so good and bad look alike |
+| Similarity retrieval | Chosen by relevance, not trust |
+| Context injection | Goes straight into the model's window |
+
+---
+
 ### Q1: Which RAG stage introduces the largest indirect attack surface?
 
 `Retrieval`
@@ -191,6 +204,10 @@ Influence answers without touching the prompt.
 - **Active manipulation:** content is written to rank highly for chosen queries
 
 Detection is hard because answers read well and logs only show that relevant documents were retrieved.
+
+---
+
+**Passive** poisoning leaves a bad document in place and waits for a normal query. **Active** manipulation crafts content to rank highly for common or sensitive questions. Neither needs continuing access, and the attacker never types into the user's prompt.
 
 ---
 
@@ -286,6 +303,10 @@ Reduce and detect retrieval abuse.
 - **Guardrails:** separate retrieved text from instructions and flag instruction-like content
 - **Ingestion validation:** review sources, require approval, track ownership and history
 - **Monitoring:** unusual retrieval patterns, the same documents repeating, slow changes in answers
+
+---
+
+Detection is hard because poisoned content looks legitimate, so watch behaviour over time. Limit how retrieved text is inserted, keep it separate from instructions, flag instruction like patterns (imperfectly) and, at ingestion, check sources, require approval and track ownership and history.
 
 ---
 
