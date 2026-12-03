@@ -58,7 +58,27 @@ Get used to the chat agent that replaces a terminal or VM in several tasks.
 
 ---
 
+### Key Learning
+
+- The path uses an AI agent inside the platform for exercises
+- Exercises run against an agent in the room
+- Answers from it should be checked against the room theory
+
+---
+
 Each agent is configured with its own role and behaviour, and sometimes with information it protects or a goal it pursues. Depending on the task, the work is either **with** the agent or **against** it. How a message is phrased changes how the agent responds, which is already a first lesson about this technology. This task has a sandbox agent with no objective, and no scored question.
+
+---
+
+### Insight
+
+> The tool I practise with is also the kind of system I am learning to secure
+
+---
+
+### Common Struggles
+
+- Treating an agent's answer as checked fact
 
 ---
 
@@ -66,6 +86,13 @@ Each agent is configured with its own role and behaviour, and sometimes with inf
 
 **Room Objective:**  
 Separate the broad field (AI) from the method driving it (ML).
+
+---
+
+### Key Learning
+
+- AI is the broad field, ML learns from data
+- **Overfitting** means memorising instead of generalising
 
 ---
 
@@ -102,10 +129,30 @@ Behaviour comes from patterns in data, not from hand-written rules.
 
 ---
 
+### Insight
+
+> A model reflects the data it was given
+
+---
+
+### Common Struggles
+
+- Using AI and ML as the same word
+
+---
+
 ## Task 4: Machine Learning Algorithms
 
 **Room Objective:**  
 Match a problem to the type of learning that solves it.
+
+---
+
+### Key Learning
+
+- Supervised, unsupervised, semi-supervised and reinforcement learning
+- Reinforcement learning is driven by rewards
+- Semi-supervised mixes a little labelled data with much unlabelled data
 
 ---
 
@@ -149,10 +196,29 @@ Returned by the agent after all four scenarios were classified correctly.
 
 ---
 
+### Insight
+
+> The type of learning decides where the data can be attacked
+
+---
+
+### Common Struggles
+
+- Mixing up supervised and unsupervised
+
+---
+
 ## Task 5: Neural Networks and Deep Learning
 
 **Room Objective:**  
 Follow data through the layers of a network.
+
+---
+
+### Key Learning
+
+- Layers of connected nodes with adjustable weights
+- Deep learning means many layers
 
 ---
 
@@ -197,10 +263,29 @@ Given once the three layer stages were described correctly.
 
 ---
 
+### Insight
+
+> The knowledge sits in weights, which cannot simply be read
+
+---
+
+### Common Struggles
+
+- Taking the brain comparison too literally
+
+---
+
 ## Task 6: Large Language Models
 
 **Room Objective:**  
 Understand how a model that predicts the next word becomes an assistant.
+
+---
+
+### Key Learning
+
+- LLMs predict the next token
+- Transformers use attention, RLHF refines behaviour
 
 ---
 
@@ -248,10 +333,30 @@ It lets the model resolve meaning from the context of the whole sentence.
 
 ---
 
+### Insight
+
+> Fluent output is prediction, not verification
+
+---
+
+### Common Struggles
+
+- Assuming the model looks facts up
+
+---
+
 ## Task 7: Practical
 
 **Room Objective:**  
 Operate the whole network, from input to classification.
+
+---
+
+### Key Learning
+
+- Put the pieces together by running a network
+- Data passes from input through hidden layers to output
+- Training adjusts weights to reduce error
 
 ---
 

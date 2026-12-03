@@ -52,6 +52,14 @@ Find the compromised host and what it downloaded.
 
 ---
 
+### Key Learning
+
+- Compare users and commands with what each department should do
+- Look for look-alike usernames
+- Follow the download command to the site
+
+---
+
 ```spl
 index=win_eventlogs
 index=win_eventlogs | stats count by UserName

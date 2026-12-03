@@ -54,6 +54,14 @@ Triage "Brute Force Activity Detection" on `tryhackme-2404` from `10.10.242.248`
 
 ---
 
+### Key Learning
+
+- Confirm volume and, above all, whether any attempt succeeded
+- Count attempts per user
+- Escalate once success is confirmed
+
+---
+
 ```spl
 index="linux-alert" sourcetype="linux_secure" 10.10.242.248
 | search "Accepted password for" OR "Failed password for" OR "Invalid user"
@@ -101,10 +109,30 @@ A name made to look like a system account.
 
 ---
 
+### Insight
+
+> The success is what turns noise into an incident
+
+---
+
+### Common Struggles
+
+- Closing a brute force alert without checking for `Accepted`
+
+---
+
 ## Task 3: Persistence Alert
 
 **Room Objective:**  
 Triage the task `AssessmentTaskOne` on `WIN-H015`, user `oliver.thompson`.
+
+---
+
+### Key Learning
+
+- Get asset and user context before the verdict
+- Read the task's actions, not only its name
+- Check the process that created it
 
 ---
 
@@ -155,10 +183,30 @@ Read from the logon event.
 
 ---
 
+### Insight
+
+> A legitimate role does not make a download task legitimate
+
+---
+
+### Common Struggles
+
+- Trusting an activity because the user works in IT
+
+---
+
 ## Task 4: Web Shell Alert
 
 **Room Objective:**  
 Triage "Potential Web Shell Upload" on `web.trywinme.thm` from `171.251.232.40`.
+
+---
+
+### Key Learning
+
+- Remove the noisy traffic to see what is left
+- Referrers can reveal the shell
+- Four requests can matter more than hundreds
 
 ---
 

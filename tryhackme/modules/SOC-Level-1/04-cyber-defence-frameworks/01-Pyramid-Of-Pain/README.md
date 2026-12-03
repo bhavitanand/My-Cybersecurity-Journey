@@ -72,6 +72,40 @@ Understand why the model matters to CTI, threat hunting and incident response.
 
 ---
 
+### Key Learning
+
+- The pyramid ranks indicators by **how much it hurts the attacker** when I block them
+- The higher the level, the harder it is for them to change
+- Useful to CTI, threat hunting and incident response
+
+---
+
+David Bianco's model answers a practical question: if I detect this, what does the attacker have to do to carry on? Blocking a hash costs them seconds. Detecting how they operate forces them to relearn their craft.
+
+```text
+        TTPs               Tough
+        Tools              Challenging
+   Network / Host          Annoying
+      Artifacts
+     Domain Names          Simple
+     IP Addresses          Easy
+     Hash Values           Trivial
+```
+
+---
+
+### Insight
+
+> A detection is only as good as the effort needed to dodge it
+
+---
+
+### Common Struggles
+
+- Counting the number of indicators blocked and not their value
+
+---
+
 ## Task 2: Hash Values (Trivial)
 
 **Room Objective:**  
@@ -98,6 +132,10 @@ Get-FileHash .\file.msi -Algorithm MD5
 
 ---
 
+A hash is a fixed length fingerprint of a file. It is precise, so false positives are close to zero, which is why blocklists use it. The same precision is the weakness: appending one string, recompiling or padding the file produces a new hash with identical behaviour.
+
+---
+
 ### Q1: What is the filename of the sample in the report?
 
 `Sales_Receipt 5606.xls`
@@ -113,6 +151,12 @@ Found by reading the report for the given SHA-256.
 
 ---
 
+### Common Struggles
+
+- Relying on a hash blocklist as the only detection
+
+---
+
 ## Task 3: IP Address (Easy)
 
 **Room Objective:**  
@@ -120,9 +164,21 @@ Understand the value and limits of IP blocking.
 
 ---
 
+### Key Learning
+
+- IPs are cheap for an attacker to replace
+- Blocking still helps and costs little
+- **Fast Flux** makes a single IP block nearly pointless
+
+---
+
 - Blocking at the perimeter firewall helps
 - Attackers can easily move to a new public IP
 - **Fast Flux:** many rapidly changing IPs behind one domain, using compromised hosts as proxies to hide C2
+
+---
+
+An IP indicator is useful for finding who else talked to the same server in firewall and proxy logs. I treat it as time limited, because addresses are rented, reassigned and shared, so an old block can end up hitting innocent traffic.
 
 ---
 
@@ -141,6 +197,19 @@ Read from the network activity in the sandbox report.
 
 **Explanation:**  
 From the same report.
+
+---
+
+### Insight
+
+> IP blocks should be reviewed, not kept for ever
+
+---
+
+### Common Struggles
+
+- Blocking a shared cloud or CDN address
+- Assuming the threat is gone once the IP is blocked
 
 ---
 
@@ -167,6 +236,10 @@ Spot malicious and disguised domains.
 | DNS Requests | Lookups, often connectivity checks |
 
 Do not visit anything taken from a malware report.
+
+---
+
+Domains sit one level above IPs because they need registering and pointing somewhere, and a campaign's links and malware are built around them. Defenders can use newly registered domains, look-alike spelling and odd lookups as signals.
 
 ---
 
@@ -206,6 +279,12 @@ Checked with the preview method rather than visiting directly.
 
 ---
 
+### Insight
+
+> A domain that looks right is worth reading twice
+
+---
+
 ### Common Struggles
 
 - Reading a look-alike domain too quickly
@@ -220,7 +299,19 @@ Identify traces left on a system.
 
 ---
 
+### Key Learning
+
+- Host artefacts are **traces left on a machine**
+- Examples: registry values, odd parent and child processes, dropped files
+- Detecting them forces changes to the attacker's tools
+
+---
+
 Examples: registry values, suspicious process chains (such as from Word), dropped files and anything specific to the threat. Detecting these forces the attacker to change tools or methods.
+
+---
+
+These describe what the malware does once it runs, so they survive a change of hash, IP or domain. A Word process starting a command shell is a good example: the file and server may differ every campaign while that chain stays the same.
 
 ---
 
@@ -251,10 +342,30 @@ Read from the VirusTotal report.
 
 ---
 
+### Insight
+
+> Parent and child relationships outlive file names
+
+---
+
+### Common Struggles
+
+- Writing a rule on an exact file name that changes every time
+
+---
+
 ## Task 6: Network Artifacts (Annoying)
 
 **Room Objective:**  
 Identify traces visible on the network.
+
+---
+
+### Key Learning
+
+- Network artefacts are **patterns in traffic**
+- User-Agent strings, URI patterns and C2 behaviour
+- Visible in PCAPs and IDS alerts
 
 ---
 
@@ -264,6 +375,10 @@ Identify traces visible on the network.
 ```text
 tshark -Y http.request -T fields -e http.host -e http.user_agent -r analysis_file.pcap
 ```
+
+---
+
+A custom User-Agent or a repeated URI structure is often written into the malware, so changing it means editing and redistributing the code. That is the "annoying" part. The `tshark` line pulls host and User-Agent pairs out of a capture so unusual ones stand out when counted.
 
 ---
 
@@ -285,6 +400,18 @@ Counted from the screenshot.
 
 ---
 
+### Insight
+
+> The odd one out in a User-Agent list is worth a look
+
+---
+
+### Common Struggles
+
+- Ignoring HTTP headers and looking only at addresses
+
+---
+
 ## Task 7: Tools (Challenging)
 
 **Room Objective:**  
@@ -292,10 +419,22 @@ Detect the attacker's tooling itself.
 
 ---
 
+### Key Learning
+
+- Detecting the **tool** removes something the attacker invested in
+- YARA, antivirus signatures and fuzzy hashing work here
+- Replacing a tool takes time, money or skill
+
+---
+
 - Maldoc builders, backdoors, custom EXE and DLL files, password crackers
 - Defences: antivirus signatures, detection rules, YARA
 - Resources: MalwareBazaar, Malshare, SOC Prime
 - **Fuzzy hashing** (e.g. SSDeep) matches files with small differences
+
+---
+
+At this level the rule describes the tool itself and not one build of it. A YARA rule matches strings or byte patterns shared across versions, and fuzzy hashing scores how similar two files are, which catches small edits that break a normal hash.
 
 ---
 
@@ -323,6 +462,12 @@ The full name behind the abbreviation CTPH.
 
 ---
 
+### Common Struggles
+
+- Writing signatures so specific that they only match one sample
+
+---
+
 ## Task 8: TTPs (Tough)
 
 **Room Objective:**  
@@ -330,7 +475,19 @@ Detect behaviour, the top of the pyramid.
 
 ---
 
+### Key Learning
+
+- **TTPs** = Tactics, Techniques and Procedures
+- Detects behaviour regardless of tool or infrastructure
+- The hardest thing for an adversary to change
+
+---
+
 TTPs cover every step an adversary takes. Catching a technique such as Pass-the-Hash through Windows event monitoring stops lateral movement and forces the attacker to retrain or give up.
+
+---
+
+Pass-the-Hash shows the idea: whichever tool is used, reusing a hash to authenticate leaves logon events that can be detected. Beating that means finding a different way to move, not just recompiling. MITRE ATT&CK is the usual catalogue for naming these behaviours, covered later in this module.
 
 ---
 
@@ -352,10 +509,34 @@ Listed on the group's ATT&CK page.
 
 ---
 
+### Insight
+
+> Detect the behaviour and the tool choice stops mattering
+
+---
+
+### Common Struggles
+
+- Treating behaviour detections as too hard and never starting
+
+---
+
 ## Task 9: Practical
 
 **Room Objective:**  
 Place prompts into the correct tiers.
+
+---
+
+### Key Learning
+
+- Sorting examples into tiers tests whether I understand the "why"
+- Hashes and IPs are cheap to change
+- Tools and TTPs are costly to change
+
+---
+
+For each item I asked how easily the attacker could swap it. That question places it faster than memorising the list.
 
 ---
 
@@ -368,9 +549,45 @@ Awarded when every item was in the right tier.
 
 ---
 
+### Insight
+
+> Ask what it costs to change, then place it
+
+---
+
+### Common Struggles
+
+- Mixing up host artefacts with tools
+
+---
+
 ## Task 10: Conclusion
 
+### Key Learning
+
+- Aim detections as high up the pyramid as the data allows
+- Combine levels for coverage
+- Review detections as attackers adapt
+
+---
+
 Exercise suggested by the room: pick an APT, collect its indicators and ask where each detection sits on the pyramid.
+
+---
+
+The levels work together. Hashes and IPs give fast, cheap coverage today, while artefact, tool and TTP detections keep working after the attacker moves.
+
+---
+
+### Insight
+
+> Low levels buy time, high levels change the attacker's plans
+
+---
+
+### Common Struggles
+
+- Dropping the simple indicators because they are low on the pyramid
 
 ---
 

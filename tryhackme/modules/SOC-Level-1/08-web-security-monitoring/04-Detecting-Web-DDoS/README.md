@@ -57,6 +57,13 @@ Understand how a web service is made unavailable.
 
 ---
 
+### Key Learning
+
+- **DoS** one source, **DDoS** many
+- Layer 7 attacks use valid looking requests
+
+---
+
 A **DoS** attack comes from one machine and is limited by its resources. A **DDoS** attack uses a botnet of compromised computers, servers and IoT devices. A DoS does not always need volume: one badly handled request to a search form can hang an application.
 
 | Type | Method |
@@ -88,10 +95,30 @@ The machines act on the attacker's instructions.
 
 ---
 
+### Insight
+
+> Availability is part of security too
+
+---
+
+### Common Struggles
+
+- Assuming DoS always needs huge traffic
+
+---
+
 ## Task 3: Attack Motives
 
 **Room Objective:**  
 Understand why attackers do it.
+
+---
+
+### Key Learning
+
+- Money, extortion, activism, distraction, competition
+- Extortion and activism are common
+- Denial of wallet targets cost rather than uptime
 
 ---
 
@@ -127,10 +154,30 @@ The group that claimed it presents itself as activist.
 
 ---
 
+### Insight
+
+> Motive hints at what else to watch for
+
+---
+
+### Common Struggles
+
+- Ignoring that a flood can cover another attack
+
+---
+
 ## Task 4: Log Analysis
 
 **Room Objective:**  
 Find a DoS attack on the shop in `access.log`.
+
+---
+
+### Key Learning
+
+- Rate, user agent, geography, timing, 5xx errors, logic abuse
+- Look for one page requested far more than others
+- Watch for 503 responses to normal users
 
 ---
 
@@ -174,10 +221,29 @@ The service is unavailable.
 
 ---
 
+### Insight
+
+> Several weak signals together make the case
+
+---
+
+### Common Struggles
+
+- Counting requests without looking at which page
+
+---
+
 ## Task 5: Leveraging SIEMs
 
 **Room Objective:**  
 Investigate a DDoS attack in Splunk.
+
+---
+
+### Key Learning
+
+- Aggregate by URI, client and user agent
+- `timechart` shows the shape
 
 ---
 
@@ -190,6 +256,10 @@ index="main" | timechart span=1s count
 ```
 
 The order that worked: find the targeted URI, then the sources and user agent hitting it, then plot the traffic over time.
+
+---
+
+A SIEM turns millions of lines into a few ranked lists. The target shows up as the most requested URI, the attackers as the clients behind it, and a shared user agent ties them together.
 
 ---
 
@@ -247,10 +317,29 @@ The earliest 503 once attacker sources are excluded.
 
 ---
 
+### Insight
+
+> One shared attribute can unite dozens of sources
+
+---
+
+### Common Struggles
+
+- Leaving the time range wider than the attack
+
+---
+
 ## Task 6: Defense
 
 **Room Objective:**  
 Prevent and absorb denial of service.
+
+---
+
+### Key Learning
+
+- Validate input, challenge bots, cache and balance, filter with a WAF
+- Attackers try cache busting and rotating attributes
 
 ---
 

@@ -48,6 +48,29 @@ Map APT28 behaviour stage by stage.
 
 ---
 
+### Key Learning
+
+- Use an **ATT&CK Navigator layer** to predict APT28's moves
+- Work stage by stage, from reconnaissance to exfiltration
+- Each highlighted technique becomes something to hunt
+
+---
+
+The scenario follows Sunny, an analyst at an organisation that APT28 is reported to target. Instead of waiting for alerts, the highlighted layer tells the defender where to look.
+
+| Stage | What to watch from the answers below |
+|------|--------------------------------------|
+| Initial access | Spearphishing links, compromised email accounts |
+| Execution | User opened files and links, PowerShell and cmd |
+| Persistence | Registry run keys |
+| Evasion | Rundll32 proxy execution |
+| Discovery | Network sniffing |
+| Movement | SMB and admin shares |
+| Collection | SharePoint |
+| C2 and exfiltration | External and multi-hop proxies |
+
+---
+
 ### Q1: Which technique is used for both reconnaissance and initial access?
 
 `Spearphishing link`
@@ -135,6 +158,19 @@ Highlighted under data from information repositories.
 
 **Explanation:**  
 They hide where the traffic really goes.
+
+---
+
+### Insight
+
+> Threat intelligence turns into a hunt list when it is mapped to techniques
+
+---
+
+### Common Struggles
+
+- Reading the layer colours without checking which tactic column I am in
+- Naming a technique when the question asks for sub-techniques
 
 ---
 

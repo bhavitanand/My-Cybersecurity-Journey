@@ -54,7 +54,18 @@ Understand what is being looked for.
 
 ---
 
+### Key Learning
+
+- Attackers map IPs, ports, OS versions and **services**
+- Defenders use the same scanning to check their own exposure
+
+---
+
 Attackers want reachable assets, IPs, ports, OS, services and versions. Defenders scan too, to inventory and reduce exposure. To cut noise, SOCs allowlist known scanners and use threat intelligence to set severity.
+
+---
+
+Each answer narrows the options: which hosts are alive, which ports answer, which software and version sits behind them and therefore which weaknesses apply.
 
 ---
 
@@ -67,10 +78,29 @@ Running services and their versions reveal weaknesses.
 
 ---
 
+### Insight
+
+> Every open service is something an attacker will list
+
+---
+
+### Common Struggles
+
+- Not knowing which services should be open
+
+---
+
 ## Task 3: External vs Internal Scanning
 
 **Room Objective:**  
 Judge severity from direction.
+
+---
+
+### Key Learning
+
+- **External** scans come from the internet and are constant
+- **Internal** scans mean something inside is already looking around
 
 ---
 
@@ -84,6 +114,15 @@ Judge severity from direction.
 ```bash
 head -n2 log-session-1.csv
 ```
+
+---
+
+| Direction | Typical meaning | Priority |
+|----------|----------------|----------|
+| External to internal | Background reconnaissance | Block, watch for follow up |
+| Internal to internal | Compromised host or unauthorised tool | Investigate now |
+
+Authorised vulnerability scanners also scan internally, so the source should be checked against the asset list.
 
 ---
 
@@ -114,6 +153,18 @@ External source against internal hosts.
 
 ---
 
+### Insight
+
+> Same technique, very different severity
+
+---
+
+### Common Struggles
+
+- Escalating every internet scan
+
+---
+
 ## Task 4: Horizontal vs Vertical Scanning
 
 **Room Objective:**  
@@ -121,10 +172,26 @@ Recognise the two shapes.
 
 ---
 
+### Key Learning
+
+- **Horizontal:** one port across many hosts
+- **Vertical:** many ports on one host
+
+---
+
 | Scan | Pattern |
 |-----|--------|
 | Horizontal | Same source and port, many hosts (WannaCry on 445) |
 | Vertical | Same source and host, many ports |
+
+---
+
+```text
+Horizontal:  src -> 10.0.0.1:445, 10.0.0.2:445, 10.0.0.3:445
+Vertical:    src -> 10.0.0.5:21, 22, 80, 445, 3389
+```
+
+Horizontal suggests looking for a particular weakness anywhere, vertical suggests interest in one target.
 
 ---
 
@@ -155,10 +222,30 @@ HTTP, SMB and RDP.
 
 ---
 
+### Insight
+
+> The shape of the scan hints at the intent
+
+---
+
+### Common Struggles
+
+- Mixing up the two names
+
+---
+
 ## Task 5: The Mechanics of Scanning
 
 **Room Objective:**  
 Understand the packet behaviour.
+
+---
+
+### Key Learning
+
+- Ping sweep finds live hosts, SYN and UDP scans find ports
+- SYN scans leave handshakes unfinished
+- UDP closed ports answer with ICMP
 
 ---
 
@@ -169,6 +256,15 @@ Understand the packet behaviour.
 | UDP | ICMP unreachable means closed; silence is uncertain |
 
 Kibana: Discover → All logs → entire time range. `zeek.conn.conn_state` shows the connection state.
+
+---
+
+| Technique | On the wire |
+|----------|-------------|
+| Ping sweep | ICMP echo requests across a range |
+| TCP SYN scan | SYN sent, SYN-ACK received, handshake not completed |
+| TCP connect | Full handshake then close |
+| UDP scan | UDP probes, ICMP unreachable from closed ports |
 
 ---
 
@@ -203,6 +299,12 @@ No UDP scan pattern in the logs.
 
 - Escalating every external scan
 - Ignoring internal scans because "it might be IT"
+
+---
+
+### Insight
+
+> Many unfinished handshakes from one source is a SYN scan
 
 ---
 

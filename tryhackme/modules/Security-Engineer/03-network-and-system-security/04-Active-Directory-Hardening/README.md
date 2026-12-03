@@ -57,6 +57,14 @@ Learn the structure.
 
 ---
 
+### Key Learning
+
+- Domains, domain controllers and policies centralise control
+- Group Policy applies settings across the domain
+- Trees and forests extend the structure
+
+---
+
 | Term | Meaning |
 |------|---------|
 | Domain | Core logical unit holding objects |
@@ -77,10 +85,30 @@ Shown in the AD management console.
 
 ---
 
+### Insight
+
+> Controlling a domain controller means controlling the domain
+
+---
+
+### Common Struggles
+
+- Treating a DC like an ordinary server
+
+---
+
 ## Task 3: Securing Authentication Methods
 
 **Room Objective:**  
 Remove weak authentication behaviour.
+
+---
+
+### Key Learning
+
+- Strengthen protocols: signing, no weak hashes, longer passwords
+- Prefer Kerberos over NTLM where possible
+- Signing protects LDAP and SMB against tampering
 
 ---
 
@@ -103,10 +131,30 @@ Shown in the default password policy, below what the room recommends.
 
 ---
 
+### Insight
+
+> Legacy protocols kept for compatibility are common weak points
+
+---
+
+### Common Struggles
+
+- Disabling a protocol without checking what uses it
+
+---
+
 ## Task 4: Implementing Least Privilege Model
 
 **Room Objective:**  
 Separate accounts and tiers.
+
+---
+
+### Key Learning
+
+- Tiered administration and least privilege
+- Separate accounts for admin and daily work
+- Tiers stop high privilege credentials reaching low trust hosts
 
 ---
 
@@ -140,10 +188,30 @@ Give only the access the task needs, for the time it needs.
 
 ---
 
+### Insight
+
+> A domain admin logging into a workstation leaves credentials there
+
+---
+
+### Common Struggles
+
+- Using one admin account everywhere
+
+---
+
 ## Task 5: Microsoft Security Compliance Toolkit
 
 **Room Objective:**  
 Apply and compare baselines.
+
+---
+
+### Key Learning
+
+- Microsoft's toolkit compares settings with recommended baselines
+- Baselines are published by Microsoft
+- Policy Analyzer compares them with current settings
 
 ---
 
@@ -169,10 +237,30 @@ Written inside the script.
 
 ---
 
+### Insight
+
+> A baseline shows drift that is hard to spot by hand
+
+---
+
+### Common Struggles
+
+- Applying a baseline without testing
+
+---
+
 ## Task 6: Protecting Against Known Attacks
 
 **Room Objective:**  
 Know the common routes and their defences.
+
+---
+
+### Key Learning
+
+- Defend against Kerberoasting, RDP brute force and public shares
+- Strong service account passwords blunt Kerberoasting
+- RDP should not be exposed directly to the internet
 
 ---
 

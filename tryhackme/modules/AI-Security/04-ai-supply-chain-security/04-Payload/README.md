@@ -50,6 +50,14 @@ Work out what ran, since when, and whether the candidate replacement is safe.
 
 ---
 
+### Key Learning
+
+- Rebuild the timeline, then inspect the models
+- Logs give the dates and the destination
+- The model file shows the mechanism
+
+---
+
 Materials are in `/opt/supply-chain/incident/`: `logs/`, the production model, a staged candidate and a clean baseline. The room suggests starting with the logs. Available tools are `pickletools`, `fickling`, `modelscan`, `sha256sum` and `inspect_h5_model.py`.
 
 ```bash

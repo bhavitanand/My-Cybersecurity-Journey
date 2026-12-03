@@ -58,10 +58,37 @@ Understand systems as an attack vector, following on from humans.
 
 ---
 
+### Key Learning
+
+- Systems can be attacked with or without a person's help
+- Software flaws, configuration and supply chain are separate routes
+- One exposed system can open the rest
+
+---
+
+### Insight
+
+> Humans are one door, exposed systems are another
+
+---
+
+### Common Struggles
+
+- Assuming every breach starts with a click
+
+---
+
 ## Task 2: Definition of System
 
 **Room Objective:**  
 Understand what a system is and why it is worth attacking.
+
+---
+
+### Key Learning
+
+- A system is any machine or service that stores or processes data
+- One compromised system can lead to many
 
 ---
 
@@ -120,6 +147,13 @@ A single critical server can expose a whole organisation.
 
 **Room Objective:**  
 Understand the main ways initial access to a system happens.
+
+---
+
+### Key Learning
+
+- Routes in: **vulnerabilities, misconfigurations, supply chain** and stolen access
+- Supply chain attacks arrive through software already trusted
 
 ---
 
@@ -187,6 +221,13 @@ Understand how vulnerabilities are tracked and handled.
 
 ---
 
+### Key Learning
+
+- A **CVE** identifies a known vulnerability
+- Patch where a fix exists, mitigate where it does not
+
+---
+
 ### Key Terms
 
 | Term | Meaning |
@@ -248,6 +289,13 @@ Separate configuration mistakes from software bugs.
 
 ---
 
+### Key Learning
+
+- A misconfiguration is a **choice**, so no vendor patch fixes it
+- Penetration tests and audits find them
+
+---
+
 A **misconfiguration** is a mistake in how a system was set up, often made to keep things convenient.
 
 ### Real-World Examples
@@ -306,6 +354,14 @@ Decide what to do with at-risk systems and plan remediation.
 
 ---
 
+### Key Learning
+
+- Decide per system: patch, reconfigure or restrict
+- Patch software flaws, reconfigure weak settings
+- Restrict exposure while waiting for a fix
+
+---
+
 ### Mitigation Measures
 
 | Measure | Purpose |
@@ -337,11 +393,43 @@ Awarded for building a sound remediation plan.
 
 ---
 
+### Insight
+
+> The fix depends on whether the fault is in the code or in the setup
+
+---
+
+### Common Struggles
+
+- Answering every finding with "patch it"
+
+---
+
 ## Task 7: Conclusion
+
+### Key Learning
+
+- Know what you run, then keep it patched and configured
+- Keep an asset list with owners
+- Test for weaknesses before attackers do
+
+---
 
 - SOC analysts rarely manage systems, but need to understand attacks on them
 - Share what you learn with IT
 - Useful reading: The DFIR Report, CISA's Known Exploited Vulnerabilities catalogue
+
+---
+
+### Insight
+
+> An asset nobody knows about is never patched
+
+---
+
+### Common Struggles
+
+- Forgetting old or test systems
 
 ---
 

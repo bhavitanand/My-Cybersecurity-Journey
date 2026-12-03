@@ -55,6 +55,13 @@ Understand why and how data leaves.
 
 ---
 
+### Key Learning
+
+- Stages: collect, stage, transport, coordinate
+- Channels can be network, host or cloud based
+
+---
+
 Motives: money, espionage, extortion, sabotage, reconnaissance.
 
 | Type | Examples | Where to look |
@@ -62,6 +69,10 @@ Motives: money, espionage, extortion, sabotage, reconnaissance.
 | Network | HTTP/S uploads, FTP, DNS, ICMP | Proxy, firewall, flow, DNS logs |
 | Host | PowerShell, rclone, curl, archiving, USB | Sysmon, EDR, auditd |
 | Cloud | Object storage uploads | Cloud audit logs |
+
+---
+
+Data is often gathered and compressed before it moves, so a new archive in an odd folder can be the warning before any traffic. Volume, destination, time of day and the process doing the sending are the general indicators.
 
 ---
 
@@ -74,10 +85,29 @@ Data leaves over network traffic.
 
 ---
 
+### Insight
+
+> The way out is usually a protocol the business already allows
+
+---
+
+### Common Struggles
+
+- Having no idea what normal outbound volume looks like
+
+---
+
 ## Task 4: DNS Tunneling
 
 **Room Objective:**  
 Detect data hidden in queries.
+
+---
+
+### Key Learning
+
+- Data is encoded into **subdomain labels**
+- DNS is rarely blocked
 
 ---
 
@@ -89,6 +119,22 @@ dns.flags.response == 0
 dns && frame.len > 70
 index=data_exfil sourcetype=DNS_logs
 ```
+
+---
+
+```text
+c2VjcmV0IGZpbGU.tunnel.example.com
+```
+
+Each query carries a chunk and the attacker's DNS server rebuilds it.
+
+```spl
+index=data_exfil sourcetype=DNS_logs
+| eval len=len(query) | where len>40
+| stats count by src_ip, query
+```
+
+Field names depend on the data, so adjust them to what the index holds.
 
 ---
 
@@ -119,10 +165,29 @@ Top source in the statistics.
 
 ---
 
+### Insight
+
+> Hundreds of unique long names under one domain are not browsing
+
+---
+
+### Common Struggles
+
+- Counting queries without looking at their length or uniqueness
+
+---
+
 ## Task 5: FTP
 
 **Room Objective:**  
 Find uploads and stolen files.
+
+---
+
+### Key Learning
+
+- FTP is cleartext, so streams reveal users, commands and file contents
+- `STOR` means upload
 
 ---
 
@@ -135,6 +200,10 @@ ftp && frame.len > 90
 ```
 
 Follow the TCP stream to read contents.
+
+---
+
+Because nothing is encrypted, following the data stream shows exactly what left. That is helpful for impact assessment and a reason FTP should be replaced.
 
 ---
 
@@ -174,10 +243,29 @@ Read by following the stream.
 
 ---
 
+### Insight
+
+> Cleartext protocols make evidence easy, for both sides
+
+---
+
+### Common Struggles
+
+- Reading the control channel and not the data channel
+
+---
+
 ## Task 6: HTTP
 
 **Room Objective:**  
 Spot large or unusual POSTs.
+
+---
+
+### Key Learning
+
+- Large or unusual **POST** requests to rare domains
+- HTTPS hides content, not volume or destination
 
 ---
 
@@ -190,6 +278,10 @@ index="data_exfil" sourcetype="http_logs" method=POST
 index="data_exfil" sourcetype="http_logs" method=POST bytes_sent > 600
 | table _time src_ip uri domain dst_ip bytes_sent | sort - bytes_sent
 ```
+
+---
+
+Start with statistics per domain, then list the individual requests above a size threshold. The proxy log gives who and how much, and the capture shows what was inside when the traffic is not encrypted.
 
 ---
 
@@ -211,10 +303,29 @@ Found in the matching PCAP stream.
 
 ---
 
+### Insight
+
+> A rare domain receiving big uploads deserves attention
+
+---
+
+### Common Struggles
+
+- Filtering only on size and missing many small uploads
+
+---
+
 ## Task 7: ICMP
 
 **Room Objective:**  
 Spot data in ping payloads.
+
+---
+
+### Key Learning
+
+- Echo requests have a data field that can carry anything
+- Oversized or frequent pings stand out
 
 ---
 
@@ -225,6 +336,10 @@ icmp.type == 8 and frame.len > 100
 ```
 
 A normal ping is about 74 bytes.
+
+---
+
+A normal ping repeats a fixed pattern of padding. Readable or encoded text there, or payloads much larger than usual, means ICMP is being used as a transport.
 
 ---
 
@@ -239,14 +354,13 @@ Recovered from the large echo payloads.
 
 ### Insight
 
-> Size, frequency and destination give exfiltration away
+> Check what a ping is carrying
 
 ---
 
 ### Common Struggles
 
-- Treating DNS and ICMP as harmless
-- Setting thresholds without knowing the baseline
+- Treating ICMP as only diagnostics
 
 ---
 

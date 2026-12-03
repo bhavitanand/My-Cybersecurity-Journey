@@ -58,6 +58,13 @@ Understand why handling alerts properly decides whether a breach is caught or mi
 
 ---
 
+### Key Learning
+
+- Alert handling is the core L1 task
+- A wrong close can hide a real breach
+
+---
+
 ### Prerequisites
 
 - Common attacks on networks, Windows and Linux
@@ -65,10 +72,29 @@ Understand why handling alerts properly decides whether a breach is caught or mi
 
 ---
 
+### Insight
+
+> The verdict I give may be the only look an alert ever gets
+
+---
+
+### Common Struggles
+
+- Treating the queue as something to empty as fast as possible
+
+---
+
 ## Task 2: Events and Alerts
 
 **Room Objective:**  
 Understand how alerts are generated and who works on them.
+
+---
+
+### Key Learning
+
+- Event, log, alert: each step filters further
+- L1 triages, L2 goes deeper, engineers tune
 
 ---
 
@@ -143,6 +169,13 @@ Learn what information an alert carries.
 
 ---
 
+### Key Learning
+
+- Read time, name, severity, status, verdict, assignee, description and fields
+- Alert time is often later than event time
+
+---
+
 | Property | What it tells you | Example |
 |---------|-------------------|--------|
 | Alert Time | When the alert was created, often minutes after the event | Event 15:32, alert 15:35 |
@@ -191,6 +224,13 @@ Listed in the alert details.
 
 **Room Objective:**  
 Decide which alert to pick up first.
+
+---
+
+### Key Learning
+
+- Filter to unassigned alerts, sort by **severity**, then take the **oldest**
+- Take ownership before investigating
 
 ---
 
@@ -248,6 +288,16 @@ It came first after filtering and sorting the queue.
 
 **Room Objective:**  
 Work through an alert from start to finish.
+
+---
+
+### Key Learning
+
+- Investigate, record a verdict, add a comment, close or escalate
+- Escalate real threats with the evidence gathered
+- Close false positives with a short reason
+
+---
 
 Triage is also called alert review, handling, processing, investigation or analysis.
 
@@ -322,8 +372,28 @@ Returned after a correct triage of the third alert.
 
 ## Task 6: Conclusion
 
+### Key Learning
+
+- A repeatable triage routine beats instinct
+- Take the highest severity and oldest first
+- Write down what was checked
+
+---
+
 - Closing an alert as True Positive does not stop the attack
 - Next: commenting, reporting and escalation
+
+---
+
+### Insight
+
+> Comments are how my reasoning survives after the alert is closed
+
+---
+
+### Common Struggles
+
+- Closing without writing why
 
 ---
 

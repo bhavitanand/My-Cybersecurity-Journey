@@ -58,6 +58,13 @@ Understand why web applications attract attackers.
 
 ---
 
+### Key Learning
+
+- Web apps are **always online and exposed**, usually with a database behind them
+- Owners carry responsibility for user data
+
+---
+
 Applications moved from the desktop to the browser: static desktop software in the 1990s, dynamic web apps in the 2000s, cloud and SaaS in the 2010s. Web apps are easier to access and update, but they are **always online, publicly exposed and usually connected to databases**, so they are often the first step of a larger attack.
 
 | Risk for the owner | Risk for the user |
@@ -89,10 +96,29 @@ Whoever runs the service holds the data and the duty to protect it.
 
 ---
 
+### Insight
+
+> Convenience for users is also convenience for attackers
+
+---
+
+### Common Struggles
+
+- Treating a small public site as low value
+
+---
+
 ## Task 3: Web Infrastructure
 
 **Room Objective:**  
 Break a website into its parts.
+
+---
+
+### Key Learning
+
+- Request, process, response
+- Three parts: **application, web server, host machine**
 
 ---
 
@@ -139,10 +165,29 @@ It is the layer underneath the other two.
 
 ---
 
+### Insight
+
+> Knowing which part failed decides who fixes it
+
+---
+
+### Common Struggles
+
+- Calling everything "the website"
+
+---
+
 ## Task 4: Protecting the Web
 
 **Room Objective:**  
 Match protections to each layer and read an access log.
+
+---
+
+### Key Learning
+
+- Each layer has its own protections
+- Access logs record client, time, page, status and user agent
 
 ---
 
@@ -186,10 +231,29 @@ It covers dependencies, the web server and the host.
 
 ---
 
+### Insight
+
+> A normal journey through a site is my baseline
+
+---
+
+### Common Struggles
+
+- Enabling protections but not logging
+
+---
+
 ## Task 5: Defense Systems
 
 **Room Objective:**  
 Understand CDN, WAF and antivirus.
+
+---
+
+### Key Learning
+
+- **CDN** shields the origin, **WAF** filters requests, **antivirus** protects the host
+- WAF detection: signature, heuristic, anomaly, reputation
 
 ---
 
@@ -238,10 +302,30 @@ Accurate for known attacks, blind to new ones.
 
 ---
 
+### Insight
+
+> Each defence sees a different thing
+
+---
+
+### Common Struggles
+
+- Expecting one product to cover all three layers
+
+---
+
 ## Task 6: Practice Scenario
 
 **Room Objective:**  
 Harden the three layers of Secure-A-Site before it goes live.
+
+---
+
+### Key Learning
+
+- Apply the layered controls to one site before launch
+- Secure code and input checks protect the application
+- WAF, logging and hardening protect the rest
 
 ---
 

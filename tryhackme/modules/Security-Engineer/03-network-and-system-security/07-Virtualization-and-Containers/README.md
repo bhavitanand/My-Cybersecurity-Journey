@@ -56,6 +56,14 @@ Understand the abstraction layer and why it is used.
 
 ---
 
+### Key Learning
+
+- Virtualisation runs many guests on one host
+- Better use of hardware and easy snapshots
+- Guests share physical resources
+
+---
+
 Virtualisation puts a layer over hardware so one device runs several virtual machines. It cuts cost, makes scaling easier and allocates resources efficiently. The OS inside a VM is the **guest**; the one running the virtualisation is the **host**.
 
 ---
@@ -78,10 +86,30 @@ It runs on top of the host.
 
 ---
 
+### Insight
+
+> Isolation between guests is the security property to protect
+
+---
+
+### Common Struggles
+
+- Mixing up host and guest
+
+---
+
 ## Task 3: Hypervisors
 
 **Room Objective:**  
 Tell the two types apart.
+
+---
+
+### Key Learning
+
+- Type 1 runs on hardware, type 2 on an operating system
+- Bare metal hypervisors suit servers
+- Hosted ones suit desktops and labs
 
 ---
 
@@ -112,10 +140,30 @@ Nothing sits between them and the hardware.
 
 ---
 
+### Insight
+
+> The hypervisor is the most valuable target
+
+---
+
+### Common Struggles
+
+- Swapping the two types
+
+---
+
 ## Task 4: Containers
 
 **Room Objective:**  
 Compare containers with virtual machines.
+
+---
+
+### Key Learning
+
+- Containers share the host kernel
+- They start quickly and are easy to move
+- A kernel flaw can affect every container
 
 ---
 
@@ -132,10 +180,30 @@ They share the host kernel.
 
 ---
 
+### Insight
+
+> Lighter than VMs, with weaker isolation
+
+---
+
+### Common Struggles
+
+- Treating a container as a full VM
+
+---
+
 ## Task 5: Docker
 
 **Room Objective:**  
 Run an application in a container.
+
+---
+
+### Key Learning
+
+- Docker builds and runs images
+- Images are built from layers
+- Pull images from trusted publishers
 
 ---
 
@@ -160,10 +228,30 @@ Served by the Flask application in the container.
 
 ---
 
+### Insight
+
+> An image carries whatever vulnerabilities were built into it
+
+---
+
+### Common Struggles
+
+- Running containers as root
+
+---
+
 ## Task 6: Kubernetes
 
 **Room Objective:**  
 Inspect an orchestrated cluster.
+
+---
+
+### Key Learning
+
+- Kubernetes orchestrates containers into pods and services
+- Pods are the smallest unit
+- The control plane keeps the declared state
 
 ---
 

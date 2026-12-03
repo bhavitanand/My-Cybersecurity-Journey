@@ -54,10 +54,40 @@ Set up with `Exercise.pcapng`. Do not interact with any listed domain or IP.
 
 ---
 
+### Key Learning
+
+- Moves from reading packets to summarising and filtering a large capture
+- Indicators in it must not be visited
+
+---
+
+With tens of thousands of packets, reading in order is not realistic, so statistics and filters come first.
+
+---
+
+### Insight
+
+> Start with the summary, not packet one
+
+---
+
+### Common Struggles
+
+- Interacting with a domain found in a capture
+
+---
+
 ## Task 2: Statistics | Summary
 
 **Room Objective:**  
 Understand the scope of a capture.
+
+---
+
+### Key Learning
+
+- Statistics menu: resolved addresses, protocol hierarchy, conversations, endpoints
+- GeoIP databases add country, city and AS organisation
 
 ---
 
@@ -69,6 +99,10 @@ Understand the scope of a capture.
 | Endpoints | Individual addresses, MAC vendor names |
 
 Name resolution and MaxMind GeoIP databases are enabled in Preferences.
+
+---
+
+Protocol hierarchy shows what the capture is made of, conversations show which pairs talk and how much, and endpoints list each host. GeoIP only appears when the databases are configured in the preferences.
 
 ---
 
@@ -117,6 +151,18 @@ GeoIP AS organisation column.
 
 ---
 
+### Insight
+
+> The biggest talker is the first host to look at
+
+---
+
+### Common Struggles
+
+- Reading bytes when the question asks for kilobytes
+
+---
+
 ## Task 3: Statistics | Protocol Details
 
 **Room Objective:**  
@@ -124,9 +170,21 @@ Break down specific protocols.
 
 ---
 
+### Key Learning
+
+- Protocol specific statistics exist for IPv4, DNS and HTTP
+- DNS statistics show response times
+- HTTP statistics group requests by host
+
+---
+
 - IPv4 / IPv6 Statistics
 - DNS: codes, types, service statistics
 - HTTP: request and response codes, requests by host
+
+---
+
+IPv4 statistics rank addresses and ports, DNS statistics include request and response timing, and HTTP statistics group requests by host. Each answers a question that would take several filters by hand.
 
 ---
 
@@ -157,10 +215,30 @@ HTTP requests by host.
 
 ---
 
+### Insight
+
+> Unusual hosts show up quickly in a request list
+
+---
+
+### Common Struggles
+
+- Opening the wrong statistics view for the protocol
+
+---
+
 ## Task 4: Packet Filtering | Principles
 
 **Room Objective:**  
 Understand filter types and syntax.
+
+---
+
+### Key Learning
+
+- **Capture filters** limit what is recorded, **display filters** limit what is shown
+- Their syntax is different
+- Operators: `==`, `!=`, `>`, `<`, `and`, `or`, `not`
 
 ---
 
@@ -180,10 +258,39 @@ Prefer `!(ip.src == x)` over `ip.src != x`. Filter bar: green valid, red invalid
 
 ---
 
+```text
+Capture filter:  tcp port 80
+Display filter:  tcp.port == 80
+```
+
+A capture filter cannot be undone after the fact, so during an investigation I would rather capture more and filter on display.
+
+---
+
+### Insight
+
+> What a capture filter drops is gone
+
+---
+
+### Common Struggles
+
+- Typing capture filter syntax into the display bar
+
+---
+
 ## Task 5: Packet Filtering | Protocol Filters
 
 **Room Objective:**  
 Filter by protocol fields.
+
+---
+
+### Key Learning
+
+- Filter by protocol and then by field
+- `ip`, `tcp`, `udp`, `dns` and `http` fields can be combined
+- Count shown in the status bar answers how many
 
 ---
 
@@ -199,6 +306,16 @@ dns.qry.type == 1
 ```
 
 `ip.addr` ignores direction; `ip.src` and `ip.dst` do not.
+
+---
+
+```text
+ip
+ip.ttl < 10
+tcp.port == 4444
+http.request.method == "GET" and tcp.dstport == 80
+dns.qry.type == 1
+```
 
 ---
 
@@ -247,10 +364,30 @@ Filtered on query type 1 requests.
 
 ---
 
+### Insight
+
+> Port 4444 is a common default for attack tools, so it earns a look
+
+---
+
+### Common Struggles
+
+- Using `tcp.port` when only the destination port is meant
+
+---
+
 ## Task 6: Advanced Filtering
 
 **Room Objective:**  
 Search inside fields and use functions.
+
+---
+
+### Key Learning
+
+- `contains` and `matches` search inside values
+- `in {}` tests a set, `upper()`, `lower()` and `string()` transform fields
+- Profiles and filter buttons save work
 
 ---
 
@@ -263,6 +400,16 @@ Search inside fields and use functions.
 | string | `string(frame.number) matches "[13579]$"` |
 
 Wireshark also supports filter bookmarks, buttons and profiles.
+
+---
+
+```text
+http.server contains "Microsoft-IIS" and !(tcp.srcport == 80)
+tcp.port in {3333 4444 9999}
+string(ip.ttl) matches "[02468]$"
+```
+
+These show the technique behind the questions. A profile stores columns, colours and settings, which is how the checksum question changes its answer.
 
 ---
 
@@ -317,6 +464,12 @@ Switched profile and counted.
 
 **Explanation:**  
 Applied the saved button.
+
+---
+
+### Insight
+
+> Converting a field to text opens up pattern matching on numbers
 
 ---
 

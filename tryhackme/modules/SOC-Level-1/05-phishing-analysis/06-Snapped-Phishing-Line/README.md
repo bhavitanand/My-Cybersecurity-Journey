@@ -52,6 +52,28 @@ Investigate the emails, the site and the kit inside the lab VM.
 
 ---
 
+### Key Learning
+
+- Several departments received mail and some users already submitted credentials
+- Follow the chain: email, attachment, page, kit, collection log
+- Phishing kits left on the server expose how the campaign works
+
+---
+
+The scenario is at SwiftSpend Financial. Because accounts are already affected, this is both phishing analysis and the start of incident response: the questions are who received it, who gave away a password and where it went.
+
+### Investigation Flow
+
+1. Open the messages in the `phish-emails` folder and note sender and recipients
+2. Inspect the attachment to find where it redirects, using the lab browser only
+3. Browse the exposed `/data` path on the site and collect the kit
+4. Hash the kit and check it on VirusTotal
+5. Read the log for submitted credentials and `submit.php` for the destination address
+
+A phishing kit is the packaged fake site. Its server side script shows where stolen data is sent, which gives an indicator that is not visible in the email at all. All of this was done inside the isolated lab machine.
+
+---
+
 ### Q1: Who received the "Quote for Services Rendered" email?
 
 `William McClean`
@@ -161,6 +183,7 @@ Decoded with CyberChef.
 
 - Stopping at the first email
 - Forgetting to check which users submitted data
+- Recording only the email indicators and not the collection address
 
 ---
 

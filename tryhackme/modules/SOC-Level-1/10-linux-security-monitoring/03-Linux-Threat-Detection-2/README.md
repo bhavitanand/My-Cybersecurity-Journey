@@ -57,12 +57,24 @@ Run and recognise discovery commands.
 
 ---
 
+### Key Learning
+
+- Discovery covers OS, users, processes, network and sandbox
+- The same commands as administrators use
+- `whoami` from a service is a strong signal
+
+---
+
 | Goal | Commands |
 |-----|----------|
 | OS and files | `uname -a`, `lsb_release -a`, `env` |
 | Users | `id`, `whoami`, `w`, `last`, `cat /etc/passwd` |
 | Processes and network | `ps aux`, `ss -tnlp`, `ip a` |
 | Cloud or sandbox | `systemd-detect-virt`, `lsmod`, `uptime` |
+
+---
+
+Botnets run these automatically, so they tend to arrive as a fast burst right after login.
 
 ---
 
@@ -84,10 +96,30 @@ Found in the `ps aux` output.
 
 ---
 
+### Insight
+
+> Speed suggests a script rather than a person
+
+---
+
+### Common Struggles
+
+- Forgetting cloud and sandbox checks are discovery too
+
+---
+
 ## Task 3: Detecting Discovery
 
 **Room Objective:**  
 Investigate an alert for a spike of discovery commands.
+
+---
+
+### Key Learning
+
+- Find the parent before judging
+- Scripts can run many commands quickly
+- Read the script to judge intent
 
 ---
 
@@ -98,6 +130,10 @@ ausearch -i --ppid <script pid>
 ```
 
 The same command may be an administrator, a monitoring tool or an attacker. The parent decides.
+
+---
+
+A troubleshooting script and an attacker script can run identical commands, so the script path, owner and contents decide.
 
 ---
 
@@ -128,10 +164,30 @@ Written in the script, which points to troubleshooting use that needs confirming
 
 ---
 
+### Insight
+
+> Ask the owner before calling it malicious
+
+---
+
+### Common Struggles
+
+- Skipping the script's contents
+
+---
+
 ## Task 4: Motivation for Attacks
 
 **Room Objective:**  
 Find how files were brought onto the host.
+
+---
+
+### Key Learning
+
+- Downloads by wget, curl or scp
+- Check domain, path and file type
+- `scp` from outside appears as a login
 
 ---
 
@@ -144,6 +200,10 @@ ausearch -i -x scp
 ```
 
 If the attacker pushes a file with `scp` from their own machine, the victim shows an SSH login and no transfer command.
+
+---
+
+Check the domain, the destination path and the file type together. A vendor domain saving a package is different from a script landing in `/var/tmp`.
 
 ---
 
@@ -174,10 +234,30 @@ A script into a temporary folder, compared with a known vendor package.
 
 ---
 
+### Insight
+
+> Where it was saved says a lot about why
+
+---
+
+### Common Struggles
+
+- Expecting an scp upload to appear as a command on the victim
+
+---
+
 ## Task 5: Dota3: First Actions
 
 **Room Objective:**  
 Trace the start of the infection.
+
+---
+
+### Key Learning
+
+- Brute force, discovery, persistence by password and key
+- CPU checks suggest mining
+- Key replacement locks others out
 
 ---
 
@@ -187,6 +267,10 @@ Dota3 brute forces SSH, then checks CPU and memory, changes the user's password 
 grep Accepted /home/ubuntu/scenario/auth.log
 ausearch -i -if /home/ubuntu/scenario/audit.log
 ```
+
+---
+
+Hardware checks come early because mining is only worth it on a capable machine.
 
 ---
 
@@ -217,10 +301,30 @@ Checking for security tools before continuing.
 
 ---
 
+### Insight
+
+> Attackers lock out competitors as well as owners
+
+---
+
+### Common Struggles
+
+- Treating the password change as an admin action
+
+---
+
 ## Task 6: Dota3: Miner Setup
 
 **Room Objective:**  
 Follow the transfer, scan and miner launch.
+
+---
+
+### Key Learning
+
+- Hidden temp folder, internal scan, miner with `nohup`
+- The archive is uploaded over SSH
+- The scanner looks for more victims
 
 ---
 

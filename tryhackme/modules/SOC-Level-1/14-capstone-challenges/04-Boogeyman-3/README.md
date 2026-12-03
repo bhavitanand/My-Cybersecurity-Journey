@@ -56,6 +56,14 @@ Assess the impact between 29 and 30 August 2023.
 
 ---
 
+### Key Learning
+
+- Track each account and host as the intrusion spreads
+- Move host by host
+- Record credentials used at each step
+
+---
+
 The CEO reported an attachment that seemed to do nothing. I set that time range, found the process that started the payload and followed its children, then moved to the next account and host.
 
 ---

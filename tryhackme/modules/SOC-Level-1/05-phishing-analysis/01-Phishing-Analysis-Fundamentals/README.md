@@ -58,10 +58,43 @@ Understand why phishing remains a common initial access route.
 
 ---
 
+### Key Learning
+
+- Spam is mostly noise, **phishing** is built to get something: credentials, money or code execution
+- One user clicking once is enough to give an attacker a foothold
+- My job as a defender is to take the email apart, judge it, and feed what I learn back into controls
+
+---
+
+Phishing keeps working because it attacks the person and not the system. Firewalls and patching do nothing if a user is persuaded to type a password into a fake page or to open an attachment. The room's approach is to look at the **raw message**, work out where it really came from and what it wants, and only then decide whether it is benign or malicious. All the samples are `.eml` files in the `Email Samples` folder on the lab machine.
+
+---
+
+### Insight
+
+> An email is evidence, so I read it as a file and not as a message addressed to me
+
+---
+
+### Common Struggles
+
+- Treating spam and phishing as the same level of risk
+- Judging a mail by how professional it looks
+
+---
+
 ## Task 2: The Email Address
 
 **Room Objective:**  
 Break an address into its parts.
+
+---
+
+### Key Learning
+
+- Address = **username** + `@` + **domain**
+- The domain decides which mail server receives it
+- Look-alike domains are where most of the deception lives
 
 ---
 
@@ -75,6 +108,10 @@ Ray Tomlinson introduced the `@` symbol on ARPANET in the 1970s.
 
 ---
 
+The room compares an address to a postal address: the domain is the building and the username is the mailbox inside it. That matters in triage because the two halves can be faked differently. A convincing username such as `support` or `billing` means nothing if the domain after the `@` is not one the organisation really owns, so I read the domain character by character, for things like a missing letter or a swapped one.
+
+---
+
 ### Q1: Identify the domain in `hatsalesman@tryhatme.com`
 
 `tryhatme.com`
@@ -84,10 +121,31 @@ Everything after the `@`.
 
 ---
 
+### Insight
+
+> The part before the `@` is chosen freely, the part after it is what I check
+
+---
+
+### Common Struggles
+
+- Reading the username and skipping the domain
+- Missing one letter changes such as `microsof.com`
+
+---
+
 ## Task 3: Email Delivery
 
 **Room Objective:**  
 Follow an email from sender to recipient.
+
+---
+
+### Key Learning
+
+- **SMTP** sends, **POP3** and **IMAP** retrieve
+- DNS tells the sending server where the recipient's mail server is
+- POP3 keeps mail on one device, IMAP keeps it on the server and synced
 
 ---
 
@@ -104,6 +162,16 @@ Follow an email from sender to recipient.
 3. DNS replies
 4. Message is delivered
 5. Recipient retrieves it with POP3 or IMAP
+
+---
+
+Knowing the route explains what appears in headers later. Every server that handles a message can add to it, so the path from sender to recipient leaves a trail I can read.
+
+```text
+Sender client --SMTP--> sender's mail server --(DNS lookup)--> recipient's mail server --POP3/IMAP--> recipient
+```
+
+The POP3 and IMAP difference also matters during response: with IMAP a malicious message is still on the server and can be searched and removed centrally, while a message pulled down with POP3 may now only exist on the user's device.
 
 ---
 
@@ -134,6 +202,19 @@ It syncs across devices.
 
 ---
 
+### Insight
+
+> Where the mail is stored decides where I have to go to remove it
+
+---
+
+### Common Struggles
+
+- Swapping which protocol sends and which receives
+- Forgetting that DNS is part of delivery
+
+---
+
 ## Task 4: Email Headers
 
 **Room Objective:**  
@@ -141,9 +222,30 @@ Extract metadata from a message.
 
 ---
 
+### Key Learning
+
+- **Header** is metadata, **body** is content
+- The mail client hides most header fields, the **message source** shows all of them
+- `X-Originating-IP` and `Reply-To` are only reliably visible in the source
+
+---
+
 An email has a **header** (metadata) and a **body** (content). Key fields: From, To, Reply-To, Subject, Date.
 
 View the raw source in Thunderbird with **View → Message Source** or `Ctrl + U`.
+
+---
+
+| Field | What it tells me | What to compare it with |
+|------|------------------|------------------------|
+| From | Claimed sender | The real address behind the display name |
+| Reply-To | Where answers go | The From domain |
+| To | Intended recipient | Whether the user was addressed or only copied |
+| Subject | The hook | Urgency, money, threats |
+| Date | When it was sent | Other reports of the same campaign |
+| X-Originating-IP | Where it was sent from | The sender domain's real infrastructure |
+
+A From field can be written to say anything. The value of the raw source is that it holds details the sender did not design for me to look at.
 
 ---
 
@@ -171,10 +273,25 @@ Visible only in the message source.
 
 ---
 
+### Common Struggles
+
+- Only reading what Thunderbird renders
+- Not comparing Reply-To with From
+
+---
+
 ## Task 5: Email Body
 
 **Room Objective:**  
 Inspect HTML and rebuild attachments.
+
+---
+
+### Key Learning
+
+- Bodies are plain text or **HTML**
+- HTML can hide where a link or image really points
+- Attachments travel inside the message as encoded text, usually **base64**
 
 ---
 
@@ -185,6 +302,10 @@ Inspect HTML and rebuild attachments.
 | Content-Transfer-Encoding | e.g. base64 |
 
 The base64 block can be decoded in CyberChef to recover the file.
+
+---
+
+Rendered view and source view are two readings of the same message. The rendered view shows what the victim saw, including logos and buttons. The source shows the real `href` behind each button, remote images that the client blocked, and the MIME blocks that hold attachments. Base64 is only an encoding, not protection, so copying the block into CyberChef (From Base64, then save the output) gives back the original file. I do that in the lab VM only, because the rebuilt file is the real attachment.
 
 ---
 
@@ -215,10 +336,31 @@ Found in the rebuilt PDF.
 
 ---
 
+### Insight
+
+> Base64 hides a file from my eyes, not from my tools
+
+---
+
+### Common Struggles
+
+- Copying the base64 block with a header line still attached
+- Opening a rebuilt attachment on a normal machine
+
+---
+
 ## Task 6: Types of Phishing
 
 **Room Objective:**  
 Recognise malicious email types and their signs.
+
+---
+
+### Key Learning
+
+- The names describe **who is targeted and through what channel**
+- The tricks stay the same: spoofing, urgency, brand copying, hidden links, disguised files
+- Indicators are **defanged** before being shared
 
 ---
 
@@ -246,6 +388,10 @@ Recognise malicious email types and their signs.
 ```text
 http://www.suspiciousdomain.com  ->  hxxp[://]www[.]suspiciousdomain[.]com
 ```
+
+---
+
+Spear phishing and whaling use research about the victim, so they often have fewer obvious mistakes than bulk phishing. Smishing and vishing move the same pressure to SMS and phone calls, where there is no header to inspect at all. For email, I work through the sender first, then the wording, then every link and attachment. Defanging replaces characters so that nothing in my notes or ticket can be clicked by accident.
 
 ---
 
@@ -285,17 +431,34 @@ Named at the start of that header.
 
 ---
 
+### Insight
+
+> Urgency is the one sign that survives even when the spelling is perfect
+
+---
+
 ### Common Struggles
 
-- Trusting the display name
-- Clicking a link while analysing it
-- Skipping the message source
+- Relying on bad grammar as the main test
+- Pasting live links into tickets
 
 ---
 
 ## Task 7: Conclusion
 
+### Key Learning
+
+- **BEC** uses a real internal mailbox
+- Sender checks pass because the account is genuine
+- The tell is in the request: payments, changed bank details, urgency
+
+---
+
 **Business Email Compromise:** an attacker uses a real internal mailbox to trick others.
+
+---
+
+Business Email Compromise is the case where header checks help least. The mail really does come from a colleague's account, because the attacker is signed into it. Detection moves from "is this address real" to "is this normal for this person", and confirmation should happen through another channel such as a phone call to a known number.
 
 ---
 
@@ -305,6 +468,18 @@ Named at the start of that header.
 
 **Explanation:**  
 It is convincing because the account is genuine.
+
+---
+
+### Insight
+
+> A genuine sender does not make a genuine request
+
+---
+
+### Common Struggles
+
+- Closing an alert because SPF and the sender look fine
 
 ---
 

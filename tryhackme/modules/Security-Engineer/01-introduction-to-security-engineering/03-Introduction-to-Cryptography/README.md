@@ -59,6 +59,14 @@ Understand classical ciphers and why they fail.
 
 ---
 
+### Key Learning
+
+- Cryptography protects confidentiality and integrity
+- Encryption hides content, hashing detects change
+- Classical ciphers show the idea but are easy to break
+
+---
+
 - **Caesar cipher:** a substitution cipher that shifts each letter by a fixed amount. There are only 25 useful keys, so brute force breaks it at once.
 - **Transposition cipher:** keeps the letters and changes their order according to a key.
 - **Monoalphabetic substitution:** maps every letter to another. The keyspace is huge, but **frequency analysis** breaks it, because letters such as e, t and a remain the most common. A site like quipqiup solves it in moments.
@@ -76,10 +84,29 @@ The text is a substitution cipher, and solving it reveals the quote and its auth
 
 ---
 
+### Insight
+
+> It protects data even where the network cannot be trusted
+
+---
+
+### Common Struggles
+
+- Confusing encoding with encryption
+
+---
+
 ## Task 2: Symmetric Encryption
 
 **Room Objective:**  
 Encrypt and decrypt with a single shared key.
+
+---
+
+### Key Learning
+
+- One shared key for both directions
+- Fast, but the key has to be shared safely
 
 ---
 
@@ -127,10 +154,29 @@ gpg handles Camellia the same way as AES.
 
 ---
 
+### Insight
+
+> The hard part is not the algorithm but the key
+
+---
+
+### Common Struggles
+
+- Reusing keys and passwords
+
+---
+
 ## Task 3: Asymmetric Encryption
 
 **Room Objective:**  
 Use RSA key pairs.
+
+---
+
+### Key Learning
+
+- Public key encrypts, private key decrypts
+- Slower, so often used to protect a symmetric key
 
 ---
 
@@ -182,10 +228,29 @@ The final byte of `prime2`.
 
 ---
 
+### Insight
+
+> Asymmetric solves the sharing problem
+
+---
+
+### Common Struggles
+
+- Using the wrong key of the pair
+
+---
+
 ## Task 4: Diffie-Hellman Key Exchange
 
 **Room Objective:**  
 Agree on a secret while others are listening.
+
+---
+
+### Key Learning
+
+- Two sides agree a secret over an open channel
+- It does not authenticate either side
 
 ---
 
@@ -225,10 +290,29 @@ The final byte of the P value.
 
 ---
 
+### Insight
+
+> Without authentication a man in the middle can sit between them
+
+---
+
+### Common Struggles
+
+- Thinking the shared secret is ever transmitted
+
+---
+
 ## Task 5: Hashing
 
 **Room Objective:**  
 Detect changes with digests and HMAC.
+
+---
+
+### Key Learning
+
+- A hash is one way and fixed length
+- HMAC adds a secret key
 
 ---
 
@@ -272,10 +356,29 @@ Computed with `openssl dgst` and the given key.
 
 ---
 
+### Insight
+
+> A matching hash shows the data did not change
+
+---
+
+### Common Struggles
+
+- Calling hashing "encryption"
+
+---
+
 ## Task 6: PKI and SSL/TLS
 
 **Room Objective:**  
 See how certificates stop man-in-the-middle.
+
+---
+
+### Key Learning
+
+- Certificates bind a public key to an identity
+- A certificate authority vouches for it
 
 ---
 
@@ -313,10 +416,30 @@ Taken from the "Not After" field.
 
 ---
 
+### Insight
+
+> Trust in TLS is trust in who signed the certificate
+
+---
+
+### Common Struggles
+
+- Clicking past certificate warnings
+
+---
+
 ## Task 7: Authenticating with Passwords
 
 **Room Objective:**  
 Store passwords so a breach does not hand them over.
+
+---
+
+### Key Learning
+
+- Store salted hashes, never plain passwords
+- A salt makes identical passwords hash differently
+- Slow hashing functions make guessing expensive
 
 ---
 
@@ -350,9 +473,7 @@ A common password, so its unsalted MD5 can simply be looked up.
 
 ### Common Struggles
 
-- Choosing which key encrypts for confidentiality and which for authenticity
-- Treating hashing as encryption that can be reversed
-- Leaving out `-pbkdf2` or `-iter` on decryption after using them to encrypt
+- Believing a hash alone is enough without a salt
 
 ---
 

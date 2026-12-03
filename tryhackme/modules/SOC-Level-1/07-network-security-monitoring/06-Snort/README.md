@@ -60,10 +60,22 @@ Set up `Task-Exercises` and the traffic generator.
 
 ---
 
+### Key Learning
+
+- Exercise files and a traffic generator come with the VM
+- Run the generator before live tasks
+- The exercise folder holds rules and captures
+
+---
+
 ```bash
 sudo ./traffic-generator.sh
 ./.easy.sh
 ```
+
+---
+
+The generator creates traffic so Snort has something to observe in live modes.
 
 ---
 
@@ -76,10 +88,29 @@ Confirms the exercise folder works.
 
 ---
 
+### Insight
+
+> Without traffic a working rule looks broken
+
+---
+
+### Common Struggles
+
+- Forgetting to start the generator
+
+---
+
 ## Task 3: Introduction to IDS/IPS
 
 **Room Objective:**  
 Separate detection from prevention.
+
+---
+
+### Key Learning
+
+- IDS alerts, **IPS** stops
+- Network and host variants of each, plus behaviour analysis
 
 ---
 
@@ -90,6 +121,10 @@ Separate detection from prevention.
 | NIPS | Network | Stop |
 | HIPS | Host | Stop |
 | NBA | Network | Stop anomalies, needs baselining |
+
+---
+
+Snort can run as either: it detects when watching a copy of the traffic and can prevent when placed inline. Behaviour analysis learns normal traffic first, which is why a poisoned training period would teach it the wrong normal.
 
 ---
 
@@ -156,6 +191,18 @@ Learning what normal looks like.
 
 ---
 
+### Insight
+
+> Blocking raises the cost of a false positive
+
+---
+
+### Common Struggles
+
+- Mixing up the host and network versions
+
+---
+
 ## Task 4: First Interaction
 
 **Room Objective:**  
@@ -163,10 +210,22 @@ Check the install and configuration.
 
 ---
 
+### Key Learning
+
+- Check version and **test the configuration** before using it
+- `-V` shows the build
+- `-T` validates configuration and rules
+
+---
+
 ```bash
 snort -V
 sudo snort -c /etc/snort/snort.conf -T
 ```
+
+---
+
+`-T` loads everything and reports errors and the number of rules without processing traffic.
 
 ---
 
@@ -197,10 +256,29 @@ From the test output.
 
 ---
 
+### Insight
+
+> Test mode is the cheapest way to catch a mistake
+
+---
+
+### Common Struggles
+
+- Editing rules and running without testing
+
+---
+
 ## Tasks 5-6: Sniffer and Logger Modes
 
 **Room Objective:**  
 View and save traffic.
+
+---
+
+### Key Learning
+
+- Sniffer shows packets, logger saves them
+- Logs written by root need the right permissions to read
 
 ---
 
@@ -214,6 +292,16 @@ View and save traffic.
 | `-n` | Number of packets |
 
 Logs created with sudo belong to root.
+
+---
+
+```bash
+sudo snort -v -i eth0
+sudo snort -dev -K ASCII -l .
+snort -r snort.log.<id> 'tcp port 80'
+```
+
+Binary logs can be read back with `-r` and narrowed with a BPF filter.
 
 ---
 
@@ -262,10 +350,29 @@ Read with a port filter.
 
 ---
 
+### Insight
+
+> A saved log can be re-read many ways
+
+---
+
+### Common Struggles
+
+- Not noticing log file ownership
+
+---
+
 ## Task 7: IDS/IPS Mode
 
 **Room Objective:**  
 Alert on live traffic.
+
+---
+
+### Key Learning
+
+- IDS mode applies rules and writes alerts
+- `-A` chooses how much is shown
 
 ---
 
@@ -283,12 +390,33 @@ alert icmp any any <> any any (msg: "ICMP Packet Found"; sid: 100001; rev:1;)
 
 ---
 
+| Option | Output |
+|-------|--------|
+| `-A console` | Fast alerts on screen |
+| `-A cmg` | Header with payload |
+| `-A fast` | One line per alert to file |
+| `-A full` | Detailed alerts to file |
+
+---
+
 ### Q1: How many HTTP GET methods were detected?
 
 `2`
 
 **Explanation:**  
 From the exit summary.
+
+---
+
+### Insight
+
+> Pick the output to match whether a person is watching
+
+---
+
+### Common Struggles
+
+- Forgetting `-c` and getting no alerts
 
 ---
 
@@ -299,10 +427,21 @@ Run rules over captures.
 
 ---
 
+### Key Learning
+
+- `-r` or `--pcap-list` replays captures through the rules
+- Different configurations give different counts
+
+---
+
 ```bash
 sudo snort -c /etc/snort/snort.conf -A full -l . -r mx-1.pcap
 sudo snort -c /etc/snort/snort.conf -A full -l . --pcap-list="mx-2.pcap mx-3.pcap"
 ```
+
+---
+
+The summary at the end reports alerts and protocol statistics. Comparing `snort.conf` and `snortv2.conf` on the same file shows how much the rule set decides what gets seen.
 
 ---
 
@@ -369,10 +508,29 @@ Summary.
 
 ---
 
+### Insight
+
+> No alerts may only mean no matching rule
+
+---
+
+### Common Struggles
+
+- Reading counts from the wrong run
+
+---
+
 ## Task 9: Rule Structure
 
 **Room Objective:**  
 Write rules against `task9.pcap`.
+
+---
+
+### Key Learning
+
+- Actions: alert, log, drop, reject
+- Options filter on flags, content and more
 
 ---
 
@@ -384,6 +542,14 @@ Write rules against `task9.pcap`.
 | reject | Block, log, end session |
 
 Snort 2 protocols: IP, TCP, UDP, ICMP.
+
+---
+
+```text
+alert tcp any any <> any any (msg:"SYN"; flags:S; sid:1000001; rev:1;)
+alert tcp any any <> any any (msg:"PSH ACK"; flags:PA; sid:1000002; rev:1;)
+alert ip any any <> any any (msg:"Same IP"; sameip; sid:1000003; rev:1;)
+```
 
 ---
 
@@ -432,7 +598,27 @@ Tracks revisions.
 
 ---
 
+### Insight
+
+> Small rules that do one thing are easy to trust
+
+---
+
+### Common Struggles
+
+- Using the wrong direction operator
+
+---
+
 ## Tasks 10-11: Operation Logic and Conclusion
+
+### Key Learning
+
+- Decoder, pre-processors, detection engine, logging, outputs
+- Rule sets come from community and vendor sources
+- Back up configuration before editing
+
+---
 
 Components: packet decoder, pre-processors, detection engine, logging and alerting, outputs. Rule sets: community, registered, subscriber.
 
@@ -443,10 +629,15 @@ Components: packet decoder, pre-processors, detection engine, logging and alerti
 
 ---
 
+### Insight
+
+> Knowing the pipeline tells me where a problem can sit
+
+---
+
 ### Common Struggles
 
-- Forgetting `-c` and getting no alerts
-- Not noticing log file ownership
+- Changing configuration without a backup
 
 ---
 

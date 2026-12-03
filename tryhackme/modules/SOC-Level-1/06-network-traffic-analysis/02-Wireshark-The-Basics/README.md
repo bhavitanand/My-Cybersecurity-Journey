@@ -55,6 +55,17 @@ Know which capture to use.
 
 ---
 
+### Key Learning
+
+- Wireshark reads live traffic and capture files
+- It is a **protocol analyser**, not an IDS
+
+---
+
+It shows packets and does not decide whether they are bad; that judgement is mine. Two files are provided, one matching the screenshots and one for the questions. My earlier notes are under [Networking](../../../Cyber-Security-101/05-networking).
+
+---
+
 ### Q1: Which file simulates the screenshots?
 
 `http1.pcapng`
@@ -73,10 +84,29 @@ The task capture.
 
 ---
 
+### Insight
+
+> The tool shows, the analyst decides
+
+---
+
+### Common Struggles
+
+- Answering from the screenshot file and not the exercise file
+
+---
+
 ## Task 2: Tool Overview
 
 **Room Objective:**  
 Understand the interface and file details.
+
+---
+
+### Key Learning
+
+- Three panes: **packet list, packet details, packet bytes**
+- Capture File Properties gives hash, times, comments and counts
 
 ---
 
@@ -89,6 +119,10 @@ Understand the interface and file details.
 - Colouring rules highlight protocols
 - **File → Merge** combines captures
 - **Statistics → Capture File Properties** shows hash, times and comments
+
+---
+
+The list gives one line per packet, the details break the selected packet into layers and the bytes pane shows the raw hex and ASCII. Colouring rules highlight packet types so patterns stand out. Recording the file hash first shows which capture the findings came from.
 
 ---
 
@@ -119,10 +153,29 @@ Listed in the file properties.
 
 ---
 
+### Insight
+
+> Note the file hash before anything else, it is evidence
+
+---
+
+### Common Struggles
+
+- Missing the comments stored inside the capture
+
+---
+
 ## Task 3: Packet Dissection
 
 **Room Objective:**  
 Break packet 38 down layer by layer.
+
+---
+
+### Key Learning
+
+- A packet is nested layers: frame, Ethernet, IP, TCP or UDP, application
+- Clicking a field highlights its bytes
 
 ---
 
@@ -133,6 +186,16 @@ Break packet 38 down layer by layer.
 | IP | Addresses, TTL |
 | TCP / UDP | Ports, payload |
 | Application | HTTP, FTP, SMB data |
+
+---
+
+| Section in details pane | Typical fields |
+|------------------------|----------------|
+| Frame | Arrival time, length |
+| Ethernet | Source and destination MAC |
+| IP | Addresses, TTL |
+| TCP/UDP | Ports, payload size, flags |
+| HTTP/XML | Headers such as the e-tag, content |
 
 ---
 
@@ -181,10 +244,29 @@ From the HTTP headers.
 
 ---
 
+### Insight
+
+> Every layer answers a different question about the same packet
+
+---
+
+### Common Struggles
+
+- Looking for a field in the wrong layer
+
+---
+
 ## Task 4: Packet Navigation
 
 **Room Objective:**  
 Find specific information in a large capture.
+
+---
+
+### Key Learning
+
+- Go to packet, find packet, mark, comment, export objects, Expert Info
+- Find Packet can search the list, details or bytes
 
 ---
 
@@ -196,6 +278,10 @@ Find specific information in a large capture.
 | Packet comments | Stay in the file |
 | Export packets / objects | Share a subset or extract files |
 | Expert Info | Suggested problems by severity |
+
+---
+
+Search needs both the right input type (string, hex, regex) and the right pane, otherwise nothing is found even though the text is there. Export Objects rebuilds files carried over protocols such as HTTP, and Expert Info summarises warnings and errors by severity.
 
 ---
 
@@ -242,10 +328,23 @@ From the Warn category.
 
 ---
 
+### Insight
+
+> A packet comment is a good place to leave my reasoning
+
+---
+
 ## Task 5: Packet Filtering
 
 **Room Objective:**  
 Narrow traffic to what matters.
+
+---
+
+### Key Learning
+
+- **Apply as filter**, prepare as filter, conversation filter, follow stream
+- Display filters hide packets, they do not delete them
 
 ---
 
@@ -265,6 +364,10 @@ ip.addr == 192.168.1.2
 ```
 
 > If you can click on it, you can filter it
+
+---
+
+Right clicking a field builds the filter for me, which avoids syntax mistakes. Follow Stream reassembles both sides of a conversation into readable text. It sets a filter that has to be cleared to see everything again.
 
 ---
 
@@ -304,9 +407,45 @@ From the same response.
 
 ---
 
+### Insight
+
+> Follow Stream turns packets back into a conversation
+
+---
+
+### Common Struggles
+
+- Forgetting to clear a filter after following a stream
+
+---
+
 ## Task 6: Conclusion
 
+### Key Learning
+
+- Navigate, filter, follow, record
+- Check file properties first
+- Mark and comment important packets
+
+---
+
 - Next: statistics and advanced filtering
+
+---
+
+These basics are what the next two Wireshark rooms build on.
+
+---
+
+### Insight
+
+> Being quick at filtering matters more than knowing every menu
+
+---
+
+### Common Struggles
+
+- Forgetting a filter is still applied
 
 ---
 

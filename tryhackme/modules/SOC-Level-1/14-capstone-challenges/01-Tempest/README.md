@@ -64,12 +64,24 @@ Confirm the evidence and parse the logs.
 
 ---
 
+### Key Learning
+
+- Hash the evidence, then parse it
+- Keep original files unchanged
+- Timeline Explorer filters quickly
+
+---
+
 ```powershell
 Get-FileHash -Algorithm SHA256 .\capture.pcapng
 .\EvtxECmd.exe -f 'C:\Users\user\Desktop\Incident Files\sysmon.evtx' --csv 'C:\Users\user\Desktop\Incident Files' --csvf sysmon.csv
 ```
 
 The CSV opens in Timeline Explorer. SysmonView draws process relationships from an XML export.
+
+---
+
+Verifying hashes first means every finding can be tied to unchanged files. Converting EVTX to CSV lets thousands of events be filtered by column.
 
 ---
 
@@ -100,6 +112,18 @@ Same integrity check.
 
 ---
 
+### Insight
+
+> Integrity first, analysis second
+
+---
+
+### Common Struggles
+
+- Opening evidence without recording its hash
+
+---
+
 ## Task 4: Initial Access: Malicious Document
 
 **Room Objective:**  
@@ -107,7 +131,19 @@ Follow the children of `WinWord.exe`.
 
 ---
 
+### Key Learning
+
+- Start at Word and follow its children
+- DNS events give the domain and address
+- The document name anchors the search
+
+---
+
 The alert says a `.doc` was downloaded with `chrome.exe` and then ran a chain of commands. Sysmon event 1 (process) and 22 (DNS) carry most of it.
+
+---
+
+The document is the first known bad object, so its process ID is the root of the search. DNS events around the same time give the delivery infrastructure.
 
 ---
 
@@ -172,6 +208,18 @@ Follina, abuse of the Microsoft Support Diagnostic Tool from a document.
 
 ---
 
+### Insight
+
+> One known PID anchors the whole timeline
+
+---
+
+### Common Struggles
+
+- Searching the whole log by keyword only
+
+---
+
 ## Task 5: Initial Access: Stage 2 Execution
 
 **Room Objective:**  
@@ -179,7 +227,19 @@ Find what ran at the next logon.
 
 ---
 
+### Key Learning
+
+- Autostart payloads run under `explorer.exe`
+- Check file creation events too
+- The payload is downloaded then run
+
+---
+
 Autostart entries run with `explorer.exe` as parent, so I checked its children and the file creation events after the document ran.
+
+---
+
+The gap between the document and this stage is a user logon, so the search moves forward in time and changes parent.
 
 ---
 
@@ -221,6 +281,18 @@ From its DNS and network events.
 
 ---
 
+### Insight
+
+> A new parent does not mean a new attack
+
+---
+
+### Common Struggles
+
+- Losing the thread at the logon
+
+---
+
 ## Task 6: Malicious Document Traffic
 
 **Room Objective:**  
@@ -228,9 +300,21 @@ Examine the traffic in Brim and Wireshark.
 
 ---
 
+### Key Learning
+
+- The capture shows what the endpoint logs cannot
+- Look at URI, parameter and method
+- The user agent identifies the build language
+
+---
+
 ```text
 _path=="http" "<malicious domain>"
 ```
+
+---
+
+URI paths, parameters and the user agent describe the C2 protocol, and are good material for network signatures.
 
 ---
 
@@ -288,6 +372,18 @@ The user agent names the Nim HTTP client.
 
 ---
 
+### Insight
+
+> The C2 design is itself a detection
+
+---
+
+### Common Struggles
+
+- Not decoding the parameter
+
+---
+
 ## Task 7: Discovery: Internal Reconnaissance
 
 **Room Objective:**  
@@ -295,9 +391,21 @@ Decode the C2 traffic and follow the attacker.
 
 ---
 
+### Key Learning
+
+- Decoded traffic is the attacker's session transcript
+- Passwords found in files get reused
+- A tunnel reaches internal services
+
+---
+
 ```text
 _path=="http" "<domain>" id.resp_p==<port> | cut ts, host, id.resp_p, uri | sort ts
 ```
+
+---
+
+Reading commands in order shows intent: look for credentials, find a remote service, tunnel to it.
 
 ---
 
@@ -355,10 +463,34 @@ Shown by the process that followed the proxy.
 
 ---
 
+### Insight
+
+> The proxy was chosen to reach a service not exposed outside
+
+---
+
+### Common Struggles
+
+- Reading outputs without the commands that produced them
+
+---
+
 ## Task 8: Privilege Escalation
 
 **Room Objective:**  
 Find how SYSTEM was reached.
+
+---
+
+### Key Learning
+
+- A privilege the account holds can be enough to reach SYSTEM
+- Check privileges after each gain
+- Note the new C2 port
+
+---
+
+`SeImpersonatePrivilege` is commonly held by service accounts, and tools such as PrintSpoofer abuse it to obtain a SYSTEM token. Checking token privileges is why the attacker ran discovery first.
 
 ---
 
@@ -407,10 +539,30 @@ Different from the first C2 channel.
 
 ---
 
+### Insight
+
+> Privilege discovery predicts the next tool
+
+---
+
+### Common Struggles
+
+- Missing that the second C2 uses another port
+
+---
+
 ## Task 9: Actions on Objective
 
 **Room Objective:**  
 List every persistence method.
+
+---
+
+### Key Learning
+
+- Accounts and a service: two ways back in
+- Event IDs confirm the account changes
+- The service starts automatically
 
 ---
 

@@ -58,10 +58,38 @@ Understand how ELK is used for investigations.
 
 ---
 
+### Key Learning
+
+- ELK is used for search and investigation over large log sets
+- It combines storage, search and visualisation
+- Data arrives through Beats or Logstash
+
+---
+
+### Insight
+
+> Not a traditional SIEM by origin, but widely used as one
+
+---
+
+### Common Struggles
+
+- Treating Elastic and Kibana as the same part
+
+---
+
 ## Task 2: Elastic Stack Overview
 
 **Room Objective:**  
 Learn what each component does.
+
+---
+
+### Key Learning
+
+- **Beats** ship, **Logstash** processes, **Elasticsearch** stores and searches, **Kibana** visualises
+- Beats are lightweight shippers
+- Kibana is the interface analysts use
 
 ---
 
@@ -77,6 +105,14 @@ Beats -> Logstash -> Elasticsearch -> Kibana
 ```
 
 A Logstash configuration has three parts: **input**, **filter**, **output**.
+
+---
+
+```text
+Beats -> Logstash -> Elasticsearch -> Kibana
+```
+
+Elasticsearch stores documents as JSON, which is why data of many formats can be brought in once Logstash or Beats has converted it.
 
 ---
 
@@ -98,10 +134,29 @@ It works with JSON formatted documents.
 
 ---
 
+### Insight
+
+> Kibana only shows what Elasticsearch holds
+
+---
+
+### Common Struggles
+
+- Swapping the roles of Logstash and Kibana
+
+---
+
 ## Task 4: Discover Tab
 
 **Room Objective:**  
 Explore and filter the `vpn_connections` logs.
+
+---
+
+### Key Learning
+
+- Set the **time filter** first
+- Use fields on the left to see top values and filter in or out
 
 ---
 
@@ -174,7 +229,13 @@ Filtered the IP and added a negative filter on the state.
 
 ### Insight
 
-> Spikes in the timeline are a good place to start
+> A spike on the timeline is the quickest place to start
+
+---
+
+### Common Struggles
+
+- Leaving an earlier filter applied to the next question
 
 ---
 
@@ -182,6 +243,14 @@ Filtered the IP and added a negative filter on the state.
 
 **Room Objective:**  
 Search logs with Kibana Query Language.
+
+---
+
+### Key Learning
+
+- KQL supports free text and `field : value` with `AND`, `OR`, `NOT`
+- Wildcards help partial matches
+- Parentheses control the logic
 
 ---
 
@@ -197,6 +266,16 @@ Search logs with Kibana Query Language.
 | Field based | `Source_ip : 238.163.231.224 AND UserName : Suleman` |
 
 KQL matches whole terms, so `United` alone returns nothing without the wildcard.
+
+---
+
+```text
+Source_Country : "United States" and (UserName : "James" or UserName : "Albert")
+UserName : "Johny Brown"
+action : "failed"
+```
+
+Brackets matter, because without them the `or` can pull in results from other countries.
 
 ---
 
@@ -225,10 +304,23 @@ Searched the user within dates after termination.
 
 ---
 
+### Insight
+
+> Account activity after a leaving date is a finding on its own
+
+---
+
 ## Task 6: Creating Visualizations
 
 **Room Objective:**  
 Turn fields into tables and charts.
+
+---
+
+### Key Learning
+
+- Turn fields into tables, bars and pie charts
+- Filter before counting
 
 ---
 
@@ -257,10 +349,30 @@ Count of failed events in the month.
 
 ---
 
+### Insight
+
+> A chart makes the outlier obvious
+
+---
+
+### Common Struggles
+
+- Visualising all events when only failures matter
+
+---
+
 ## Task 7: Creating Dashboards
 
 **Room Objective:**  
 Combine saved searches and visualisations.
+
+---
+
+### Key Learning
+
+- Dashboards combine saved searches and visualisations
+- Saved searches feed dashboard panels
+- Panels should answer common questions
 
 ---
 
@@ -271,9 +383,41 @@ Combine saved searches and visualisations.
 
 ---
 
+### Insight
+
+> A dashboard is for monitoring, Discover is for investigating
+
+---
+
+### Common Struggles
+
+- Forgetting to save a visualisation before adding it
+
+---
+
 ## Task 8: Conclusion
 
+### Key Learning
+
+- Discover, KQL, visualise, dashboard
+- Filter the time range first
+- Build visuals from filtered data
+
+---
+
 - ELK collects, searches and visualises large volumes of logs
+
+---
+
+### Insight
+
+> Splunk and Elastic differ in syntax far more than in method
+
+---
+
+### Common Struggles
+
+- Writing SPL habits into KQL
 
 ---
 

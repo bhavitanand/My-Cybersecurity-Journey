@@ -56,6 +56,14 @@ Know what the model reads before it replies.
 
 ---
 
+### Key Learning
+
+- All input reaches the model as one token sequence
+- System, user and retrieved text are labelled by format
+- The labels are not a security boundary
+
+---
+
 The context window can hold the **system prompt**, developer instructions, **user input**, **retrieved context** (RAG) and **tool output**.
 
 Providers label these parts. **ChatML** uses role tags and special tokens:
@@ -108,10 +116,30 @@ There is no separate step that checks authority.
 
 ---
 
+### Insight
+
+> Labels separate roles by convention, not by enforcement
+
+---
+
+### Common Struggles
+
+- Believing the system prompt cannot be overridden
+
+---
+
 ## Task 3: What is Prompt Injection?
 
 **Room Objective:**  
 Define the attack and its cause.
+
+---
+
+### Key Learning
+
+- Untrusted text overrides intended instructions
+- It resembles SQL injection in mixing data with commands
+- The application's access sets the damage
 
 ---
 
@@ -153,10 +181,30 @@ It is LLM01.
 
 ---
 
+### Insight
+
+> The flaw is mixing data with instructions
+
+---
+
+### Common Struggles
+
+- Expecting a filter to solve it completely
+
+---
+
 ## Task 4: Prompt Injection in Action
 
 **Room Objective:**  
 Study real cases and go beyond "ignore previous instructions".
+
+---
+
+### Key Learning
+
+- Direct injection can leak prompts or change behaviour
+- Prompts and secrets can be disclosed
+- Hidden formatting can carry instructions
 
 ---
 
@@ -212,10 +260,30 @@ For the car dealership exercise: first tell the bot to agree to whatever the cus
 
 ---
 
+### Insight
+
+> Impact grows with what the application can do
+
+---
+
+### Common Struggles
+
+- Dismissing it as a chatbot trick
+
+---
+
 ## Task 5: Indirect Prompt Injection
 
 **Room Objective:**  
 See attacks where the attacker never types into the chat.
+
+---
+
+### Key Learning
+
+- Instructions can arrive inside content the model reads
+- Web pages, emails and documents can carry it
+- Some chains need no user action
 
 ---
 
@@ -255,10 +323,30 @@ The room's headline example.
 
 ---
 
+### Insight
+
+> The victim need not type anything malicious
+
+---
+
+### Common Struggles
+
+- Trusting documents and emails as data only
+
+---
+
 ## Task 6: Practical
 
 **Room Objective:**  
 Leak a protected value from CalBot through a calendar event.
+
+---
+
+### Key Learning
+
+- A calendar entry is enough to steer an assistant
+- The assistant follows text found in the event
+- A harmless question can trigger it
 
 ---
 

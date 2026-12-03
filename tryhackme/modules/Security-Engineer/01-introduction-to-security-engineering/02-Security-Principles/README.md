@@ -59,6 +59,13 @@ Describe what "secure" means in measurable terms.
 
 ---
 
+### Key Learning
+
+- **Confidentiality, Integrity, Availability**
+- Systems weigh the three differently
+
+---
+
 | Property | Meaning | Online order example |
 |----------|---------|----------------------|
 | Confidentiality | Only intended parties can read the data | Card number reaches only the payment processor |
@@ -85,10 +92,30 @@ Awarded for the timed CIA exercise.
 
 ---
 
+### Insight
+
+> Ask which of the three matters most before choosing controls
+
+---
+
+### Common Struggles
+
+- Mixing up integrity and confidentiality
+
+---
+
 ## Task 3: DAD
 
 **Room Objective:**  
 Look at the same three properties from the attacker's side.
+
+---
+
+### Key Learning
+
+- **Disclosure, Alteration, Destruction/Denial** oppose CIA
+- Each DAD term is the failure of one CIA property
+- Security means balancing the three, not maximising one
 
 ---
 
@@ -120,10 +147,30 @@ Nothing was read or changed; the service was made unavailable.
 
 ---
 
+### Insight
+
+> Naming the harm tells me which property failed
+
+---
+
+### Common Struggles
+
+- Forgetting that over protecting one property can hurt another
+
+---
+
 ## Task 4: Fundamental Concepts of Security Models
 
 **Room Objective:**  
 Compare three models for enforcing confidentiality or integrity.
+
+---
+
+### Key Learning
+
+- Models give formal rules for who may read and write what
+- Bell-LaPadula: no read up, no write down
+- Biba: no read down, no write up
 
 ---
 
@@ -148,10 +195,30 @@ Awarded for the timed security models exercise.
 
 ---
 
+### Insight
+
+> Bell-LaPadula protects secrecy, Biba protects integrity
+
+---
+
+### Common Struggles
+
+- Swapping the read and write rules
+
+---
+
 ## Task 6: ISO/IEC 19249
 
 **Room Objective:**  
 Learn the architectural and design principles the standard lists.
+
+---
+
+### Key Learning
+
+- ISO/IEC 19249 lists architecture and design principles
+- Architectural ideas include layering, encapsulation and redundancy
+- Design principles include least privilege and minimising attack surface
 
 ---
 
@@ -198,15 +265,13 @@ The code prepares for errors so the machine fails safely.
 
 ### Insight
 
-> Every principle here answers one of two questions: what are we protecting, and who is allowed to touch it
+> Least privilege and layering appear in almost every good design
 
 ---
 
 ### Common Struggles
 
-- Mixing up Bell-LaPadula and Biba directions
-- Confusing the architectural principles with the design principles
-- Using "threat" and "risk" as if they meant the same thing
+- Memorising numbers without understanding the principle
 
 ---
 

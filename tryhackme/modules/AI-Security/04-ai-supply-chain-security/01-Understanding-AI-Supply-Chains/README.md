@@ -58,6 +58,14 @@ Understand upstream trust in ordinary software.
 
 ---
 
+### Key Learning
+
+- A supply chain is everything used to build and ship a product
+- It includes suppliers of suppliers
+- One weak link affects everyone downstream
+
+---
+
 `pip install` trusts the packages you name and every package they pull in, the **transitive dependencies**.
 
 | Incident | What happened |
@@ -85,10 +93,30 @@ It arrives because something else needs it.
 
 ---
 
+### Insight
+
+> Transitive dependencies are trust I never chose directly
+
+---
+
+### Common Struggles
+
+- Counting only direct dependencies
+
+---
+
 ## Task 3: The AI Supply Chain
 
 **Room Objective:**  
 See what a trained model adds to the chain.
+
+---
+
+### Key Learning
+
+- Data, models, code and infrastructure all enter the chain
+- Serialised model files can carry code
+- Frameworks and datasets are dependencies too
 
 ---
 
@@ -121,10 +149,30 @@ Deserialising them can execute instructions.
 
 ---
 
+### Insight
+
+> A model file is a dependency like any library
+
+---
+
+### Common Struggles
+
+- Leaving models out of inventories
+
+---
+
 ## Task 4: Two Ways to Consume AI
 
 **Room Objective:**  
 Compare the risks of hosting a model and calling one.
+
+---
+
+### Key Learning
+
+- Hosted API or self-run model file
+- An API keeps the weights with the provider
+- A downloaded file puts loading risk on me
 
 ---
 
@@ -148,10 +196,30 @@ Safe from pickle execution, but weight backdoors remain possible.
 
 ---
 
+### Insight
+
+> The choice decides which risks are mine
+
+---
+
+### Common Struggles
+
+- Assuming an API removes supply chain risk
+
+---
+
 ## Task 5: The Four Attack Layers
 
 **Room Objective:**  
 Place each attack in a layer.
+
+---
+
+### Key Learning
+
+- Attacks can hit separate layers
+- Data, model, dependency and infrastructure layers
+- Each needs its own check
 
 ---
 
@@ -193,10 +261,30 @@ The training data is what was changed.
 
 ---
 
+### Insight
+
+> A clean library does not mean a clean model
+
+---
+
+### Common Struggles
+
+- Defending one layer only
+
+---
+
 ## Task 6: Real-World Incidents
 
 **Room Objective:**  
 Tie the layers to real events.
+
+---
+
+### Key Learning
+
+- Incidents show each layer being abused
+- Compromised packages and poisoned models are both seen
+- The impact reaches every consumer
 
 ---
 
@@ -228,10 +316,30 @@ The distribution channel itself was taken over.
 
 ---
 
+### Insight
+
+> These attacks work by exploiting trust
+
+---
+
+### Common Struggles
+
+- Treating popular as safe
+
+---
+
 ## Task 7: Practical
 
 **Room Objective:**  
 Compare a suspicious model page with a verified one.
+
+---
+
+### Key Learning
+
+- Judge the model's source and format
+- Check the publisher and the file format
+- Prefer formats that cannot execute code
 
 ---
 

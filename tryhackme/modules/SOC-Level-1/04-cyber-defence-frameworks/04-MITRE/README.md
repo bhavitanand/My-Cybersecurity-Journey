@@ -59,10 +59,40 @@ Understand what MITRE offers red and blue teams.
 
 ---
 
+### Key Learning
+
+- MITRE publishes **ATT&CK, CAR, D3FEND** and more
+- Useful to both red and blue teams
+
+---
+
+These are public knowledge bases, so findings written with their IDs can be understood by another team without extra explanation. My earlier notes on SOC basics are under [Defensive Security](../../../Cyber-Security-101/10-defensive-security).
+
+---
+
+### Insight
+
+> A shared ID saves a paragraph of description
+
+---
+
+### Common Struggles
+
+- Thinking MITRE is only ATT&CK
+
+---
+
 ## Task 2: ATT&CK Framework
 
 **Room Objective:**  
 Understand the structure.
+
+---
+
+### Key Learning
+
+- **Tactic** = why, **technique** = how, **procedure** = the actual instance
+- Separate matrices for Enterprise, Mobile and ICS
 
 ---
 
@@ -76,6 +106,10 @@ Understand the structure.
 Started in 2013. Matrices exist for Enterprise, Mobile and ICS.
 
 **Example:** Reconnaissance (tactic) → Active Scanning (technique) → Vulnerability Scanning (sub-technique).
+
+---
+
+The matrix reads left to right as tactics, with techniques listed under each. One technique can appear under more than one tactic because the same action can serve different goals.
 
 ---
 
@@ -97,10 +131,30 @@ Found on the technique page.
 
 ---
 
+### Insight
+
+> Read the column for the goal and the cell for the method
+
+---
+
+### Common Struggles
+
+- Using "tactic" and "technique" as if they were the same
+
+---
+
 ## Task 3: ATT&CK in Operation
 
 **Room Objective:**  
 See how different teams use it.
+
+---
+
+### Key Learning
+
+- Each team uses the same matrix differently
+- Group pages list techniques and software
+- Navigator layers show coverage visually
 
 ---
 
@@ -111,6 +165,10 @@ See how different teams use it.
 | Detection engineers | Map rules to techniques |
 | Incident responders | Map the incident timeline |
 | Red and purple teams | Emulation plans |
+
+---
+
+For an analyst, mapping an alert to a technique suggests what to check next. For a detection engineer, colouring covered techniques shows the gaps.
 
 ---
 
@@ -141,6 +199,18 @@ Shown in the technique entry for the group.
 
 ---
 
+### Insight
+
+> Gaps in the matrix are a to do list
+
+---
+
+### Common Struggles
+
+- Mapping alerts to a tactic only, which is too broad to act on
+
+---
+
 ## Task 4: ATT&CK for Threat Intelligence
 
 **Room Objective:**  
@@ -148,9 +218,20 @@ Research a group targeting a given sector.
 
 ---
 
+### Key Learning
+
+- Start from **your sector** and find the groups that target it
+- Follow their techniques to mitigations and detection strategies
+
+---
+
 ### Scenario
 
 A security analyst in aviation, with the company moving to the cloud.
+
+---
+
+The aviation scenario shows the workflow: group, technique that fits the environment (cloud accounts, since the company is moving to cloud), tooling, mitigation and detection. It turns a long matrix into a short, relevant list.
 
 ---
 
@@ -205,6 +286,12 @@ From the sub-technique's detection section.
 
 ---
 
+### Common Struggles
+
+- Trying to cover every technique at once
+
+---
+
 ## Task 5: Cyber Analytics Repository (CAR)
 
 **Room Objective:**  
@@ -212,9 +299,21 @@ Use ready made analytics.
 
 ---
 
+### Key Learning
+
+- **CAR** gives ready made analytics tied to ATT&CK
+- Includes pseudocode and product queries
+- Some have unit tests
+
+---
+
 - Analytics built around ATT&CK, with pseudocode and tool queries (Splunk, EQL, LogPoint)
 - Some include unit tests
 - Example: CAR-2020-09-001, Scheduled Task file access
+
+---
+
+ATT&CK describes the behaviour and CAR suggests how to detect it. A query still needs adjusting to local field names and normal activity before it is trusted.
 
 ---
 
@@ -236,6 +335,18 @@ Shown in the analytic's details.
 
 ---
 
+### Insight
+
+> A borrowed analytic is a starting point, not a finished rule
+
+---
+
+### Common Struggles
+
+- Deploying a query without tuning it
+
+---
+
 ## Task 6: MITRE D3FEND
 
 **Room Objective:**  
@@ -243,7 +354,19 @@ Map defensive techniques.
 
 ---
 
+### Key Learning
+
+- **D3FEND** is the defensive counterpart
+- Techniques link to the digital artefacts they watch
+- Connects back to ATT&CK
+
+---
+
 D3FEND (Detection, Denial, and Disruption Framework Empowering Network Defense) has seven tactics, with techniques linked to digital artifacts and ATT&CK. Example: Credential Rotation (D3-CRO).
+
+---
+
+The artefact link is useful in practice: it says which data I need to collect for a defence to work, such as network traffic for logon location analysis.
 
 ---
 
@@ -265,10 +388,29 @@ Listed in the D3FEND entry.
 
 ---
 
+### Insight
+
+> No data source, no detection
+
+---
+
+### Common Struggles
+
+- Choosing a defence without checking the data exists
+
+---
+
 ## Task 7: Other MITRE Projects
 
 **Room Objective:**  
 Know the related tools.
+
+---
+
+### Key Learning
+
+- **Caldera** automates emulation, the Emulation Library gives plans
+- **ATLAS** covers AI systems, **AADAPT** digital assets
 
 ---
 
@@ -278,6 +420,10 @@ Know the related tools.
 | Caldera | Automated emulation |
 | AADAPT | Digital asset and blockchain threats |
 | ATLAS | Threats to AI systems |
+
+---
+
+Emulation tests whether detections really fire. The newer matrices apply the same structure to areas ATT&CK does not cover well.
 
 ---
 
@@ -299,9 +445,50 @@ From the ATLAS matrix.
 
 ---
 
+### Insight
+
+> A detection that has never been tested is a hope
+
+---
+
+### Common Struggles
+
+- Looking for AI threats only in the Enterprise matrix
+
+---
+
 ## Task 8: Conclusion
 
+### Key Learning
+
+- Know which MITRE resource answers which question
+- ATT&CK describes, CAR detects
+- D3FEND defends, emulation tests
+
+---
+
 - Shared language helps teams compare incidents and improve detections
+
+---
+
+| Question | Resource |
+|---------|----------|
+| How do attackers do this? | ATT&CK |
+| How can I detect it? | CAR |
+| How can I defend? | D3FEND |
+| Can I test it? | Caldera, emulation plans |
+
+---
+
+### Insight
+
+> Describe, detect, defend, test
+
+---
+
+### Common Struggles
+
+- Using the resources in isolation
 
 ---
 

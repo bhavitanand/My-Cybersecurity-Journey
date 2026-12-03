@@ -56,6 +56,14 @@ Know the commands attackers run first.
 
 ---
 
+### Key Learning
+
+- Attackers ask who, where and what is protecting this host
+- Commands cover files, users, system, network and antivirus
+- GUI tools can be used for the same aim
+
+---
+
 | Looking for | Commands |
 |------------|----------|
 | Files | `type`, `dir`, `Get-Content`, `Get-ChildItem` |
@@ -63,6 +71,10 @@ Know the commands attackers run first.
 | System and apps | `systeminfo`, `tasklist /v`, `Get-Service` |
 | Network | `ipconfig /all`, `netstat -ano` |
 | Antivirus | `Get-WmiObject -Namespace "root\SecurityCenter2" -Query "SELECT * FROM AntivirusProduct"` |
+
+---
+
+These commands are built into Windows, which is why attackers use them and why one on its own proves little.
 
 ---
 
@@ -84,10 +96,30 @@ From the Sysmon process creation event.
 
 ---
 
+### Insight
+
+> `whoami` is a small command with a loud meaning
+
+---
+
+### Common Struggles
+
+- Alerting on any single recon command
+
+---
+
 ## Task 3: Detecting Discovery
 
 **Room Objective:**  
 Find where discovery commands come from.
+
+---
+
+### Key Learning
+
+- Look for clusters and trace the parent
+- Use Sysmon event 1 or PowerShell history
+- Several commands close together matter
 
 ---
 
@@ -100,6 +132,10 @@ invoice.pdf.exe
 An attacker with a desktop session may use GUI tools instead, which appear as `explorer.exe` starting things like `mmc.exe` or `taskmgr.exe`.
 
 IT staff and legitimate software run these commands too. Several in a short window, from an unusual parent, is the signal.
+
+---
+
+A process tree answers where the commands came from. A document or downloaded program as the grandparent changes routine commands into an incident.
 
 ---
 
@@ -130,10 +166,30 @@ Seen in the network or DNS events of the process.
 
 ---
 
+### Insight
+
+> Same command, different parent, different verdict
+
+---
+
+### Common Struggles
+
+- Ignoring GUI based discovery
+
+---
+
 ## Task 4: Collection Overview
 
 **Room Objective:**  
 See what is worth stealing on a host.
+
+---
+
+### Key Learning
+
+- Targets: documents, keys, wallets, browser data
+- Browser data and SSH keys are valuable
+- Collection is followed by exfiltration
 
 ---
 
@@ -144,6 +200,10 @@ See what is worth stealing on a host.
 | Corporate access | `.ssh` keys, database files |
 
 Stolen data leaves through cloud storage, code repositories, messaging services or domains built to look trustworthy.
+
+---
+
+What is collected depends on the goal: money, blackmail or access to the company. Exfiltration then often uses services that look ordinary.
 
 ---
 
@@ -174,10 +234,30 @@ Found in the user's document folders.
 
 ---
 
+### Insight
+
+> Saved passwords and SSH keys turn one host into many
+
+---
+
+### Common Struggles
+
+- Thinking only files on the Desktop matter
+
+---
+
 ## Task 5: Detecting Collection
 
 **Room Objective:**  
 Catch manual collection and a data stealer.
+
+---
+
+### Key Learning
+
+- Manual collection uses normal programs, stealers use their own code
+- Watch for archives and staging folders
+- Network and DNS events show the destination
 
 ---
 
@@ -189,6 +269,10 @@ Catch manual collection and a data stealer.
 | `Compress-Archive` or `7za.exe a` | Staging before exfiltration |
 
 A **data stealer** does this with its own code, so there may be few commands to read and it is harder to know exactly what was taken.
+
+---
+
+With a human, I can often see each file opened and archived. With a stealer, the staging folder, the network connection and any clipboard or file access are what remain.
 
 ---
 
@@ -228,10 +312,30 @@ A trusted cloud provider hosting the attacker's bucket.
 
 ---
 
+### Insight
+
+> An archive created in a temp folder is a warning
+
+---
+
+### Common Struggles
+
+- Expecting command lines from every stealer
+
+---
+
 ## Task 6: Ingress Tool Transfer
 
 **Room Objective:**  
 Recognise common ways of downloading tools.
+
+---
+
+### Key Learning
+
+- certutil, curl, PowerShell, browser
+- The process making the connection matters
+- Legitimate sites can host tools
 
 ---
 

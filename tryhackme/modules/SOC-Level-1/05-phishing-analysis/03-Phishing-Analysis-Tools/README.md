@@ -62,10 +62,41 @@ Build on header and body analysis with tools.
 
 ---
 
+### Key Learning
+
+- Moves from reading source by hand to using tools
+- Ends with three real cases to investigate
+
+---
+
+Manual analysis from the earlier rooms still sits underneath. The tools mainly save time and add outside knowledge, such as whether other people have already seen an IP, URL or file.
+
+---
+
+### Insight
+
+> A tool answers faster, but I still have to know what to ask it
+
+---
+
+### Common Struggles
+
+- Jumping to tools before collecting the artefacts
+
+---
+
 ## Task 2: Identifying Artifacts
 
 **Room Objective:**  
 Know what to record.
+
+---
+
+### Key Learning
+
+- Collect artefacts **before** judging
+- Split them into header and body artefacts
+- A hash lets me look up a file without sharing it
 
 ---
 
@@ -79,10 +110,34 @@ Know what to record.
 
 ---
 
+Writing these down first gives the same starting point for every case, and the list becomes the indicator section of the ticket. The sender IP is worth a reverse lookup, and a shortened URL should be recorded both as seen and as expanded.
+
+---
+
+### Insight
+
+> What I collect now is what the detection rule will be built from later
+
+---
+
+### Common Struggles
+
+- Forgetting Reply-To, date or recipients
+
+---
+
 ## Task 3: Email Header Analysis
 
 **Room Objective:**  
 Analyse headers and reputation.
+
+---
+
+### Key Learning
+
+- Header analysers pull out route, sender IP and authentication results
+- Reputation services say whether an indicator is already known
+- URLScan visits the site so I do not have to
 
 ---
 
@@ -96,6 +151,10 @@ Analyse headers and reputation.
 
 ---
 
+Pasting a full header into Messageheader shows the hops and delays, plus SPF and related results. Anything it reports still needs reading in context: a clean reputation can simply mean the infrastructure is new. Headers and URLs can contain a user's address or tokens, so I think about what I am submitting to a public service.
+
+---
+
 ### Q1: What is the SPF result in the Messageheader analysis shown?
 
 `pass`
@@ -105,10 +164,31 @@ Read from the tool output. A pass alone does not prove the mail is safe.
 
 ---
 
+### Insight
+
+> Not listed is different from safe
+
+---
+
+### Common Struggles
+
+- Stopping at the SPF result
+- Pasting sensitive data into public tools
+
+---
+
 ## Task 4: Email Body Analysis
 
 **Room Objective:**  
 Extract links and hash attachments.
+
+---
+
+### Key Learning
+
+- Copy link addresses, never follow them
+- Extractors catch links hidden in the HTML
+- Hash attachments in a controlled environment
 
 ---
 
@@ -124,6 +204,10 @@ Check the hash in Talos or VirusTotal.
 
 ---
 
+The visible text of a mail may show one link while the HTML holds several. Extracting them all avoids missing an image or button link. For files, the SHA256 is the identifier I search in Talos or VirusTotal. A changed byte gives a different hash, so no result does not clear a file.
+
+---
+
 ### Q1: Which Linux command gets the SHA256 of an attachment?
 
 `sha256sum`
@@ -133,10 +217,30 @@ It prints the hash used for lookups.
 
 ---
 
+### Insight
+
+> The hash is the safest thing about an attachment to share
+
+---
+
+### Common Struggles
+
+- Saving attachments from the mail client onto my own machine
+
+---
+
 ## Task 5: Malware Sandboxes
 
 **Room Objective:**  
 Observe behaviour safely.
+
+---
+
+### Key Learning
+
+- A sandbox runs the file and records behaviour
+- It gives IOCs without me reverse engineering the sample
+- Public submissions may be visible to others
 
 ---
 
@@ -148,6 +252,22 @@ Observe behaviour safely.
 
 ---
 
+From a report I want the process tree, files written, domains and IPs contacted, and any further payloads. ANY.RUN lets the analyst click inside the session, which helps when malware waits for interaction. Reports from different sandboxes can disagree, so an uneventful run is weak evidence.
+
+---
+
+### Insight
+
+> Behaviour is harder to disguise than a file name
+
+---
+
+### Common Struggles
+
+- Reading only the verdict badge and not the processes
+
+---
+
 ## Task 6: Using PhishTool
 
 **Room Objective:**  
@@ -155,7 +275,18 @@ Use one platform for the whole analysis.
 
 ---
 
+### Key Learning
+
+- PhishTool brings headers, URLs, attachments and intelligence together
+- Findings can be flagged and the case **resolved** with notes
+
+---
+
 Shows rendered and raw views, authentication results, transmission path, URLs and attachments, with VirusTotal integration and case resolution notes.
+
+---
+
+The panel shows the rendered mail beside the raw HTML and source, with tabs for authentication, transmission and URLs. Marking the artefacts and writing notes before resolving mirrors how a SOC closes a ticket, so the next analyst can see why it was judged malicious.
 
 ---
 
@@ -168,10 +299,34 @@ Shown in the example analysis.
 
 ---
 
+### Insight
+
+> A resolved case without notes helps nobody later
+
+---
+
+### Common Struggles
+
+- Treating the tool's classification as my conclusion
+
+---
+
 ## Task 7: Your Account Is on Hold
 
 **Room Objective:**  
 Triage Phish3Case1.eml as an L1 analyst.
+
+---
+
+### Key Learning
+
+- Reported mail is triaged like any other alert
+- Extract artefacts that can drive detection rules
+- The indicators in these cases may still be live
+
+---
+
+The lab file is `Phish3Case1.eml`. I viewed the source for the sender, recipient, `Received` and `Return-Path` values, then copied the button's link without opening it and defanged what I recorded.
 
 ---
 
@@ -220,10 +375,33 @@ Copied from the button, not visited.
 
 ---
 
+### Insight
+
+> Return-Path and the displayed brand rarely agree in a lazy campaign
+
+---
+
+### Common Struggles
+
+- Reading only the first `Received` line without understanding the order of hops
+
+---
+
 ## Task 8: Update Payment Details
 
 **Room Objective:**  
 Read an ANY.RUN report on a PDF.
+
+---
+
+### Key Learning
+
+- The sandbox report answers what the PDF is and what it does
+- Processes, DNS and connections give the network indicators
+
+---
+
+I worked through the report's verdict, the file details for the name and hash, then the processes and network sections. The PDF itself is mostly a carrier for the link, so the interesting indicators come from what happens after it is opened.
 
 ---
 
@@ -272,10 +450,34 @@ From the DNS and connection data.
 
 ---
 
+### Insight
+
+> The attachment is often only the first hop
+
+---
+
+### Common Struggles
+
+- Recording the PDF hash and missing the URL it leads to
+
+---
+
 ## Task 9: Excel Executable
 
 **Room Objective:**  
 Trace an exploit from a spreadsheet.
+
+---
+
+### Key Learning
+
+- Excel starting **Equation Editor** points to exploitation
+- `CVE-2017-11882` needs no macros
+- The IDS signature names the network behaviour
+
+---
+
+`EQNEDT32.EXE` is a legacy component for equations. It runs as its own process and has a memory corruption flaw that lets a crafted document execute code. That is why it stands out in a process tree, and why disabling macros alone would not have stopped this file. The later domain contacted shows the next stage being fetched.
 
 ---
 
@@ -348,7 +550,31 @@ The IDS signature that matched.
 
 ## Task 10: Conclusion
 
+### Key Learning
+
+- Collect, enrich, detonate, record
+- Sandbox when lookups are not enough
+- Defang indicators in the report
+
+---
+
 - A structured collection step makes tool results easier to use
+
+---
+
+The order matters: gather artefacts, check reputation, observe behaviour if needed, then write it up with indicators defanged.
+
+---
+
+### Insight
+
+> A repeatable process matters more than any single tool
+
+---
+
+### Common Struggles
+
+- Using a different order for every email and missing steps
 
 ---
 

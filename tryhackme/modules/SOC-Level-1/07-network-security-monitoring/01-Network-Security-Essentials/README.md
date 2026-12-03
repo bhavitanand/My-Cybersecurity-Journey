@@ -58,6 +58,13 @@ Know the assets and why attackers want them.
 
 ---
 
+### Key Learning
+
+- A network joins users, servers, devices and data
+- Attackers want access, data or disruption
+
+---
+
 | Component | Why it matters |
 |----------|---------------|
 | Workstations | Common entry point through phishing |
@@ -69,10 +76,33 @@ Know the assets and why attackers want them.
 
 ---
 
+Knowing what the assets are comes first, because the same traffic means different things depending on where it is going. A scan against a public web server is routine noise, the same scan against a database server from inside is not.
+
+---
+
+### Insight
+
+> I cannot judge traffic without knowing what it is talking to
+
+---
+
+### Common Struggles
+
+- Monitoring everything with equal priority
+
+---
+
 ## Task 4: Network Visibility
 
 **Room Objective:**  
 Understand the two log families.
+
+---
+
+### Key Learning
+
+- **Host** logs describe a machine, **network** logs describe traffic
+- Each fills gaps in the other
 
 ---
 
@@ -89,6 +119,19 @@ Understand the two log families.
 
 ---
 
+| Source | Examples | Answers |
+|-------|----------|--------|
+| Host | OS, application and security logs | What ran and who logged in |
+| Network | Firewall, IDS, VPN, proxy, WAF, flow | Who connected to whom |
+
+---
+
+### Common Struggles
+
+- Relying on only one family
+
+---
+
 ## Task 5: Network Perimeter
 
 **Room Objective:**  
@@ -96,7 +139,30 @@ Understand the boundary between trusted and untrusted networks.
 
 ---
 
+### Key Learning
+
+- The **perimeter** separates trusted from untrusted
+- Firewalls, VPN gateways, WAFs and IDS sit there
+
+---
+
 Components: firewalls, routers/gateways, a **DMZ** for public servers, VPN gateways. A weak perimeter allows exposed RDP, SMB or databases, scanning, brute force and exfiltration.
+
+---
+
+Perimeter devices see everything crossing the boundary, so they record reconnaissance and initial access attempts. Cloud services and remote work have made the boundary less clear, which is why identity and endpoint logs matter too.
+
+---
+
+### Insight
+
+> The perimeter log is often where an incident is first visible
+
+---
+
+### Common Struggles
+
+- Assuming anything inside is safe
 
 ---
 
@@ -107,11 +173,27 @@ Recognise attacks in logs under `Perimeter_logs/task6/`.
 
 ---
 
+### Key Learning
+
+- Firewall: port scans. WAF: web attacks. VPN: brute force
+- Count by source to find the actor
+
+---
+
 | Pattern | Meaning |
 |--------|--------|
 | One source, many ports or hosts | Scanning |
 | One source, one service, many failures | Brute force |
 | Perfectly regular intervals | Beaconing |
+
+---
+
+```bash
+grep -i "block\|deny" <log> | awk '{print $<src field>}' | sort | uniq -c | sort -nr
+grep -ic "fail" <vpn log>
+```
+
+Field positions differ between files, so look at a few lines first. These are ways to do the counting, not a record of the commands I used.
 
 ---
 
@@ -151,10 +233,29 @@ The source behind the failures.
 
 ---
 
+### Insight
+
+> Blocked is good news, but it still shows who is trying
+
+---
+
+### Common Struggles
+
+- Ignoring denied traffic entirely
+
+---
+
 ## Task 7: Investigating the Breach
 
 **Room Objective:**  
 Follow one month of Initech Corp logs through the attack.
+
+---
+
+### Key Learning
+
+- Follow one actor across log types: recon, VPN login, internal movement, C2, exfiltration
+- The assigned VPN address links outside activity to inside activity
 
 ---
 
@@ -177,6 +278,18 @@ cat ids_alerts.log | grep C2 | head
 ```
 
 Splunk alternative: `index="network_logs"`.
+
+---
+
+| Stage | Where it shows |
+|------|---------------|
+| Reconnaissance | Firewall |
+| Access | VPN |
+| Lateral movement | Internal firewall, port 445 |
+| Command and control | Repeated outbound connections |
+| Exfiltration | Outbound transfer logs |
+
+Once the login succeeds, the external IP stops appearing and the **internal VPN address** takes over, so the search has to follow it.
 
 ---
 
@@ -254,14 +367,13 @@ Large outbound uploads from it.
 
 ### Insight
 
-> Recon, brute force, lateral movement, C2, exfiltration: the logs told it in order
+> The pivot point is the address the VPN handed out
 
 ---
 
 ### Common Struggles
 
-- Looking at blocked traffic only and missing what was allowed
-- Analysing each log file in isolation
+- Continuing to search for the external IP after it has logged in
 
 ---
 

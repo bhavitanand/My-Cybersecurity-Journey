@@ -56,11 +56,23 @@ See why exposed SSH is risky.
 
 ---
 
+### Key Learning
+
+- SSH is entered with a stolen key or a guessed password
+- Leaked keys and weak passwords are the usual causes
+- Check `auth.log` for accepted logins
+
+---
+
 Attackers use a **stolen key** (leaked in a repository, automation server or from an infected laptop) or a **guessed password** (weak or temporary passwords left in place).
 
 ```bash
 grep sshd /var/log/auth.log
 ```
+
+---
+
+Key authentication is stronger, but a leaked private key works just as well for an attacker, so an accepted key from a new source still needs checking.
 
 ---
 
@@ -82,10 +94,30 @@ The line shows `Accepted publickey`.
 
 ---
 
+### Insight
+
+> A successful key login is not automatically legitimate
+
+---
+
+### Common Struggles
+
+- Only watching password logins
+
+---
+
 ## Task 3: Detecting SSH Attacks
 
 **Room Objective:**  
 Find a brute force that succeeded.
+
+---
+
+### Key Learning
+
+- Check method, source, time and history
+- Password logins from outside deserve attention
+- Failures before success indicate guessing
 
 ---
 
@@ -94,6 +126,10 @@ grep -E 'Accepted' /var/log/auth.log
 ```
 
 Red flags: password authentication, an external IP and an unusual time. Then check who owns the account, the IP's reputation, any failures before the success and what happened afterwards.
+
+---
+
+An automation account at the exact top of the hour from an internal IP is expected. A person's account with a password from an external IP at night is not.
 
 ---
 
@@ -124,10 +160,30 @@ An accepted password for root after the failures.
 
 ---
 
+### Insight
+
+> Context makes a login good or bad
+
+---
+
+### Common Struggles
+
+- Judging by one field
+
+---
+
 ## Task 4: Initial Access via Services
 
 **Room Objective:**  
 Spot exploitation of the TryPingMe web app.
+
+---
+
+### Key Learning
+
+- Any exposed application can lead to the host
+- Command injection shows in parameters
+- Application logs may not show success
 
 ---
 
@@ -140,6 +196,10 @@ GET /ping?host=;ls       200
 ```
 
 The semicolon ends the ping command and starts the attacker's own. Application logs help, but rarely tell the whole story.
+
+---
+
+Application logs give the request. They do not say whether it worked in the way the attacker wanted, so status codes and host evidence are needed too.
 
 ---
 
@@ -161,10 +221,30 @@ Read from the file itself.
 
 ---
 
+### Insight
+
+> A 500 followed by a 200 can mean the syntax was fixed
+
+---
+
+### Common Struggles
+
+- Reading only the successful requests
+
+---
+
 ## Task 5: Detecting Service Breach
 
 **Room Objective:**  
 Trace a command back to the application that ran it.
+
+---
+
+### Key Learning
+
+- `--pid` goes up, `--ppid` lists children
+- `-x` finds by command name
+- Walk up until the origin is clear
 
 ---
 
@@ -173,6 +253,10 @@ ausearch -i -x whoami        # find the suspicious command
 ausearch -i --pid <ppid>     # move up to the parent
 ausearch -i --ppid <pid>     # list everything that parent started
 ```
+
+---
+
+Walking up ends at the process started by the system, and the one just below it is usually the application that was abused.
 
 ---
 
@@ -203,10 +287,30 @@ Seen among the app's child processes.
 
 ---
 
+### Insight
+
+> The tree answers "why did this run?"
+
+---
+
+### Common Struggles
+
+- Mixing up `pid` and `ppid`
+
+---
+
 ## Task 6: Advanced Initial Access
 
 **Room Objective:**  
 Know the routes that do not start with a login.
+
+---
+
+### Key Learning
+
+- Bad packages, copied scripts and compromised dependencies
+- Typosquatted packages catch typing errors
+- Process trees still reveal the activity
 
 ---
 

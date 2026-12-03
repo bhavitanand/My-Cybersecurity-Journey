@@ -53,6 +53,14 @@ Find the connection and the file for the user Browne.
 
 ---
 
+### Key Learning
+
+- Rare sources and odd user agents lead to the answer
+- `bitsadmin` in a user agent is unusual for a user
+- Check the URI for the file
+
+---
+
 Set the time range to March 2022, look at the top values for source IP, then examine the rarer source's requests, user agent, host and URI.
 
 ---

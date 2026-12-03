@@ -60,6 +60,14 @@ Learn the service and deployment models.
 
 ---
 
+### Key Learning
+
+- Public, private, community and hybrid deployment models
+- Public clouds are shared, private ones dedicated
+- Hybrid mixes the two
+
+---
+
 Cloud is computing delivered over the internet and paid for as used: scalable, simple, cost effective and automated.
 
 | Model | Provider manages | Customer manages |
@@ -90,10 +98,30 @@ Its resources are not shared.
 
 ---
 
+### Insight
+
+> The model decides what you can control
+
+---
+
+### Common Struggles
+
+- Mixing deployment models with service models
+
+---
+
 ## Task 3: Cloud Security Concepts
 
 **Room Objective:**  
 Protect data through its lifecycle.
+
+---
+
+### Key Learning
+
+- Data has a lifecycle, starting at creation
+- Data is created, stored, used, shared, archived and destroyed
+- Encryption protects it at rest and in transit
 
 ---
 
@@ -130,10 +158,30 @@ Shown after the static site exercise.
 
 ---
 
+### Insight
+
+> Protection has to follow data through every stage
+
+---
+
+### Common Struggles
+
+- Protecting storage but not deletion
+
+---
+
 ## Task 4: Cloud Security Risks Concerning Deployment Models
 
 **Room Objective:**  
 Match risks to models.
+
+---
+
+### Key Learning
+
+- Shared infrastructure brings shared risks
+- Multi tenancy and loss of direct control are key concerns
+- Check where data physically resides
 
 ---
 
@@ -161,10 +209,30 @@ Several organisations have to agree.
 
 ---
 
+### Insight
+
+> Responsibility is shared, so know which part is yours
+
+---
+
+### Common Struggles
+
+- Assuming the provider secures everything
+
+---
+
 ## Task 5: Security Through Access Management
 
 **Room Objective:**  
 Control identities.
+
+---
+
+### Key Learning
+
+- IAM is the main control in the cloud
+- Least privilege applies to people and services
+- MFA protects console access
 
 ---
 
@@ -181,10 +249,30 @@ Both are something you are.
 
 ---
 
+### Insight
+
+> One over broad role can expose a whole account
+
+---
+
+### Common Struggles
+
+- Using long lived keys
+
+---
+
 ## Task 6: Security Through Policies
 
 **Room Objective:**  
 Allow or deny by policy.
+
+---
+
+### Key Learning
+
+- Policies set what is allowed across resources
+- Policy as code applies rules consistently
+- Audit policies as the environment grows
 
 ---
 
@@ -201,10 +289,30 @@ Policy conditions can include time.
 
 ---
 
+### Insight
+
+> A written policy applied automatically beats a manual one
+
+---
+
+### Common Struggles
+
+- Policies nobody enforces
+
+---
+
 ## Task 7: Security Through Network Management
 
 **Room Objective:**  
 Layer network controls.
+
+---
+
+### Key Learning
+
+- Segmentation and filtering still apply in cloud networks
+- Security groups filter per resource
+- Private subnets hide internal services
 
 ---
 
@@ -225,10 +333,30 @@ Only intended traffic gets through.
 
 ---
 
+### Insight
+
+> Open security groups are a common mistake
+
+---
+
+### Common Struggles
+
+- Allowing any source for management ports
+
+---
+
 ## Task 8: Security Through Storage Management
 
 **Room Objective:**  
 Protect stored data.
+
+---
+
+### Key Learning
+
+- Encrypt storage and control access to it
+- Manage keys as carefully as data
+- Block public access unless intended
 
 ---
 
@@ -245,10 +373,30 @@ Transit encryption does nothing for data sitting on disk.
 
 ---
 
+### Insight
+
+> Public storage buckets are a frequent leak
+
+---
+
+### Common Struggles
+
+- Assuming storage is private by default everywhere
+
+---
+
 ## Task 9: Cloud Security - Some Additional Concepts
 
 **Room Objective:**  
 Plan recovery, logging and patching.
+
+---
+
+### Key Learning
+
+- Further concepts complete the picture
+- Availability and recovery planning still matter
+- The provider's tools help but must be configured
 
 ---
 

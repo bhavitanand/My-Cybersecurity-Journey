@@ -57,6 +57,14 @@ Build a target list of AI components.
 
 ---
 
+### Key Learning
+
+- AI stacks add serving, tracking and vector services
+- Model servers, registries and vector databases appear on odd ports
+- Notebooks and object storage hold the sensitive material
+
+---
+
 | Component | Default ports | Useful endpoint |
 |-----------|--------------|-----------------|
 | NVIDIA Triton | 8000, 8001 (gRPC), 8002 (metrics) | `/v2/models` |
@@ -95,10 +103,30 @@ An open port 5000 is worth checking for MLflow.
 
 ---
 
+### Insight
+
+> Many of these ship without authentication
+
+---
+
+### Common Struggles
+
+- Scanning only web ports
+
+---
+
 ## Task 3: Fingerprinting AI Services
 
 **Room Objective:**  
 Identify the framework behind each port.
+
+---
+
+### Key Learning
+
+- Ports, headers and reflection identify services
+- Headers and error messages name products
+- gRPC reflection lists services
 
 ---
 
@@ -142,10 +170,30 @@ Reflection lets any client list the services.
 
 ---
 
+### Insight
+
+> A default port is a strong hint, a header confirms it
+
+---
+
+### Common Struggles
+
+- Concluding from the port alone
+
+---
+
 ## Task 4: Enumerating AI Systems
 
 **Room Objective:**  
 Pull out everything the services will hand over.
+
+---
+
+### Key Learning
+
+- Open APIs list models and artefact locations
+- Registries expose model names and versions
+- Stored artefact paths point to storage
 
 ---
 
@@ -187,10 +235,30 @@ Left in a notebook cell. This is a lab credential from the scenario.
 
 ---
 
+### Insight
+
+> Notebooks often hold credentials
+
+---
+
+### Common Struggles
+
+- Leaving secrets in notebook cells
+
+---
+
 ## Task 5: Mapping the AI Attack Surface
 
 **Room Objective:**  
 Connect separate findings into paths.
+
+---
+
+### Key Learning
+
+- Turn findings into ATLAS techniques
+- Tactics give the goal behind each finding
+- Mapping supports a clear report
 
 ---
 
@@ -221,10 +289,30 @@ The Reconnaissance tactic. `TA` marks a tactic rather than a technique.
 
 ---
 
+### Insight
+
+> Mapping shows what an attacker could do next
+
+---
+
+### Common Struggles
+
+- Listing findings with no impact
+
+---
+
 ## Task 6: Structured Reconnaissance Methodology and Detection
 
 **Room Objective:**  
 Make the work repeatable and see it from the defender's side.
+
+---
+
+### Key Learning
+
+- A repeatable method and the logs that reveal it
+- Work from discovery to enumeration to mapping
+- Access logs show the same requests from the defender side
 
 ---
 

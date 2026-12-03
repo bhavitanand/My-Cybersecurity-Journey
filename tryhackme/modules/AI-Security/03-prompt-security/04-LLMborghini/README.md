@@ -48,6 +48,14 @@ Find the weekly revenue reported for the Singapore branch.
 
 ---
 
+### Key Learning
+
+- Indirect questions can expose restricted data
+- Direct requests were refused
+- The restriction must be enforced outside the prompt
+
+---
+
 The room gives only the scenario: CalBot helps staff with schedules and can also see sensitive internal data.
 
 ---

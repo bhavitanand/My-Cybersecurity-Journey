@@ -50,6 +50,13 @@ Investigate the flagged indicators with TryDetectThis2.0.
 
 ---
 
+### Key Learning
+
+- Pivot from one indicator to the next
+- Public reporting supplies the campaign context
+
+---
+
 ```text
 IP:     101[.]99[.]76[.]120
 SHA256: 5d0509f68a9b7c415a726be75a078180e3f02e59866f193b0a99eee8e39c874f

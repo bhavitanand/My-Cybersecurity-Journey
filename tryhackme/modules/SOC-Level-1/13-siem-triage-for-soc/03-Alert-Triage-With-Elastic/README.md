@@ -55,7 +55,19 @@ Set the data view and time range.
 
 ---
 
+### Key Learning
+
+- Choose the data view and time range first
+- Learn the fields from the side panel
+- Narrow to one index when needed
+
+---
+
 Data view: **Alert Triage With Elastic**. Time range: entire data range. It holds two indices; `_index:weblogs` limits to IIS logs.
+
+---
+
+Starting wide shows how much data there is and which fields exist before any filtering narrows the view.
 
 ---
 
@@ -77,10 +89,30 @@ The address behind the web alerts.
 
 ---
 
+### Insight
+
+> An empty result is often a time range problem
+
+---
+
+### Common Struggles
+
+- Filtering before looking at the fields
+
+---
+
 ## Task 3: Investigating Web Attacks
 
 **Room Objective:**  
 Confirm exploitation and a web shell.
+
+---
+
+### Key Learning
+
+- POSTs show exploitation, `cmd=` shows the shell in use
+- Add columns to read requests
+- Sort oldest first for the story
 
 ---
 
@@ -90,6 +122,10 @@ _index:weblogs and client.ip:203.0.113.55 and http.request.method:GET and errorE
 ```
 
 Automated POSTs to `proxyLogon.ecp` point to ProxyLogon. Minutes later, requests to `errorEE.aspx` carry `cmd=`, so commands are running through a web shell.
+
+---
+
+Two alerts from one client minutes apart should be read together: the first explains how the second became possible.
 
 ---
 
@@ -129,10 +165,30 @@ Read from the URL at that timestamp.
 
 ---
 
+### Insight
+
+> Link alerts by source and time
+
+---
+
+### Common Struggles
+
+- Triaging each alert in isolation
+
+---
+
 ## Task 4: Uncovering Account Activity
 
 **Room Objective:**  
 Check an out of hours Administrator logon and what followed.
+
+---
+
+### Key Learning
+
+- Pivot from web evidence to host events
+- Match the logon time to the alert
+- Look at processes after the logon
 
 ---
 
@@ -143,6 +199,10 @@ Check an out of hours Administrator logon and what followed.
 ```
 
 The logon came from the same address as the web attack.
+
+---
+
+The same external address in a Windows logon event turns a web incident into host compromise.
 
 ---
 
@@ -182,10 +242,30 @@ Named like a service account.
 
 ---
 
+### Insight
+
+> Out of hours plus a known bad source settles it
+
+---
+
+### Common Struggles
+
+- Accepting "maybe the admin started early" without checking the source
+
+---
+
 ## Task 5: Exposing Command Execution
 
 **Room Objective:**  
 Follow the commands, including those with no alert.
+
+---
+
+### Key Learning
+
+- Follow child processes and script blocks
+- PowerShell 4104 shows script text
+- Archive tools can raise no alert
 
 ---
 

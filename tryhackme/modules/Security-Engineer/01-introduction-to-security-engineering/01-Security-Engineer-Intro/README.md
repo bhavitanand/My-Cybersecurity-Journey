@@ -57,6 +57,13 @@ Understand why the role exists and what it owns.
 
 ---
 
+### Key Learning
+
+- A security engineer **designs, builds and maintains** an organisation's defences
+- The job is about keeping risk at an acceptable level
+
+---
+
 Organisations cannot give up technology to avoid attacks, so their digital assets need protecting the same way physical ones do. The aim is still the same: let the business reach its goals without disruption.
 
 A security engineer is typically expected to:
@@ -80,10 +87,29 @@ Keeping risk to a minimum is listed as a core duty of the role.
 
 ---
 
+### Insight
+
+> The role reduces risk, it cannot remove it
+
+---
+
+### Common Struggles
+
+- Confusing engineering work with day to day alert triage
+
+---
+
 ## Task 3: Core Responsibilities of a Security Engineer
 
 **Room Objective:**  
 Learn the four areas the role is usually responsible for.
+
+---
+
+### Key Learning
+
+- Asset inventory, policies, exceptions and secure design
+- Fixing at design time is cheapest
 
 ---
 
@@ -125,10 +151,30 @@ Building security in from the start is cheaper than retrofitting it after proble
 
 ---
 
+### Insight
+
+> An exception is a recorded decision, not a quiet workaround
+
+---
+
+### Common Struggles
+
+- Securing systems that are not in any inventory
+
+---
+
 ## Task 4: Continuous Improvement
 
 **Room Objective:**  
 See how posture is maintained after the first design is done.
+
+---
+
+### Key Learning
+
+- Awareness, change management and ongoing assessment
+- Staff awareness lowers the chance a person becomes the way in
+- Controlled changes are reviewed, tested and can be rolled back
 
 ---
 
@@ -160,10 +206,30 @@ Reviewing changes before release, such as a new e-commerce module, keeps new wea
 
 ---
 
+### Insight
+
+> Security decays unless changes are controlled
+
+---
+
+### Common Struggles
+
+- Treating hardening as a one time task
+
+---
+
 ## Task 5: Additional Roles and Responsibilities
 
 **Room Objective:**  
 Know the extra work the role may pick up.
+
+---
+
+### Key Learning
+
+- Tabletop exercises and continuity planning extend the role
+- A tabletop exercise walks through an incident without touching systems
+- Continuity planning keeps critical services running during disruption
 
 ---
 
@@ -191,10 +257,30 @@ Management's first concern is keeping the business operating.
 
 ---
 
+### Insight
+
+> A plan that was never rehearsed is a guess
+
+---
+
+### Common Struggles
+
+- Mixing up business continuity with incident response
+
+---
+
 ## Task 6: Walking in Their Shoes
 
 **Room Objective:**  
 Make decisions that balance security against the business.
+
+---
+
+### Key Learning
+
+- Apply the responsibilities to decisions in a scenario
+- Several answers can look reasonable, so risk decides between them
+- A good choice protects the business without stopping it working
 
 ---
 

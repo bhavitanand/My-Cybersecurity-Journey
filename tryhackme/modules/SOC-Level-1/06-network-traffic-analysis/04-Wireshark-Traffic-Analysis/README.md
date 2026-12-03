@@ -62,10 +62,36 @@ Correlate packet details into a picture of malicious activity.
 
 ---
 
+### Key Learning
+
+- Applies filters to recognise **attack patterns**
+- Correlate several details before concluding
+
+---
+
+### Insight
+
+> One odd packet is a clue, a pattern is a finding
+
+---
+
+### Common Struggles
+
+- Concluding from a single packet
+
+---
+
 ## Task 2: Nmap Scans
 
 **Room Objective:**  
 Recognise TCP connect, SYN and UDP scans.
+
+---
+
+### Key Learning
+
+- **Connect** scan completes the handshake, **SYN** scan does not
+- A closed UDP port replies with ICMP unreachable
 
 ---
 
@@ -74,6 +100,14 @@ Recognise TCP connect, SYN and UDP scans.
 | TCP connect (`-sT`) | Full handshake, window > 1024 | `tcp.flags.syn==1 and tcp.flags.ack==0 and tcp.window_size > 1024` |
 | SYN (`-sS`) | No full handshake, window <= 1024 | `tcp.flags.syn==1 and tcp.flags.ack==0 and tcp.window_size <= 1024` |
 | UDP (`-sU`) | Closed ports return ICMP 3/3 | `icmp.type==3 and icmp.code==3` |
+
+---
+
+```text
+tcp.flags.syn == 1 and tcp.flags.ack == 0 and tcp.window_size > 1024    # connect style
+tcp.flags.syn == 1 and tcp.flags.ack == 0 and tcp.window_size <= 1024   # SYN style
+icmp.type == 3 and icmp.code == 3                                       # closed UDP port
+```
 
 ---
 
@@ -113,10 +147,29 @@ No unreachable reply for it.
 
 ---
 
+### Insight
+
+> The handshake shows which kind of scan it was
+
+---
+
+### Common Struggles
+
+- Mixing up connect and SYN scans
+
+---
+
 ## Task 3: ARP Poisoning and MITM
 
 **Room Objective:**  
 Spot spoofing and what the attacker captured.
+
+---
+
+### Key Learning
+
+- ARP has no authentication, so replies can be forged
+- Two MACs claiming one IP is the key sign
 
 ---
 
@@ -127,6 +180,16 @@ arp.duplicate-address-detected or arp.duplicate-address-frame
 ```
 
 Signs: two MACs claiming one IP, ARP floods, and another host's HTTP traffic arriving at the attacker's MAC. ARP has no authentication and stays on the local network.
+
+---
+
+```text
+arp.duplicate-address-detected
+arp.opcode == 1
+arp.opcode == 2
+```
+
+Once the attacker's MAC is known, filtering HTTP on it shows what passed through them, including form posts.
 
 ---
 
@@ -175,10 +238,30 @@ Visible in cleartext.
 
 ---
 
+### Insight
+
+> The gateway's address answering from a new MAC is a serious sign
+
+---
+
+### Common Struggles
+
+- Finding the spoofing and not checking what was captured
+
+---
+
 ## Task 4: Identifying Hosts
 
 **Room Objective:**  
 Name the machines and users involved.
+
+---
+
+### Key Learning
+
+- DHCP, NetBIOS (NBNS) and Kerberos reveal hostnames and users
+- Kerberos computer accounts end in `$`
+- DHCP requests can include the hostname
 
 ---
 
@@ -190,6 +273,14 @@ kerberos.CNameString and !(kerberos.CNameString contains "$")
 ```
 
 In Kerberos, names ending in `$` are hosts, others are users.
+
+---
+
+| Protocol | Reveals |
+|---------|---------|
+| DHCP | Hostname, requested IP, MAC |
+| NBNS | Workstation names |
+| Kerberos | Usernames, and computer accounts ending in `$` |
 
 ---
 
@@ -238,10 +329,29 @@ The `$` marks a machine account.
 
 ---
 
+### Insight
+
+> An IP means little until it has a hostname and user
+
+---
+
+### Common Struggles
+
+- Treating computer accounts as human users
+
+---
+
 ## Task 5: Tunneling Traffic
 
 **Room Objective:**  
 Spot data hidden in ICMP and DNS.
+
+---
+
+### Key Learning
+
+- Tunnelling hides one protocol inside another
+- Look for large ICMP payloads and long DNS names
 
 ---
 
@@ -252,6 +362,13 @@ dns contains "dnscat"
 ```
 
 Signs: unusual volume or size, long encoded subdomains. Attackers may keep ICMP at normal size to hide.
+
+---
+
+```text
+data.len > 64 and icmp
+dns.qry.name.len > 15 and !mdns
+```
 
 ---
 
@@ -273,10 +390,29 @@ Long encoded subdomains point to it.
 
 ---
 
+### Insight
+
+> A ping carrying SSH is not a ping
+
+---
+
+### Common Struggles
+
+- Allowing ICMP and never inspecting it
+
+---
+
 ## Task 6: FTP
 
 **Room Objective:**  
 Investigate a cleartext file transfer.
+
+---
+
+### Key Learning
+
+- FTP sends credentials and commands in **cleartext**
+- Response codes show success and failure
 
 ---
 
@@ -286,6 +422,14 @@ Investigate a cleartext file transfer.
 | `ftp.response.code == 230` | Successful login |
 | `ftp.response.code == 213` | File status |
 | `ftp.request.command == "PASS"` | Passwords sent |
+
+---
+
+```text
+ftp.response.code == 530     # failed login
+ftp.request.command == "STOR"
+ftp.request.arg
+```
 
 ---
 
@@ -331,10 +475,23 @@ Makes it readable, writable and executable by all.
 
 ---
 
+### Common Struggles
+
+- Counting server prompts as failed logins
+
+---
+
 ## Task 7: HTTP
 
 **Room Objective:**  
 Find odd User-Agents and a Log4j attempt.
+
+---
+
+### Key Learning
+
+- User-Agents expose tools and sometimes injection
+- Log4j attempts carry a `jndi` string
 
 ---
 
@@ -347,6 +504,16 @@ http.user_agent contains "sqlmap"
 http.request.method == "POST"
 (frame contains "jndi") or (frame contains "Exploit")
 ```
+
+---
+
+```text
+http.user_agent
+http.request.method == "POST"
+frame contains "jndi"
+```
+
+Look for tool names, tiny spelling changes in browser strings, and encoded content, then decode it to find where it points.
 
 ---
 
@@ -386,10 +553,29 @@ Decoded from base64.
 
 ---
 
+### Insight
+
+> `Mozlila` is easy to read straight past
+
+---
+
+### Common Struggles
+
+- Skimming User-Agent strings
+
+---
+
 ## Task 8: Decrypting HTTPS
 
 **Room Objective:**  
 Use a TLS key log file.
+
+---
+
+### Key Learning
+
+- A **TLS key log file** lets Wireshark decrypt the session
+- Client Hello shows the requested server before decryption
 
 ---
 
@@ -399,6 +585,15 @@ tls.handshake.type == 2    Server Hello
 ```
 
 Keys must be logged during capture (`SSLKEYLOGFILE`), then added under Preferences → Protocols → TLS.
+
+---
+
+Add the key file under Preferences → Protocols → TLS. Without keys I still see addresses, timing and the server name in the handshake.
+
+```text
+tls.handshake.type == 1
+http2
+```
 
 ---
 
@@ -438,10 +633,33 @@ Found in the decrypted data.
 
 ---
 
+### Insight
+
+> Encrypted does not mean invisible
+
+---
+
+### Common Struggles
+
+- Expecting to decrypt without keys
+
+---
+
 ## Task 9: Bonus: Cleartext Credentials
 
 **Room Objective:**  
 Use **Tools → Credentials** (Wireshark 3.1+), then verify manually.
+
+---
+
+### Key Learning
+
+- The Credentials tool lists cleartext logins it recognises
+- Verify results manually
+
+---
+
+It supports a limited set of protocols, so an empty list does not prove no credentials were sent.
 
 ---
 
@@ -463,10 +681,33 @@ Found in the same list.
 
 ---
 
+### Insight
+
+> A tool's list is a starting point
+
+---
+
+### Common Struggles
+
+- Not opening the packet the tool points to
+
+---
+
 ## Task 10: Bonus: Actionable Results
 
 **Room Objective:**  
 Generate rules with **Tools → Firewall ACL Rules**.
+
+---
+
+### Key Learning
+
+- Wireshark can write firewall rules from a selected packet
+- Review before applying
+
+---
+
+The generated rule turns a finding into containment, in the syntax of products such as ipfw or iptables.
 
 ---
 
@@ -492,6 +733,12 @@ Generated by Wireshark.
 
 - Following the first filter result without checking context
 - Applying generated rules without reviewing them
+
+---
+
+### Insight
+
+> Investigation should end in something that blocks or detects
 
 ---
 

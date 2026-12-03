@@ -59,7 +59,19 @@ Judge a domain from its records.
 
 ---
 
+### Key Learning
+
+- Records and registration age describe a domain
+- A and TXT records give clues
+- WHOIS gives registration date
+
+---
+
 New registrations and empty TXT records are warning signs. An IP in a CDN range says little, because many sites share it. A domain starting `xn--` in Punycode contains non-ASCII characters that may imitate a brand.
+
+---
+
+Resolve it, read the TXT records and check the creation date against the alert time. Attack infrastructure tends to be young.
 
 ---
 
@@ -81,6 +93,18 @@ Registered just before use.
 
 ---
 
+### Insight
+
+> A one day old domain in an alert is a strong signal
+
+---
+
+### Common Struggles
+
+- Treating a CDN address as the real server
+
+---
+
 ## Task 3: IP Enrichment
 
 **Room Objective:**  
@@ -88,7 +112,19 @@ Identify reputation, owner and location.
 
 ---
 
+### Key Learning
+
+- Reputation, ASN and location
+- Check abuse reports
+- Read community comments
+
+---
+
 Start with AbuseIPDB and VirusTotal, including the comments. Check the AS on BGP.Tools: residential, hosting or cloud. Geolocation is reasonable for country and unreliable for city.
+
+---
+
+The ASN type changes the reading: a hosting provider behind a "user" login is odd, a residential network behind one is expected.
 
 ---
 
@@ -128,6 +164,18 @@ A higher risk profile than a residential network.
 
 ---
 
+### Insight
+
+> Who owns an address often matters more than where it is
+
+---
+
+### Common Struggles
+
+- Trusting city level geolocation
+
+---
+
 ## Task 4: Service Exposure
 
 **Room Objective:**  
@@ -135,7 +183,19 @@ Use scan data on 64[.]89[.]160[.]44.
 
 ---
 
+### Key Learning
+
+- Open ports, banners and certificates profile a host
+- RDP exposed on a suspect host is notable
+- Certificate details can point to tooling
+
+---
+
 Shodan and Censys list open ports and banners. Certificates are worth reading: self-signed, very new or unusually long validity can indicate malicious tooling. Scan data is kept only for a limited time.
+
+---
+
+These can be read from Shodan or Censys without touching the server myself, which keeps the investigation passive.
 
 ---
 
@@ -175,6 +235,18 @@ More than ten years, unusual for a normal website.
 
 ---
 
+### Insight
+
+> Passive sources avoid tipping off the operator
+
+---
+
+### Common Struggles
+
+- Scanning attacker infrastructure directly
+
+---
+
 ## Task 5: VPN Detection
 
 **Room Objective:**  
@@ -182,7 +254,19 @@ Decide whether a normal looking login can be trusted.
 
 ---
 
+### Key Learning
+
+- A VPN or proxy makes location unreliable
+- Check VPN and proxy databases
+- Confirm with the user
+
+---
+
 IP2Proxy and Spur label VPN, proxy and Tor addresses. Behind a VPN, location proves nothing.
+
+---
+
+The right follow up is to confirm with the user and check the device and session history, not to decide from the map.
 
 ---
 
@@ -204,10 +288,30 @@ Not being a listed VPN does not clear it, for example a proxy on a compromised h
 
 ---
 
+### Insight
+
+> A matching location is not an alibi
+
+---
+
+### Common Struggles
+
+- Closing an alert because the country matched
+
+---
+
 ## Task 6: Challenge
 
 **Room Objective:**  
 Profile the domain raytracingengine[.]com.
+
+---
+
+### Key Learning
+
+- Resolve, locate, date and fingerprint the infrastructure
+- Use live tools, then the report
+- Record dates with each result
 
 ---
 

@@ -60,6 +60,14 @@ Remove code execution at load time.
 
 ---
 
+### Key Learning
+
+- Prefer SafeTensors; restrict loading with `weights_only=True`
+- SafeTensors stores weights without executable content
+- Loading options limit what pickle may do
+
+---
+
 **SafeTensors** holds a JSON header and raw tensor data and cannot encode instructions. For pickle-based files, `weights_only=True` limits loading to tensor reconstruction (the default from PyTorch 2.6).
 
 ```python
@@ -89,10 +97,30 @@ Imports and calls are refused.
 
 ---
 
+### Insight
+
+> A safer format removes a whole class of attack
+
+---
+
+### Common Struggles
+
+- Converting formats and skipping verification
+
+---
+
 ## Task 3: Model Verification and Provenance
 
 **Room Objective:**  
 Prove the file is the one that was published.
+
+---
+
+### Key Learning
+
+- Quarantine, verify, check integrity, scan, approve
+- Hashes show the file is the one reviewed
+- Provenance shows who produced it
 
 ---
 
@@ -129,10 +157,30 @@ Its computed hash differs from the recorded value.
 
 ---
 
+### Insight
+
+> Nothing reaches production without a recorded decision
+
+---
+
+### Common Struggles
+
+- Downloading straight into production
+
+---
+
 ## Task 4: Behavioural Analysis
 
 **Room Objective:**  
 Watch what happens when a model loads.
+
+---
+
+### Key Learning
+
+- Watch what a model does while loading and running
+- Unexpected file or network access is a red flag
+- Run in an isolated sandbox
 
 ---
 
@@ -149,10 +197,30 @@ The result of the command, not a model.
 
 ---
 
+### Insight
+
+> Behaviour catches what a scan misses
+
+---
+
+### Common Struggles
+
+- Testing outside a sandbox
+
+---
+
 ## Task 5: Scanning Models Before Use
 
 **Room Objective:**  
 Detect the payload without running it.
+
+---
+
+### Key Learning
+
+- Scanners flag dangerous operations
+- Tools such as Fickling report severity
+- Review findings rather than relying on the label
 
 ---
 
@@ -193,10 +261,30 @@ A confirmed dangerous operation.
 
 ---
 
+### Insight
+
+> A clean scan lowers risk but does not prove safety
+
+---
+
+### Common Struggles
+
+- Treating scan results as final
+
+---
+
 ## Task 6: Architecture-Level Threats
 
 **Room Objective:**  
 Find logic that runs at prediction time.
+
+---
+
+### Key Learning
+
+- A backdoor can live in the architecture itself
+- Custom layers can contain logic
+- Compare against the expected design
 
 ---
 
@@ -213,10 +301,30 @@ One more than the baseline.
 
 ---
 
+### Insight
+
+> A safe file format does not make a safe model
+
+---
+
+### Common Struggles
+
+- Checking only serialisation
+
+---
+
 ## Task 7: Architecture Inspection
 
 **Room Objective:**  
 Identify the suspicious layer on the VM.
+
+---
+
+### Key Learning
+
+- Inspect layers for custom code
+- List layers and their types
+- Investigate anything that runs custom code
 
 ---
 
@@ -239,10 +347,30 @@ Marked with a warning in the script output.
 
 ---
 
+### Insight
+
+> An unexplained layer needs an explanation
+
+---
+
+### Common Struggles
+
+- Not knowing the expected architecture
+
+---
+
 ## Task 8: Dependency Auditing and SBOMs
 
 **Room Objective:**  
 Control and record what ships with the model.
+
+---
+
+### Key Learning
+
+- Pin versions, audit dependencies, keep an SBOM
+- Pinning stops silent upgrades
+- `pip-audit` finds known vulnerable versions
 
 ---
 
@@ -287,10 +415,30 @@ SPDX is the Linux Foundation's.
 
 ---
 
+### Insight
+
+> An SBOM answers "are we affected?" quickly
+
+---
+
+### Common Struggles
+
+- Generating one once and never updating it
+
+---
+
 ## Task 9: API Provider Assessment
 
 **Room Objective:**  
 Apply the same gates when there is no file.
+
+---
+
+### Key Learning
+
+- Assess hosted providers and baseline their behaviour
+- Ask about data handling, changes and incidents
+- Compare outputs with a saved baseline
 
 ---
 

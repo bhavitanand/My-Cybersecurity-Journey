@@ -57,6 +57,14 @@ Understand what the model receives and how it picks its output.
 
 ---
 
+### Key Learning
+
+- Tokens, context window, temperature and top-p shape output
+- Models read tokens rather than words
+- Higher temperature gives more varied output
+
+---
+
 Text is split into **tokens**, roughly 3 to 4 characters each, and each token becomes a number. Different models tokenise differently (GPT uses byte-pair encoding, BERT uses WordPiece).
 
 LLMs are **nondeterministic**: the same prompt can give different answers. Lower temperature reduces this but does not remove it. For security this means a defence can stop a malicious prompt once and fail the next time.
@@ -107,10 +115,30 @@ Everything the model can currently "see".
 
 ---
 
+### Insight
+
+> Lower temperature suits analysis work
+
+---
+
+### Common Struggles
+
+- Forgetting that the context window is limited
+
+---
+
 ## Task 3: The Anatomy of a Prompt
 
 **Room Objective:**  
 Build a prompt from clear parts.
+
+---
+
+### Key Learning
+
+- Instruction, context, constraints and output format
+- Context tells the model what it is working on
+- Constraints and format make output usable
 
 ---
 
@@ -161,10 +189,30 @@ The task itself.
 
 ---
 
+### Insight
+
+> Vague requests get vague answers
+
+---
+
+### Common Struggles
+
+- Leaving the output format unstated
+
+---
+
 ## Task 4: System vs User Prompts
 
 **Room Objective:**  
 Understand the intended chain of command and why it is weak.
+
+---
+
+### Key Learning
+
+- System prompts set rules, user prompts ask
+- The system prompt persists across the conversation
+- It can be targeted by injection
 
 ---
 
@@ -203,10 +251,30 @@ Intended order, not a guarantee.
 
 ---
 
+### Insight
+
+> The hierarchy is trained behaviour, not an enforced boundary
+
+---
+
+### Common Struggles
+
+- Putting secrets in a system prompt
+
+---
+
 ## Task 5: Advanced Prompting Techniques
 
 **Room Objective:**  
 Pick a technique that suits the task.
+
+---
+
+### Key Learning
+
+- Zero-shot, few-shot and chain-of-thought
+- Few-shot gives examples in the prompt
+- Chain-of-thought asks for reasoning steps
 
 ---
 
@@ -258,10 +326,30 @@ Reasoning is triggered without any examples.
 
 ---
 
+### Insight
+
+> Examples show the model what words cannot
+
+---
+
+### Common Struggles
+
+- Trusting reasoning because it is written out
+
+---
+
 ## Task 6: Challenge
 
 **Room Objective:**  
 Apply the techniques to security tasks.
+
+---
+
+### Key Learning
+
+- Combine the four parts into one prompt
+- State the task and the expected format clearly
+- Refine the prompt from what comes back
 
 ---
 

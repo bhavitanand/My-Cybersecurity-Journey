@@ -50,6 +50,14 @@ Pass the assessment on the room's static site using the earlier material.
 
 ---
 
+### Key Learning
+
+- Apply the module's threat modelling to a scenario
+- Identify components, threats and mitigations
+- Rate risks consistently
+
+---
+
 The assessment runs on a site opened from the task. The room text only introduces it, so the questions asked inside the site are not recorded here.
 
 ---

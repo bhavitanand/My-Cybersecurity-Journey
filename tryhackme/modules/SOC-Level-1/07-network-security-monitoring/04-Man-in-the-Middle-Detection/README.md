@@ -55,7 +55,31 @@ Understand the types.
 
 ---
 
+### Key Learning
+
+- Types include sniffing, session hijacking, SSL stripping and DNS or IP spoofing
+- Passive types read, active types alter
+- Local network access is often needed
+
+---
+
 Sniffing, session hijacking, SSL stripping, DNS spoofing, IP spoofing, rogue Wi-Fi. The room places MITM mainly in the Exploitation and Installation stages of the Cyber Kill Chain.
+
+---
+
+Passive interception only reads. Active interception also changes what is sent, for example by answering with a false address or removing encryption.
+
+---
+
+### Insight
+
+> Getting in the middle is the means, the data is the goal
+
+---
+
+### Common Struggles
+
+- Mixing up spoofing and sniffing
 
 ---
 
@@ -63,6 +87,13 @@ Sniffing, session hijacking, SSL stripping, DNS spoofing, IP spoofing, rogue Wi-
 
 **Room Objective:**  
 Find the interception.
+
+---
+
+### Key Learning
+
+- Forged ARP replies map the gateway IP to the attacker's MAC
+- **Gratuitous** ARP is a reply nobody asked for
 
 ---
 
@@ -75,6 +106,15 @@ arp
 arp.opcode == 1
 arp.opcode == 2
 ```
+
+---
+
+```text
+arp.opcode == 2 && arp.src.proto_ipv4 == 192.168.10.1
+arp.duplicate-address-detected
+```
+
+Comparing the MACs in these replies against the known gateway MAC identifies the impostor.
 
 ---
 
@@ -123,6 +163,19 @@ Count of the attacker's ARP spoofing packets.
 
 ---
 
+### Insight
+
+> Know the real gateway MAC before an incident
+
+---
+
+### Common Struggles
+
+- Not knowing the real gateway MAC beforehand
+- Stopping after finding ARP spoofing
+
+---
+
 ## Task 5: Unmasking DNS Spoofing
 
 **Room Objective:**  
@@ -130,9 +183,25 @@ Find the redirection.
 
 ---
 
+### Key Learning
+
+- The attacker answers DNS before the real resolver
+- Same query, different answers is the clue
+
+---
+
 The attacker answers the victim's query first with their own IP.
 
 Indicators: multiple answers for one query, replies from an unexpected source, very short TTLs.
+
+---
+
+```text
+dns.qry.name == "corp-login.acme-corp.local"
+dns.flags.response == 1 && ip.src != 8.8.8.8
+```
+
+A corporate name resolving to an unexpected internal host sends the victim to the attacker's page.
 
 ---
 
@@ -163,6 +232,18 @@ An internal address in place of the real server.
 
 ---
 
+### Insight
+
+> Check who answered, not only what the answer was
+
+---
+
+### Common Struggles
+
+- Filtering queries and not responses
+
+---
+
 ## Task 6: Spotting SSL Stripping
 
 **Room Objective:**  
@@ -170,7 +251,22 @@ Confirm credential capture.
 
 ---
 
+### Key Learning
+
+- SSL stripping keeps the victim on **HTTP**
+- A cleartext POST to a login page is the evidence
+
+---
+
 SSL stripping keeps the victim on plain HTTP, so form data can be read. A POST over HTTP to a login that should be HTTPS is the sign.
+
+---
+
+```text
+http.request.method == "POST" && http.host contains "acme-corp"
+```
+
+The attacker can talk HTTPS to the real server while the victim talks HTTP to the attacker. HSTS is the usual protection, since the browser then refuses to downgrade.
 
 ---
 
@@ -200,8 +296,7 @@ Readable in the plaintext POST body.
 
 ### Common Struggles
 
-- Not knowing the real gateway MAC beforehand
-- Stopping after finding ARP spoofing
+- Assuming a working login page means a secure one
 
 ---
 

@@ -57,6 +57,14 @@ Understand what makes something intelligence.
 
 ---
 
+### Key Learning
+
+- Data becomes intelligence once it answers "so what"
+- Enrichment answers who and what
+- Record the source of each fact
+
+---
+
 CTI asks who or what is behind an indicator, how it behaved before and what to do now.
 
 | Layer | Example |
@@ -100,10 +108,29 @@ It deals with atomic indicators.
 
 ---
 
+### Insight
+
+> An indicator without context cannot drive a decision
+
+---
+
+### Common Struggles
+
+- Calling raw data intelligence
+
+---
+
 ## Task 3: CTI Lifecycle
 
 **Room Objective:**  
 Follow intelligence from question to feedback.
+
+---
+
+### Key Learning
+
+- Six phases, ending in feedback that restarts the cycle
+- TLP travels with the indicator
 
 ---
 
@@ -138,10 +165,30 @@ It sets the requirement for everything after.
 
 ---
 
+### Insight
+
+> A clear question at the start decides what is worth collecting
+
+---
+
+### Common Struggles
+
+- Collecting first and looking for a question later
+
+---
+
 ## Task 4: CTI Standards & Frameworks
 
 **Room Objective:**  
 Learn the shared vocabulary.
+
+---
+
+### Key Learning
+
+- ATT&CK and D3FEND name behaviour, STIX and TAXII move it
+- Kill chain places the activity
+- STIX and TAXII support sharing
 
 ---
 
@@ -176,10 +223,30 @@ Data theft is their goal being carried out.
 
 ---
 
+### Insight
+
+> STIX is the format, TAXII is the transport
+
+---
+
+### Common Struggles
+
+- Mixing up the two
+
+---
+
 ## Task 5: Practical Analysis
 
 **Room Objective:**  
 Fill in a threat profile from a security monitoring tool.
+
+---
+
+### Key Learning
+
+- Fill a threat profile from observed activity
+- Record sender and downloaded file
+- Link them in one profile
 
 ---
 

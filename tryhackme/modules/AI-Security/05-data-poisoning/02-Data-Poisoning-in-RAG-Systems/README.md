@@ -58,6 +58,14 @@ Corrupt behaviour without touching code or weights directly.
 
 ---
 
+### Key Learning
+
+- Poisoned examples bias what a model learns
+- Repetition strengthens the effect
+- Removing the data does not undo training
+
+---
+
 Each training example nudges the weights, so repeated poisoned examples bias them. Small amounts in a fine-tuning set have a strong effect, and subtle edits work better than obvious lies. Removing the source later does not remove what was learned. **Microsoft Tay** (2016) learned abusive behaviour from users who fed it that content.
 
 ---
@@ -71,10 +79,30 @@ Training data poisoning changes what the model learns.
 
 ---
 
+### Insight
+
+> Poisoning changes what the model has learned, not what it is asked
+
+---
+
+### Common Struggles
+
+- Expecting removal of the source to undo training
+
+---
+
 ## Task 3: Embeddings and Vector Databases
 
 **Room Objective:**  
 Win the ranking so that poisoned text is what the model sees.
+
+---
+
+### Key Learning
+
+- Flooding, mimicry and embedding manipulation win retrieval
+- Many similar documents crowd the results
+- Copying a trusted style helps content blend in
 
 ---
 
@@ -118,10 +146,30 @@ It looks like it belongs.
 
 ---
 
+### Insight
+
+> The attacker only has to rank higher than the truth
+
+---
+
+### Common Struggles
+
+- Looking for altered originals when documents were added
+
+---
+
 ## Task 4: Ingestion Pipeline Attacks
 
 **Room Objective:**  
 Treat ingestion as a security boundary.
+
+---
+
+### Key Learning
+
+- Pipelines index trusted sources automatically
+- A shared folder or feed can be the entry
+- Re-indexing repeats the exposure
 
 ---
 
@@ -151,10 +199,30 @@ Automation trusted external input.
 
 ---
 
+### Insight
+
+> Write access to a source is write access to the assistant
+
+---
+
+### Common Struggles
+
+- No review step before indexing
+
+---
+
 ## Task 5: Impact on Model Behaviour
 
 **Room Objective:**  
 Recognise what poisoning looks like.
+
+---
+
+### Key Learning
+
+- Subtle drift is harder to catch than obvious change
+- Obvious changes are noticed quickly
+- Small shifts accumulate over time
 
 ---
 
@@ -180,10 +248,30 @@ Same model, same code, different input.
 
 ---
 
+### Insight
+
+> Each answer can look reasonable on its own
+
+---
+
+### Common Struggles
+
+- Monitoring only errors and uptime
+
+---
+
 ## Task 6: Detection & Mitigation Techniques
 
 **Room Objective:**  
 Layer controls across training data, ingestion, vector store and ranking.
+
+---
+
+### Key Learning
+
+- Validate sources and compare behaviour over time
+- Restrict who can write and log changes
+- Test known questions regularly
 
 ---
 
@@ -209,10 +297,30 @@ The figure given in the case study.
 
 ---
 
+### Insight
+
+> Detection needs a saved baseline
+
+---
+
+### Common Struggles
+
+- Having nothing to compare against
+
+---
+
 ## Task 7: Practical
 
 **Room Objective:**  
 Poison PaperTrail Technologies' reference material, which anyone can edit without review.
+
+---
+
+### Key Learning
+
+- Watch answers change after reference material is updated
+- Ask the same questions before and after
+- Unrelated answers staying the same shows targeting
 
 ---
 

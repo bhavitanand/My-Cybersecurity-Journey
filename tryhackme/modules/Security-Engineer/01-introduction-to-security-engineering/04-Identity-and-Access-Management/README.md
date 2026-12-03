@@ -61,6 +61,14 @@ Know the questions the room answers.
 
 ---
 
+### Key Learning
+
+- IAM controls who can do what
+- Covers identifying, authenticating, authorising and recording users
+- Good IAM supports both security and audit
+
+---
+
 How are users told apart, how do they prove it, what may they access, and how are they held to account afterwards? Security Principles is the suggested room to finish first.
 
 ---
@@ -74,10 +82,30 @@ Listed under the prerequisites.
 
 ---
 
+### Insight
+
+> Identity is the control point once networks are open
+
+---
+
+### Common Struggles
+
+- Treating IAM as only passwords
+
+---
+
 ## Task 2: IAAA Model
 
 **Room Objective:**  
 Separate the four stages.
+
+---
+
+### Key Learning
+
+- Identification, Authentication, Authorisation, Accountability
+- Identification is a claim, authentication is the proof
+- Accountability needs logs tied to unique identities
 
 ---
 
@@ -117,10 +145,30 @@ Permission cannot stop an unnecessary change, so logging is what lets it be trac
 
 ---
 
+### Insight
+
+> Each step depends on the one before
+
+---
+
+### Common Struggles
+
+- Mixing authentication with authorisation
+
+---
+
 ## Task 3: Identification
 
 **Room Objective:**  
 Recognise what can serve as an identifier.
+
+---
+
+### Key Learning
+
+- Identification is claiming who you are
+- Usernames, email addresses and ID numbers are common identifiers
+- Identifiers should be unique to one person or service
 
 ---
 
@@ -146,10 +194,29 @@ The same street number exists on many streets.
 
 ---
 
+### Insight
+
+> A claim proves nothing until it is checked
+
+---
+
+### Common Struggles
+
+- Using shared identifiers that destroy accountability
+
+---
+
 ## Task 4: Authentication
 
 **Room Objective:**  
 Match factors to examples.
+
+---
+
+### Key Learning
+
+- Factors: something you know, have or are
+- MFA combines different types
 
 ---
 
@@ -202,10 +269,30 @@ Card (have) and PIN (know).
 
 ---
 
+### Insight
+
+> Two passwords are still one factor
+
+---
+
+### Common Struggles
+
+- Counting two of the same type as MFA
+
+---
+
 ## Task 5: Authorisation and Access Control
 
 **Room Objective:**  
 Tell the policy apart from its enforcement.
+
+---
+
+### Key Learning
+
+- Authorisation decides what an authenticated identity may do
+- Access control enforces what authorisation decides
+- Deny by default and grant what the role needs
 
 ---
 
@@ -242,10 +329,30 @@ It is a decision about permissions, not yet their enforcement.
 
 ---
 
+### Insight
+
+> Give the least that does the job
+
+---
+
+### Common Struggles
+
+- Letting permissions accumulate
+
+---
+
 ## Task 7: Identity Management
 
 **Room Objective:**  
 Understand IdM and IAM.
+
+---
+
+### Key Learning
+
+- Identity management covers the account lifecycle
+- Accounts are created, changed and removed over their lifetime
+- Regular access reviews catch permissions that should have gone
 
 ---
 
@@ -276,10 +383,30 @@ Adds access decisions and governance to identity management.
 
 ---
 
+### Insight
+
+> Removing access matters as much as granting it
+
+---
+
+### Common Struggles
+
+- Leaving accounts of people who have left
+
+---
+
 ## Task 8: Attacks Against Authentication
 
 **Room Objective:**  
 See why home-made protocols fail.
+
+---
+
+### Key Learning
+
+- Replay and similar attacks reuse captured authentication
+- Captured messages can be resent if nothing makes them unique
+- Encryption alone does not stop replay
 
 ---
 
@@ -300,10 +427,30 @@ Valid data is captured and replayed without ever learning the password.
 
 ---
 
+### Insight
+
+> Fresh values such as nonces and timestamps defeat replay
+
+---
+
+### Common Struggles
+
+- Assuming encrypted credentials cannot be replayed
+
+---
+
 ## Task 9: Access Control Models
 
 **Room Objective:**  
 Choose between DAC, RBAC and MAC.
+
+---
+
+### Key Learning
+
+- DAC, MAC, RBAC and ABAC decide access differently
+- DAC lets owners decide, MAC enforces labels centrally
+- RBAC grants by role, ABAC by attributes and context
 
 ---
 
@@ -333,10 +480,30 @@ The owner picked who can see it.
 
 ---
 
+### Insight
+
+> Roles scale better than individual grants
+
+---
+
+### Common Struggles
+
+- Confusing role based with rule based access
+
+---
+
 ## Task 10: Single Sign-On
 
 **Room Objective:**  
 Weigh up what SSO gives.
+
+---
+
+### Key Learning
+
+- One login for many services
+- One strong authentication replaces many passwords
+- A compromised SSO account opens every connected service
 
 ---
 
@@ -389,10 +556,30 @@ Only the SSO credential.
 
 ---
 
+### Insight
+
+> SSO improves control and also concentrates risk
+
+---
+
+### Common Struggles
+
+- Not protecting the SSO account with MFA
+
+---
+
 ## Task 11: Scenarios
 
 **Room Objective:**  
 Apply the five steps to real situations.
+
+---
+
+### Key Learning
+
+- Choose the model that fits the situation
+- Match owner choice, labels or roles to the situation described
+- The requirement, not the technology, picks the model
 
 ---
 

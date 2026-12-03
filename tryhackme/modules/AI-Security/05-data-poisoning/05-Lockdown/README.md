@@ -48,6 +48,14 @@ Find three flaws and prescribe the remediation for each.
 
 ---
 
+### Key Learning
+
+- Fix retrieval, logging and identity separately
+- Filter by permission before retrieval
+- Do not trust a user supplied identity
+
+---
+
 The scenario logs you in as a security administrator. The room provides these commands:
 
 ```text

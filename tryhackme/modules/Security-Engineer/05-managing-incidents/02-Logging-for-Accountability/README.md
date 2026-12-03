@@ -55,6 +55,14 @@ Connect logging to non-repudiation.
 
 ---
 
+### Key Learning
+
+- Logs give accountability and support non-repudiation
+- Central logs survive host tampering
+- Aggregation allows searching across systems
+
+---
+
 When a log source is proven authentic, a user's actions can be proven against them: **non-repudiation**, the opposite of repudiation. A **SIEM** (Wazuh, Splunk, ELK, QRadar) gives real-time ingestion, alerting, 24/7 visibility, data insights and the ability to investigate past incidents.
 
 ---
@@ -68,10 +76,30 @@ The log evidence stops them denying the action.
 
 ---
 
+### Insight
+
+> An action that leaves no record cannot be proved
+
+---
+
+### Common Struggles
+
+- Shared accounts breaking attribution
+
+---
+
 ## Task 3: Log Ingestion and Storage
 
 **Room Objective:**  
 Know how data arrives and where it lives.
+
+---
+
+### Key Learning
+
+- Forward, index and store centrally
+- Parsing into fields makes data searchable
+- Search heads query what indexers store
 
 ---
 
@@ -105,10 +133,30 @@ The standard's minimum retention period.
 
 ---
 
+### Insight
+
+> Retention must cover how late incidents are found
+
+---
+
+### Common Struggles
+
+- Keeping logs only on the host
+
+---
+
 ## Task 4: Types of Logs and Data Sources
 
 **Room Objective:**  
 Separate manual, automated and other sources.
+
+---
+
+### Key Learning
+
+- Different sources and data types answer different questions
+- System, application and network logs differ
+- Manual and automated sources both exist
 
 ---
 
@@ -140,10 +188,30 @@ The application generates it by default.
 
 ---
 
+### Insight
+
+> Know which source would show a given action
+
+---
+
+### Common Struggles
+
+- Collecting everything with no purpose
+
+---
+
 ## Task 5: Using Logs Effectively
 
 **Room Objective:**  
 Correlate sources into one story.
+
+---
+
+### Key Learning
+
+- Correlation links events across sources
+- Join on user, host, address and time
+- Dashboards and alerts make patterns visible
 
 ---
 
@@ -160,10 +228,30 @@ It builds relationships between separate pieces of evidence.
 
 ---
 
+### Insight
+
+> Time sync makes correlation possible
+
+---
+
+### Common Struggles
+
+- Ignoring clock differences
+
+---
+
 ## Task 6: Improving Incident Response with Accountability
 
 **Room Objective:**  
 Correlate a real dataset in Splunk.
+
+---
+
+### Key Learning
+
+- Use the data to reconstruct who did what
+- Individual accounts make actions attributable
+- Records support later review and lessons
 
 ---
 

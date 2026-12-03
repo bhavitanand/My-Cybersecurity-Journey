@@ -60,6 +60,14 @@ Distinguish auditing from monitoring.
 
 ---
 
+### Key Learning
+
+- Auditing checks against a standard, monitoring watches continuously
+- Auditing is periodic, monitoring is ongoing
+- Both rely on records that can be trusted
+
+---
+
 Training staff does not prove they comply. An **audit** is a systematic, independent and objective gathering of evidence to check compliance. **Monitoring** is the continual watching of systems and behaviour.
 
 ---
@@ -82,10 +90,30 @@ It is ongoing.
 
 ---
 
+### Insight
+
+> One is a snapshot, the other a stream
+
+---
+
+### Common Struggles
+
+- Using the two words as synonyms
+
+---
+
 ## Task 2: Audit Objectives and Types
 
 **Room Objective:**  
 Know why audits happen and who runs them.
+
+---
+
+### Key Learning
+
+- Internal and external audits serve different purposes
+- Internal audits find issues early
+- External audits give independent assurance
 
 ---
 
@@ -119,10 +147,30 @@ Done by staff in the audit function.
 
 ---
 
+### Insight
+
+> Independence gives an external audit its weight
+
+---
+
+### Common Struggles
+
+- Preparing only when an audit is due
+
+---
+
 ## Task 3: Audit Frameworks
 
 **Room Objective:**  
 Recognise the main frameworks.
+
+---
+
+### Key Learning
+
+- Frameworks give the criteria to audit against
+- PCI DSS applies to card data
+- Frameworks define scope and evidence
 
 ---
 
@@ -165,10 +213,30 @@ The professional association behind it.
 
 ---
 
+### Insight
+
+> Choose by industry and obligation
+
+---
+
+### Common Struggles
+
+- Auditing with no agreed criteria
+
+---
+
 ## Task 4: Auditing IT Infrastructure and Operations
 
 **Room Objective:**  
 Follow an audit from scope to follow-up.
+
+---
+
+### Key Learning
+
+- Audits examine infrastructure and operations
+- Scope, plan, examine and report
+- Findings need owners and dates
 
 ---
 
@@ -209,10 +277,30 @@ Planning.
 
 ---
 
+### Insight
+
+> Evidence matters more than assurances
+
+---
+
+### Common Struggles
+
+- Accepting a policy as proof it is followed
+
+---
+
 ## Task 6: Log Management on Linux
 
 **Room Objective:**  
 Query audit logs for failed logins.
+
+---
+
+### Key Learning
+
+- Linux logs can be filtered for audit questions
+- `auth.log` and `kern.log` answer different questions
+- Counting with `grep -c` and `wc -l` is quick
 
 ---
 
@@ -256,10 +344,30 @@ Most of the failures target root, which suggests guessing.
 
 ---
 
+### Insight
+
+> Counting events often answers the question
+
+---
+
+### Common Struggles
+
+- Searching only the current log file
+
+---
+
 ## Task 7: Log Management on MS Windows
 
 **Room Objective:**  
 Read logon events.
+
+---
+
+### Key Learning
+
+- Windows event IDs identify actions such as failed logons
+- 4625 marks failed logons
+- Filtering by ID narrows Event Viewer quickly
 
 ---
 

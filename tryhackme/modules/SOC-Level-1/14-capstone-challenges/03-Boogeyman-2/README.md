@@ -57,6 +57,14 @@ Assess the compromise of Maxine's workstation.
 
 ---
 
+### Key Learning
+
+- Email, macro, memory: each confirms the next
+- Note PIDs and parents
+- Record persistence for removal
+
+---
+
 ```bash
 md5sum Resume_WesleyTaylor.doc
 olevba Resume_WesleyTaylor.doc

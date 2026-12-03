@@ -49,6 +49,14 @@ Trace the attacker from first clue to restored site.
 
 ---
 
+### Key Learning
+
+- Investigate a web application compromise step by step
+- Follow the clues the application exposes
+- Directory listing and leftover files give attackers information
+
+---
+
 A JavaScript file on the site was obfuscated; decoding it (the encoding used is a simple hex scheme) reveals a message about directory listing. Following that hint into exposed directories turns up email dump logs, which point to a specific directory and a key file. A leaked API endpoint then discloses user records, including which account has admin rights and the non-obvious login path for it. From there, files on the server show a web shell the attacker uploaded and a legitimate file manager the attacker renamed to hide it, which can then be used to remove the defacement message and restore the original site.
 
 ---
