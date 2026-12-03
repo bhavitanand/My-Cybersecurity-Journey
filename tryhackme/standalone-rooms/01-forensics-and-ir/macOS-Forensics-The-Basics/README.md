@@ -70,6 +70,14 @@ Understand where the OS came from.
 - APFS replaced HFS+ in 2017 and is used across Apple devices
 - About 14% desktop share as of December 2024
 
+---
+
+### Why the History Is Useful
+
+Knowing the lineage tells you what to expect on an old machine. Classic Mac OS (up to 9) differs entirely from the Unix-like system that began with Mac OS X; the later names (OS X, then macOS) are the same family. A pre-2017 system is likely HFS+, a newer one APFS.
+
+---
+
 ### Q1: In which year was APFS introduced?
 
 2017
@@ -102,6 +110,14 @@ Sectors (usually 512 bytes) group into allocation blocks addressed with 32 bits.
 
 Limits: permissions and hard links retrofitted, no dates past 6 February 2040, no concurrent access, one-second timestamps, no snapshots.
 
+---
+
+### How HFS+ Organises Data
+
+Sectors group into allocation blocks. The volume header records block size and creation time, the allocation file tracks which blocks are used, and the catalog B-tree is the index of files and folders. When a file is fragmented beyond what its catalog record holds, the extents overflow file records the rest. For an examiner the catalog and allocation file are what separate "listed" from "free but possibly recoverable".
+
+---
+
 ### Q1: Latest date HFS+ supports (DD/MM/YYYY)?
 
 06/02/2040
@@ -128,6 +144,14 @@ Understand the current format.
 - Redirect-on-write: new data goes to new blocks before old ones are released
 - A GPT partition holds containers; a container holds volumes that **share free space**
 - `diskutil apfs list` shows volumes, UUIDs, mount points, usage and FileVault status
+
+---
+
+### Containers and Shared Space
+
+A GPT partition holds a container and the container holds several volumes that draw from one pool of free space. The free figure is therefore reported for the container, not per volume, and a volume listing shows only what each consumes. Redirect-on-write means old blocks are not overwritten immediately, which protects against crashes. The same encryption features that protect users are what complicate acquisition.
+
+---
 
 ### Q1: Command to list all APFS volumes?
 
@@ -159,6 +183,14 @@ Know where to look.
 | User | `/Users/<user>` (with hidden `Library`) | Personal data and per-user configuration |
 | Network | | Shares, printers, other computers |
 
+---
+
+### Familiar and Unfamiliar Paths
+
+`/bin`, `/sbin`, `/dev` and `/opt` (often Homebrew) behave much as on Linux, while `/private` holds the real `etc`, `var` and `tmp`. Domains separate whose the data is: Local for everyone on this machine, User for one person, System for Apple's own files, Network for shared resources run by administrators.
+
+---
+
 ### Q1: Which domain can't be modified even with sudo?
 
 System
@@ -189,6 +221,14 @@ Recognise Apple formats.
 | `.dylib` | Shared library, like DLL or .so |
 | `.xar` | Archive used for installers and extensions |
 
+---
+
+### Formats as Evidence
+
+Property lists record settings and history for the OS and apps, so they answer many of the questions the registry answers on Windows. An application bundle is really a folder, which means its contents and any added files can be inspected.
+
+---
+
 ### Q1: Which type is like a Windows device driver?
 
 .kext
@@ -216,6 +256,14 @@ Understand why imaging a Mac is hard.
 
 Options: commercial tools (Magnet AXIOM, Cellebrite) on a live system; boot to recovery with the password and image with `dd`, `dc3dd` or `hdiutil`; sharing mode or Target Disk Mode (not on Apple silicon).
 
+---
+
+### Layers of Difficulty
+
+The problems stack: you may not be able to remove the drive; if you can, it is encrypted with keys tied to the original hardware; on that hardware FileVault still needs a password or organisation key; and a live system restricts what tools can read. Each layer has a different answer, so establish early which of them apply to the machine in front of you.
+
+---
+
 ### Q1: Which command disables SIP?
 
 csrutil disable
@@ -238,6 +286,14 @@ Read a Mac image without a Mac.
 ### Key Learning
 
 `apfsutil mac.dmg` lists volumes; `apfs-fuse` mounts one read-only. The default mount shows no user data, because user files live on the Data volume, selected with `-v 4` here.
+
+---
+
+### Reading the Volume List First
+
+The exercise shows why listing before mounting matters. `apfsutil` shows every volume with name, UUID, size and FileVault status; the system volume mounts fine but holds no user files. Choosing the Data volume by number fixes it. The tool cannot write, which suits forensic use.
+
+---
 
 ### Q1: UUID of the volume with user data?
 

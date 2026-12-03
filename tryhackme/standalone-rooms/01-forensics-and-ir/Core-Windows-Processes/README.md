@@ -52,6 +52,14 @@ To spot a malicious process you have to know what normal looks like. This room g
 
 Antivirus alone is no longer enough, and EDR is not perfect. When something is flagged, someone has to decide whether it is normal.
 
+---
+
+### Why a Baseline Beats a Signature
+
+Antivirus matches what is already known to be bad. A baseline works the other way round: it records what is known to be normal, so anything else stands out even if nobody has seen it before. When a tool flags a process, the analyst has to decide whether it is benign, and that decision needs five facts about the genuine process: path, parent, number of instances, account and start time.
+
+---
+
 ### Q1: Read and deployed
 
 No answer needed.
@@ -67,6 +75,16 @@ Use the built-in tool and know what it lacks.
 
 Useful columns: Type, Publisher, PID, Process name, Command line, CPU, Memory, Image path. Task Manager shows **no parent process**, so use Process Hacker or Process Explorer. PIDs are not start order. Command line equivalents: `tasklist`, `Get-Process`, `wmic`.
 
+---
+
+### Reading Task Manager Properly
+
+The Processes tab groups entries as apps, background processes and Windows processes. The Details tab is the useful one for investigation, especially after adding **Image path name** and **Command line**. A process can borrow a trusted name, but it then has to explain where it lives and how it was started.
+
+Task Manager's limit is lineage. A low PID on an `svchost.exe` does not mean it started before `services.exe`, because PIDs are not handed out in start order. Without a parent column the relationship has to come from Process Explorer, Process Hacker or the command line.
+
+---
+
 ### Q1: Next task
 
 No answer needed.
@@ -81,6 +99,14 @@ Hosts kernel-mode system threads. PID is always 4, one instance, Local System, S
 
 **Unusual:** a different parent or PID, several instances, not in Session 0.
 
+---
+
+### User Mode and Kernel Mode
+
+User-mode processes get their own address space and cannot touch hardware or kernel memory directly. Kernel-mode code runs with full privilege. The System process holds kernel-mode threads that execute code from `ntoskrnl.exe` and drivers, which is why it has no ordinary image and no user address space. Tools differ here: Process Explorer shows no path or parent, while Process Hacker shows the kernel image and System Idle Process as parent. Both are correct, and knowing this avoids a false alarm.
+
+---
+
 ### Q1: What PID should System always be?
 
 4
@@ -94,6 +120,14 @@ Hosts kernel-mode system threads. PID is always 4, one instance, Local System, S
 First user-mode process. Creates sessions: `csrss.exe` and `wininit.exe` in Session 0, `csrss.exe` and `winlogon.exe` in Session 1. It copies itself into each new session and the copy exits. Also sets environment variables and paging files and launches subsystems listed under `Session Manager\Subsystems`.
 
 **Unusual:** parent not System, path outside System32, lingering extra instances, not SYSTEM, odd Subsystem entries.
+
+---
+
+### Sessions
+
+Session 0 is reserved for the operating system and services and is isolated from users. Session 1 and later belong to interactive logons. `smss.exe` builds each session by copying itself, letting the copy start that session's processes, and having the copy exit. This is why several core processes appear to have no parent: it is expected, and a **living** parent on them is the anomaly.
+
+---
 
 ### Q1: Besides csrss.exe, what does smss.exe spawn in Session 1?
 
@@ -149,6 +183,14 @@ Hosts services implemented as DLLs, named in `Services\<name>\Parameters\Service
 
 **Unusual:** other parent or path, `scvhost.exe`, missing `-k`, a malicious ServiceDll.
 
+---
+
+### Service Hosting
+
+Packing several DLL-based services into one host saves memory, at the cost that one crash affects its neighbours. On newer systems with more memory each service usually gets its own host. For an investigator the chain to follow is service name, then the `-k` group on the command line, then the `ServiceDll` value in the registry, then the DLL on disk and its signature.
+
+---
+
 ### Q1: Which single-letter parameter should always be present?
 
 k
@@ -164,6 +206,14 @@ A perfectly legitimate svchost can run a malicious DLL, so check ServiceDll as w
 ### Key Learning
 
 Enforces security policy: verifies logons, handles password changes, creates tokens, writes the Security log. Packages are listed under `Control\Lsa`. A prime target for credential dumping (mimikatz) and imitation. One instance, parent wininit.exe.
+
+---
+
+### Why LSASS Matters
+
+LSASS verifies logons and creates access tokens, so it holds credential material in memory. That gives attackers two separate tricks: reading its memory, and running a lookalike under a near-identical name. They need different detections, one watching access to the process and one checking names and paths. Credential Guard, which adds `lsaiso.exe`, isolates secrets to make memory reading much less rewarding.
+
+---
 
 ### Q1: Parent process of LSASS?
 
@@ -195,6 +245,14 @@ Desktop, taskbar and file browsing. Path `C:\Windows\explorer.exe`, runs as the 
 
 **Unusual:** a live parent, another path, unknown user, outbound TCP connections.
 
+---
+
+### The Logon Chain
+
+`winlogon.exe` takes the secure attention sequence and loads the profile, `userinit.exe` runs the configured shell, then exits. Two registry values in that chain are persistence targets: anything added to `Winlogon\Shell` or run alongside userinit starts at every logon.
+
+---
+
 ### Q1: Non-existent parent of explorer.exe?
 
 userinit.exe
@@ -204,6 +262,21 @@ userinit.exe
 ## Task 12: Conclusion
 
 Also learn RuntimeBroker.exe and taskhostw.exe. No answer needed.
+
+---
+
+### Applying the Baseline
+
+| Observation | Why it is suspicious | Next check |
+|-------------|----------------------|------------|
+| `svchost.exe` started by `explorer.exe` | Wrong parent | Command line, hash, user |
+| `lsass.exe` twice | Only one is normal | Paths of both |
+| `scvhost.exe` | Misspelled name | Signature and creation time |
+| `explorer.exe` with outbound connections | Shell is not expected to | Loaded modules |
+| `csrss.exe` run by a normal user | Should be SYSTEM | How it was launched |
+
+---
+
 
 ---
 

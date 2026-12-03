@@ -84,6 +84,14 @@ A file system organises raw bits so they can be interpreted. FAT uses **clusters
 
 FAT32 files are limited to 4GB minus one byte, which led to **exFAT**: clusters of 4KB to 32MB, files and volumes up to 128PB, less overhead, and the default for SD cards over 32GB.
 
+---
+
+### Following a File in FAT
+
+A directory entry gives the name, length and first cluster. The table then gives the next cluster, and so on until an end marker. Deleting a file marks the entry and frees the chain without erasing the cluster contents. The FAT32 count is 28 bits because the remaining bits of each 32-bit entry are not used for addressing.
+
+---
+
 ### Q1: How many addressable bits in FAT32?
 
 28 bits
@@ -129,6 +137,20 @@ Learn what NTFS records and where.
 
 `MFTECmd.exe -f <path to $MFT> --csv <output folder>` parses it; EZViewer reads the CSV. It also handles `$Boot`, not `$LogFile`.
 
+---
+
+### What the NTFS Metadata Answers
+
+| File | Question it answers |
+|------|---------------------|
+| `$MFT` | What files exist or existed, where, how large, and when |
+| `$LogFile` | What metadata operations were in progress |
+| `$UsnJrnl` | Which files changed, and why (created, renamed, deleted) |
+
+Shadow copies give earlier versions of files, so their deletion shortly before encryption is a recognised ransomware step.
+
+---
+
 ### Q1: Size of `.\Windows\Security\logs\SceSetupLog.etl`?
 
 49152
@@ -159,6 +181,14 @@ Recover deleted data from a disk image.
 Deletion removes the file system's record of where data is and marks the space available. The content stays until something overwrites it. A **disk image** is a bit-for-bit copy including metadata, which protects the original and allows analysis without special hardware.
 
 In Autopsy: new case, add a disk image data source (`usb.001`), deselect ingest modules for speed, browse the volume, find entries marked with an X, then Extract File(s).
+
+---
+
+### Why Recovery Works
+
+The file system forgets the location, not the content. Recovery is possible until new writes or the drive's own maintenance reuse the space. Working from a disk image means the recovery attempt cannot make things worse, and several copies can be examined independently. Recognising file types from raw bytes (carving) is the fallback when directory information is gone; this room relies on Autopsy for it.
+
+---
 
 ### Q1: Full name of the other deleted xlsx file?
 
@@ -198,6 +228,14 @@ Prove programs ran from file-system artefacts.
 
 All take `--csv <folder>` for output.
 
+---
+
+### Three Artefacts, Three Strengths
+
+Prefetch exists to speed program loading, so it records what the program touched as well as when it ran. The Timeline database was built for a user feature and adds duration of focus, which suggests a person was actually using the program. Jump Lists were built for taskbar shortcuts and link an application (by AppID) to the files it opened.
+
+---
+
 ### Q1: How many times was gkape.exe executed?
 
 2
@@ -235,6 +273,14 @@ Show what was opened, and when first and last.
 - **IE/Edge WebCache** (`AppData\Local\Microsoft\Windows\WebCache\WebCacheV*.dat`) records local file access with a `file:///` prefix, even without browsing. In Autopsy, add as logical files and run Recent Activity
 - **Jump Lists** also serve here
 
+---
+
+### Knowing a File Was Opened
+
+LNK files are created automatically when files are opened, including remote ones. The WebCache entry with a `file:///` prefix is a surprise to many: local file access is recorded in browser history storage. Using two of these for the same file gives confidence in both the path and the times.
+
+---
+
 ### Q1: When was the folder `Desktop\regripper` last opened?
 
 12/1/2021 13:01
@@ -263,6 +309,14 @@ Find device history outside the registry.
 - `C:\Windows\inf\setupapi.dev.log` records device installation with serial number and first and last connection times
 - Shortcut files can give the volume name, type and serial number of removable media
 
+---
+
+### Device Evidence Outside the Registry
+
+The setup log is plain text, so it can be read with any editor, and it records installation of each device with serial number and times. LNK files add the volume side (name, type, serial), which the setup log does not describe.
+
+---
+
 ### Q1: Which artefact gives first and last connection times of a removable drive?
 
 setupapi.dev.log
@@ -278,6 +332,14 @@ Matching the volume serial in an LNK file to a seized stick ties a specific file
 ---
 
 ## Task 8: Conclusion and Further material
+
+---
+
+### When to Automate
+
+The room points to KAPE for collecting and parsing these artefacts in one pass once the manual meaning of each is understood.
+
+---
 
 ### Q1: Completed the room
 

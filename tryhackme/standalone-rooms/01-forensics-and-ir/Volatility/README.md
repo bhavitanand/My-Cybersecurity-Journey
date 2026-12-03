@@ -57,6 +57,16 @@ Understand the tool and set it up.
 
 Volatility is written in Python, runs on Windows, Linux and macOS, and works through plugins. Volatility 3 (Python 3) replaces the syntax of Volatility 2, which older articles still use. Install from the GitHub repository (`python3 vol.py -h` to check); Linux and macOS images need symbol tables.
 
+---
+
+### What Memory Holds That Disk Does Not
+
+A disk shows what was stored; memory shows what was happening. Running and recently exited processes, loaded DLLs and drivers, open connections, injected code and decrypted strings may exist only in RAM. Because Volatility parses a captured file on a separate machine, it does not rely on the suspect operating system to answer truthfully, which matters when a rootkit is lying to the live system.
+
+The usual workflow is: identify what the image is, list processes and connections, pick out anomalies, then drill into those with narrower plugins.
+
+---
+
 ### Questions
 
 No answers needed.
@@ -83,6 +93,14 @@ Physical hosts: FTK Imager, Redline, DumpIt, win32dd/win64dd, Memoryze, FastDump
 | Parallels | `.mem` |
 | VirtualBox | `.sav` (partial) |
 
+---
+
+### Cautions at Acquisition
+
+Capturing memory from a physical machine takes time and the capture tool itself uses some of the memory being recorded, so note which tool ran and when. Most tools write a raw file; Redline uses its own session format. A VirtualBox `.sav` holds only part of memory, so an empty result from it proves little. Handle dumps as sensitive evidence: they can contain passwords and keys, and malware samples.
+
+---
+
 ### Insight
 
 For a VM, the hypervisor's file avoids running any tool inside the compromised guest.
@@ -104,6 +122,15 @@ python3 vol.py -f <file> windows.info
 
 ---
 
+### From Profiles to Namespaces
+
+Volatility 2 needed a profile matching the exact operating system build, which was hard to determine and a wrong one produced misleading output. Volatility 3 drops profiles and works out the host itself. The price is that plugin names now carry the operating system, because memory structures differ completely between Windows, Linux and macOS. The help output lists what is available; third-party plugins extend it.
+
+---
+
+
+---
+
 ## Task 7: Listing Processes and Connections
 
 **Room Objective:**  
@@ -118,6 +145,16 @@ Enumerate what was running.
 | `windows.pstree` | pslist data by parent | Shows the story |
 | `windows.netstat` | Network structures | Can be unstable on old builds; bulk_extractor can carve a PCAP |
 | `windows.dlllist` | Loaded DLLs | Filter for known indicators |
+
+---
+
+### Why Two Ways of Listing Processes
+
+Windows links its process objects in a doubly linked list. `pslist` walks that list, so a rootkit that removes its entry disappears from the output even though the process still runs. `psscan` ignores the list and searches memory for structures that look like `_EPROCESS`, which also recovers exited processes and occasionally matches leftover data. Comparing the two is the actual technique; neither alone is conclusive. `pstree` adds parentage, which is where the Core Windows Processes baseline applies.
+
+For networking, when `netstat` is unreliable on an old build, carving packets with bulk_extractor is an alternative route to the same questions.
+
+---
 
 ### Insight
 
@@ -134,6 +171,14 @@ Find injected code and known patterns.
 
 - `windows.malfind` flags executable memory (RWE or RX) without a backing file, showing hex, ASCII and disassembly. An `MZ` header means an injected executable; other content may be shellcode
 - `windows.yarascan` searches memory with YARA rules from a file or the command line
+
+---
+
+### Reading malfind
+
+Legitimate code is normally mapped from a file on disk. Memory that is executable (especially writable and executable) with no file behind it is unusual, because it suggests code was placed there at run time. The output shows the first bytes: `MZ` means a whole executable was injected, while other bytes need disassembly to judge. YARA complements this by matching known strings and patterns, so rules from threat intelligence can be run directly against memory.
+
+---
 
 ### Common Struggles
 
@@ -158,6 +203,24 @@ Five hooking types: SSDT, IRP, IAT, EAT, inline. **SSDT** is the kernel's table 
 
 Others: modscan, driverirp, callbacks, idt, apihooks, moddump, handles (some only in v2 or third party).
 
+---
+
+### Hooks in Plain Terms
+
+A hook redirects a function so that other code runs first or instead.
+
+| Hook | Redirects |
+|------|-----------|
+| SSDT | The kernel's system call table |
+| IRP | A driver's request handlers |
+| IAT | A program's table of imported functions |
+| EAT | A library's table of exported functions |
+| Inline | Instructions inside the function itself |
+
+Security products hook too, so a finding is only meaningful against a baseline or alongside other evidence. For drivers, `modules` lists what the system knows about and `driverscan` searches memory for driver objects, mirroring the pslist and psscan pair.
+
+---
+
 ### Insight
 
 Start these after you have a lead; hundreds of entries without a hypothesis go nowhere.
@@ -168,6 +231,14 @@ Start these after you have a lead; hundreds of entries without a hypothesis go n
 
 **Room Objective:**  
 Case 001 is a banking trojan posing as an Adobe document. Case 002 is ransomware, already recovered, needing post-incident analysis.
+
+---
+
+### Method Behind the Two Cases
+
+The banking trojan case starts from outside knowledge (a suspicious address and a file posing as an Adobe document) and confirms it in memory: the process name imitates Adobe's reader helper, and strings from that process expose what it was targeting. The ransomware case starts from the visible decryptor and walks backwards to its parent, forwards to loaded libraries, and sideways to handles, where the mutex acts as a family fingerprint. A mutex is a named lock that malware creates to avoid running twice, which is why it makes a stable indicator.
+
+---
 
 ### Q1: Host build version, Case 001?
 
@@ -248,6 +319,15 @@ A random-named folder under `C:\Intel` is a good example of a directory chosen t
 ## Task 11: Conclusion
 
 Recommended reading is The Art of Memory Forensics. No answer needed.
+
+---
+
+### What the Room Does Not Cover
+
+The room describes this as a thin slice of memory forensics. Linux and macOS analysis, symbol handling and deeper kernel work are left for further study.
+
+---
+
 
 ---
 

@@ -55,6 +55,14 @@ Know what Redline can gather.
 
 Registry (Windows), running processes, memory images (before Windows 10), browser history, suspicious strings and more.
 
+---
+
+### Where Triage Fits
+
+Deep memory analysis takes time, and during triage the first question is only whether something is wrong and roughly what kind of thing. Redline gives that high-level view through a graphical interface, covering registry data, processes, memory images (before Windows 10), browser history and strings. It installs from an MSI.
+
+---
+
 ### Q1: Which company created Redline?
 
 FireEye
@@ -75,6 +83,22 @@ Choose and run a collector.
 | IOC Search (Windows) | Data matching IOC files | Depends on indicators |
 
 Choose the target OS, edit the script (Memory, Disk, System, Network, Other tabs), save to an **empty** folder, run `RunRedlineAudit.bat` as administrator, then open the resulting `AnalysisSession1.mans`. Later runs increment the number.
+
+---
+
+### What Each Script Tab Controls
+
+| Tab | Data |
+|-----|------|
+| Memory | Process listing, drivers, hook detection (older Windows), memory image |
+| Disk | Partitions, volumes, file enumeration |
+| System | OS details, restore points, registry hives, user accounts, prefetch |
+| Network | Network information and browser history |
+| Other | Services, tasks and hashes |
+
+Reviewing the script is the important step. Some options only apply to certain platforms or Windows versions, and a standard collection in this room deliberately leaves out hook detection and the memory image to keep it quick. Import of the resulting session can itself take several minutes.
+
+---
 
 ### Q1: Which collection method takes the least time?
 
@@ -127,6 +151,14 @@ Find each kind of evidence.
 
 **TimeWrinkles** narrow the timeline around a known time; **TimeCrunches** hide repeated same-type events within a minute.
 
+---
+
+### Reading Process Sub-Views
+
+A **handle** is a process's reference to an object such as a file or registry key, so the handle list shows what it was working with. **Memory sections** highlight unsigned modules, which stand out because most libraries loaded by legitimate software are signed. **Ports** ties processes to connections, where command and control tends to show. Some views are empty if that data was not collected, so an empty view is a collection fact first and an evidence fact second.
+
+---
+
 ### Q1: Where do you see the logged-in user?
 
 System Information
@@ -141,6 +173,14 @@ Process name plus network behaviour is more telling than either alone.
 
 **Room Objective:**  
 Find what an intruder planted on the workstation.
+
+---
+
+### Working a Persistence Question
+
+An intruder who wants to return leaves something that runs later or can be found later: a scheduled task, a service, a file in an unremarkable folder, or even crafted event log entries as in this exercise. Checking tasks, event logs and file download history in turn gives three independent views of the same intrusion.
+
+---
 
 ### Q1: Operating system detected?
 
@@ -195,6 +235,14 @@ Search with your own indicators.
 
 IOCs include hashes, IPs, domains, file names, sizes, paths and registry keys. IOC Editor builds `.ioc` files. The room's keylogger example uses file strings (`psylog.exe`, `RIDEV_INPUTSINK`), an MD5 and a size. Some search terms are unsupported and never hit. `chrome.dll` matched `RIDEV_INPUTSINK`, a false positive from a generic string.
 
+---
+
+### Building a Good IOC
+
+Indicators range from exact (hash) to broad (a string). Exact ones rarely false-positive but break when the file changes by a byte. Strings survive recompilation but can match legitimate files, as the browser library did with a common input API name. Combining a name, strings, a hash and a size, then ranking files by how many hit, balances the two. IOC files are portable, so one analyst's finding can be swept across other hosts. The editor's supported platform is old, so the room points to OpenIOC Editor for newer systems.
+
+---
+
 ### Q1: Actual filename of the keylogger?
 
 psylog.exe
@@ -225,6 +273,14 @@ The file with the most distinct hits is the strongest candidate; one generic hit
 
 **Room Objective:**  
 At Osinski Inc, hunt for a lateral movement tool from two strings and a file size.
+
+---
+
+### Hunting from Fragments
+
+This scenario starts with only two strings and a file size, for a suspected lateral movement tool linked to pass-the-hash. The search finds the file despite its random name, and its properties (owner, subsystem, device path, hash) then identify it. A console subsystem fits a command line utility.
+
+---
 
 ### Q1: Full path of the matching file?
 
@@ -267,6 +323,14 @@ Hashes survive renaming. A legitimate admin tool in Temp under a random name is 
 **Room Objective:**  
 Investigate a senior accountant's encrypted machine.
 
+---
+
+### Reconstructing a Ransomware Case
+
+Start from the symptom (files unreadable, wallpaper changed), find the ransom note, then work backwards: what was downloaded, what was dropped, what hash it has, and which family that matches. The timeline connects these into a sequence, which is what turns separate findings into an account of the infection.
+
+---
+
 ### Q1: Product name?
 
 Windows 7 Home Basic
@@ -304,6 +368,14 @@ Cerber
 ---
 
 ## Task 8: Conclusion
+
+---
+
+### Limits
+
+Redline can only analyse what the collector gathered, so its conclusions are only as complete as the script settings. The timeline is a good place to search keywords and see what followed the first suspicious action.
+
+---
 
 ### Q1: Read the above
 

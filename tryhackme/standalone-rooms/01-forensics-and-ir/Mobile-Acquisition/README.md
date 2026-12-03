@@ -62,6 +62,14 @@ Understand their evidential and security value.
 - In a 2013 South African case, step-count data was used against a defence claim
 - A work phone that joins home and cafe networks is an entry point into the corporate environment
 
+---
+
+### Why a Phone Is Different Evidence
+
+It travels with its owner, so location, Wi-Fi history and health data describe behaviour over time as well as files. The same richness helps an attacker learn routines and contacts, and a phone moving between home, public and office networks carries risk across boundaries a desktop never crosses.
+
+---
+
 ### Q1: In which country was the famous example?
 
 South Africa
@@ -94,6 +102,18 @@ Know what stands between you and the data.
 
 Data availability depends on state, for example Before First Unlock. Legal pressure is live: Apple withdrew Advanced Data Protection in the UK rather than provide access. Mobile malware is hard to detect, EDR coverage lags and users are less wary on phones.
 
+---
+
+### Lock States
+
+How much is readable depends on the device's state. Before First Unlock, after a reboot, most user data is still encrypted. After one unlock, much of it becomes accessible to the system until the next reboot. Some items demand authentication every time and some need none. This is why seizing an already unlocked phone is so valuable and why restarting it is costly.
+
+### Detection Gaps
+
+Analysts cannot inspect apps on a phone the way they can on a workstation, monitoring agents are less mature, users trust the device more, and older devices lack newer protections.
+
+---
+
 ### Q1: Which protection stops untrusted code loading at boot?
 
 Secure boot
@@ -118,6 +138,14 @@ Recognise mobile threats.
 - Apps posing as utilities have passed store vetting, collecting contacts, call logs and clipboard, or overlaying other apps to steal credentials
 - Pegasus: one-click and zero-click infection, reading messages and mail, tracking, recording, leaving little trace
 - Banking trojans such as Anubis and Cerberus
+
+---
+
+### Motives
+
+Mass malicious apps mostly harvest data and credentials to sell, sometimes overlaying other apps to capture logins. Targeted spyware is different: expensive, used against chosen people, designed to leave little trace.
+
+---
 
 ### Q1: Which app store was found to have malicious applications?
 
@@ -152,6 +180,21 @@ Choice depends on device age, protections, locked state, tooling and whether del
 Preserve access: keep an unlocked phone unlocked (disable auto-lock) and enable airplane mode to stop changes and remote wipe.
 
 Tools: `idevicebackup2` (libimobiledevice) for iOS, ADB for Android, plus 3uTools and similar.
+
+---
+
+### Choosing a Level
+
+Age and patch level, protections, whether it is locked, available tooling and whether deleted data is required all decide the method. Each step down the table gives more data and needs more privilege, with a greater chance of altering the device.
+
+| Level | Main weakness |
+|-------|---------------|
+| Manual | Examiner interacts with the evidence; easy to challenge |
+| Logical | Backups omit data types, including system files |
+| File system | Needs privileged access, often via a vulnerability |
+| Physical | Often blocked by encryption on modern devices |
+
+---
 
 ### Q1: Which method to recover deleted data?
 
@@ -195,6 +238,14 @@ Know the heavier options and their cost.
 | Brute force | Possible where wipe or lockout is not enforced; rate limits slow it |
 | Cloud extraction | Legal requests to vendors for data and backups |
 
+---
+
+### Soundness Versus Access
+
+Jailbreaking and custom boot both aim at low-level access, but only the temporary boot leaves the installed system as it was. Neither defeats hardware-held keys by itself. Cloud and vendor requests go around the device and are often more productive than attacking it, though they depend on legal authority.
+
+---
+
 ### Q1: Technique that boots a temporary OS?
 
 Custom boot loading
@@ -209,6 +260,14 @@ Jailbreaking
 
 **Room Objective:**  
 Open a case at TryAnalyseMe, add an iPhone as evidence, acquire and export the report.
+
+---
+
+### Recording the Item
+
+The exercise enters identifying details (IMEI, type, colour, operating system, investigator) before capture. That record is the start of the chain of custody for the device.
+
+---
 
 ### Q1: Flag once the capture is complete?
 

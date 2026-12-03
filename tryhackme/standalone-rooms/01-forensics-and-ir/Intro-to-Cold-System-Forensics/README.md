@@ -70,6 +70,26 @@ RAM keeps data briefly after power-off, longer when cold. Attackers exploited th
 
 Suited to: evidence that must not change, full examinations such as fraud cases, deleted file recovery, legal proceedings, unstable legacy systems, and VM snapshots. A critical production server is usually triaged live first and cloned for cold analysis.
 
+---
+
+### From Memory Attacks to Whole Systems
+
+The cold boot idea is that RAM does not empty the instant power is lost, and cooling slows the decay. An attacker with physical access could reboot into their own tooling and read keys. Research into capturing that memory grew into a discipline covering drives, peripherals, hardware configuration and residual data.
+
+### Matching the Scenario to the Method
+
+| Scenario | Why cold analysis |
+|----------|-------------------|
+| Fraud investigation | Everything, including deleted files, is needed |
+| Intellectual property theft | Must show collection changed nothing |
+| Legacy or industrial system | Live tools may not run or may destabilise it |
+| Cloud or virtual machine | A snapshot can be examined while service continues |
+| Critical server | Often live response first, then a cloned disk |
+
+The disadvantage to weigh is access: a running system has encrypted files open, and powering it off or having passwords reset can lose that.
+
+---
+
 ### Q1: Under which two states is cold system forensics mainly applied?
 
 Dormant or powered-off
@@ -114,6 +134,18 @@ Storage: AES-256 encryption, access control, a physically secure environment, re
 
 Custody: document every action (who, when, why), tamper-evident transport, hashes, write blocking.
 
+---
+
+### Acquisition Techniques Beyond Imaging
+
+**Physical acquisition** removes the storage to read it, and is needed for damaged or some encrypted devices. **Chip-off** takes the memory chip itself and reads it with special equipment. **JTAG** uses a hardware test interface, mainly on embedded, mobile and IoT devices. Both are delicate and can destroy the exhibit if done badly.
+
+### Storing What Was Collected
+
+Evidence security continues after collection: strong encryption at rest, access limited to authorised people, a locked and controlled physical location and periodic audit of access logs. Each supports the custody record, which should be able to answer who touched the item, when and why, from collection to presentation.
+
+---
+
 ### Q1: Making a bit-by-bit copy is known as?
 
 Disk imaging
@@ -156,6 +188,18 @@ Workflow: load image, run initial processing, analyse artefacts, recover deleted
 
 Risks: unverified integrity, misreading one source without corroboration, and poor documentation of tool versions and steps.
 
+---
+
+### Choosing Between Tools
+
+Command line tools suit scripting and reproducibility; GUI tools suit browsing and reporting. Commercial suites add case management, indexing and cross-device correlation (AXIOM also covers mobile and cloud). Bulk Extractor and X-Ways are mentioned as further options.
+
+### Artefacts to Extract First
+
+User documents and downloads, registry data, application and system logs, email stores, browser history and cache, and installed programs. Keyword search, metadata review and timestamp correlation then tie them together.
+
+---
+
 ### Q1: Hash functions minimise risk to what?
 
 Data integrity
@@ -190,6 +234,14 @@ THM{4de91692a4057c140d5a09875aba0431}
 ---
 
 ## Task 6: Conclusion
+
+---
+
+### Beyond This Room
+
+The ideas apply to all digital forensics. Suggested follow-ups include legal considerations and the Linux and Windows forensics rooms.
+
+---
 
 ### Q1: Ready for Disk Image Analysis
 

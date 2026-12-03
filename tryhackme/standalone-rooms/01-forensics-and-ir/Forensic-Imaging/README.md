@@ -48,6 +48,16 @@ A practical walk through imaging a drive on Linux: prepare an auditable session,
 
 Imaging preserves the original, supports legal use and underpins chain of custody.
 
+---
+
+### Why Bit for Bit
+
+An ordinary file copy takes only what the file system lists and rewrites timestamps along the way. A forensic image reads the device sector by sector, so deleted files, hidden files, slack and unallocated space come too. The result has to be verifiable and repeatable, because its purpose includes surviving a challenge in legal proceedings, and every transfer of it is part of the chain of custody.
+
+The room deliberately leaves performance and timing aside to concentrate on the procedure.
+
+---
+
 ### Q1: Complete the task
 
 No answer needed.
@@ -89,6 +99,29 @@ Identifying the target:
 
 Check there is room for the image, and note hardware details (hdparm on physical disks).
 
+---
+
+### Choosing the Environment
+
+Linux is a common acquisition platform: its tools are open source, which helps when the method must be explained and reproduced, and its kernel reads many file systems.
+
+### What the History Settings Achieve
+
+| Setting | Effect |
+|---------|--------|
+| `set -o history`, `shopt -s histappend` | Record commands and append, not overwrite |
+| `HISTCONTROL=`, `HISTIGNORE=` | Remove filters that would skip commands |
+| `HISTFILESIZE=-1`, `HISTSIZE=-1` | No truncation |
+| `HISTTIMEFORMAT` | Timestamp each entry |
+
+History records what was typed, not what came back. Saving command output to files, or recording the session with `script`, covers the other half. Legal or compliance requirements may demand more than this.
+
+### Notes to Take Before Imaging
+
+Device path, size, UUID and, on physical disks, manufacturer and serial number. Also confirm that the destination has room for an image as large as the whole source, not just the used space.
+
+---
+
 ### Q1: Command to list all block devices?
 
 lsblk
@@ -129,6 +162,14 @@ sudo dc3dd if=/dev/loop11 of=example1.img log=imaging_loop11.txt
 
 `if` is the source, `of` the image, `log` the record. Confirm the image size matches.
 
+---
+
+### Raw Images and Container Formats
+
+A raw image is an exact stream of the device's bytes and nearly every tool can read it, but it is as large as the source and carries no case details. Expert Witness (E01) images can store compression, metadata and checksums inside the file. `ddrescue` is for failing media, where getting as much data as possible matters more than a single clean pass.
+
+---
+
 ### Q1: Complete the task
 
 No answer needed.
@@ -153,6 +194,16 @@ sudo md5sum /dev/loop11
 md5sum example1.img
 ```
 
+---
+
+### When Verification Happens
+
+Hash the source and the image after acquisition, and hash the working copy again later in the investigation. Matching values show the copy equals the source; an unchanged value later shows analysis did not alter it. dc3dd can compute hashes while it copies, which ties the value to the moment of acquisition.
+
+A mismatch means stop: find out whether the source changed (for example because it was mounted), the media has read errors or the copy was interrupted, and document it.
+
+---
+
 ### Q1: MD5 of `/home/analyst/exercise.img`?
 
 1f1da616156f73083521478c334841bb
@@ -176,6 +227,18 @@ Remote imaging over a network, USB images, and snapshots of Docker container fil
 sudo mkdir -p /mnt/example1
 sudo mount -o loop example1.img /mnt/example1
 ```
+
+---
+
+### Other Sources
+
+Remote imaging acquires over the network when physical access is not possible. USB devices are imaged like any block device. A container snapshot captures a container's file system and configuration, which is useful but is not a sector-level image of a disk.
+
+### Proving the Image Is Usable
+
+Mounting the image on an empty directory and listing it shows the file system is intact. A correct hash proves fidelity; a successful mount proves you can work with it.
+
+---
 
 ### Q1: Content of flag.txt inside exercise.img?
 

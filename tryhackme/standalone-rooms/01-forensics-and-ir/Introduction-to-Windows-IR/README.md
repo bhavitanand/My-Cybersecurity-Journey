@@ -50,6 +50,14 @@ Understand what the path covers.
 
 Active Directory is used by the large majority of big enterprises, so most ransomware targets it, and responders need to know AD and Windows internals. The path is mapped to MITRE ATT&CK, covering around 100 techniques seen in real intrusions, and is aimed at DFIR staff, SOC analysts and engineers, certification candidates and red teamers wanting the defender's view.
 
+---
+
+### Why This Path Is AD Focused
+
+A single compromised domain account can reach many systems, which is why ransomware operators aim for Active Directory and why responders need to understand both the attacker's view and the artefacts left behind.
+
+---
+
 ### Q1: Let's go
 
 No answer needed.
@@ -110,6 +118,14 @@ The EDR raised no alerts, but IT noticed the attack and isolated the network bef
 | Any theory on the start? | What do you expect from us? |
 | Any indicators found? | Who can support us? |
 
+---
+
+### Running the First Call
+
+Introduce the team, record notes, and split questions into what happened and what the environment looks like. Ask what actions were already taken, because well-meant cleanup destroys evidence. An early call, even out of hours, limits further mistakes.
+
+---
+
 ### Q1: Where is the affected data centre?
 
 London
@@ -163,6 +179,23 @@ The main pitfall is over-trusting statements:
 | "MFA is enabled" | Not enforced, unused |
 | "Public RDP is disabled" | It was open during the incident |
 
+---
+
+### Why Keep the War Room Small
+
+Every extra member is another account or device that might be compromised and another source of noise. A searchable history helps later reporting. Treating the members' own machines as priority checks follows from the same concern.
+
+### Verifying Statements
+
+| Statement | How to verify |
+|-----------|---------------|
+| Segmented | Review rules between subnets, test reachability |
+| MFA enabled | Check enforcement and sign-in records |
+| RDP closed | Check exposure now and logs from the incident period |
+| EDR deployed | Compare console agent count with asset list |
+
+---
+
 ### Q1: What EDR is really in use?
 
 TrendMicro
@@ -198,6 +231,14 @@ Have somewhere safe to analyse and exchange evidence.
 Minimum: a Windows analysis machine with DFIR tools, plus evidence storage that is private (many cloud providers scan uploads), fast, audit-logged and does not block files flagged as malware.
 
 For large cases add a Linux VM, a SIEM for large log sets with GeoIP and reputation enrichment, an air-gapped sandbox, a syslog receiver for firewall and VPN appliances, and Velociraptor or EDR agents.
+
+---
+
+### Why Storage Requirements Are Unusual
+
+Ordinary cloud storage may scan, block or silently quarantine samples, and may not record who altered a file. Forensic exchange storage needs privacy, speed near both parties, audit logging and tolerance of malicious files.
+
+---
 
 ### Q1: Which tool was recommended for analysing large amounts of logs?
 

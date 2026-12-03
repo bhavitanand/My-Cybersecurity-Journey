@@ -48,6 +48,14 @@ Linux dominates servers, and public-facing servers are one of the two usual ways
 **Room Objective:**  
 Set scope: OS and account data, processes and schedules, logs, third-party applications.
 
+---
+
+### Why Linux Matters to an Investigator
+
+An external attacker usually enters through a public server or a user's endpoint, and Linux can be either. Server compromises often have no interactive user to notice anything, so the artefacts carry the whole story.
+
+---
+
 ### Q1: Go through the objectives
 
 No answer needed.
@@ -97,6 +105,18 @@ Identify the system and its users.
 
 Human accounts start at UID 1000.
 
+---
+
+### Reading a passwd Line
+
+The seven fields are user name, password placeholder, UID, GID, description, home directory and shell. An `x` in the second field means the hash is in `/etc/shadow`. A shell such as `nologin` shows an account is not meant for interactive use, so one that suddenly has a real shell deserves a question. Group membership matters too: `adm` can read logs and `sudo` can elevate.
+
+### What the Login Records Tell You
+
+`wtmp` keeps the history of sessions with start, end and duration, `btmp` keeps failures, and `auth.log` gives the text detail, including which command was run through sudo and when the root session opened and closed.
+
+---
+
 ### Q1: Which two users are members of group audio?
 
 ubuntu,pulse
@@ -135,6 +155,14 @@ Record host identity, time and network state.
 | Processes | `ps` (live) |
 | Local name overrides | `/etc/hosts` |
 | DNS servers | `/etc/resolv.conf` |
+
+---
+
+### Live Facts and Disk Facts
+
+Hostname, time zone, interface configuration, hosts and resolver settings are files and can be read from an image. Current addresses, connections and processes exist only on a running machine. Collect the second group first. A `hosts` entry or a changed resolver can silently send traffic somewhere else, so check both when connections look odd.
+
+---
 
 ### Q1: Hostname of the VM?
 
@@ -182,6 +210,14 @@ Find what would survive a reboot.
 | `~/.bashrc` | When a user's shell starts |
 | `/etc/bash.bashrc`, `/etc/profile` | System-wide shell startup |
 
+---
+
+### Why These Locations Persist
+
+Each one is something the system or shell runs without being asked again: cron on a schedule, init scripts at boot, `.bashrc` at every new shell, `profile` files at login. A crontab line carries its schedule, the user it runs as and the command, so a root entry pointing at a writable script is a serious finding.
+
+---
+
 ### Q1: History file size set for user ubuntu?
 
 2000
@@ -206,6 +242,20 @@ Reconstruct what was run.
 - sudo commands are logged in `auth.log` with the user and working directory
 - Other commands are in each user's `~/.bash_history`, including root's
 - `~/.viminfo` records files opened in Vim, command and search history
+
+---
+
+### Strength of Each History Source
+
+| Source | Records | Can the user alter it? |
+|--------|---------|------------------------|
+| auth.log sudo lines | Time, user, directory, command | Needs root |
+| bash history | Commands, usually without time | Yes |
+| viminfo | Files and commands used in Vim | Yes |
+
+Root's history must be checked separately from each user's.
+
+---
 
 ### Q1: Command tryhackme used to install a package?
 
@@ -234,6 +284,14 @@ Use system and application logs.
 
 Logs sit in `/var/log`. `syslog` holds system messages (time, host, process, PID, message), `auth.log` holds users and authentication, including new users and group changes, and applications keep their own folders (`apache2`, `samba`, MySQL). Old logs rotate to `.1`, `.2` and so on, so search with `syslog*`.
 
+---
+
+### Logging Levels and Application Logs
+
+How much syslog records depends on the configured level, so silence may mean nothing was logged rather than nothing happened. Web, database and file sharing services keep their own folders under `/var/log`, and for a public server these are often where the initial intrusion appears, while auth.log shows what happened after (new users, groups, privilege use).
+
+---
+
 ### Q1: What was the machine's previous hostname?
 
 tryhackme
@@ -252,6 +310,14 @@ Rotated logs preserve history from before a change that the live configuration n
 ---
 
 ## Task 8: Conclusion
+
+---
+
+### Putting It in Order
+
+A practical sequence is identity (release, hostname, time zone), accounts, live state, persistence, execution history, then logs. Each step narrows the time window used to search the next.
+
+---
 
 ### Q1: Check the cheat sheet
 
