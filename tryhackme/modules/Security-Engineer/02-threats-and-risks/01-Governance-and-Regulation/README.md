@@ -82,6 +82,20 @@ PCI DSS is an industry standard rather than a law, though it is enforced on anyo
 
 ---
 
+### Three words that are easy to blur
+
+| Term | Meaning |
+|-----|--------|
+| Governance | Directing the organisation so it meets objectives and obligations |
+| Regulation | A rule or law enforced by a governing body |
+| Compliance | The state of meeting the rules that apply |
+
+Information security governance belongs to **top management** and covers strategy aligned with business goals, policies and procedures, risk management, performance measurement with KPIs and compliance. Regulations such as GDPR and PCI DSS (the room also names PIPEDA) are usually mandatory.
+
+The benefits listed are a stronger posture, stakeholder confidence, avoiding penalties and reputational harm, alignment with business goals, better informed decisions and competitive advantage.
+
+---
+
 ### Q1: A rule or law enforced by a governing body to ensure compliance and protect against harm is called?
 
 `Regulation`
@@ -139,6 +153,20 @@ Writing one follows a cycle: define scope and purpose, research and review, draf
 
 ---
 
+| Document | What it is | Mandatory? |
+|---------|-----------|------------|
+| Policy | Formal statement of goals and principles | Yes |
+| Standard | Specific requirements | Yes |
+| Guideline | Recommendations and good practice | No |
+| Procedure | Exact steps for a task | Yes |
+| Baseline | Minimum security a system must meet | Yes |
+
+The "Mandatory?" column reflects the usual convention; the room states it for guidelines.
+
+**Writing one:** identify scope and purpose, research and review existing documents, draft it, have stakeholders review and approve it, communicate and train, then review and update it. The room's password policy example sets requirements, usage rules, storage and transmission rules, change and reset rules, communication and compliance monitoring.
+
+---
+
 ### Q1: The step that involves monitoring compliance and adjusting the document based on feedback and changes in the threat landscape or regulatory environment is called?
 
 `Review and update`
@@ -191,6 +219,20 @@ See how the three areas work together.
 | Compliance | Meet legal and policy obligations | PCI DSS, GLBA, TLS, patching, awareness |
 
 Building a programme: define scope and objectives, assess risk, write policies, set up governance processes (such as a security steering committee), implement controls (firewall, IDS/IPS, SIEM, training), measure performance and keep improving, including after incidents.
+
+---
+
+GRC runs three things together so they do not contradict or duplicate each other: **governance** (direction and measurement), **risk management** (identify, assess, prioritise, treat, monitor) and **compliance** (meet obligations, audit and report).
+
+Developing a programme, following the room's customer data example:
+
+| Step | Example |
+|-----|---------|
+| Define scope and objectives | Customer data system, cut cyber risk by 50% in 12 months |
+| Assess risk | Weak access control, outdated software |
+| Write policies and procedures | Password policy, access logging and monitoring |
+| Set governance processes | Security steering committee with defined roles |
+| Implement controls | Technical and non technical measures against the risks found |
 
 ---
 
@@ -250,6 +292,17 @@ Know the headline GDPR and PCI DSS points.
 
 ---
 
+**GDPR** (EU, in force May 2018) protects personal data, meaning anything that can identify a person directly or indirectly. It applies to organisations handling EU residents' data, requires a lawful reason, data minimisation, protection and informing the person.
+
+| Tier | Violations | Maximum fine (whichever is higher) |
+|-----|-----------|-----------------------------------|
+| 1, more severe | Collecting or sharing without consent | 4% of revenue or 20 million euros |
+| 2, less severe | Breach notification and policy failures | 2% of revenue or 10 million euros |
+
+**PCI DSS** protects card transactions. It was established by major card brands and expects tight access control to cardholder data, monitoring, encryption and measures such as web application firewalls.
+
+---
+
 ### Q1: What is the maximum fine for Tier 1 users as per GDPR (in terms of percentage)?
 
 `4`
@@ -298,6 +351,14 @@ Understand what 800-53 and 800-63B provide.
 **NIST SP 800-53** is a catalogue of security and privacy controls, grouped into twenty families in Revision 5 and aimed at protecting confidentiality, integrity and availability. Program Management is the family that sets up the organisation-wide programme. The room's compliance steps are to discover assets and data flows, map control families to them, set up governance with clear duties and then monitor and audit.
 
 **NIST SP 800-63B** covers digital identity: authentication assurance levels, use of passwords, biometrics and tokens, and safe storage of credentials.
+
+---
+
+**NIST SP 800-53** is a catalogue of security and privacy controls; revision 5 groups them into **twenty families**. It covers threats from deliberate attacks and mistakes to natural disasters and infrastructure failure. The *Program Management* family sets up the organisation wide programme.
+
+Good practice for adopting it: catalogue data and systems, map control families to those assets and threats, set up governance and responsibilities, then monitor and audit.
+
+**NIST SP 800-63B** is narrower: digital identity, authentication assurance levels, authenticator types and credential storage.
 
 ---
 
@@ -358,6 +419,22 @@ Compare ISO/IEC 27001 and SOC 2.
 **ISO/IEC 27001** sets requirements for an **Information Security Management System (ISMS)**: scope, security policy, risk assessment, risk treatment, Statement of Applicability, internal audit and management review.
 
 **SOC 2**, from the AICPA, is an auditing framework in which independent auditors assess a service provider's controls. Customers ask for the report as assurance. The stages are scoping, choosing an auditor, planning, preparing and closing gaps, the audit itself and the report.
+
+---
+
+**ISO/IEC 27001** sets requirements for an Information Security Management System (ISMS):
+
+| Component | Purpose |
+|----------|---------|
+| Scope | Which assets and processes are covered |
+| Security policy | The overall approach |
+| Risk assessment | Find and evaluate risks |
+| Risk treatment | Choose controls to bring risk to an acceptable level |
+| Statement of Applicability | Which controls apply and which do not |
+| Internal audit | Periodic check that it works |
+| Management review | Leadership reviews performance |
+
+**SOC 2**, from the American Institute of Certified Public Accountants, is an auditing framework carried out by independent auditors. Service providers handling client data use its reports to show customers their controls work.
 
 ---
 

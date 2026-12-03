@@ -84,6 +84,25 @@ An **attack tree** puts the attacker's goal at the root and breaks it into strat
 
 ---
 
+Threat modelling is a systematic way to identify, prioritise and address threats by simulating attack scenarios against real systems, so effort goes where it reduces risk most.
+
+| Term | House analogy |
+|-----|--------------|
+| Threat | Someone breaking in and taking your belongings |
+| Vulnerability | Broken locks or open windows |
+| Risk | Likelihood of burglary given a high crime area and no alarm |
+
+### High level process
+
+1. Define the scope
+2. Identify assets, with diagrams and their importance
+3. Identify threats, including insiders and social engineering
+4. Analyse vulnerabilities and prioritise by likelihood and impact
+5. Design and implement countermeasures
+6. Monitor and evaluate
+
+---
+
 ### Q1: What is a weakness or flaw in a system, application, or process that can be exploited by a threat?
 
 `vulnerability`
@@ -144,6 +163,12 @@ In the process, add a "map to ATT&CK" step after identifying threats. It also he
 
 ---
 
+An ATT&CK technique page, such as *Exploit Public-Facing Application*, gives the description, **procedure examples** from real actors, **mitigations**, **detections** and references.
+
+In the process above, a **Map to ATT&CK** step follows "Identify threats", so each threat arrives with known mitigations and detections. The framework can also trace likely attack paths from your own technology (an Office 365 user cares about techniques for that platform) and build threat scenarios.
+
+---
+
 ### Q1: What is the technique ID of "Exploit Public-Facing Application"?
 
 `T1190`
@@ -192,6 +217,19 @@ Visualise the relevant techniques.
 **ATT&CK Navigator** builds layers over the Enterprise, Mobile or ICS matrix. You can search groups, software and mitigations, multi-select techniques, filter by platform, sort, expand sub-techniques, colour, score, comment and export to JSON, Excel or SVG.
 
 The scenario is a financial company using Google Cloud, an in-house banking platform and a CRM, with groups such as APT28, APT29, Carbanak, FIN7 and Lazarus in scope. Priority techniques included T1190 (public-facing app), T1068 (privilege escalation exploit), T1530 (data from cloud storage) and T1498 (network denial of service).
+
+---
+
+The **ATT&CK Navigator** is a web tool for making coloured layers of the matrix.
+
+| Feature | Use |
+|--------|-----|
+| New layer | Choose Enterprise, Mobile or ICS |
+| Search and multiselect | By technique, group, software, mitigation, campaign or data source |
+| Select a group | Searching APT41 highlights its techniques |
+| Annotate | Fill colour, score and comment |
+| Export | JSON (to reload), Excel or SVG |
+| Filters | For example by platform |
 
 ---
 
@@ -249,6 +287,20 @@ Score risks consistently.
 | Discoverability | How easy is it to find? |
 
 DREAD, from Microsoft, rates each from 1 to 10 and averages them. In the room's example an unauthenticated RCE scores 8, an IDOR 6.5 and an information disclosure misconfiguration 5. It is opinion based, so write down what each score means, agree scores as a group and use it with other methods.
+
+---
+
+**DREAD** is Microsoft's model for rating threats.
+
+| Letter | Question |
+|-------|----------|
+| Damage | How bad would it be? |
+| Reproducibility | How easy to repeat? |
+| Exploitability | How much work to launch? |
+| Affected users | How many are hit? |
+| Discoverability | How easy to find? |
+
+Each is rated from 1 to 10 and the **average** is the rating. It is opinion based, so agree written definitions for each score (for damage the room's scale runs from minor infrastructure disclosure up to a complete data leak), discuss scores across teams and review them.
 
 ---
 
@@ -316,6 +368,21 @@ Categorise threats by the property they break.
 | Elevation of privilege | Authorisation | Normal user reaching the admin console |
 
 Steps: decompose the system and its trust boundaries, apply each category to every component, assess impact and likelihood, design countermeasures (DMARC, DKIM and SPF against spoofing), validate and keep the model current.
+
+---
+
+**STRIDE**, also from Microsoft, sorts threats by the property they break.
+
+| Category | Breaks | Example |
+|---------|--------|---------|
+| Spoofing | Authentication | Sending email as another user, a phishing site |
+| Tampering | Integrity | Changing another user's password, installing a backdoor |
+| Repudiation | Non repudiation | Denying a transfer where nothing was audited |
+| Information disclosure | Confidentiality | Open database or public cloud storage |
+| Denial of service | Availability | Flooding a server, ransomware |
+| Elevation of privilege | Authorisation | A normal user reaching the admin console |
+
+One scenario can hit several categories: SQL injection involves tampering and information disclosure, so results are usually shown as a checklist table.
 
 ---
 
@@ -400,6 +467,20 @@ Follow a risk-centric, seven-step method.
 5. Analyse vulnerabilities and weaknesses
 6. Analyse the attacks (simulate scenarios, likelihood and impact)
 7. Risk and impact analysis, then countermeasures
+
+---
+
+**PASTA** (Process for Attack Simulation and Threat Analysis) is risk centred with seven stages.
+
+| Stage | Focus |
+|------|-------|
+| 1. Define objectives | Business and security goals |
+| 2. Define technical scope | Systems, dependencies |
+| 3. Decompose the application | Components and data flows |
+| 4. Analyse threats | Who and what could attack |
+| 5. Vulnerability analysis | Weaknesses present |
+| 6. Analyse attacks | Simulate how they would be used |
+| 7. Risk and impact analysis | Prioritise countermeasures |
 
 ---
 
