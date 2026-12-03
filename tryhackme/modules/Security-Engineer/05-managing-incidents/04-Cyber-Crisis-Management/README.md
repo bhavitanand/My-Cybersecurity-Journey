@@ -136,6 +136,10 @@ Know who does what.
 
 ---
 
+Unlike most decisions, a crisis is run **autocratically**: the **CMT Chair**, usually the CEO or COO, has the final say. Some organisations instead give votes to a few key people, usually no more than five. Members join as the crisis requires. Executives (CIO, CTO, CFO, CISO and others) are accountable for the outcome, and communication, internal and external, is a role of its own.
+
+---
+
 ### Q1: Who is responsible for note-taking in the CMT?
 
 `Scribe`
@@ -215,6 +219,12 @@ Act fast in the first critical hour.
 
 ---
 
+1. **Assembly:** playbook and call tree, with named deputies and their deputies. Decide on remote or in person, and use out of band channels if normal ones may be compromised
+2. **Information gathering:** a CSIRT briefing on findings, actions already taken and their effect, and recommended drastic actions
+3. **Crisis triage:** judge severity and what must happen now
+
+---
+
 ### Q1: What is the first step that has to be performed during the CMT golden hour?
 
 `Assembly`
@@ -261,6 +271,10 @@ Follow the cyclic update, triage, discuss, approve and close process.
 ---
 
 The CMT itself stays static; SMEs bring updates to it rather than members splitting off. Each cycle: information updates, triage, action discussions (weighing impact, such as cutting VPN access or switching to DR) and time-limited action approvals, usually decided by the CEO. Closure produces a documented crisis record for lessons learned.
+
+---
+
+The CMT cycles through **information updates → triage → action discussion → action**, and so on until closure. The team stays together; subject matter experts bring information to it. Updates are frequent early on and should explain **business impact** more than technical detail. Each triage can raise or lower severity and add experts or communications.
 
 ---
 
@@ -322,6 +336,10 @@ The CMT is broad but not deep; SMEs provide the depth, such as backup retention,
 
 ---
 
+The CMT needs an accurate picture of scope and impact, and to know which actions are available with their cost and effect. An engineer can answer how long backups are kept, whether the environment can fail over to DR and what taking an asset offline would break.
+
+---
+
 ### Q1: Who is responsible for providing the CMT with technical and in-depth information to allow them to make an informed decision during the crisis?
 
 `Subject Matter Experts`
@@ -359,6 +377,14 @@ Know the non-technical actions a crisis requires.
 ---
 
 Internal communication (including the help desk), external communication (customers, press, social media), informing regulators (financial sector, data protection authorities under laws like GDPR) and contacting law enforcement, which can also help preserve chain of custody for prosecution.
+
+---
+
+| Action | Note |
+|-------|------|
+| Internal communication | Include the help desk; prepare holding statements in advance |
+| External communication | Customers, press and social media, informing without causing panic |
+| Regulators | Some sectors, such as finance, are legally required to notify |
 
 ---
 

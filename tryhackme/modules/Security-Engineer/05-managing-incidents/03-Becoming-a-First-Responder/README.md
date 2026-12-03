@@ -148,6 +148,10 @@ A **playbook** gives predefined, repeatable steps for a known incident type. A *
 
 ---
 
+**Playbooks** give predefined, repeatable steps for a type of incident and link to each other: a phishing playbook hands over to account compromise when credentials are taken. A security engineer may need one for how their own division raises incidents. Alerting can run through a ticketing system that escalates by severity, or a **call tree** that states who informs whom.
+
+---
+
 ### Q1: What is the term that describes a defined process that the blue team follows during an incident?
 
 `Playbook`
@@ -200,6 +204,15 @@ Contain before eradicating or recovering.
 | Virtual isolation | EDR restricts what the host can reach |
 
 Sometimes rate-limiting rather than full isolation buys time to investigate without tipping off the attacker.
+
+---
+
+Containment, eradication and recovery are grouped by NIST but happen **in that order**. Eradicating before access is cut off means doing it again. First responders rarely contain without the blue team's input.
+
+| Method | Idea |
+|-------|------|
+| Network segmentation | Move the host to a segment where it cannot spread |
+| Physical isolation | Collect the machine and remove it from users and network |
 
 ---
 
@@ -270,6 +283,17 @@ A **BCP** lets select senior staff bypass normal change control to recover faste
 
 ---
 
+A **Business Continuity Plan** restores business as usual. Invoking it, which only certain senior managers can do, allows normal change processes to be bypassed, and it should follow containment.
+
+| | BCP | DRP |
+|-|-----|-----|
+| Scope | The whole business, including communication | Technical recovery |
+| Relationship | Contains the DRP | Part of the BCP |
+
+Writing one starts with a **Business Impact Analysis** of the worst case for the organisation and its customers.
+
+---
+
 ### Q1: What does BCP stand for?
 
 `Business Continuity Plan`
@@ -337,6 +361,10 @@ A good template records: time requested, description, reasoning, who approved it
 
 ---
 
+Record for each action: time requested (UTC), the action, the reason, who approved it, who is responsible, when it was performed and what changed. Naming an owner matters because actions are often discussed and never done. A template prepared in advance saves time.
+
+---
+
 ### Q1: What time format should be used in our incident notes to ensure that all times match?
 
 `UTC`
@@ -374,6 +402,10 @@ Complete the handover to the blue team.
 ---
 
 A static-site exercise that puts the first responder steps into practice end to end.
+
+---
+
+The last duty is an accurate handover, with everything written down, and then staying available to support the blue team.
 
 ---
 
