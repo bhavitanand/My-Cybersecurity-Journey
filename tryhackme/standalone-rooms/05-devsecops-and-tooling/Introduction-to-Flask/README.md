@@ -59,6 +59,12 @@ There is no built-in database layer or form validation; extensions provide these
 
 ---
 
+### Local or Public
+
+`flask run` serves the local machine, while adding the host option makes it reachable on the network. That one option changes who can attack it.
+
+---
+
 ### Q1: Variable to set to run Flask?
 
 FLASK_APP
