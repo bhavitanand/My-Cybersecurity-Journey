@@ -73,6 +73,10 @@ How are users told apart, how do they prove it, what may they access, and how ar
 
 ---
 
+The room answers five questions: how users are told apart, how they prove who they are, how impostors are kept out, how access is decided and enforced, and how actions are traced afterwards.
+
+---
+
 ### Q1: What is the name of the room recommended to finish before this one?
 
 `Security Principles`
@@ -115,6 +119,17 @@ Separate the four stages.
 | Authentication | Can you prove it? |
 | Authorisation | What are you allowed to do? |
 | Accountability | What did you actually do? (logged centrally) |
+
+---
+
+| Stage | Question it answers | Typical mechanism |
+|------|--------------------|-------------------|
+| Identification | Who do you claim to be? | Username, email, ID number |
+| Authentication | Can you prove it? | Password, code, key, biometric |
+| Authorisation | What may you do? | Roles and permissions |
+| Accountability | What did you do? | Logging and audit |
+
+All four support confidentiality, integrity and availability, and each depends on the ones before it.
 
 ---
 
@@ -176,6 +191,10 @@ An identifier must be unique in its environment: a username, email address, pass
 
 ---
 
+Any value unique in that environment can identify someone: a username, national or student ID, passport or phone number, or an email address, which many sites use because it is already unique. At a party, giving a name is identification that nobody checks. At a gym desk, being asked for ID turns it into authentication.
+
+---
+
 ### Q1: Which of the following cannot be used for identification? (1 Email address, 2 Mobile number with international code, 3 Year of birth, 4 Passport number)
 
 `3`
@@ -230,6 +249,20 @@ Match factors to examples.
 Biometrics are convenient but cannot be changed if leaked, and readers can sometimes be fooled, so they are best paired with another factor. **MFA** needs two or more *different* factors, and **2FA** is the two-factor case, like an ATM card plus PIN.
 
 Answer options: 1 Something you know, 2 Something you have, 3 Something you are, 4 2FA.
+
+---
+
+### The factors
+
+| Factor | Examples |
+|-------|----------|
+| Something you know | Password, passphrase, PIN, drawn pattern |
+| Something you have | Phone receiving a code, hardware security key (YubiKey, Titan, Nitrokey) |
+| Something you are | Fingerprint, face, retina, voice |
+| Somewhere you are | Physical or logical location |
+| Something you do | Behaviour |
+
+A drawn phone pattern is still something you know. Biometrics are convenient and carry trade-offs, since a fingerprint cannot be changed like a password.
 
 ---
 
@@ -302,6 +335,10 @@ Answer options: 1 Authorisation, 2 Access control.
 
 ---
 
+**Authorisation** is the decision about what should be allowed. **Access control** is the mechanism that enforces it. A hotel reservation authorises Linda to use one room; the key card enforces it. A salesperson is authorised for sales files; file permissions enforce it. A mail server must let a user read their own mailbox and refuse them a colleague's.
+
+---
+
 ### Q1: The new policy states that the secretary should be able to send an email on the manager's behalf. What is this policy dictating?
 
 `1`
@@ -341,6 +378,46 @@ It is a decision about permissions, not yet their enforcement.
 
 ---
 
+## Task 6: Accountability and Logging
+
+**Room Objective:**  
+Make actions traceable to a person.
+
+---
+
+### Key Learning
+
+- Accountability needs **auditing**, and auditing needs **logging**
+- Logs record user actions, system events and errors
+- Used for compliance, incident response and forensics
+
+---
+
+A bank teller can view and change customer accounts, so the bank needs a record of every transaction that can be audited. Without it there is no way to tell proper use from abuse, and the system cannot be trusted.
+
+| A useful log entry records | Why |
+|---------------------------|-----|
+| Who | Ties the action to one identity |
+| What | The operation performed |
+| When | Order of events |
+| Where | Which system or source |
+
+Logs are best stored centrally, where the person being logged cannot quietly edit them. The table is my own summary.
+
+---
+
+### Insight
+
+> Shared accounts remove accountability even when logging is perfect
+
+---
+
+### Common Struggles
+
+- Collecting logs that nobody can search or protect
+
+---
+
 ## Task 7: Identity Management
 
 **Room Objective:**  
@@ -362,6 +439,12 @@ Understand IdM and IAM.
 - **IAM** is broader, adding identity governance, compliance, auditing and the full lifecycle including offboarding and revocation
 
 The two terms are often used interchangeably.
+
+---
+
+**Identity Management (IdM)** covers the policies and technology that give every user and device a digital identity and keep a central record of identities and rights. A key function is **provisioning**: creating and managing accounts.
+
+**Identity and Access Management (IAM)** is the broader idea, adding access control, identity governance and compliance, with access monitored as well as granted. Some sources use the two terms interchangeably; the room treats them as different while admitting the line is vague.
 
 ---
 
@@ -418,6 +501,20 @@ The lesson is to use established, tested protocols.
 
 ---
 
+### Why home made authentication fails
+
+A riding club asks for a secret phrase at the door. It works until someone overhears it. The network version goes the same way:
+
+| Attempt | What goes wrong |
+|--------|-----------------|
+| Send username and password in cleartext | Anyone capturing traffic reads them |
+| Send the password encrypted with a shared key | The attacker cannot read it but can **replay** it and get in |
+| Encrypt the current time with the password | Response is only valid briefly, but clocks must be synchronised |
+
+The lesson is to use established, peer reviewed protocols.
+
+---
+
 ### Q1: The attacker could authenticate using the user's response when the authentication protocol required a password encrypted with a shared key. What is the name of the attack?
 
 `Replay Attack`
@@ -459,6 +556,16 @@ Choose between DAC, RBAC and MAC.
 | DAC (1) | The resource owner | Easy for small sharing, hard to scale |
 | RBAC (2) | Role or group membership | Change the role, change the access |
 | MAC (3) | The system's policy | Users cannot change permissions; AppArmor and SELinux on Linux |
+
+---
+
+| Model | Who decides | Good for | Limit |
+|------|------------|----------|-------|
+| DAC | The resource owner | Sharing a photo album with family | Hard to manage at scale and as roles change |
+| RBAC | Roles or groups | Organisations: add to or remove from a group | Roles need to be kept accurate |
+| MAC | The system's policy | Classified or high security use | Users cannot change permissions or install software |
+
+On Linux, **AppArmor** (shipped with Debian and Ubuntu) and **SELinux** (standard on Red Hat and Fedora) provide mandatory access control.
 
 ---
 
@@ -508,6 +615,19 @@ Weigh up what SSO gives.
 ---
 
 With **SSO** a user authenticates once and then reaches the services they need. Benefits: one strong password instead of many, MFA configured once, simpler password support and less repeated logging in.
+
+---
+
+SSO means one login that opens the services needed for work, in place of separate passwords for the computer, email and file shares.
+
+| Benefit | Why |
+|--------|-----|
+| One strong password | Easier to remember than ten |
+| Easier MFA | Configured once, not per service |
+| Simpler support | Resets concern one account |
+| Efficiency | No repeated logins |
+
+The same point cuts the other way: that one account is worth much more to an attacker, so it needs MFA and monitoring.
 
 ---
 
@@ -584,6 +704,16 @@ Apply the five steps to real situations.
 ---
 
 Identification is the claim, authentication the proof, authorisation the decision, access control the enforcement and accountability the record.
+
+---
+
+| Concept | The test I apply to a scenario |
+|--------|-------------------------------|
+| Identification | Is someone claiming to be a person? |
+| Authentication | Is the claim being proved? |
+| Authorisation | Is it deciding what is allowed? |
+| Access control | Is the decision being enforced? |
+| Accountability | Is the action being recorded? |
 
 ---
 
