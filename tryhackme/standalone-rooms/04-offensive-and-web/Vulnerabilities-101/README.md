@@ -1,0 +1,176 @@
+# TryHackMe Room: Vulnerabilities 101
+
+**Path:** Stand-alone room (Vulnerability research)  
+**Module Type:** Theory with guided research  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+What a vulnerability is, the main categories, how severity and risk are scored, where to look them up, and how a small information leak can lead to a serious exploit.
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1 | Introduction | Scope | ✔ |
+| 2 | Vulnerabilities | Categories | ✔ |
+| 3 | Scoring | CVSS and VPR | ✔ |
+| 4 | Databases | NVD, Exploit-DB | ✔ |
+| 5 | Finding example | Version disclosure | ✔ |
+| 6 | Showcase | ACKme | ✔ |
+| 7 | Conclusion | Recap | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Weakness, exploit, proof of concept
+- Five categories
+- Severity versus risk
+- CVE identifiers
+- Chaining findings
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Introduction
+
+### Q1: Read
+
+No answer needed.
+
+---
+
+## Task 2: Introduction to Vulnerabilities
+
+### Key Learning
+
+A weakness in design, implementation or behaviour that can be exploited.
+
+| Category | Example |
+|----------|---------|
+| Operating system | Privilege escalation |
+| Misconfiguration | Exposed customer data |
+| Weak or default credentials | admin/admin |
+| Application logic | Authentication that allows impersonation |
+| Human factor | Phishing |
+
+### Q1: A user account upgraded to administrator?
+
+Operating system
+
+### Q2: Login bypass using cookies?
+
+Application logic
+
+---
+
+## Task 3: Scoring (CVSS and VPR)
+
+### Key Learning
+
+Not everything can be patched, and only a small share is ever exploited (the room cites about 2%).
+
+| | CVSS | VPR |
+|-|------|-----|
+| By | Open framework (2005; room covers 3.1) | Tenable, commercial |
+| Measures | Severity | Risk to your organisation |
+| Changes over time | Rarely | Often |
+| Bands | None 0, Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10 | Same without None, Low from 0.0 |
+
+CVSS has since reached version 4.0, which the room text described as a draft.
+
+### Q1: Year CVSS was first published?
+
+2005
+
+### Q2: Framework assessing risk to the organisation?
+
+VPR
+
+### Q3: Free and open framework?
+
+CVSS
+
+### Insight
+
+A critical score on software you do not run is no risk to you; a medium on an exposed, actively exploited system may be urgent.
+
+---
+
+## Task 4: Vulnerability Databases
+
+### Key Learning
+
+- **NVD** lists CVEs (`CVE-YEAR-ID`; WannaCry used CVE-2017-0144)
+- **Exploit-DB** is searchable by product and version and holds proofs of concept
+
+### Q1: CVEs published in July 2021?
+
+1585
+
+### Q2: Author of Exploit-DB?
+
+OffSec
+
+---
+
+## Task 5: Finding a Vulnerability
+
+**Key Learning:** A version string (Apache Tomcat 9.0.17 in the example) leads to a search for matching exploits.
+
+### Q1: What type of vulnerability gave the name and version?
+
+Version disclosure
+
+---
+
+## Task 6: Showcase
+
+### Q1: Flag after following the ACKme engagement?
+
+THM{ACKME_ENGAGEMENT}
+
+---
+
+## Task 7: Conclusion
+
+### Q1: Continue
+
+No answer needed.
+
+---
+
+# Tools / Technologies Introduced
+
+- NVD, Exploit-DB, CVSS calculator, VPR
+
+---
+
+# Cheat Sheet
+
+| Prioritise by | Ask |
+|---------------|-----|
+| Presence | Do we run it? |
+| Exposure | Is it reachable? |
+| Exploitation | Is it being used now? |
+| Impact | What does it hold? |
+
+---
+
+# Reflection
+
+The scoring comparison is the lesson to carry into triage.
+
+### From a SOC / DFIR POV
+
+- Correlate exploit alerts with actual versions on the asset
+- Suppress version banners
