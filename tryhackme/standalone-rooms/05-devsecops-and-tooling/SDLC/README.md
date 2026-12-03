@@ -71,6 +71,12 @@ Defined tasks per phase can be measured and tracked, which keeps projects on sch
 
 ---
 
+### Phases and Models
+
+The phase list is not fixed. A team that tests during every development step may fold testing into development, which is the shape security-minded work tends to take. The model chosen (Waterfall, Agile or DevOps) decides how often the phases repeat, not whether the work in them is needed.
+
+---
+
 ### Q1: How many phases (X-Y)?
 
 6-8
@@ -93,6 +99,12 @@ Defined tasks per phase can be measured and tracked, which keeps projects on sch
 ### Documents Between Phases
 
 The requirements specification records what must be built; design turns it into structures, interfaces and plans for operating and maintaining it. An architecture review record keeps teams aligned, for instance when an API involves front end, back end and authentication teams.
+
+---
+
+### Planning Protects Everything After
+
+Planning sets scope and boundaries early enough that problems surface before they cost much, and identifies the resources needed, which matters most when there is a market date. Requirements work then lists what the prototype must do, weighs alternatives and studies the end user. Design choices include user and system interfaces, network and database needs, platform, communication method and protections such as encrypted traffic and safe credential storage.
 
 ---
 
@@ -134,6 +146,18 @@ Deployment tools automate rollout to all or selected machines, including steps s
 
 ---
 
+### The Testing Sub-Cycle
+
+| Step | Concern |
+|------|---------|
+| Case design | Core functions first, within the time available |
+| Environment | Hardware, software, data and network matching real users |
+| Execution | Report bugs, compare performance with requirements, retest |
+
+Automation is what keeps coverage up as the number of cases grows. Self-service tooling in operations only works if the tooling is standardised and compliant, and automated provisioning has a security benefit: it can be logged and alerted on.
+
+---
+
 ### Q1: Phase handling end-user bugs?
 
 Operations and maintenance
@@ -168,6 +192,12 @@ Moving from one large release to short sprints changes how product, quality and 
 
 ---
 
+### Lean and Sharing
+
+Lean prefers an early, small version that improves with user feedback over a late perfect one. Sharing makes development and operations jointly responsible for the result, which is also the argument for sharing security responsibility.
+
+---
+
 ### Q1: What does CALMS stand for?
 
 Culture, Automation, Lean, Measurement, Sharing
@@ -185,6 +215,19 @@ Mean time to production, deployment frequency and speed, lead time, change failu
 ### Measurements as Evidence
 
 Showing a metric improving over time is how a security change earns support.
+
+---
+
+### What Each Metric Answers
+
+| Metric | Question |
+|--------|----------|
+| Mean time to production | How long from commit to deployed? |
+| Deployment frequency | How often does code reach production? |
+| Change failure rate | What share of releases need a fix afterwards? |
+| Mean time to recover | How long to restore service? |
+
+Small batches and automated tests improve both speed and failure rate. Failures caught before release are not counted in the failure rate. Recovery means either a fast fix or a rollback, and depends on monitoring and on operations having the permissions to act.
 
 ---
 

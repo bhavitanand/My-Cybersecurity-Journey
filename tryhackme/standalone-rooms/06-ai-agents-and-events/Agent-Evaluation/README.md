@@ -42,6 +42,14 @@ A convincing answer does not prove an investigation was done properly. The room 
 
 ## Task 1: Introduction
 
+---
+
+### Right Answer, Wrong Reason
+
+The agent can retrieve the wrong alert, query the wrong field, miss evidence or still land on the expected verdict. Evaluation therefore aims to make behaviour observable and measurable, not just to produce the expected answer. The room builds on the discovery, design, foundations and building rooms.
+
+---
+
 ### Q1: Ready
 
 No answer needed.
@@ -93,6 +101,12 @@ A device name field holds a readable host name; a device ID field holds a platfo
 
 ---
 
+### From Symptom to Cause
+
+A failed score says what went wrong; the trace says why. Here the diagnosis had four parts: valid format, wrong field, an empty result wrongly treated as the end, and missing guidance on finding related evidence.
+
+---
+
 ### Q1: Field for a platform device identifier?
 
 device.device_id
@@ -125,6 +139,12 @@ Fix 1: use the ID field and retry empty searches with account or source IP. Evid
 ### Two Different Faults
 
 The first fix changed what evidence was retrieved, the second how it was interpreted. Treating them separately kept each change testable.
+
+---
+
+### Why the Verdict Was FalsePositive
+
+The improved search showed a device already registered, managed, compliant and previously used with MFA. The sign-in was real, but the alert's claim that the device was new was not. A routine office sign-in differs: that alert describes real, expected activity.
 
 ---
 
@@ -167,6 +187,14 @@ THM{TRACE_TEST_REGRESS}
 ---
 
 ## Task 6: Conclusion
+
+---
+
+### The Habit to Keep
+
+The value was less the higher score than knowing why the agent had failed and being able to show that it improved.
+
+---
 
 ### Q1: Completed
 

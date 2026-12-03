@@ -41,6 +41,14 @@ What containers are, why applications are packaged this way, what Docker adds, a
 
 ## Task 1: Introduction
 
+---
+
+### Where the Series Starts
+
+This is the first of several rooms: what containers are, where they are used, why Docker is popular and how the mechanism works.
+
+---
+
 ### Q1: Progress on
 
 No answer needed.
@@ -58,6 +66,12 @@ An application and its libraries are packed into a container, avoiding hard inst
 ### Problems Solved
 
 Dependencies can be hard to install, may not be supported on a system, can conflict (two versions of one language) and make faults hard to reproduce. Packaging them with the application gives the same behaviour wherever the engine runs. A lab or virtual machine solves it too, at the cost of a whole operating system each.
+
+---
+
+### Two Meanings of Isolation
+
+The room distinguishes separating an application's environment (so its libraries do not clash with others) from security isolation. Namespaces give some of the latter, since a compromised application usually cannot reach other containers, but only while they do not share namespaces.
 
 ---
 
@@ -103,6 +117,14 @@ YAML
 
 Solomon Hykes, 2013, from an internal dotCloud project shown at PyCon. Container ideas go back to Unix V7 in 1979.
 
+---
+
+### Adoption
+
+The room's figures from April 2022 (millions of developers and images, billions of monthly downloads from the official registry) explain why defenders meet containers so often.
+
+---
+
 ### Q1: Year created?
 
 2013
@@ -131,6 +153,12 @@ Many familiar tools are absent from an image. That limits what a developer relie
 
 ---
 
+### Images as Shareable Instructions
+
+An image carries what is needed to build and run the container and can be pushed to public or private registries. That portability also means a bad image spreads easily. Containers are cheaper than virtual machines partly because they need no hardware virtualisation support, which some cloud tiers lack.
+
+---
+
 ### Q1: Read
 
 No answer needed.
@@ -148,6 +176,12 @@ Every Linux process has a PID and namespaces, and sees only processes in its own
 ### Seeing Isolation
 
 Comparing process lists shows it: the host has many processes under its init, the container only its own few.
+
+---
+
+### How Escape Becomes Possible
+
+Process 1 is the host's init system and everything descends from it. A container that can reach the namespace of the host's process 1 is no longer separated from the host, which is why access to host namespaces is treated as a serious misconfiguration.
 
 ---
 

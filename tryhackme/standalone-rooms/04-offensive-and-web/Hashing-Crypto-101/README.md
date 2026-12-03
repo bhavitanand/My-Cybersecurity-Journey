@@ -46,6 +46,14 @@ Hashing from first principles: the vocabulary, hash functions and collisions, pa
 
 Plaintext is data before encryption or hashing. Encoding (base64, hex) is only representation and reversible. Brute force tries every option; cryptanalysis attacks the maths.
 
+---
+
+### Why the Vocabulary Matters
+
+Each term implies a different way of getting the original back. Encoded data is simply decoded. Encrypted data needs the key. A hash has no way back, so the only options are guessing inputs (brute force) or finding a weakness in the mathematics (cryptanalysis). Mistaking base64 for protection is the practical error this task guards against.
+
+---
+
 ### Q1: Is base64 encryption or encoding?
 
 Encoding
@@ -63,6 +71,16 @@ No key; any input gives a fixed-size digest; one bit changes the output greatly.
 ### Digest and Encoding
 
 A hash output is raw bytes, usually shown in hex or base64. Decoding that text only returns the bytes; it does not reverse the hash. Good functions are quick to compute, impractical to reverse and change widely for a one-bit change in input.
+
+---
+
+### Where Hashing Is Met Daily
+
+Logging in to a website or a computer both rely on comparing hashes, usually without the user noticing.
+
+### The Pigeonhole Argument
+
+A function with a fixed output size has a limited set of results but accepts unlimited inputs, so some inputs must share one. The security property is therefore not "no collisions exist" but "nobody can produce one on purpose". MD5 and SHA-1 lost that property. The room notes that no input pair had been shown to collide in both at once, which is no reason to keep using either.
 
 ---
 
@@ -94,6 +112,16 @@ A table trades disk space and preparation time for instant lookup. A salt per us
 
 ---
 
+### Three Breaches, Three Mistakes
+
+| Breach | What was stored | Lesson |
+|--------|-----------------|--------|
+| RockYou | Plaintext | Leak equals compromise; the list became a standard wordlist |
+| Adobe | Passwords encrypted insecurely | Reversible storage can be reversed |
+| LinkedIn | SHA-1 | A fast hash is cheap to attack with GPUs |
+
+---
+
 ### Q1: Crack `d0199f51d2728db6011945145a1b607a` with the table
 
 basketball
@@ -119,6 +147,12 @@ Format `$type$rounds$salt$hash`. `$1$` md5crypt, `$2a$`-style bcrypt, `$6$` sha5
 ### Tools and Judgement
 
 Prefixed formats are identified reliably; bare hex values are not. Where the value came from, its length and the application that produced it matter. Windows stores LM and NT forms in the SAM and tries to stop ordinary users reading it.
+
+---
+
+### Reading a Unix Hash String
+
+The fields separated by `$` name the algorithm, any cost or rounds setting, the salt and the result. The shadow file is readable by root only; hashes once sat in the world-readable passwd file, which let any user attack them.
 
 ---
 
@@ -150,12 +184,18 @@ Virtual machines usually cannot use the host GPU, so cracking is much slower the
 
 ---
 
+### What Cracking Actually Does
+
+Each candidate is combined with the stored salt, hashed with the same algorithm and compared. A salt does not stop guessing against one account; it stops one computation being reused across accounts. Online lookup tables therefore only help with unsalted values.
+
+---
+
 ### Questions: the four supplied hashes
 
 | # | Hash type (by format) | Plaintext |
 |---|----------------------|-----------|
 | 1 | bcrypt (`$2a$`) | 85208520 |
-| 2 | 63 or 64 hex characters, SHA-256 style | halloween |
+| 2 | 64 hex characters, SHA-256 style | halloween |
 | 3 | sha512crypt (`$6$`) | spaceman |
 | 4 | 32 hex characters | funforyou |
 
@@ -176,6 +216,12 @@ Identical data gives identical hashes, useful for tamper and download checks and
 ### Integrity Versus Authenticity
 
 A plain hash shows a file matches a value. An HMAC also shows the value was produced by someone holding the key.
+
+---
+
+### Practical Integrity Uses
+
+Checking a download against a published value, noticing a modified file and finding duplicates all use the same property. An HMAC mixes a secret key into the process, so someone who alters a message cannot produce a matching tag.
 
 ---
 

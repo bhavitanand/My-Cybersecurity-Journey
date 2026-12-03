@@ -74,6 +74,12 @@ The room's example shows a crawler recording keywords from one site, finding a l
 
 ---
 
+### The Index as a Dictionary
+
+Think of the index as a mapping from words to pages. A search looks up the word rather than visiting sites live, so results show what the crawler saw at the time of its visit. When several sites hold the same word, something has to order them, which leads to ranking.
+
+---
+
 ### Q1: Collection of resources and their locations?
 
 Index
@@ -144,6 +150,19 @@ Configuration files and administrator login pages are the room's examples of con
 
 ---
 
+### First File Read
+
+A crawler reads `robots.txt` before indexing the rest. Its rules are directions to cooperative crawlers; they decide indexing, not access.
+
+| Goal | Approach |
+|------|----------|
+| Admit one search engine only | A rule group naming it, and a refusal for others |
+| Hide one folder | A Disallow line for it |
+| Keep a nested folder out | Disallow the deeper path only |
+| Exclude a file type | A pattern ending in the extension |
+
+---
+
 ### Q1: Location on ablog.com?
 
 ablog.com/robots.txt
@@ -181,6 +200,12 @@ XML files listing the routes to content, saving the crawler the work of discover
 ### Sitemaps and Efficiency
 
 A sitemap hands the crawler its routes, much as a wordlist saves guessing. Easy crawling helps ranking.
+
+---
+
+### What a Sitemap Reveals
+
+It shows the site's structure of sections and pages. For an owner it improves coverage; for someone assessing the site it is a ready-made list of places to look.
 
 ---
 
@@ -224,6 +249,12 @@ Searching public index data is legal; what you do with results, including access
 ### Narrowing Results
 
 Quotation marks force an exact phrase and `site:` removes other domains, which can move a wanted source from far down to the top. The legality of searching does not extend to using what is found, such as opening an exposed login or downloading private files.
+
+---
+
+### Combining Operators
+
+Each operator removes results, so adding them one at a time shows which condition matters. Typical defensive checks are for documents of sensitive types, login pages and open directory listings on your own domain.
 
 ---
 

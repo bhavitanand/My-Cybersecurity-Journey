@@ -43,6 +43,14 @@ What a vulnerability is, the main categories, how severity and risk are scored, 
 
 ## Task 1: Introduction
 
+---
+
+### Why Research Is a Core Skill
+
+Much of testing is knowing which resource answers the question in front of you.
+
+---
+
 ### Q1: Read
 
 No answer needed.
@@ -68,6 +76,12 @@ A weakness in design, implementation or behaviour that can be exploited.
 ### Many Definitions, One Idea
 
 NIST phrases it as a weakness in a system, procedure, control or implementation that a threat source could exploit. Note that this includes procedures and controls, not only code.
+
+---
+
+### Where Flaws Come From
+
+Poor design and unforeseen user behaviour are both sources. Operating system flaws tend to end in privilege escalation, which is why they are valuable after an initial foothold.
 
 ---
 
@@ -101,6 +115,16 @@ CVSS has since reached version 4.0, which the room text described as a draft.
 ### What Goes Into a Score
 
 CVSS considers ease of exploitation, exploit availability and effect on confidentiality, integrity and availability, which needs a calculator. Its criticisms are that it measures severity, not priority, and that scores rarely change after publication. VPR weighs relevance and changes as a vulnerability ages, but sits inside a commercial product and gives less weight to the CIA impact.
+
+---
+
+### Why Prioritise
+
+Fixing everything is neither possible nor worthwhile. Management means evaluating, categorising and remediating, aiming effort at what is most dangerous and most likely to be used. The room cites that only about 20% of vulnerabilities have an exploit available, and about 2% are ever exploited.
+
+### Same Flaw, Different Numbers
+
+Because the methods differ, one vulnerability gets different CVSS and VPR scores, so a score should always be quoted with its system. VPR is said to weigh more than 150 factors.
 
 ---
 
@@ -143,6 +167,12 @@ NVD is authoritative for what has been assigned a CVE but is awkward for "what a
 
 ---
 
+### Using the Databases
+
+NVD can be filtered by category and month and shows the steady volume of new entries. Exploit-DB is searched by software name, author and version, which matches the question asked during an assessment.
+
+---
+
 ### Q1: CVEs published in July 2021?
 
 1585
@@ -172,6 +202,14 @@ Version disclosure
 ---
 
 ## Task 6: Showcase
+
+---
+
+### Supervised Practice
+
+The final showcase follows a senior tester through an engagement, linking an observation to research and then to impact.
+
+---
 
 ### Q1: Flag after following the ACKme engagement?
 

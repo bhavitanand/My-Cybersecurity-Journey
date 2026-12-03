@@ -53,6 +53,12 @@ A shop may keep products, customers and sales separately. A flaw in the page tha
 
 ---
 
+### The Four Steps of a Search
+
+The browser sends the keyword, the application queries the product database, the database returns matches and the application formats them into a page. Every arrow in that chain is a place where input is trusted or data can leak, although the shopper sees only the page. Bug bounty rewards apply only to findings within the programme's scope and rules.
+
+---
+
 ### Q1: What do you need to access a web application?
 
 Browser
@@ -90,6 +96,12 @@ Plain HTTP exposes everything sent. A simple letter shift is trivially reversed.
 
 ---
 
+### Access Control Questions
+
+Least privilege means a customer may view prices but not change them. Three checks cover the examples: can a user do more than their role needs, can they reach another account by its identifier, and can an unauthenticated visitor open a page meant for logged-in users.
+
+---
+
 ### Q1: Unlimited login attempts belong to which category?
 
 Identification and Authentication Failure
@@ -113,6 +125,12 @@ IDOR happens when the server uses a user-supplied identifier without checking pe
 ### Sequential Identifiers
 
 If a user can see record 16, the neighbouring numbers are easy to try, whether they are users, products or files. The server must decide, for each request, whether this user may have that object. The exercise's inventory system let one employee's identifier be swapped for another and the sabotage be traced and reverted.
+
+---
+
+### Working the Exercise
+
+The sabotage showed as wrong tyre types being sent to assembly lines. The activity page took the user number from the address bar, so stepping through nearby numbers showed what each employee had changed, which both identified the responsible account and showed what to revert.
 
 ---
 

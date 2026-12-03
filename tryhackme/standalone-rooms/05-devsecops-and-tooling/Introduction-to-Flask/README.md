@@ -53,6 +53,12 @@ It is quick to build with and common in small tools and services, so knowing how
 
 ---
 
+### What a Microframework Leaves Out
+
+There is no built-in database layer or form validation; extensions provide these, along with upload handling and authentication. Anything left out, including validation, is the developer's responsibility.
+
+---
+
 ### Q1: Variable to set to run Flask?
 
 FLASK_APP
@@ -106,6 +112,12 @@ A route that should only accept submissions should say so, and different methods
 
 ---
 
+### Templates
+
+Rendering an HTML file keeps page layout apart from program logic.
+
+---
+
 ### Q1: Does Flask support POST?
 
 yay
@@ -121,6 +133,14 @@ HTML
 ### Key Learning
 
 Files arrive in `request.files` and are saved with `save()`. The form needs `enctype="multipart/form-data"`. In real applications also validate type and size, sanitise names and store outside the web root.
+
+---
+
+### Handling the File Object
+
+Each uploaded file behaves like a normal file object with a save method, and the chosen destination is up to the code.
+
+---
 
 ### Q1: Awesome
 
@@ -143,6 +163,12 @@ Jinja2 evaluates expressions in double curly braces. If user input is concatenat
 ### How the Demonstration Escalated
 
 First the injected expression displayed a hidden object attribute, then it called a function that read files from the server. The same root cause can reach remote code execution.
+
+---
+
+### Why It Happens
+
+Jinja2 treats text in its delimiters as expressions. When the page source itself is assembled from user input, the engine cannot tell the developer's expressions from the visitor's.
 
 ---
 

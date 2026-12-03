@@ -85,6 +85,23 @@ Parameters are expensive to generate and are normally prepared in advance; longe
 
 ---
 
+### Key Exchange and Encryption Are Separate Jobs
+
+Diffie-Hellman only produces a shared value. A symmetric cipher such as AES then uses that value as key material for both encrypting and decrypting. The same secret works in both directions, which is why neither side ever has to send it.
+
+### What Eve Sees
+
+| Item | Eve has it? |
+|------|-------------|
+| p and g | Yes |
+| A and B | Yes |
+| a and b | No |
+| Shared secret | No |
+
+Her only route from the public values is solving a discrete logarithm.
+
+---
+
 ### Q1: Flag after decrypting `encrypted_spell.enc`?
 
 THM{525403e42fbda51dfd0572025d78062f}

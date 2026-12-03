@@ -55,6 +55,12 @@ Understand version control, why it matters in DevSecOps, practise Git and protec
 
 ---
 
+### Git History
+
+Linux kernel work from 1991 to 2002 passed around patches and archive files, then used the BitKeeper distributed system from 2002. In 2005 the relationship with its creator broke down and the community lost access, so Torvalds began Git and released it in April 2005. It aimed at large distributed development with easy merging, drawing on BitKeeper, Subversion and Monotone. The room lists its benefits as open source, performance from tracking content rather than file names, hashing that protects code and history, and wide adoption.
+
+---
+
 ### Q1: When was Git released?
 
 2005
@@ -76,6 +82,12 @@ Developers edit a working copy and commit to a repository. Centralised systems h
 ### Trade-offs
 
 Centralised control makes updates immediately visible. Distributed systems are faster, tolerate failures better and are harder to learn.
+
+---
+
+### Working Copy and Repository
+
+The repository is the record of changes; the working copy is a private place to edit. Nothing affects colleagues until it is committed and, in a distributed system, pushed.
 
 ---
 
@@ -102,6 +114,12 @@ Both platforms can build and deploy automatically from events such as a push. Gi
 ### Choosing a Platform
 
 GitHub is described as the dominant host with code review and Actions workflows; GitLab as an all-in-one product with built-in CI/CD, container registry and Kubernetes deployment, which is the one used through this path.
+
+---
+
+### Platform Features That Carry Risk
+
+GitHub Actions workflows react to events such as a push, a new issue or a release. GitLab includes CI/CD, a container registry, Kubernetes deployment and static page hosting. Each convenience is something that runs or publishes automatically, so permission to trigger it matters.
 
 ---
 
@@ -132,6 +150,12 @@ They keep values out of source, but anyone who can read the process environment 
 ### Where Secrets Hide
 
 Beyond source files: console output of builds, image layers, compiled artefacts and stale credentials nobody rotated. Detection can sit in the editor, at commit time and in periodic repository scans.
+
+---
+
+### Rules for a Credential's Whole Life
+
+Create it with only the rights it needs, use it in one context, restrict where it works, prefer short lifetimes, rotate what must be static and find stale ones. Sharing one credential across contexts destroys accountability, since logs can no longer say who used it.
 
 ---
 
@@ -168,6 +192,12 @@ Each commit records a snapshot with author, message and parent pointers. Branche
 
 ---
 
+### Local and Remote Branches
+
+Fetching updates your view of the remote without changing your work. Listing with the `-r` option shows remote-tracking branches and `-a` shows both. Staging selects what goes into the next commit, the commit records it with a message, and the push publishes it.
+
+---
+
 ### Q1: Isolated lines of development?
 
 Branches
@@ -191,6 +221,12 @@ git clone
 ### The Change Made
 
 The program reads names such as the API URL, user name and password from the environment, so rotating them needs no code change.
+
+---
+
+### Doing the Change Safely
+
+The exercise works on a separate branch, so the fix can be reviewed before it is merged. An SSH key pair is the alternative to password login for cloning; only the public half is added to the platform, and a passphrase protects the private half.
 
 ---
 
@@ -219,6 +255,12 @@ In GitLab, add variables under Settings, CI/CD, Variables and mark them protecte
 ### Why a Manager and Not Only Variables
 
 Central secret management adds controlled storage, access restriction and auditability. Protected variables are only exposed to protected branches or tags, which stops an arbitrary branch pipeline from printing them.
+
+---
+
+### Auditing Secrets
+
+Poor secret management leaves both security gaps and no reliable record of who holds what. The pipeline definition file in the project describes jobs even though none run in this exercise.
 
 ---
 

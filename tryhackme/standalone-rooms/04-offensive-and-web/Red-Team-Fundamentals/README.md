@@ -51,6 +51,12 @@ Vulnerability work says what could be fixed beforehand. It does not tell a compa
 
 ---
 
+### Prevention Findings Are Not Response Readiness
+
+Conventional engagements describe the technical posture well and help fix things in advance. The room's concern is what they leave untested: how people and tools behave while an intrusion is actually under way. General hacking familiarity is assumed.
+
+---
+
 ### Q1: Continue
 
 No answer needed.
@@ -73,6 +79,12 @@ APTs are skilled, often state or organised-crime groups that stay undetected for
 ### Why a Pentest Differs From a Real Attack
 
 Testers are loud because time is short and they are paid to find as much as possible; social and physical routes are often excluded; and controls may be relaxed or the tester allowlisted. A real group does none of that and may stay for months. The questions then are whether the initial access would be noticed, whether the persistence would be found and whether anyone is ready for a zero-day.
+
+---
+
+### The Example Network Under Each Engagement
+
+An assessment scans every reachable host and exploits nothing, and much of it can be done with automated tools. A penetration test also confirms exploitation, accounting for compensating controls that might stop a listed flaw, then pivots from compromised hosts to reach others. It gives only a rough view of detection, because broad scope and limited time make the testers noisy. APT groups mainly target critical infrastructure, finance and government.
 
 ---
 
@@ -110,6 +122,12 @@ Surfaces: technical, social engineering, physical. Formats: full engagement, ass
 
 ---
 
+### One Path to One Goal
+
+If the goal is an intranet server, the red team plans a route that touches as little else as possible. Hosts that are not on the route are left alone, since scanning them would only risk detection. Physical examples include lock picking and cloning access cards; social ones include phishing, phone calls and social media. Keeping the defenders uninformed avoids biasing what is measured.
+
+---
+
 ### Q1: Goals are often called flags or?
 
 Crown jewels
@@ -144,6 +162,12 @@ Someone neutral has to enforce the rules, keep activities safe and later match e
 
 ---
 
+### Who Is in Each Cell
+
+The blue cell is wider than the SOC: defenders, internal staff and management. Within the red cell the lead plans and delegates, an assistant lead helps oversee and document, and operators carry out the assignments. Companies vary in how they structure this.
+
+---
+
 ### Q1: Cell responsible for offence?
 
 Red cell
@@ -165,6 +189,22 @@ Adversary emulation is mapped to a kill chain (Lockheed Martin, Unified, Varonis
 ### Kill Chain as a Planning Tool
 
 The blue team uses kill chains to break down an adversary; the red team reverses this to plan and report an emulation. Choosing one chain gives both sides a shared vocabulary.
+
+---
+
+### Stages With Their Examples
+
+| Stage | Example in the room |
+|-------|---------------------|
+| Reconnaissance | Harvesting email addresses |
+| Weaponisation | Malicious office document |
+| Delivery | Email, web, USB |
+| Exploitation | Known flaws such as MS17-010 |
+| Installation | Credential and attack tooling |
+| Command and control | C2 frameworks |
+| Actions on objectives | Ransomware, exfiltration |
+
+Emulating a specific adversary is common, though not mandatory.
 
 ---
 
@@ -197,6 +237,14 @@ THM{RED_TEAM_ROCKS}
 ---
 
 ## Task 7: Conclusion
+
+---
+
+### What Later Rooms Add
+
+Planning, the use of threat intelligence, evasion and lateral movement are left for following rooms.
+
+---
 
 ### Q1: Continue learning
 
