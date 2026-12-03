@@ -44,6 +44,14 @@ Automation speeds delivery and also makes the pipeline itself a target. The room
 
 ## Task 1: Introduction
 
+---
+
+### What the Module Introduces
+
+The room is an overview: it introduces the pipeline, its tools and the security principles for each part, leaving depth to later rooms.
+
+---
+
 ### Q1: Ready
 
 No answer needed.
@@ -80,6 +88,12 @@ It manages many versions as features arrive and it merges the work of many devel
 
 ---
 
+### Questions Before Choosing Storage
+
+How is access controlled, are changes tracked, does it integrate with development tools, can several versions be worked on, and should it be hosted internally or by a third party.
+
+---
+
 ### Q1: Largest Git host?
 
 GitHub
@@ -113,6 +127,12 @@ Most of an application is libraries. A flaw or a compromised package registry th
 
 ---
 
+### Internal Versus External Tooling
+
+Public ecosystems have their own repositories; internal libraries need a private one that the organisation must secure itself. A shared internal authentication library is efficient and also a single point whose flaw affects every application.
+
+---
+
 ### Q1: Dependency created by our organisation?
 
 Internal
@@ -142,6 +162,12 @@ Unit and integration tests act as **quality** gates; SAST (source) and DAST (run
 ### Gates
 
 A quality gate stops a build that fails functional tests; a security gate stops one with unresolved findings. Automated tools struggle with context, such as a payment step that can be skipped.
+
+---
+
+### Unit and Integration Tests
+
+Unit tests check small parts; integration tests check they work together, including regression. Both focus on function, which is why separate security testing is needed. Security tooling has costs: performance load, integration points and calibration must be planned before a gate is switched on.
 
 ---
 
@@ -210,6 +236,12 @@ Blue/green switches traffic between two production copies; canary moves users gr
 ### Hardening by Environment
 
 Remove unneeded services, patch and firewall, with rigour increasing towards production, where change management applies.
+
+---
+
+### Production Rules
+
+Production serves real users and data, so changes go through change management, few people or services may modify it, and it must also withstand outsiders. A recovery environment should mirror it in both stability and security.
 
 ---
 

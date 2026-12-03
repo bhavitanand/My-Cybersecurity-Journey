@@ -49,6 +49,14 @@ Without a framework a penetration test becomes a set of random checks. This room
 
 A framework guides an engagement from scoping to remediation checks. It keeps coverage complete, results comparable across testers, aligned to regulation and understandable to clients.
 
+---
+
+### What Goes Wrong Without One
+
+The room opens with a new engagement against an online retailer: web application, internal network and staff awareness. Without a method the tester chooses at random between scanning, testing the login page and sending phishing mail. Surfaces get missed, notes are not kept, results cannot be acted on and, worst, out-of-scope systems may be touched. The comparison offered is a building inspector who works through a code checklist.
+
+---
+
 ### Q1: Which benefit would have prevented skipped mapping and undocumented scope?
 
 Thoroughness
@@ -79,6 +87,12 @@ Reports use the STAR format. Rigorous and comparable, but hard to learn.
 ### Measurement as the Idea
 
 Other frameworks produce judgements; OSSTMM tries to produce numbers that two testers could reproduce. Its five channels exist because a strong firewall is irrelevant if someone can walk into the server room or talk a help desk into a reset.
+
+---
+
+### A Worked OSSTMM Cycle
+
+For a fictional finance firm: Induction lists and verifies assets such as VPN and mail hosts. Interaction counts exposure, for example how many services are reachable and how many accept unauthenticated connections. Inquiry tests whether that exposure yields access, in the example one customer reading others' statements. Intervention restricts the endpoint, reviews the wider access model and places a canary to test internal detection. A RAV near zero means controls roughly match exposure; a positive value shows residual risk.
 
 ---
 
@@ -137,6 +151,12 @@ The standard expects more than naming a flaw: which part is affected, what data 
 
 ---
 
+### Passive to Active
+
+The four execution techniques form a ladder from low to high impact. Reviewing rules and configurations changes nothing; identification touches hosts; validation proves a scanner finding is real; penetration testing chains findings to show reach. Planning must also settle who is told about a critical finding mid-test, permitted hours and emergency stop conditions.
+
+---
+
 ### Q1: Technique category before exploiting 15 scanner findings?
 
 Target vulnerability validation
@@ -157,6 +177,12 @@ Scoping gets detail because it is where disputes start. Threat modelling chooses
 
 ---
 
+### The PTES Walkthrough
+
+For a healthcare client: scope and a written authorisation letter, then intelligence from job adverts and certificate logs, then a threat model naming the patient database as the main asset with two likely paths, then verified weaknesses, purposeful exploitation, measurement of what records were reachable, and a report split between leadership and technical readers.
+
+---
+
 ### Q1: Phase number for scope and authorisation?
 
 1
@@ -168,6 +194,14 @@ Scoping gets detail because it is where disputes start. Threat modelling chooses
 ### Key Learning
 
 From OISSG, last draft around 2006, unmaintained. Three phases (planning, assessment, reporting and cleanup). The assessment's nine steps: information gathering, network mapping, vulnerability identification, penetration, access and privilege escalation, further enumeration, lateral movement, maintaining access, covering tracks.
+
+---
+
+### Why the Order Matters
+
+The nine steps divide naturally: the first three are study, the next four are active compromise and the last two concern staying and hiding. Reporting and cleanup then remove test artefacts and temporary accounts.
+
+---
 
 ### Q1: Ninth step?
 
@@ -227,6 +261,14 @@ T1190
 | PCI DSS Req. 11.4 | Mandatory testing for cardholder data, at least yearly and after significant change, including segmentation |
 | CBEST | Intelligence-led testing for UK finance |
 
+---
+
+### Regulation Versus Guidance
+
+PCI DSS is an obligation with its own frequency and segmentation checks; NIST 800-115 is advice; CBEST is regulator-backed and starts from threat intelligence about the specific institution.
+
+---
+
 ### Q1: Governs a European retailer taking card payments?
 
 PCI DSS Penetration Testing Guidelines
@@ -266,6 +308,21 @@ WSTG, MASTG, PCI DSS
 ---
 
 ## Task 10: Conclusion
+
+---
+
+### Strengths and Limits Side by Side
+
+| Framework | Strength | Limit |
+|-----------|----------|-------|
+| OSSTMM | Measurable | Learning curve |
+| WSTG | Concrete test cases | Checklist habit |
+| SP 800-115 | Credible and flexible | Not enforced |
+| PTES | Follows real workflow | Ageing guidance |
+| ISSAF | Clear progression | Unmaintained |
+| ATT&CK | Shared language | Not a method |
+
+---
 
 ### Q1: Flag from the scenario page?
 

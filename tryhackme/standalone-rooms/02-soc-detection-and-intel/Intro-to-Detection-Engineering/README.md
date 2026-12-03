@@ -43,6 +43,14 @@ Alerts do not appear by themselves: someone decided what to detect and what to i
 
 ## Task 1: Introduction
 
+---
+
+### Before Starting
+
+The room assumes familiarity with SIEM and alert triage, and notes it is a refreshed version of an earlier room.
+
+---
+
 ### Q1: Ready to dive in
 
 No answer needed.
@@ -111,6 +119,12 @@ A query that matches something bad once is not enough. It needs research behind 
 
 ---
 
+### What Each Stage Protects Against
+
+Research prevents detecting the wrong thing, data review prevents rules on absent fields, design turns behaviour into logic, testing shows it fires, deployment under version control makes it reversible and maintenance stops it decaying.
+
+---
+
 ### Q1: Third flag?
 
 THM{D4T4_R3V13W_B3F0R3_D3S1GN}
@@ -151,6 +165,12 @@ The attacker must succeed at several steps without being noticed; the defender n
 ### A Worked Trade-off
 
 Suppose a rule fires 100 times and 5 are real: precision is 5%. If there were 20 real events in total, recall is 25%. Narrowing the rule may raise precision while dropping the other real events, so both numbers need tracking from actual case outcomes. These figures are my own illustration.
+
+---
+
+### Where Evasion Comes From
+
+Attackers read published detections, test against commercial products and know which events are usually forwarded. A technique can also be implemented several ways, so one rule rarely covers all of them.
 
 ---
 

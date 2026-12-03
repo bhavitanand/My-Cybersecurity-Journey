@@ -113,6 +113,12 @@ Without a visible response, a callback to a listener shows the request left the 
 
 ---
 
+### Spotting Candidates
+
+A complete URL in a query string is the clearest sign. Hidden fields, a host name parameter or a path parameter that the server completes are subtler. Partial inputs may need much trial before behaviour changes, so recognising the pattern comes first.
+
+---
+
 ### Q1: Which of the listed URLs (1-4) is most likely vulnerable?
 
 3
@@ -172,6 +178,12 @@ The avatar value was a path the server fetched and embedded as base64 data in th
 ### Order of Checks
 
 The filter looked at the raw string, the server normalised it afterwards. Security checks must run on the same final form that will be used.
+
+---
+
+### Why the Avatar Feature Was Useful
+
+It both fetched a server-side path and returned what it fetched inside the page, which turns a possible blind flaw into a readable one. The account feature had nothing to do with the restricted page, yet gave access to it, because the request came from the server.
 
 ---
 

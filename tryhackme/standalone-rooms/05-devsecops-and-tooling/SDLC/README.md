@@ -43,6 +43,14 @@ The Software Development Lifecycle standardises how software is built. The room 
 
 ## Task 1: Introduction
 
+---
+
+### Aim
+
+The room covers the framework, its phases, how security is added and the secure variant of the lifecycle.
+
+---
+
 ### Q1: Ready to start
 
 No answer needed.
@@ -120,6 +128,12 @@ Test cases should be simple, unique, identifiable and repeatable, and run in an 
 
 ---
 
+### Deployment and Operations
+
+Deployment tools automate rollout to all or selected machines, including steps such as restarts, and make rollback possible. In operations the priority shifts from development speed to stability, with self-service for developers, standard tooling and automation of routine tasks. Defining infrastructure as code means that code must be stored, versioned and secured like any other.
+
+---
+
 ### Q1: Phase handling end-user bugs?
 
 Operations and maintenance
@@ -145,6 +159,14 @@ Testing
 | Lean | Small tasks, early versions, feedback |
 | Measurement | Metrics driving improvement |
 | Sharing | Joint responsibility |
+
+---
+
+### Why Culture Comes First
+
+Moving from one large release to short sprints changes how product, quality and operations teams work, not only developers. Automation usually starts at delivery and extends to integration as teams mature, and configuration as code can strip verbose errors and developer shortcuts from production builds.
+
+---
 
 ### Q1: What does CALMS stand for?
 
@@ -183,6 +205,14 @@ MTTR
 ## Task 7: Production of the Droids
 
 **Key Learning:** Allocate budget, developers and sprints across phases. Brooks's law: adding people to a late project makes it later.
+
+---
+
+### The Management Lesson
+
+Spreading effort across phases matters more than adding people. Too little testing or maintenance undermines output even with many developers.
+
+---
 
 ### Q1: Flag after doubling the investment?
 

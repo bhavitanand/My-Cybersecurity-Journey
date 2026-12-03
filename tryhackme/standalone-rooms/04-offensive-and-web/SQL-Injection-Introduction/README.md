@@ -75,6 +75,14 @@ No answer needed.
 | CONCAT / group_concat | Join values | Fits many values into one field |
 | information_schema | Metadata | Describes every database, table and column |
 
+---
+
+### Database Differences
+
+The room teaches MySQL syntax. Other engines use different comments, system tables and functions, so the concepts transfer but details do not.
+
+---
+
 ### Q1: Statement combining two SELECT results?
 
 UNION
@@ -146,6 +154,14 @@ database()
 ### Key Learning
 
 A login that only checks whether a query returns a row can be satisfied by changing the condition or commenting out the password check.
+
+---
+
+### Why No Output Is Needed
+
+The application reveals only success or failure. That single bit is enough to bypass a login, because success was the goal. Whether the username or password field is vulnerable depends on which is placed into the query.
+
+---
 
 ### Q1: Boolean condition commonly injected to make WHERE always true?
 
@@ -238,6 +254,14 @@ Prepared statements
 - Level 3: boolean inference through a username check
 - Level 4: time-based inference through a request header, with no visible difference
 
+---
+
+### Reading the Four Levels Together
+
+The levels remove feedback step by step: first the data is shown, then only login success, then only a true or false answer, then only time. Each removal makes the attack slower but does not make the application safe. The live query box in the lab is the best teaching aid, because it shows how input changes the statement the database receives.
+
+---
+
 ### Q1: Flag after Level 1?
 
 THM{SQL_INJECTION_3840}
@@ -261,6 +285,14 @@ The final level showed credentials can be recovered without the application ever
 ---
 
 ## Task 10: Conclusion
+
+---
+
+### Capability Gained
+
+Recognise the cause, test for it, identify which feedback channel exists and, above all, recommend parameterised queries with least privilege.
+
+---
 
 ### Q1: Completed
 

@@ -48,6 +48,14 @@ What actually makes something an agent, built up in small steps: a plain Python 
 
 ## Task 1: Introduction
 
+---
+
+### The Question Behind the Room
+
+The word "agent" is used for everything from a wrapped prompt to a system that plans and acts. The room builds small controlled examples so the difference can be seen before a larger research agent is built in a later room.
+
+---
+
 ### Q1: Ready to learn
 
 No answer needed.
@@ -134,6 +142,12 @@ The model may ask for a tool and propose arguments. The program decides which to
 
 ---
 
+### What the Failed Call Shows
+
+When the request used an ID in the wrong format, the tool rejected it and the agent reported that nothing was found. No record was invented. That is the behaviour to design for: a tool that fails clearly gives the model nothing to dress up.
+
+---
+
 ### Q1: Decorator that makes a function a tool?
 
 @tool
@@ -165,6 +179,12 @@ A Pydantic schema (summary, needs_tools, risk_level, next_action, confidence) wi
 
 ---
 
+### Confidence by Rule
+
+In the exercise confidence is assigned from the risk level (higher for low risk, lower for high), so it is a documented rule rather than the model's own impression.
+
+---
+
 ### Q1: Model validating the output?
 
 StructuredResponse
@@ -185,6 +205,12 @@ When several sources are queried, state records which were asked, what came back
 
 ---
 
+### Nodes and Edges
+
+Nodes are functions that read state and return changes; edges fix the order. The first graph is deliberately linear: load, classify, log, answer. That makes the later branching version a small, visible change.
+
+---
+
 ### Q1: Class defining the state?
 
 AgentState
@@ -202,6 +228,12 @@ A router stores the chosen route in state and `add_conditional_edges` sends exec
 ### Routes in the Exercise
 
 Plain questions were answered, a citation request triggered source retrieval, risky or ambiguous requests went to a person and an empty request was rejected.
+
+---
+
+### Safe Default
+
+Anything the router does not recognise is rejected, not answered. Defaulting to the restrictive path is the same principle as deny by default.
 
 ---
 
@@ -234,6 +266,12 @@ A script usually fails loudly. An agent can pick the wrong route and still retur
 
 ---
 
+### Questions a Good Trace Answers
+
+Which request arrived, which route and tool were chosen, what came back, what changed in state, whether output was valid and what errors were recorded.
+
+---
+
 ### Q1: Flag from the debugging script?
 
 THM{agent_failure_debugged}
@@ -245,6 +283,14 @@ THM{agent_failure_debugged}
 ---
 
 ## Task 9: Conclusion
+
+---
+
+### Order of Adoption
+
+Start with the plain script and add tools, state and branching only when a requirement forces it, since each addition brings new things to test and secure.
+
+---
 
 ### Q1: All done
 

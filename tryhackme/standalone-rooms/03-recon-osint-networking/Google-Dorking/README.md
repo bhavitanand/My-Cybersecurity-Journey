@@ -46,6 +46,14 @@ To use a search engine well you need to know how it collects pages. The room cov
 
 Search engines are huge indexers that use crawlers (spiders) to collect content.
 
+---
+
+### More Than a Search Box
+
+The room's point is that search engines hold indexed material a wordlist would never guess, which makes research one of a tester's core skills.
+
+---
+
 ### Q1: Roger dodger
 
 No answer needed.
@@ -127,6 +135,12 @@ Patterns such as a trailing `$` can exclude file types.
 ### Directive Patterns
 
 Rules can be given per crawler: allow one and refuse another. Disallowing a subdirectory leaves the rest of its parent indexable. Pattern matching can exclude whole file types, useful for configuration files, though excluding them from search does not stop anyone requesting them.
+
+---
+
+### Files That Should Not Be Indexed
+
+Configuration files and administrator login pages are the room's examples of content an owner would not want in results.
 
 ---
 

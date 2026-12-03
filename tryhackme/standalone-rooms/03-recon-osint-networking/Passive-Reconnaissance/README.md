@@ -46,6 +46,14 @@ Passive reconnaissance gathers intelligence from public sources without sending 
 
 ## Task 1: Introduction
 
+---
+
+### Objectives and Access Note
+
+The room aims at registration lookups, DNS queries, subdomain discovery and exposed service search, all against public data about TryHackMe's own domains. It needs working internet access, so free users must connect over VPN for the web lookups.
+
+---
+
 ### Q1: Start the AttackBox
 
 No answer needed.
@@ -106,6 +114,12 @@ Privacy rules mean names and addresses are usually withheld, but the remaining f
 
 ---
 
+### A Reading Order for a Lookup
+
+Check the registrar, then the dates, then name servers, then status. Together they say how old the domain is, who manages it, where DNS is hosted and how well it is protected against transfer. A very recent creation date on a domain imitating a brand is a common phishing sign; that last point is my own defensive application.
+
+---
+
 ### Q1: When was TryHackMe.com registered?
 
 20180705
@@ -156,6 +170,12 @@ Each domain's records live on authoritative servers, configured by the owner. Pu
 
 ---
 
+### Email Records Tell a Story
+
+MX records show which provider handles mail. TXT records carry the sender policy and domain verification strings, which often reveal which third-party services the organisation uses. Unexpected new MX or TXT entries can indicate takeover or misconfiguration, so defenders watch for changes.
+
+---
+
 ### Q1: Flag in the TXT records of thmlabs.com?
 
 THM{a5b83929888ed36acb0272971e438d78}
@@ -183,6 +203,12 @@ Old test hosts, development panels and shadow IT tend to be unpatched and unwatc
 
 ---
 
+### Aggregators Versus Logs
+
+DNSDumpster combines cached search data, zone transfer databases and certificate records and graphs the relationships between names, addresses and mail servers. Certificate logs are narrower in kind but usually far larger in results.
+
+---
+
 ### Q1: One of the top three Services/Banners entries for tryhackme.com?
 
 nginx/1.29.1
@@ -207,6 +233,12 @@ Shodan scans continuously and indexes banners: IP, ASN, provider, location, port
 ### Reading a Shodan Host Page
 
 It shows address and network owner, hosting provider, location, open ports with banners and tags such as CDN or possible vulnerability. A version-based vulnerability tag is a lead to verify, not proof.
+
+---
+
+### Complementary Engines
+
+Censys offers similar host and certificate data and is useful for cross-checking. Filters narrow by hostname, organisation, port, country or detected component.
 
 ---
 

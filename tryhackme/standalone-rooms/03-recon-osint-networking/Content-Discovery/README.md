@@ -49,6 +49,14 @@ Content discovery finds pages and files that exist on a web server but are not m
 
 Targets include staff portals, old versions, backups, configuration files and admin panels.
 
+---
+
+### Definition of Content
+
+Pages, files, directories, admin portals, configuration files and backups. The interest is in what exists but is not linked or was not meant to be public.
+
+---
+
 ### Q1: Ready to learn
 
 No answer needed.
@@ -181,6 +189,12 @@ Modes `dir`, `dns`, `vhost`. Flags: `-u` URL, `-w` wordlist, `-t` threads, `-o` 
 ### Choosing a Wordlist
 
 Results can only be as good as the list. A small common list is fast for a first pass; a larger one covers more at the cost of time and noise. Status codes need reading: a redirect or a forbidden response still shows that something exists.
+
+---
+
+### Reading the Results
+
+Besides ordinary pages, the lab scan showed a customer area that redirects to login, a development log, a private folder and the two crawler files. Each is a lead of a different strength.
 
 ---
 

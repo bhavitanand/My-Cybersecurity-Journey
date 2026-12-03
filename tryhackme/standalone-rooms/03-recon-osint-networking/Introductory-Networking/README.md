@@ -116,6 +116,15 @@ Each layer adds a header; the data link layer also adds a trailer for integrity.
 
 ---
 
+### Names Along the Way
+
+The same payload is called data, then segment or datagram, packet, frame and bits. Using the right word locates a problem: a frame issue is on the local link, a packet issue is in routing, a segment issue is between the endpoints' transport layers.
+
+---
+
+
+---
+
 ## Task 4: The TCP/IP Model
 
 ### Key Learning
@@ -161,6 +170,15 @@ Uses ICMP (network layer) to test reachability and shows the resolved address.
 
 ---
 
+### Two Uses of One Command
+
+Besides testing reachability, ping resolves a name and shows the address in use. It is available on almost every networked device, including many embedded ones.
+
+---
+
+
+---
+
 ## Task 6: Traceroute
 
 ### Key Learning
@@ -191,6 +209,15 @@ Shows registrar, dates, name servers and, where not redacted, registrant details
 | Registered tech email | msnhst@microsoft.com |
 
 The two lookup prompts needed no answer.
+
+---
+
+### What Registrars Do
+
+Domains are leased through registrars for a period. A lookup shows the registrar, renewal dates and name servers; European personal details are redacted, while some other records remain detailed, as the exercise's large companies show.
+
+---
+
 
 ---
 

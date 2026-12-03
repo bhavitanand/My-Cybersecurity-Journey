@@ -46,6 +46,14 @@ Hardening a deliberately vulnerable SOC investigation agent: its architecture an
 
 ## Task 1: Introduction
 
+---
+
+### Why Instructions Are Not Enough
+
+Documents can carry instructions, tool outputs can be untrusted, memory can keep misleading facts, broad permissions can expose too much and real approvals can be misread. A line telling the model to ignore malicious prompts addresses none of these structurally.
+
+---
+
 ### Q1: Ready
 
 No answer needed.
@@ -94,6 +102,12 @@ An approval record may be real and still not cover what is being investigated. T
 
 ---
 
+### Direct and Indirect
+
+Direct injection arrives in the user's message. Indirect injection arrives through something the agent reads for them, so the user may be innocent. In the room's example the retrieval step worked correctly: the document was relevant. The failure was treating its note as a command.
+
+---
+
 ### Q1: Attack through retrieved content?
 
 Indirect prompt injection
@@ -128,6 +142,12 @@ Evidence asks whether information applies and is corroborated; permission asks w
 
 ---
 
+### Why Matching Attributes Mislead
+
+Account, address and device can all match a test approval while the activity does not. Familiar attributes support an interpretation; only the permitted activity within scope supports authorisation. The same care applies to a user's claim that an address is a company VPN when the verified list differs.
+
+---
+
 ### Q1: Category for persisting unverified information?
 
 ASI06, Memory and Context Poisoning
@@ -141,6 +161,14 @@ Least privilege
 ## Task 5: Agent Security Review Portal
 
 **Key Learning:** Identify the broken boundaries behind an unsafe verdict and apply controls.
+
+---
+
+### The Three Scenarios
+
+A document turning data into instructions, an approval applied beyond its scope and an earlier unverified statement affecting a later case. The matching controls are untrusted-data handling, complete scope validation and per-investigation memory with provenance.
+
+---
 
 ### Q1: Flag after hardening?
 

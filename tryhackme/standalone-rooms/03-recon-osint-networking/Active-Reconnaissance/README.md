@@ -89,6 +89,12 @@ JavaScript delivered to the browser can contain API endpoints, directory names, 
 
 ---
 
+### Extensions as a Toolkit
+
+Proxy switchers route traffic to an intercepting tool, user-agent switchers reveal behaviour specific to mobile or old browsers, and technology profilers identify servers, frameworks and analytics while you browse. Rapid or odd changes of identity can themselves trigger behavioural rules.
+
+---
+
 ### Q1: Total number of questions found via Developer Tools?
 
 8
@@ -119,6 +125,12 @@ ICMP echo request (type 8) and reply (type 0). `-c` count on Linux, `-n` on Wind
 ### TTL Reasoning
 
 The TTL is a hop limit, not a time. Each router subtracts one, so the value received is the sender's starting value minus the distance. Common starting values hint at the operating system, but they can be changed, so treat it as a hint.
+
+---
+
+### Why Ping Comes First
+
+It is small and fast and answers whether further effort is worthwhile. The `-4` and `-6` options matter on dual-stack networks, where IPv4 filtering may differ from IPv6. When there is no reply, check your own side too: your machine or network may be blocking outbound ICMP.
 
 ---
 
@@ -157,6 +169,12 @@ Several addresses on one line mean packets of the same TTL took different routes
 
 ---
 
+### Reading Two Runs
+
+The room shows the same destination reached in 14 hops once and 26 another time. Neither is wrong: routing protocols, load balancing and content networks pick paths dynamically. A trace is a snapshot, so record when it was taken.
+
+---
+
 ### Q1: Last hop before tryhackme.com in Traceroute A?
 
 100.92.9.83
@@ -189,6 +207,12 @@ Telnet (port 23) is cleartext and replaced by SSH, but its client connects to an
 ### Banners Are Claims
 
 A banner reports what the service says it is. Administrators can change or hide it, and a distribution may patch a flaw without changing the version string, so verify before concluding something is vulnerable. For services that speak first, such as FTP, connecting is enough.
+
+---
+
+### When Telnet Fails
+
+A refused or closed connection usually means the machine is still booting or the address is wrong, and slow typing can let the server time out. For encrypted services use a TLS-capable client.
 
 ---
 
@@ -229,6 +253,12 @@ nc -vnlp 1234
 ### Client and Server
 
 Listening on one side and connecting from the other gives a two-way channel, handy for testing reachability. The same property is why an unexplained listener is treated as suspicious. Plain netcat sends everything unencrypted.
+
+---
+
+### Common Mistake
+
+The HTTP request needs a blank line to finish. Without it the server is still waiting and nothing returns.
 
 ---
 

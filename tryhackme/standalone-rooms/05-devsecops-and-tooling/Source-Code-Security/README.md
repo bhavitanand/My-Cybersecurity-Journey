@@ -47,6 +47,14 @@ Version control and Git, hosted platforms with CI/CD, and the most common failur
 
 Linus Torvalds wrote Git in 2005 after the kernel lost access to BitKeeper. It is fast, open-source and protects history with hashing.
 
+---
+
+### Aim of the Room
+
+Understand version control, why it matters in DevSecOps, practise Git and protect the codebase. Other systems exist, but Git is the focus because of its adoption.
+
+---
+
 ### Q1: When was Git released?
 
 2005
@@ -91,6 +99,12 @@ Both platforms can build and deploy automatically from events such as a push. Gi
 
 ---
 
+### Choosing a Platform
+
+GitHub is described as the dominant host with code review and Actions workflows; GitLab as an all-in-one product with built-in CI/CD, container registry and Kubernetes deployment, which is the one used through this path.
+
+---
+
 ### Q1: When was GitHub founded?
 
 2007
@@ -112,6 +126,12 @@ Secrets leak through repositories, build logs, container layers and lack of rota
 ### Environment Variables Are a Start
 
 They keep values out of source, but anyone who can read the process environment or print it in a build log can still obtain them. Limit access, rotate, monitor changes and consider a secrets manager.
+
+---
+
+### Where Secrets Hide
+
+Beyond source files: console output of builds, image layers, compiled artefacts and stale credentials nobody rotated. Detection can sit in the editor, at commit time and in periodic repository scans.
 
 ---
 
@@ -193,6 +213,14 @@ Removing a secret in a new commit leaves it in history. The credential must also
 ### Key Learning
 
 In GitLab, add variables under Settings, CI/CD, Variables and mark them protected (and masked where supported). `.gitlab-ci.yml` defines pipeline jobs.
+
+---
+
+### Why a Manager and Not Only Variables
+
+Central secret management adds controlled storage, access restriction and auditability. Protected variables are only exposed to protected branches or tags, which stops an arbitrary branch pipeline from printing them.
+
+---
 
 ### Q1: Hidden flag?
 

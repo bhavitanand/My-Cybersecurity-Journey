@@ -44,6 +44,14 @@ Offline password recovery from start to finish: how passwords are stored, identi
 
 ## Task 1: Introduction
 
+---
+
+### Where Hashes Come From
+
+A leaked database, a captured network handshake or a compromised machine can all yield hashes. In each case the attacker works offline, so account lockout and rate limits on the real service give no protection at all.
+
+---
+
 ### Q1: Ready
 
 No answer needed.
@@ -141,6 +149,12 @@ Six lowercase letters give about 309 million combinations; eight mixed-case lett
 
 ---
 
+### Rules in Practice
+
+Policies create predictable habits: a capital first letter, a trailing digit or exclamation mark, simple letter substitutions. Rule files apply thousands of such edits to each word. Start with a small high-yield rule set and move to larger ones only if needed. Very large compiled breach lists show that attackers are drawing on real choices rather than guessing.
+
+---
+
 ### Q1: Full path of rockyou on the AttackBox?
 
 /usr/share/wordlists/rockyou.txt
@@ -173,6 +187,12 @@ hashcat -m 0 -a 3 hash.txt '?u?l?l?l?d?d'
 ### Practical Behaviour
 
 Both tools remember cracked hashes and skip them next time, and Hashcat sessions can be named and resumed. On a lab machine without a GPU, Hashcat runs on the CPU.
+
+---
+
+### Choosing the Tool
+
+John suits quick attempts, unusual formats and Unix shadow entries. Hashcat suits long, high-throughput runs. For bcrypt the hardware advantage shrinks because the cost factor limits both.
 
 ---
 

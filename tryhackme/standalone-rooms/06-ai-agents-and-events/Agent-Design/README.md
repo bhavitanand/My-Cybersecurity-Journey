@@ -45,6 +45,14 @@ Specifying an alert-investigation agent for NorthStar Fashion before any code: r
 
 ## Task 1: Introduction
 
+---
+
+### Position in the Series
+
+Discovery had examined NorthStar Fashion's problem, workflow and oversight. This room turns that into requirements before implementation.
+
+---
+
 ### Q1: Ready
 
 No answer needed.
@@ -93,6 +101,12 @@ What does it help with, what may it use, what does it produce and which decision
 
 ---
 
+### Allowed Responsibilities
+
+Read alert details, extract users, addresses, devices and times, query approved sources, search past notes, find related alerts, correlate, summarise, recommend a priority and ask for help when evidence is missing or conflicts.
+
+---
+
 ### Q1: What describes responsibility?
 
 Role
@@ -126,6 +140,12 @@ Rejecting an action tool still leaves a way to be useful: the agent states that 
 
 ---
 
+### Tool Checklist
+
+Does it support the role, is its purpose narrow, does it return evidence, can it change anything, could misuse hurt the business and should a person approve it instead.
+
+---
+
 ### Q1: What extends capability?
 
 Tools
@@ -154,6 +174,12 @@ Unrelated employee data, every historical alert or unverified material adds priv
 
 ---
 
+### State Fields Worth Keeping
+
+Alert identifiers and type, entities, evidence checked, related alerts, timeline, missing evidence, confidence, recommended priority, final summary and whether human review is required. These let an engineer trace a high priority back to its support.
+
+---
+
 ### Q1: What tracks progress?
 
 State
@@ -175,6 +201,18 @@ Require review for missing or contradictory evidence, possible account compromis
 ### Review Points Versus Stop Conditions
 
 A review point means a person must look; a stop condition means the agent must not go further. Retries need a limit, after which evidence is marked unavailable.
+
+---
+
+### Safe Behaviour in Common Failures
+
+| Situation | Safe response |
+|-----------|---------------|
+| Reputation source down | Record as missing, do not assume safe |
+| Alerts conflict | Require review |
+| High-risk recommendation | Send to engineer |
+| Tool keeps failing | Stop at retry limit |
+| Scope unclear | Stop and ask |
 
 ---
 
@@ -225,6 +263,14 @@ Confidence
 ## Task 8: Agent Spec Builder
 
 **Key Learning:** A design must be both complete and safe.
+
+---
+
+### Complete and Safe
+
+A specification that lists everything but allows account disabling fails, and so does a cautious one that omits stop conditions or output fields.
+
+---
 
 ### Q1: Flag?
 
