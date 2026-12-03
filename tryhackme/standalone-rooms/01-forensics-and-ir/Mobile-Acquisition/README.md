@@ -1,0 +1,253 @@
+# TryHackMe Room: Mobile Acquisition
+
+**Path:** Stand-alone room (Digital Forensics, mobile)  
+**Module Type:** Theory with a simulated acquisition suite  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+Phones hold some of the richest evidence and some of the strongest protections. The room covers what they contain, the manufacturer defences and legal debates around them, why attackers target them, the four acquisition levels and specialist techniques, and ends with a simulated iPhone capture.
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | Mobile devices in forensics | Evidence and entry point | ✔ |
+| 3 | Challenges | Protections, law, malware | ✔ |
+| 4 | APTs and mobile | Malicious apps, spyware | ✔ |
+| 5 | Acquisition Techniques | Four levels | ✔ |
+| 6 | Specialist Techniques | Jailbreak, boot, JTAG, cloud | ✔ |
+| 7 | Practical | Case and capture | ✔ |
+| 8 | Conclusion | Recap | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Mobile artefacts
+- Encryption, hardware key storage, secure boot, sandboxing
+- Preserving access to unlocked devices
+- Manual, logical, file system and physical acquisition
+- Forensic soundness of invasive methods
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Introduction
+
+### Q1: Ready to get started
+
+No answer needed.
+
+---
+
+## Task 2: Mobile Devices Within Digital Forensics
+
+**Room Objective:**  
+Understand their evidential and security value.
+
+### Key Learning
+
+- Artefacts: calls and chats, GPS, documents, photos, browsing, Wi-Fi history, app data
+- Android held about 72% of the market at the time of writing
+- In a 2013 South African case, step-count data was used against a defence claim
+- A work phone that joins home and cafe networks is an entry point into the corporate environment
+
+### Q1: In which country was the famous example?
+
+South Africa
+
+### Q2: Term for a device that becomes an attacker's initial access?
+
+Entry point
+
+### Insight
+
+The data that builds an investigator's timeline builds an attacker's profile just as well.
+
+---
+
+## Task 3: Challenges With Mobile Device Forensics
+
+**Room Objective:**  
+Know what stands between you and the data.
+
+### Key Learning
+
+| Protection | Effect |
+|------------|--------|
+| Full-disk and file-based encryption | Data unreadable without authentication; different keys per file |
+| Hardware-isolated keys | Very hard to extract |
+| Secure boot | Only trusted manufacturer code loads |
+| Sandboxing | Apps isolated from each other |
+| Lockout wiping | Data erased after repeated wrong PINs |
+| Remote wiping | Owner or attacker can erase from elsewhere |
+
+Data availability depends on state, for example Before First Unlock. Legal pressure is live: Apple withdrew Advanced Data Protection in the UK rather than provide access. Mobile malware is hard to detect, EDR coverage lags and users are less wary on phones.
+
+### Q1: Which protection stops untrusted code loading at boot?
+
+Secure boot
+
+### Q2: Are encryption keys stored in software or hardware?
+
+Hardware
+
+### Insight
+
+A phone that has not been unlocked since reboot exposes far less than one that has.
+
+---
+
+## Task 4: APTs Meet Mobile Devices
+
+**Room Objective:**  
+Recognise mobile threats.
+
+### Key Learning
+
+- Apps posing as utilities have passed store vetting, collecting contacts, call logs and clipboard, or overlaying other apps to steal credentials
+- Pegasus: one-click and zero-click infection, reading messages and mail, tracking, recording, leaving little trace
+- Banking trojans such as Anubis and Cerberus
+
+### Q1: Which app store was found to have malicious applications?
+
+Google Play
+
+### Q2: Sophisticated malware using one-click and zero-click attacks?
+
+Pegasus
+
+### Insight
+
+Zero-click means user awareness training cannot be the only control; patching matters.
+
+---
+
+## Task 5: Acquisition Techniques
+
+**Room Objective:**  
+Choose the depth of extraction.
+
+### Key Learning
+
+Choice depends on device age, protections, locked state, tooling and whether deleted data is needed.
+
+| Level | Method | Access | Notes |
+|-------|--------|--------|-------|
+| Manual | Browse the phone and photograph the screen | Minimal | Quick, but weak integrity and non-repudiation |
+| Logical | OS backup and APIs | Partial | Safer for integrity |
+| File system | Copy of the file system | Substantial | Needs privileged access |
+| Physical | Bit-for-bit image | Full on unencrypted storage | Recovers deleted data; hard on modern devices |
+
+Preserve access: keep an unlocked phone unlocked (disable auto-lock) and enable airplane mode to stop changes and remote wipe.
+
+Tools: `idevicebackup2` (libimobiledevice) for iOS, ADB for Android, plus 3uTools and similar.
+
+### Q1: Which method to recover deleted data?
+
+Physical
+
+### Q2: Which method uses OS features to extract data?
+
+Logical acquisition
+
+### Q3: CLI utility for a full iPhone backup?
+
+idevicebackup2
+
+### Q4: CLI tool for Android backup (acronym)?
+
+ADB
+
+### Insight
+
+Airplane mode should be paired with checking that Wi-Fi and Bluetooth are actually off, or the device placed in a shielded bag.
+
+### Common Struggles
+
+- Letting the screen lock before changing the timeout
+
+---
+
+## Task 6: Specialist Acquisition Techniques
+
+**Room Objective:**  
+Know the heavier options and their cost.
+
+### Key Learning
+
+| Technique | Notes |
+|-----------|-------|
+| Cellebrite UFED, Oxygen | Restricted or commercial suites; Oxygen also pulls cloud data |
+| Jailbreaking | Root access through a vulnerability; modifies the device, not forensically sound |
+| Custom boot loading | Temporary OS; does not permanently alter; encryption and secure boot limit it |
+| JTAG | Hardware-level extraction, now largely obsolete for modern phones |
+| Brute force | Possible where wipe or lockout is not enforced; rate limits slow it |
+| Cloud extraction | Legal requests to vendors for data and backups |
+
+### Q1: Technique that boots a temporary OS?
+
+Custom boot loading
+
+### Q2: Technique that exploits a vulnerability for root access?
+
+Jailbreaking
+
+---
+
+## Task 7: Practical
+
+**Room Objective:**  
+Open a case at TryAnalyseMe, add an iPhone as evidence, acquire and export the report.
+
+### Q1: Flag once the capture is complete?
+
+THM{MOBILE_ACQUISITION}
+
+**Explanation:** Evidence details (IMEI, type, colour, OS, investigator) were recorded before acquisition.
+
+---
+
+## Task 8: Conclusion
+
+### Q1: Continue the module
+
+No answer needed.
+
+---
+
+# Tools / Technologies Introduced
+
+- libimobiledevice, ADB, Cellebrite UFED, Oxygen Forensic Suite
+
+---
+
+# Cheat Sheet
+
+| On seizing a phone | Action |
+|--------------------|--------|
+| Unlocked | Keep it unlocked, disable auto-lock |
+| Network | Airplane mode or shielding |
+| Record | IMEI, model, OS, state, time |
+| Acquire | Least invasive method that answers the question |
+
+---
+
+# Reflection
+
+State at seizure decides what is possible, more than the tool does.
+
+### From a SOC / DFIR POV
+
+- Include phones in incident scope and in MDM
+- Document legal authority before touching personal data
