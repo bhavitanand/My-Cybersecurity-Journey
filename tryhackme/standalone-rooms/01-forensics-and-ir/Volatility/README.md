@@ -134,9 +134,6 @@ By default Volatility 2 shipped profiles from Windows XP to Windows 10 and `imag
 
 ---
 
-
----
-
 ## Task 7: Listing Processes and Connections
 
 **Room Objective:**  
