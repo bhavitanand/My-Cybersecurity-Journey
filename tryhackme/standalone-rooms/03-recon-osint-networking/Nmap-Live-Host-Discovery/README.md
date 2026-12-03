@@ -53,6 +53,14 @@ Before scanning ports you need to know which hosts exist. This room explains hos
 
 Nmap (by Gordon Lyon, GPL) answers which systems are up and what they run. Scanning dead addresses wastes time and creates noise.
 
+---
+
+### Where Discovery Sits
+
+Nmap work normally runs in stages: enumerate targets, find which are alive, then scan ports and identify services. Later stages are optional and depend on the options given. This room covers only the first question, which systems are up; the following rooms in the series cover services.
+
+---
+
 ### Q1: Static site and AttackBox
 
 No answer needed.
@@ -65,6 +73,14 @@ No answer needed.
 
 A segment is physical shared medium; a subnet is a logical range behind a router. A /16 holds about 65,000 hosts and a /24 about 250. ARP asks "who has this IP" by broadcast, so it only works inside your own subnet; other traffic is routed through the gateway.
 
+---
+
+### Why the Router Matters
+
+An ARP query is a link-layer broadcast. A router does not forward it, so ARP can only reveal hosts in your own subnet. Traffic for other subnets goes through the default gateway. A firewall between segments may further limit what crosses.
+
+---
+
 ### Simulator questions (ARP request visibility and replies)
 
 Answers not saved.
@@ -76,6 +92,14 @@ Answers not saved.
 ### Key Learning
 
 ARP (link), ICMP types 8 and 0 (network), TCP and UDP probes (transport). A ping on the same subnet is preceded by ARP.
+
+---
+
+### Layered Probing
+
+A same-subnet ping first needs the target's hardware address, so ARP traffic precedes the echo request, and once the address is cached later pings may not repeat it. Transport probes are useful when echo is filtered, because services have to accept some traffic to be useful.
+
+---
 
 ### Simulator questions
 
@@ -96,6 +120,14 @@ Answers not saved.
 
 `-sL` lists targets without scanning them (still doing reverse DNS unless `-n`).
 
+---
+
+### Checking the List Before Scanning
+
+Listing targets first catches a wrong mask or range before packets are sent, which matters for staying inside scope. Reverse lookups during listing can already reveal names that suggest a host's purpose.
+
+---
+
 ### Q1-Q2: First address of a /29 target, and size of a range
 
 Answers not saved.
@@ -113,6 +145,14 @@ sudo nmap -PR -sn <subnet>
 ```
 
 ARP is rarely filtered, which is why it is used after an attacker gains a foothold.
+
+---
+
+### Why Not Trust the Defaults
+
+A host firewall may drop echo and a perimeter firewall may pass only certain ports. If Nmap judges a host down, it skips its port scan and the host never appears. Choosing probes to suit what the network allows avoids that blind spot. In captures, a local ARP sweep shows one source asking for each address in turn with a broadcast destination.
+
+---
 
 ### Q1: Hosts alive on the connection subnet
 
@@ -132,6 +172,14 @@ Answer not saved.
 
 Administrators who block echo sometimes forget the other ICMP types.
 
+---
+
+### Why the Less Common ICMP Types
+
+Administrators who block echo sometimes forget timestamp or address mask requests. The address mask request was defined to let a host learn its mask, was replaced in practice by DHCP and has been deprecated, so most systems ignore it. A scan that returns nothing with it therefore says little about whether hosts exist.
+
+---
+
 ### Q1-Q3: Option names
 
 Answers not saved (the table above is from the task text).
@@ -150,6 +198,14 @@ Answers not saved (the table above is from the task text).
 
 A privileged SYN probe never completes the handshake; an unprivileged one uses `connect()` and does. Masscan is similar but much more aggressive.
 
+---
+
+### Reading the Replies
+
+A SYN probe is answered by SYN/ACK from an open port or a reset from a closed one, and either proves presence. An unsolicited ACK should draw a reset because it belongs to no connection. A UDP probe to an open port often draws nothing, so the useful signal is the unreachable message from a closed one, which is why an uncommon port is chosen. Port lists can be given as one port, a range or a comma list.
+
+---
+
 ### Q1-Q3
 
 Answers not saved.
@@ -162,6 +218,14 @@ Answers not saved.
 
 `-R` resolves all targets, `-n` resolves none, `--dns-servers` picks the server. Names can reveal roles.
 
+---
+
+### Names as Clues
+
+Names such as a mail server or domain controller identify roles quickly. Records can be missing or out of date, and the extra lookups slow the scan slightly.
+
+---
+
 ### Q1
 
 Answer not saved.
@@ -169,6 +233,21 @@ Answer not saved.
 ---
 
 ## Task 9: Summary
+
+---
+
+### Choosing a Probe
+
+| Situation | Reasonable first choice |
+|-----------|------------------------|
+| Same subnet | ARP |
+| Routed, ICMP allowed | Echo |
+| Echo blocked | TCP SYN or ACK to likely ports, timestamp |
+| Mostly UDP services | UDP |
+
+Comparing the host counts from several probes shows what a filter on the path drops.
+
+---
 
 ### Q1: Note the options
 
