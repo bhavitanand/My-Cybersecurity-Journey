@@ -144,6 +144,17 @@ Keep **standard** accounts for daily work and use administrator accounts only fo
 
 ---
 
+| Control | Setting |
+|--------|---------|
+| Accounts | Daily work in a **standard** account, administrator only for installs and system tools |
+| Sign in | Password or Windows Hello (something you know, have or are) |
+| UAC | Control Panel → User Accounts, set to **Always Notify** |
+| Policies | Group Policy Editor, including password complexity (Pro and Enterprise editions) |
+
+UAC makes programs run without administrator rights until elevation is approved, which limits what malware can do on its own.
+
+---
+
 ### Q1: Find the name of the Administrator Account of the attached VM.
 
 `Harden`
@@ -212,6 +223,17 @@ Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol
 
 ---
 
+| Control | How |
+|--------|-----|
+| Windows Defender Firewall | `WF.msc`; Domain, Public and Private profiles; default deny, then exceptions |
+| Unused adapters | Disable in Device Manager |
+| SMBv1 | `Disable-WindowsOptionalFeature -Online -FeatureName SMB1Protocol` |
+| Hosts file | Check for edits that redirect names to attacker addresses |
+
+DNS replies are neither authenticated nor encrypted, and the hosts file acts as a local override, which is why both are targets.
+
+---
+
 ### Q1: Open Windows Firewall and click Monitoring. Which profile is active?
 
 `Public`
@@ -271,6 +293,13 @@ Restrict what can run.
 - **Office:** macros and object linking are common routes to code execution, so restrict them as far as the business allows (the VM's `office.bat` applies Attack Surface Reduction style settings)
 - **AppLocker:** block executables, scripts and installers by rules such as publisher
 - **Edge:** SmartScreen and strict tracking prevention
+
+---
+
+- Restrict installs to the Microsoft Store where practical
+- Windows Defender: real time protection, browser scanning, Application Guard sandboxing and controlled folder access
+- Office: macros and embedded objects are abused for code execution. The right restriction depends on the organisation: a university may disable macros while a bank may need them. The lab applies Attack Surface Reduction style settings with `office.bat`
+- **AppLocker** blocks chosen executables, scripts and installers by rule
 
 ---
 
@@ -335,6 +364,15 @@ Protect data at rest and keep it recoverable.
 
 ---
 
+| Feature | Protects against |
+|--------|------------------|
+| BitLocker | Reading a lost or stolen disk; relies on a TPM, keep the recovery key elsewhere |
+| Windows Sandbox | Opening suspicious files; everything is discarded on close |
+| Secure Boot | Untrusted software taking control during start up (UEFI) |
+| File backups | Permanent data loss |
+
+---
+
 ### Q1: A BitLocker recovery key is stored on the same computer. What are the last six digits?
 
 `377564`
@@ -390,6 +428,10 @@ Patch promptly.
 ---
 
 Enable automatic updates under Settings > Update & Security. Old, unsupported versions carry the most risk. The closing cheat sheet notes the **defender's dilemma**: defenders must be right every time, an attacker once.
+
+---
+
+Enable automatic updates under Settings → Update & Security → Windows Update, so patches arrive without delay. Older Windows versions carry the most risk.
 
 ---
 

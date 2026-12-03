@@ -76,6 +76,18 @@ Learn the structure.
 
 ---
 
+| Term | Meaning |
+|-----|--------|
+| Domain | Core logical unit holding its objects |
+| Domain controller | Authenticates users and authorises access for the domain |
+| Tree | Domains sharing resources, with parent and child |
+| Forest | Trees sharing a schema, global catalogue and configuration |
+| Trust | Lets one domain's resources be shared with another |
+
+Trusts can be **one way or two way**, and **transitive** or not. With transitivity, if A trusts B and B trusts C, then A trusts C.
+
+---
+
 ### Q1: What is the root domain in the attached AD machine?
 
 `tryhackme.loc`
@@ -119,6 +131,18 @@ Set these in Group Policy Management Editor:
 - **LDAP signing:** rejects unsigned LDAP binds, limiting replay and man-in-the-middle
 - **Password rotation:** scripts, MFA with less frequent changes, or **gMSA** accounts that rotate automatically every 30 days
 - **Password policy:** history of 10-15, minimum length 10-14, complexity
+
+---
+
+Configured through the Group Policy Management Editor:
+
+| Setting | Why |
+|--------|-----|
+| Do not store LM hash on next password change | The LM hash is weak and quick to brute force |
+| SMB signing | Detects tampering by a man in the middle |
+| LDAP signing | Rejects unsigned requests, countering replay and tampering |
+
+Windows can keep both LM and NT hashes for passwords shorter than 15 characters, which is why the LM setting matters.
 
 ---
 
@@ -167,6 +191,16 @@ Use normal accounts for daily work, separate privileged accounts for administrat
 | 2 | End-user devices and staff |
 
 Audit accounts for usage, privilege and changes.
+
+---
+
+| Account type | Use |
+|-------------|-----|
+| User | Normal duties, for most people |
+| Privileged | Administration only |
+| Shared | Limited, temporary access; not recommended |
+
+**Role based access control** grants rights by role at levels such as DNS zone, server or record. The **Tiered Access Model** separates assets into boundaries so that the most valuable identities (Tier 0) are not exposed on ordinary machines used for email and browsing.
 
 ---
 
@@ -219,6 +253,10 @@ The toolkit provides ready-made **security baselines** as GPO backups and a **Po
 
 ---
 
+The **Microsoft Security Compliance Toolkit** gives ready made **security baselines** as Group Policy backups, and **Policy Analyzer** to compare policies and find conflicts and redundant settings. Download it only from Microsoft's site.
+
+---
+
 ### Q1: Find and open the BaselineLocalInstall script in PowerShell editor. Can you find the flag?
 
 `THM{00001}`
@@ -268,6 +306,14 @@ Know the common routes and their defences.
 - **Weak passwords:** audit them; the VM has a report
 - **RDP brute force:** do not expose RDP to the internet without more controls
 - **Open shares:** find and restrict unauthenticated or over-shared folders
+
+---
+
+| Attack | What happens | Protection |
+|-------|-------------|------------|
+| Kerberoasting | A service ticket is requested and cracked offline, looking like normal traffic | MFA, and regular resets of service account and KDC related passwords; long passwords |
+| Weak passwords | Guessed easily | Strong, unused passwords and password auditing |
+| RDP brute force | Exposed RDP guessed, then escalation and persistence | Never expose RDP directly; audit and add controls |
 
 ---
 

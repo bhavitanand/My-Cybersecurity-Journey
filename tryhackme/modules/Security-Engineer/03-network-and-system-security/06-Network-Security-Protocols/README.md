@@ -76,6 +76,10 @@ Compare cleartext protocols with their secure versions.
 
 ---
 
+A protocol is the agreed set of rules for how processes exchange data, each working at a layer and, for TCP and UDP services, on known ports. **HTTPS** is HTTP wrapped in SSL/TLS: the requests (GET, POST, PUT) and responses are the same, but a capture of plain HTTP shows everything in cleartext.
+
+---
+
 ### Q1: What is the default port for HTTPS?
 
 `443`
@@ -129,6 +133,16 @@ Add authenticity to DNS and privacy to email.
 gpg --gen-key
 gpg --encrypt --sign --armor -r recipient@example.com message.txt
 ```
+
+---
+
+**DNSSEC** addresses forged DNS replies. The zone owner **signs records** with a private key and publishes the public key, so a resolver can check **authenticity** and **integrity**. It does not hide the query.
+
+```bash
+sudo tshark port 53
+```
+
+The room goes on to OpenPGP for protecting email, since early email had no security design.
 
 ---
 
@@ -211,6 +225,22 @@ TLS 1.3 replaces step 4 with an ephemeral Diffie-Hellman exchange.
 
 ---
 
+### TLS handshake
+
+1. Client Hello: version, cipher suites, random bytes
+2. Server Hello: certificate, chosen suite, random bytes
+3. Client verifies the certificate against its trusted CAs
+4. Client sends a premaster secret encrypted with the server's public key
+5. Server decrypts it
+6. Both derive the same session keys, which are never sent
+7. Finished messages, then encrypted data
+
+This is the RSA style handshake the room describes; TLS 1.3 uses ephemeral Diffie-Hellman instead. TLS wraps other protocols: HTTPS on 443, FTPS on 990.
+
+**SOCKS5** is a proxy protocol that relays a client's connection through an intermediate server, for example past a firewall.
+
+---
+
 ### Q1: Does the hello message during the SSL handshake include the TLS version (yea/nay)?
 
 `yea`
@@ -272,6 +302,21 @@ Understand IPsec and VPNs.
 | SA / IKE | Negotiates keys and algorithms |
 
 **Transport mode** protects the payload; **tunnel mode** protects the whole original packet, hiding internal addresses. VPNs are usually built on IPsec or SSL/TLS (OpenVPN). **PPTP** is no longer considered secure.
+
+---
+
+| IPsec part | Provides |
+|-----------|----------|
+| AH | Authentication and integrity, no confidentiality |
+| ESP | Authentication, integrity and confidentiality |
+| Security Association (for example IKE) | Negotiates keys and algorithms |
+
+| Mode | Covers |
+|-----|-------|
+| Transport | The transport header and data |
+| Tunnel | The whole original IP packet, inside a new one |
+
+A **VPN** builds a private connection over a public network, joining remote offices and users. TCP/IP was not designed with confidentiality or integrity in mind, which is the gap these protocols fill.
 
 ---
 
