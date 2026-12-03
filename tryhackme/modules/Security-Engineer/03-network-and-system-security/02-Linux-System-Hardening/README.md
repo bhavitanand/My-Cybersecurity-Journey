@@ -75,6 +75,16 @@ grub2-mkpasswd-pbkdf2    # produces the hash to put in the GRUB config
 
 ---
 
+**Boot access is root access**: with physical access, the GRUB bootloader can be used to reset the root password. A firmware boot password suits personal machines, not servers that must restart unattended. A GRUB password protects the advanced boot options:
+
+```bash
+grub2-mkpasswd-pbkdf2
+```
+
+The generated hash goes into the GRUB configuration. It makes no sense on a cloud VM, where there is no physical terminal. A stolen disk needs a further layer, encryption.
+
+---
+
 ### Q1: What command can you use to create a password for the GRUB bootloader?
 
 `grub2-mkpasswd-pbkdf2`
@@ -129,6 +139,25 @@ mkfs.ext4 /dev/mapper/EDCdrive
 mount /dev/mapper/EDCdrive /media/secure-USB
 cryptsetup luksDump /dev/sdb1            # cipher, key slots, KDF
 ```
+
+---
+
+### How LUKS is laid out
+
+| Part | Holds |
+|-----|-------|
+| Partition header | UUID, cipher, mode, key length and master key checksum |
+| Key material slots (up to 8) | The master key encrypted with a user's password |
+| Bulk data | The data, encrypted with the master key |
+
+The password is run through **PBKDF2** with a salt and many iterations. Because users unlock the same master key, several passwords can open one volume.
+
+```bash
+lsblk
+cryptsetup -y -v luksFormat /dev/sdb1
+```
+
+`luksFormat` destroys existing data on the partition named, so the device name needs checking first. The remaining steps map, format and mount the volume.
 
 ---
 
@@ -197,6 +226,12 @@ Rule order matters. Either block everything and allow exceptions (tighter) or al
 
 ---
 
+A firewall controls what may **enter** and what may **leave**. A host based firewall protects one machine. Without one, an exploit could open a listening port that anyone can connect to; with rules in place the port may open but nothing can reach it.
+
+Early Linux firewalls were stateless, and flags could be crafted to look like part of an existing connection. Modern ones are **stateful** and match on IP and port fields as well as connection state.
+
+---
+
 ### Q1: There is a firewall on the Linux VM allowing port 22 TCP. It is allowing another TCP port; what is it?
 
 `12526`
@@ -259,6 +294,22 @@ Confirm key login works, and keep console access, before disabling passwords.
 
 ---
 
+| Threat | Defence |
+|-------|---------|
+| Password sniffing | Use encrypted protocols: SSH, never Telnet |
+| Password guessing | Disable root login and password authentication, use keys |
+| Service exploitation | Keep the service updated |
+
+```text
+# /etc/ssh/sshd_config
+PermitRootLogin no
+PasswordAuthentication no
+```
+
+SSH servers are listening all day, every day, so an attacker has unlimited time to guess. Confirm key login works before turning passwords off.
+
+---
+
 ### Q1: What flag is hidden in the sshd_config file?
 
 `THM{secure_SEA_shell}`
@@ -301,6 +352,25 @@ usermod -aG wheel username    # Red Hat, Fedora
 ```
 
 Work as a normal user with `sudo`. Disable direct root login by setting its shell to `/sbin/nologin`, and do the same for departed users and service accounts such as `www-data`. Password rules live in `/etc/security/pwquality.conf` or PAM, with options like `minlen`, `minclass` and `difok`.
+
+---
+
+```bash
+usermod -aG sudo username     # Debian and Ubuntu
+usermod -aG wheel username    # Red Hat and Fedora
+```
+
+To stop direct root logins, change root's shell in `/etc/passwd` to `/sbin/nologin` once another administrator account works.
+
+Password rules come from `libpwquality` (`/etc/security/pwquality.conf` on Red Hat, PAM configuration on Debian):
+
+| Option | Effect |
+|-------|--------|
+| `difok=5` | Characters that must differ from the old password |
+| `minlen=10` | Minimum length |
+| `minclass=3` | Required character classes |
+| `badwords` | Words not allowed |
+| `retry=2` | Attempts before an error |
 
 ---
 
@@ -371,6 +441,15 @@ Remove or disable what is not needed, close the matching ports, replace legacy p
 
 ---
 
+Every package adds possible vulnerabilities.
+
+- Do not install what is not needed, and remove or disable what no longer is
+- Block unused ports, so a disabled service that gets started is still unreachable
+- Replace legacy protocols: SSH for Telnet, SFTP for TFTP
+- Remove **version banners**, which tell attackers the product, version and operating system
+
+---
+
 ### Q1: Besides FTPS, what is another secure replacement for TFTP and FTP?
 
 `SFTP`
@@ -414,6 +493,16 @@ yum update                  # RHEL 7 and earlier
 ```
 
 Ubuntu LTS releases get five years of free updates, extendable with a subscription. Patch the **kernel** too: Dirty COW (2016) was a race condition giving local users root. Automatic updates are worth enabling on stable distributions.
+
+---
+
+| System | Commands |
+|-------|----------|
+| Debian, Ubuntu | `apt update` then `apt upgrade` |
+| Red Hat 8 and later | `dnf update` |
+| Red Hat 7 and earlier | `yum update` |
+
+Ubuntu LTS releases get five years of free security updates and five more with a paid extension. Red Hat Enterprise Linux 9 has full, maintenance and extended phases. A release past support leaves the whole network exposed.
 
 ---
 
@@ -508,6 +597,24 @@ Know where the evidence is.
 | /var/log/boot.log | Boot |
 
 The room closes with good habits: document the host, test changes before production and record what you changed.
+
+---
+
+| Log | Contents |
+|----|----------|
+| `/var/log/messages` | General messages |
+| `/var/log/auth.log`, `/var/log/secure` | Authentication on Debian, Red Hat |
+| `/var/log/utmp` | Who is logged in now |
+| `/var/log/wtmp` | Past logins and logouts |
+| `/var/log/kern.log` | Kernel |
+| `/var/log/boot.log` | Start up |
+
+```bash
+sudo tail -n 12 /var/log/boot.log
+sudo grep FAILED /var/log/boot.log
+```
+
+The room's closing advice: document the host, test changes before production and record every change.
 
 ---
 

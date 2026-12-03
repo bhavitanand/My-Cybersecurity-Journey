@@ -75,6 +75,17 @@ Know the parts you will be hardening.
 
 ---
 
+| Component | Open with | Security point |
+|----------|----------|----------------|
+| Services | `services.msc` | Run in the background under Local, Network or System |
+| Registry | `regedit` | Run and RunOnce keys start programs at boot, so restrict access |
+| Event Viewer | `eventvwr` | Application, System and Security logs |
+| Telemetry | DiagTrack service | Diagnostic data sent to Microsoft, stored under `%ProgramData%\Microsoft\Diagnosis` |
+
+Attackers read Event Viewer too, to profile a system.
+
+---
+
 ### Q1: What is the startup type of the App Readiness service in the services panel?
 
 `Manual`
