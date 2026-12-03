@@ -72,6 +72,14 @@ No answer needed.
 
 More freedom means harder testing, evaluation and security.
 
+---
+
+### Why Connect Tools at All
+
+A model only knows its prompt and training. Evidence about an environment sits in endpoint, identity, network and ticket systems, so without controlled access the model produces plausible text from incomplete information.
+
+---
+
 ### Q1: Framework for an LLM with a few controlled tools?
 
 LangChain
@@ -85,6 +93,14 @@ Fixed path
 ## Task 3: Basic Python LLM Workflow
 
 **Room Objective:** Run load, prompt, call, print and log, then change the audience of a sample request.
+
+---
+
+### The Value of a Plain Version
+
+With few moving parts you can see the input, the prompt, the output and where an error arose. The log lines record each of those steps. Changing only the audience changes tone and depth while the topic stays.
+
+---
 
 ### Q1: Does it use tools?
 
@@ -110,6 +126,14 @@ THM{basic_llm_workflow_ready}
 
 The `@tool` decorator exposes a function; its name, docstring and types tell the model when to call it. The application, not the model, executes it, so **validate every argument**. The exercise rejected a badly formed CVE ID instead of inventing a record. Frameworks do not make a system safe by default.
 
+---
+
+### Who Decides What
+
+The model may ask for a tool and propose arguments. The program decides which tools exist, checks the arguments and runs them. Returning structured results rather than free text makes them easier to verify.
+
+---
+
 ### Q1: Decorator that makes a function a tool?
 
 @tool
@@ -133,6 +157,14 @@ A Pydantic schema (summary, needs_tools, risk_level, next_action, confidence) wi
 | source_lookup | medium | retrieve sources |
 | direct_answer | low | answer |
 
+---
+
+### Free Text Versus Fields
+
+"This looks important" cannot be tested; a risk level and next action can. The negative test (an unlisted risk value) shows the validator rejecting output before anything else trusts it.
+
+---
+
 ### Q1: Model validating the output?
 
 StructuredResponse
@@ -145,6 +177,14 @@ StructuredResponse
 
 State carries request, type, tool results, errors and answer through nodes; each node returns only the fields it changes. It makes it possible to explain how a conclusion was reached.
 
+---
+
+### State Across Sources
+
+When several sources are queried, state records which were asked, what came back and what is missing, which is the basis for explaining a conclusion.
+
+---
+
 ### Q1: Class defining the state?
 
 AgentState
@@ -156,6 +196,14 @@ AgentState
 ### Key Learning
 
 A router stores the chosen route in state and `add_conditional_edges` sends execution to one of four branches (answer, retrieve, human review, reject), which rejoin at a final node. Keeping routing in code, not in a prompt, makes it testable.
+
+---
+
+### Routes in the Exercise
+
+Plain questions were answered, a citation request triggered source retrieval, risky or ambiguous requests went to a person and an empty request was rejected.
+
+---
 
 ### Q1: Framework best for state, routing and branching?
 
@@ -177,6 +225,14 @@ THM{branching_logic_verified}
 | Missing state update | Node must return its changes |
 | Wrong routing | Use the real classifier, compare |
 | Hallucinated tool use | Check the claim against a tool call log |
+
+---
+
+### Why Agent Faults Hide
+
+A script usually fails loudly. An agent can pick the wrong route and still return fluent text.
+
+---
 
 ### Q1: Flag from the debugging script?
 

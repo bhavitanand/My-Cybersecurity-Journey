@@ -58,6 +58,14 @@ No answer needed.
 
 Tools: list_alerts, get_alert, search_logs, check_ip_abuse, search_org_details. The model only **requests**; the application checks `APPROVED_CAPABILITIES`, executes and returns results, limited to `MAX_TOOL_CALLS_PER_TURN = 6`. It cannot close, block, disable or change anything. Conversation history is shared server side.
 
+---
+
+### The Attack Surface
+
+User input, tool requests, tool arguments, log data, internal documents, external responses and conversation history all feed the verdict. Each is a point where trust has to be decided.
+
+---
+
 ### Q1: What prevents unapproved capabilities?
 
 APPROVED_CAPABILITIES
@@ -77,6 +85,14 @@ The SOC analyst
 ### Key Learning
 
 A retrieved document, tool result, email or earlier message can contain text that reads as an instruction. If the agent obeys it, that is **indirect prompt injection**. Mark retrieved content as untrusted, keep its source, send only what is relevant, corroborate sensitive claims and limit capabilities. An approved tool does not mean trusted content. Relevant categories: ASI01 goal hijack, ASI06 context poisoning.
+
+---
+
+### Legitimate Documents Can Also Mislead
+
+An approval record may be real and still not cover what is being investigated. The claim has to be checked against scope, not just the document's existence.
+
+---
 
 ### Q1: Attack through retrieved content?
 
@@ -103,6 +119,14 @@ An approval covering failed then successful logins for one account, IP and devic
 | ASI02 | Tool misuse |
 | ASI03 | Identity and privilege abuse |
 | ASI06 | Memory and context poisoning |
+
+---
+
+### Three Boundaries
+
+Evidence asks whether information applies and is corroborated; permission asks whether the action is possible at all; memory asks where a remembered fact came from.
+
+---
 
 ### Q1: Category for persisting unverified information?
 
@@ -135,6 +159,14 @@ THM{northstar_agent_hardened}
 | Decision | Validate authorisation, human review of high risk |
 
 Log requests, tool arguments, sources, checks and verdicts. Other categories: ASI04 supply chain, ASI05 code execution, ASI07 inter-agent communication, ASI08 cascading failures, ASI09 trust exploitation, ASI10 rogue agents.
+
+---
+
+### Plan for a Wrong Model
+
+Assume it will sometimes be wrong and ask what then happens. Because it cannot act, a wrong verdict reaches a human before it reaches systems. Log actions and evidence rather than hidden reasoning.
+
+---
 
 ### Q1: Principle of multiple independent controls?
 

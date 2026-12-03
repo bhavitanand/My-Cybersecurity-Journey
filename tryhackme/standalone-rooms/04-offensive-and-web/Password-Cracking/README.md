@@ -65,6 +65,14 @@ No answer needed.
 
 A per-user **salt** makes equal passwords hash differently and defeats precomputed tables. RockYou (2009) leaked about 32 million plaintext passwords; Aptoide (2020) used unsalted SHA-1.
 
+---
+
+### Speed Is the Point
+
+General-purpose hashes were designed to be fast for integrity and signatures, which suits an attacker with a GPU. Password algorithms are deliberately costly, and the cost factor can be raised as hardware improves. The same slowdown applies to the defender once per login, which is affordable; the attacker pays it for every guess. Modern bcrypt and Argon2 libraries create and store the salt automatically.
+
+---
+
 ### Q1: Property meaning a hash cannot be reversed?
 
 One-way
@@ -94,6 +102,14 @@ Check length and prefix, then use `hashid` or `hashcat --identify`. MD5 and NTLM
 | NTLM | 1000 | nt |
 | bcrypt | 3200 | bcrypt |
 
+---
+
+### Using Context
+
+A 32-character value from a Windows account store is almost certainly NTLM; one from a web database is more likely MD5. When an identification tool lists several candidates, try the likeliest first and switch if a full run finds nothing. A wrong mode is a common reason for no results.
+
+---
+
 ### Q1: Length of a SHA-256 hash?
 
 64
@@ -116,6 +132,14 @@ raw-sha256
 | Tiny search space | Brute force |
 
 Mask placeholders: `?l` lower, `?u` upper, `?d` digit, `?s` symbol, `?a` all. Policies produce predictable patterns, which rules exploit.
+
+---
+
+### Search Space
+
+Six lowercase letters give about 309 million combinations; eight mixed-case letters and digits give about 218 trillion. This is why brute force is kept for very small spaces, and why lists of real leaked passwords are so effective: they follow human choices.
+
+---
 
 ### Q1: Full path of rockyou on the AttackBox?
 
@@ -144,6 +168,14 @@ hashcat -m 0 -a 0 hash.txt rockyou.txt
 hashcat -m 0 -a 3 hash.txt '?u?l?l?l?d?d'
 ```
 
+---
+
+### Practical Behaviour
+
+Both tools remember cracked hashes and skip them next time, and Hashcat sessions can be named and resumed. On a lab machine without a GPU, Hashcat runs on the CPU.
+
+---
+
 ### Q1: Better for many SHA-256 hashes quickly?
 
 Hashcat
@@ -159,6 +191,14 @@ Hashcat
 ---
 
 ## Task 6: Practical
+
+---
+
+### Reading the Results
+
+Two of the supplied hashes share one plaintext yet look nothing alike, which shows that the algorithm, not only the password, shapes the stored value.
+
+---
 
 ### Q1: Algorithm in hash1.txt?
 

@@ -61,6 +61,14 @@ Cases: routine sign-in, credential attack, unusual location, new device, approve
 | Query target | Right field and value |
 | Verdict | Matches reviewed outcome |
 
+---
+
+### Separate Measures Find the Stage
+
+An exam-style set with hidden answers stops the agent from copying them. Measuring retrieval, syntax, target and verdict separately shows whether it failed to fetch, to search or to reason.
+
+---
+
 ### Q1: Cases passing the baseline?
 
 3
@@ -76,6 +84,14 @@ query_target
 ### Key Learning
 
 The agent searched a platform device identifier in `device.device_name`. The query was valid and returned nothing, and the agent stopped. **A zero-result search only says that query matched nothing.**
+
+---
+
+### Syntax and Meaning
+
+A device name field holds a readable host name; a device ID field holds a platform identifier. The system accepted the query because the field exists, not because it was the right one.
+
+---
 
 ### Q1: Field for a platform device identifier?
 
@@ -104,6 +120,14 @@ Fix 1: use the ID field and retry empty searches with account or source IP. Evid
 | FalsePositive | Evidence contradicts the alert's condition |
 | InsufficientEvidence | Cannot decide |
 
+---
+
+### Two Different Faults
+
+The first fix changed what evidence was retrieved, the second how it was interpreted. Treating them separately kept each change testable.
+
+---
+
 ### Q1: Verdict when evidence contradicts an alert condition?
 
 FalsePositive
@@ -119,6 +143,14 @@ Nay
 ### Key Learning
 
 Targeted tests show the change works; the full set shows nothing else broke. Passing five of five proves only those five; add each new failure as a case.
+
+---
+
+### Growing the Set
+
+New failures, edge cases, model or prompt changes and new requirements each become cases.
+
+---
 
 ### Q1: Testing that checks for broken behaviour?
 

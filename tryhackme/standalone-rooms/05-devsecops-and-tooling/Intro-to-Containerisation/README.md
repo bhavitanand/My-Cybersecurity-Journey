@@ -53,6 +53,14 @@ No answer needed.
 
 An application and its libraries are packed into a container, avoiding hard installs, "works on my machine" faults and version conflicts. Containers use kernel **namespaces** to isolate processes; compromise of one normally does not affect others unless namespaces are shared. This is not the same strength of isolation as a VM, since the kernel is shared.
 
+---
+
+### Problems Solved
+
+Dependencies can be hard to install, may not be supported on a system, can conflict (two versions of one language) and make faults hard to reproduce. Packaging them with the application gives the same behaviour wherever the engine runs. A lab or virtual machine solves it too, at the cost of a whole operating system each.
+
+---
+
 ### Q1: Kernel feature isolating processes?
 
 namespace
@@ -68,6 +76,14 @@ nay
 ### Key Learning
 
 The Docker Engine sits between containers and the host OS. Applications are distributed as images, build and run instructions are declarative, and containers can be connected and orchestrated.
+
+---
+
+### What the Engine Does
+
+It is the layer through which containers reach CPU, memory, network and disk. It can connect containers to each other, export and import images and move files between host and container. Groups of containers (a web server and its database) can be run together.
+
+---
 
 ### Q1: A published application becomes?
 
@@ -107,6 +123,14 @@ V7
 
 Free, cross-platform, light (no full OS per container, shared base layers, an Ubuntu image around 100MB), easy to share through registries, minimal contents (smaller attack surface) and cheaper to run than VMs.
 
+---
+
+### Minimal Means Fewer Surprises
+
+Many familiar tools are absent from an image. That limits what a developer relies on and what an intruder finds, and reduces the number of packages that need patching. It also means investigators may not have their usual commands inside a container.
+
+---
+
 ### Q1: Read
 
 No answer needed.
@@ -118,6 +142,14 @@ No answer needed.
 ### Key Learning
 
 Every Linux process has a PID and namespaces, and sees only processes in its own. A container shows far fewer processes than its host. If a container shares the host's namespaces, that boundary can be crossed, which is a container escape path.
+
+---
+
+### Seeing Isolation
+
+Comparing process lists shows it: the host has many processes under its init, the container only its own few.
+
+---
 
 ### Q1: Command to list running processes?
 

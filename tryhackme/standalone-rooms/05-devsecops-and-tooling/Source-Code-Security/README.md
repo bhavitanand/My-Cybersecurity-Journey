@@ -63,6 +63,14 @@ BitKeeper
 
 Developers edit a working copy and commit to a repository. Centralised systems have one repository; distributed ones give each user a full copy to push from.
 
+---
+
+### Trade-offs
+
+Centralised control makes updates immediately visible. Distributed systems are faster, tolerate failures better and are harder to learn.
+
+---
+
 ### Q1: What type is Git?
 
 Distributed
@@ -74,6 +82,14 @@ Distributed
 ### Key Learning
 
 GitHub (Actions workflows) and GitLab (built-in CI/CD with runners) host code and automate build, test and deploy.
+
+---
+
+### Pipelines Live Beside the Code
+
+Both platforms can build and deploy automatically from events such as a push. GitLab uses runners to execute jobs, which makes the runner and its permissions part of the attack surface.
+
+---
 
 ### Q1: When was GitHub founded?
 
@@ -90,6 +106,14 @@ Repositories
 ### Key Learning
 
 Secrets leak through repositories, build logs, container layers and lack of rotation. Apply least privilege, do not share credentials across contexts, prefer temporary ones, restrict where they work, scan commits and keep them out of output and artefacts.
+
+---
+
+### Environment Variables Are a Start
+
+They keep values out of source, but anyone who can read the process environment or print it in a build log can still obtain them. Limit access, rotate, monitor changes and consider a secrets manager.
+
+---
 
 ### Q1: Solution to use secrets without revealing them?
 
@@ -116,6 +140,14 @@ git push -u origin <branch>
 
 Git stores snapshots; branches are lightweight lines of development.
 
+---
+
+### How Git Stores Work
+
+Each commit records a snapshot with author, message and parent pointers. Branches are cheap pointers, so frequent branching and merging is normal, and old commits remain reachable.
+
+---
+
 ### Q1: Isolated lines of development?
 
 Branches
@@ -133,6 +165,14 @@ git clone
 ## Task 7: USCSS Nostromo
 
 **Room Objective:** Credentials were hard-coded in `nostromo.go`. Replace them with `os.Getenv` reads, on a branch, and push.
+
+---
+
+### The Change Made
+
+The program reads names such as the API URL, user name and password from the environment, so rotating them needs no code change.
+
+---
 
 ### Q1: Package needed for os.getenv?
 

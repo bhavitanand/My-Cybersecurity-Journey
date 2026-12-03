@@ -40,6 +40,14 @@ Diffie-Hellman key exchange taught as potion brewing: two parties agree a secret
 
 **Room Objective:** Help Bob share a recipe with Alice while Eve watches.
 
+---
+
+### The Problem in the Story
+
+Bob wants to send Alice a recipe while Eve listens to everything. Sending a key first would just hand it to Eve, which is the problem key exchange solves.
+
+---
+
 ### Q1: Flag after completing the story?
 
 THM{y0u_br3w3d_7h3_53cr37}
@@ -60,6 +68,22 @@ THM{y0u_br3w3d_7h3_53cr37}
 | Final potion | Shared secret B^a = A^b (mod p) | No |
 
 Eve cannot compute a private key because that is the discrete logarithm problem. Diffie-Hellman only agrees a key; AES then does the encryption. The room uses OpenSSL to generate 2048-bit parameters and keys, derive the secret and encrypt with AES-256-CBC.
+
+---
+
+### Why Mixing Is One Way
+
+Combining ingredients is easy and separating them is not. In the maths, raising g to a private power modulo a large prime is fast, while recovering the exponent is not feasible at proper sizes.
+
+### A Small Worked Example
+
+Using toy numbers (my own, far too small for real use): p = 23, g = 5, Alice picks 6 and Bob 15. Alice sends 8 and Bob sends 19. Alice computes 19^6 mod 23 = 2 and Bob computes 8^15 mod 23 = 2.
+
+### Parameters and Keys
+
+Parameters are expensive to generate and are normally prepared in advance; longer primes are stronger and slower. Each side generates its private key from the shared parameters, publishes the matching public key and derives the secret from its own private and the other's public key. The two derived files should be identical, which is a good check before decrypting.
+
+---
 
 ### Q1: Flag after decrypting `encrypted_spell.enc`?
 

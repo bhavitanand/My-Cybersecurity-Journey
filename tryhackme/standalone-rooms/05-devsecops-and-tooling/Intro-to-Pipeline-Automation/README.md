@@ -52,6 +52,14 @@ No answer needed.
 
 ## Task 2: Pipelines Explained
 
+---
+
+### Why Attackers Move to the Pipeline
+
+When releases were manual an attacker needed a particular person's account or machine. Automation concentrates that power in systems that run without anyone watching.
+
+---
+
 ### Q1: Where is the end product deployed?
 
 Environments
@@ -63,6 +71,14 @@ Environments
 ### Key Learning
 
 Consider access control, change tracking, integration and hosting. Git is distributed, SVN centralised. Source is not a secret store: **Git never forgets**, and a later commit removing a secret leaves it in history for scanners to find.
+
+---
+
+### Version Control Does Two Jobs
+
+It manages many versions as features arrive and it merges the work of many developers. Access control protects the source, but source access is shared by design, so it cannot be relied on to protect secrets.
+
+---
 
 ### Q1: Largest Git host?
 
@@ -89,6 +105,14 @@ GittyLeaks
 
 Log4Shell (2021) showed how one small logging library reached almost everywhere.
 
+---
+
+### Code You Did Not Write
+
+Most of an application is libraries. A flaw or a compromised package registry therefore reaches products whose own developers did nothing wrong, and tracking what is in use is the hard part.
+
+---
+
 ### Q1: Dependency created by our organisation?
 
 Internal
@@ -113,6 +137,14 @@ Log4j
 
 Unit and integration tests act as **quality** gates; SAST (source) and DAST (running application, source to sink) act as **security** gates. They miss business logic and access control context, so manual testing remains. Roll tools out carefully: a proof of concept can swamp source control.
 
+---
+
+### Gates
+
+A quality gate stops a build that fails functional tests; a security gate stops one with unresolved findings. Automated tools struggle with context, such as a payment step that can be skipped.
+
+---
+
 ### Q1: Tool scanning code?
 
 SAST
@@ -132,6 +164,14 @@ Nay
 ### Key Learning
 
 Trigger, build, test, deploy, deliver (including monitoring). An **orchestrator** directs **agents**. Sharing an agent between DEV and PROD lets a compromised developer persist there and tamper with a later production build.
+
+---
+
+### Elements of a Pipeline
+
+Trigger, build actions, test actions, deployment actions and delivery actions, including monitoring. The terms behind CD have shifted over time from development to deployment to delivery.
+
+---
 
 ### Q1: CI?
 
@@ -164,6 +204,14 @@ Build agent
 | DR / HA | As PROD | Yes |
 
 Blue/green switches traffic between two production copies; canary moves users gradually. **Developer bypasses** (such as a fixed OTP) can slip into production.
+
+---
+
+### Hardening by Environment
+
+Remove unneeded services, patch and firewall, with rigour increasing towards production, where change management applies.
+
+---
 
 ### Q1: Weakest environment?
 

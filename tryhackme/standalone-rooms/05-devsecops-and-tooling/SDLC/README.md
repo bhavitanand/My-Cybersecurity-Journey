@@ -55,6 +55,14 @@ No answer needed.
 
 A framework of tasks per stage, aiming for quality, predictable outcomes and cost and deadline control. Phases: planning, requirements definition, design and prototyping, development, testing, deployment, operations and maintenance. Teams split or merge them.
 
+---
+
+### What Standardising Buys
+
+Defined tasks per phase can be measured and tracked, which keeps projects on schedule and budget and lets later projects reuse the process.
+
+---
+
 ### Q1: How many phases (X-Y)?
 
 6-8
@@ -71,6 +79,14 @@ A framework of tasks per stage, aiming for quality, predictable outcomes and cos
 | Requirements | What it must do; SRS document |
 | Design and prototyping | Interfaces, architecture, platform, communication, security measures |
 | Development | Code and documentation, with secure coding guidance |
+
+---
+
+### Documents Between Phases
+
+The requirements specification records what must be built; design turns it into structures, interfaces and plans for operating and maintaining it. An architecture review record keeps teams aligned, for instance when an API involves front end, back end and authentication teams.
+
+---
 
 ### Q1: Phase determining the first prototype idea?
 
@@ -95,6 +111,14 @@ Security requirements are cheapest to add before design is fixed.
 ### Key Learning
 
 Testing has its own cycle: design repeatable cases, set up a realistic environment, execute, report and regression test. Deployment can be automated (Netlify, Argo CD) and should support rollback. Operations handles user-reported issues, with standard tooling, automation and "as code" configuration that itself needs securing.
+
+---
+
+### Testing Qualities
+
+Test cases should be simple, unique, identifiable and repeatable, and run in an environment that matches how users actually use the product. Regression testing confirms fixes did not break anything else.
+
+---
 
 ### Q1: Phase handling end-user bugs?
 
@@ -133,6 +157,14 @@ Culture, Automation, Lean, Measurement, Sharing
 ### Key Learning
 
 Mean time to production, deployment frequency and speed, lead time, change failure rate, mean time to recover. Different teams mean different things by "risk"; learning theirs helps security win support.
+
+---
+
+### Measurements as Evidence
+
+Showing a metric improving over time is how a security change earns support.
+
+---
 
 ### Q1: Two metrics for deployment agility?
 

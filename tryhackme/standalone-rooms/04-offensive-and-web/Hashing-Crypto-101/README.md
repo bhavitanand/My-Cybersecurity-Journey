@@ -58,6 +58,14 @@ Encoding
 
 No key; any input gives a fixed-size digest; one bit changes the output greatly. Collisions must exist because inputs outnumber outputs. MD5 and SHA-1 have practical engineered collisions.
 
+---
+
+### Digest and Encoding
+
+A hash output is raw bytes, usually shown in hex or base64. Decoding that text only returns the bytes; it does not reverse the hash. Good functions are quick to compute, impractical to reverse and change widely for a one-bit change in input.
+
+---
+
 ### Q1: MD5 output size in bytes?
 
 16
@@ -77,6 +85,14 @@ Nay
 ### Key Learning
 
 Store hashes, not passwords; encryption is wrong because the key can be stolen (Adobe). Unsalted equal passwords give equal hashes, enabling rainbow tables (LinkedIn used fast SHA-1). Salts are unique per user and need not be secret.
+
+---
+
+### Rainbow Tables
+
+A table trades disk space and preparation time for instant lookup. A salt per user breaks it, because a table would be needed for every salt. A single shared salt would still give identical hashes for identical passwords.
+
+---
 
 ### Q1: Crack `d0199f51d2728db6011945145a1b607a` with the table
 
@@ -98,6 +114,14 @@ Nay
 
 Format `$type$rounds$salt$hash`. `$1$` md5crypt, `$2a$`-style bcrypt, `$6$` sha512crypt. Linux hashes are in `/etc/shadow`, Windows in the SAM. Use context for look-alikes.
 
+---
+
+### Tools and Judgement
+
+Prefixed formats are identified reliably; bare hex values are not. Where the value came from, its length and the application that produced it matter. Windows stores LM and NT forms in the SAM and tries to stop ordinary users reading it.
+
+---
+
 ### Q1: Default rounds for sha512crypt?
 
 5000
@@ -117,6 +141,14 @@ Format `$type$rounds$salt$hash`. `$1$` md5crypt, `$2a$`-style bcrypt, `$6$` sha5
 ### Key Learning
 
 Hashes are not decrypted: candidates are hashed with the salt and compared. GPUs help for most algorithms but not bcrypt much. VMs usually lack the GPU. The room warns strongly against `--force` in Hashcat, which can cause false results.
+
+---
+
+### Why Not Inside a VM
+
+Virtual machines usually cannot use the host GPU, so cracking is much slower there. John runs on the CPU and works out of the box.
+
+---
 
 ### Questions: the four supplied hashes
 
@@ -138,6 +170,14 @@ Hashes are not decrypted: candidates are hashed with the salt and compared. GPUs
 ### Key Learning
 
 Identical data gives identical hashes, useful for tamper and download checks and duplicates. **HMAC** adds a secret key, giving integrity and authenticity (the TryHackMe VPN uses HMAC-SHA512).
+
+---
+
+### Integrity Versus Authenticity
+
+A plain hash shows a file matches a value. An HMAC also shows the value was produced by someone holding the key.
+
+---
 
 ### Q1: SHA1 of the amd64 Kali 2019.4 ISO?
 

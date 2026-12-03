@@ -45,6 +45,14 @@ Building a small Flask application (setup, routes, methods, templates, uploads) 
 
 Flask is a small framework extended by libraries. Create a virtual environment per project, set `FLASK_APP`, then `flask run` (add `--host=0.0.0.0` to expose it on the network).
 
+---
+
+### Why a Security Learner Meets Flask
+
+It is quick to build with and common in small tools and services, so knowing how it handles requests helps both when writing a utility and when assessing one. "Microframework" means database access and form handling come from extensions.
+
+---
+
 ### Q1: Variable to set to run Flask?
 
 FLASK_APP
@@ -66,6 +74,14 @@ def hello():
     return "Hello"
 ```
 
+---
+
+### Dynamic Routes
+
+The same decorator can define several pages and variable URLs, and each route is a piece of attack surface worth listing.
+
+---
+
 ### Q1: Default port?
 
 5000
@@ -81,6 +97,14 @@ yay
 ### Key Learning
 
 Routes answer GET by default; `methods=` adds POST. `render_template` renders HTML files.
+
+---
+
+### Methods Matter
+
+A route that should only accept submissions should say so, and different methods can be handled by different functions.
+
+---
 
 ### Q1: Does Flask support POST?
 
@@ -113,6 +137,14 @@ Jinja2 evaluates expressions in double curly braces. If user input is concatenat
 | Unsafe | Safe |
 |--------|------|
 | Building the template string from input | Fixed template, input passed as a parameter |
+
+---
+
+### How the Demonstration Escalated
+
+First the injected expression displayed a hidden object attribute, then it called a function that read files from the server. The same root cause can reach remote code execution.
+
+---
 
 ### Q1: Contents of /home/flask/flag.txt?
 

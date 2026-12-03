@@ -45,6 +45,14 @@ Wireless pushes part of the attack surface outside the building. This room build
 
 ## Task 1: Introduction
 
+---
+
+### Why Wireless Belongs in Scope
+
+A radio signal does not stop at the wall, so an office access point puts part of the attack surface in the street or car park, outside every physical control. It is often left out of assessments in favour of web and internal testing. The lab simulates radios in software; on real hardware, monitor mode depends on the card and driver.
+
+---
+
 ### Q1: Deploy and read
 
 No answer needed.
@@ -63,6 +71,14 @@ An **access point** creates the network; **stations** are clients. AP plus assoc
 | ESSID / SSID | Network name, possibly shared by many APs |
 
 2.4 GHz reaches further but is crowded (use channels 1, 6, 11); 5 GHz has more channels and speed; 6 GHz arrived with Wi-Fi 6E and 7. A monitor radio hears one channel at a time, so tools hop, often only on 2.4 GHz by default.
+
+---
+
+### Counting Correctly
+
+Because one network name can be advertised by many access points for coverage, counting BSSIDs counts radios and counting ESSIDs counts networks. A channel number is a frequency index in 5 MHz steps (channel 1 at 2412 MHz, channel 6 at 2437 MHz). Channels are wider than the step, so only ones about five apart avoid overlap.
+
+---
 
 ### Q1: MAC address uniquely identifying an AP?
 
@@ -90,6 +106,14 @@ ESSID
 
 Beacons (about ten a second) advertise BSSID, name, channel, rates and security. **Probe requests** often name previously joined networks, which lets an attacker imitate one. Under WPA2, deauthentication frames are not authenticated and can be spoofed; 802.11w (Management Frame Protection) addresses this.
 
+---
+
+### Design Properties the Attacks Rest On
+
+The attacks in this area come from decisions in the 802.11 standard, not from one vendor's bug. Management frames travel in the clear, so anyone in range can read them and, without protection, forge them. Data payloads may be encrypted while their headers still show who is talking to whom. Joining takes authentication then association; leaving takes one frame.
+
+---
+
 ### Q1: Frame an AP broadcasts periodically?
 
 Beacon
@@ -113,6 +137,14 @@ iw dev
 ```
 
 Restore with `airmon-ng stop` and restart NetworkManager.
+
+---
+
+### Why Services Are Stopped First
+
+NetworkManager and wpa_supplicant keep retuning the radio to find and join networks, dhclient requests addresses and avahi advertises services. Any of them can change the interface mid-capture. Confirm the mode afterwards: an interface still reporting managed produces empty captures.
+
+---
 
 ### Q1: Name of the monitor interface created?
 
@@ -139,6 +171,24 @@ sudo airodump-ng --band a -c 44 wlan0mon
 | ESSID | `<length: N>` means hidden |
 
 The station list shows which client is on which AP, and unassociated clients with the names they probe for. A probed name with no AP present is a rogue access point opportunity.
+
+---
+
+### Reading the Two Halves
+
+The top half describes access points and the bottom half clients. Cross-referencing gives the findings: which AP has users, which has none, and which names are being requested that no AP offers. Devices probe in bursts, so a scan needs a minute or more. OWE looks open to a user while still encrypting traffic, and a WPA3 row may still allow legacy WPA2 clients, which the summary columns do not show.
+
+### Security Column Meanings
+
+| Value | Meaning |
+|-------|---------|
+| OPN | No encryption |
+| WEP | Broken, treat as open |
+| WPA2 PSK | One shared password |
+| SAE | WPA3 personal, resists offline cracking |
+| MGT | Per-user 802.1X authentication |
+
+---
 
 ### Q1: AUTH value for enterprise networks?
 
@@ -170,6 +220,14 @@ sudo mdk4 wlan0mon p -t <bssid> -f ssid-names.txt
 ```
 
 Joining uses a managed-mode interface and a wpa_supplicant profile with `scan_ssid=1`. The gateway panel still had default credentials.
+
+---
+
+### Why Cloaking Fails
+
+Hiding the name only removes it from beacons. The access point still transmits, still answers on its BSSID and still declares its security, and the name crosses the air whenever a client connects. Knowing the length narrows candidate names sharply. A client configured for a hidden network has to ask for it by name, which also leaks it wherever that device goes.
+
+---
 
 ### Q1: SSID uncovered?
 
@@ -203,6 +261,14 @@ The real failures were no encryption and default credentials; hiding the name pr
 
 `-w <prefix>` saves numbered sets: `.cap` (packets), `.csv`, Kismet CSV and netxml, and a log. `--output-format csv` keeps only the summary. Maintain an inventory of ESSID, BSSID, channel, security and clients.
 
+---
+
+### Inventory Fields
+
+For each target record name, BSSID, channel and band, security and observed clients. The client list matters because some later techniques need one to be present. The packet capture file holds the evidence; the CSV is the readable summary.
+
+---
+
 ### Q1: Flag that writes captures to files?
 
 -w
@@ -210,6 +276,14 @@ The real failures were no encryption and default credentials; hiding the name pr
 ---
 
 ## Task 8: Conclusion
+
+---
+
+### What This Phase Decides
+
+Nothing was broken: observation alone determines which attack or which fix applies to each network.
+
+---
 
 ### Q1: Complete
 

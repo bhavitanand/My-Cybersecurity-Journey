@@ -53,6 +53,14 @@ No answer needed.
 
 Attacking applications and technology to find weaknesses. Suits curious, analytical, lateral thinkers. A penetration tester is legally employed to do this and needs web, network and scripting breadth, increasingly cloud (AWS, Azure). Start broad before specialising.
 
+---
+
+### Traits
+
+The room suggests offensive work suits people who like understanding how things work, analyse well and think around problems.
+
+---
+
 ### Q1: Role legally employed to find vulnerabilities?
 
 Penetration tester
@@ -70,6 +78,14 @@ Penetration tester
 | Malware analyst | Understand malicious software to stop and identify it |
 
 All require knowing how the technology works normally.
+
+---
+
+### Traits
+
+Defensive work suits analytical problem solvers.
+
+---
 
 ### Q1: Role that identifies attacks against an organisation?
 

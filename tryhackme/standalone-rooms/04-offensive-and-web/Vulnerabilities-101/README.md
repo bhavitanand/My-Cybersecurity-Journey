@@ -63,6 +63,14 @@ A weakness in design, implementation or behaviour that can be exploited.
 | Application logic | Authentication that allows impersonation |
 | Human factor | Phishing |
 
+---
+
+### Many Definitions, One Idea
+
+NIST phrases it as a weakness in a system, procedure, control or implementation that a threat source could exploit. Note that this includes procedures and controls, not only code.
+
+---
+
 ### Q1: A user account upgraded to administrator?
 
 Operating system
@@ -87,6 +95,14 @@ Not everything can be patched, and only a small share is ever exploited (the roo
 | Bands | None 0, Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10 | Same without None, Low from 0.0 |
 
 CVSS has since reached version 4.0, which the room text described as a draft.
+
+---
+
+### What Goes Into a Score
+
+CVSS considers ease of exploitation, exploit availability and effect on confidentiality, integrity and availability, which needs a calculator. Its criticisms are that it measures severity, not priority, and that scores rarely change after publication. VPR weighs relevance and changes as a vulnerability ages, but sits inside a commercial product and gives less weight to the CIA impact.
+
+---
 
 ### Q1: Year CVSS was first published?
 
@@ -113,6 +129,20 @@ A critical score on software you do not run is no risk to you; a medium on an ex
 - **NVD** lists CVEs (`CVE-YEAR-ID`; WannaCry used CVE-2017-0144)
 - **Exploit-DB** is searchable by product and version and holds proofs of concept
 
+---
+
+### Choosing a Database
+
+NVD is authoritative for what has been assigned a CVE but is awkward for "what affects this product version". Exploit-DB is organised by product and version and shows proof of concept code.
+
+| Term | Meaning |
+|------|---------|
+| Vulnerability | The weakness |
+| Exploit | What uses it |
+| Proof of concept | Demonstration that it can be used |
+
+---
+
 ### Q1: CVEs published in July 2021?
 
 1585
@@ -126,6 +156,14 @@ OffSec
 ## Task 5: Finding a Vulnerability
 
 **Key Learning:** A version string (Apache Tomcat 9.0.17 in the example) leads to a search for matching exploits.
+
+---
+
+### Chaining
+
+A small finding rarely stops there. A version disclosure is low severity alone, but it narrows the search to exploits that fit, which can lead to something serious.
+
+---
 
 ### Q1: What type of vulnerability gave the name and version?
 

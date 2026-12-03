@@ -52,6 +52,14 @@ Internal services often trust requests from the application server without authe
 
 Impact: internal admin panels, data exposure, network mapping, theft of cloud credentials from `169.254.169.254`, token leakage.
 
+---
+
+### Inherited Trust
+
+Back-end services often assume that anything arriving from the application server is legitimate. Controlling where that server sends requests borrows the assumption. The reachable services decide the impact.
+
+---
+
 ### Q1: What does SSRF stand for?
 
 Server-Side Request Forgery
@@ -77,6 +85,14 @@ Blind
 
 In the exercise, redirecting the server parameter reached a different endpoint, with the rest of the built URL absorbed into an unused parameter.
 
+---
+
+### Assumptions That Fail
+
+Accepting only a hostname or path can look safe to a developer, but a changed hostname redirects the whole request and a path segment may climb out of its folder. Hidden fields are not private: anyone can edit them in developer tools or a proxy.
+
+---
+
 ### Q1: Flag from the examples site?
 
 THM{SSRF_MASTER}
@@ -88,6 +104,14 @@ THM{SSRF_MASTER}
 ### Key Learning
 
 Risky features: webhooks, PDF generation, link previews, import by URL, integration settings. Confirm blind cases with an HTTP logger, Burp Collaborator, your own listener, timing differences or error differences.
+
+---
+
+### Proving a Blind Case
+
+Without a visible response, a callback to a listener shows the request left the server. DNS callbacks work even where outbound HTTP is blocked. Consistent timing or error differences between existing and missing hosts allow internal mapping.
+
+---
 
 ### Q1: Which of the listed URLs (1-4) is most likely vulnerable?
 
@@ -108,6 +132,14 @@ Risky features: webhooks, PDF generation, link previews, import by URL, integrat
 | Trusted domain only | An open redirect on that domain forwards elsewhere |
 
 The root cause is checking the URL as text instead of parsing it and validating the resolved destination.
+
+---
+
+### Why Text Checks Lose
+
+One address has many written forms, a domain name can resolve to an internal address, and a prefix match does not parse the URL. A redirect endpoint on a trusted site passes the filter and then moves the request elsewhere. Each feature looks harmless alone.
+
+---
 
 ### Q1: Method to bypass strict rules?
 
@@ -134,6 +166,14 @@ Deny list
 ### Key Learning
 
 The avatar value was a path the server fetched and embedded as base64 data in the page. A direct request for the private path was blocked by a deny list that checked the start of the string. Because validation happened before the server normalised the path, a traversal form passed the check and resolved to the private page. Decoding the embedded data revealed the flag.
+
+---
+
+### Order of Checks
+
+The filter looked at the raw string, the server normalised it afterwards. Security checks must run on the same final form that will be used.
+
+---
 
 ### Q1: Flag from the /private directory?
 

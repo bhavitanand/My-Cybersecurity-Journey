@@ -48,6 +48,14 @@ SQL injection happens when user input is joined into a query and treated as code
 
 **Key Learning:** Part of OWASP's injection category; impact ranges from data theft and login bypass to server compromise.
 
+---
+
+### Why It Persists
+
+The class is old and well understood, yet still behind large breaches, because any place that builds a query from input can reintroduce it.
+
+---
+
 ### Q1: Ready to learn
 
 No answer needed.
@@ -91,6 +99,14 @@ A value such as an article ID goes into a query; if concatenated, the value can 
 
 Inputs to test: URL parameters, forms, cookies and headers.
 
+---
+
+### Data Becoming Code
+
+In a normal request the value only selects a row. When concatenated, the database cannot tell which characters came from the developer and which from the user. Database errors after unusual characters, or changes in behaviour, are the signs.
+
+---
+
 ### Q1: Common first test character?
 
 '
@@ -106,6 +122,14 @@ In-band
 ### Key Learning
 
 Error messages reveal the engine and quoting style. The UNION method is a sequence: find the column count, find which columns are displayed, read the database name, list tables, list columns, then read rows.
+
+---
+
+### Logic of the Union Method
+
+Each step exists for a reason: the combined queries need equal column counts, only some columns are displayed, an empty original result lets the added one show, and the metadata database supplies names that would otherwise be guesses. How far it reaches depends on the database account's permissions.
+
+---
 
 ### Q1: Subtype relying on error messages?
 
@@ -135,6 +159,14 @@ An always-true OR condition (the exact string is not reproduced here).
 
 **Boolean:** a two-state response (for example "username taken") answers yes or no questions, one character at a time. **Time-based:** identical pages, so a conditional delay is the signal. Network jitter can mislead.
 
+---
+
+### Cost of Blind Extraction
+
+Each answer is one bit and each character needs several requests, so recovery is slow and leaves many similar log lines. Automation tools speed it up and make the pattern even more regular.
+
+---
+
 ### Q1: MySQL function causing a delay?
 
 SLEEP
@@ -146,6 +178,14 @@ SLEEP
 ### Key Learning
 
 Used when nothing comes back in the response but the database server can connect out. Data is carried in DNS or HTTP requests; MySQL on Windows and MSSQL have engine-specific ways. Blocking database egress removes the channel.
+
+---
+
+### Requirements and Limits
+
+The database host must be able to make outbound connections. Techniques differ by engine, DNS labels are length limited, and delivery is less reliable than a direct response.
+
+---
 
 ### Q1: Protocol commonly used to exfiltrate?
 
@@ -172,6 +212,14 @@ xp_dirtree
 ```python
 cursor.execute("SELECT * FROM users WHERE username = %s", (username,))
 ```
+
+---
+
+### Defence in Layers
+
+Parameterised queries remove the cause. Validation narrows input, least privilege limits what a mistake exposes, and a firewall filters common patterns without being relied on.
+
+---
 
 ### Q1: Primary defence?
 

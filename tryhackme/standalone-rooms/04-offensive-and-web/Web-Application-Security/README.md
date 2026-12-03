@@ -45,6 +45,14 @@ What a web application is, the main places it can be attacked while a user simpl
 
 A web application is a program on a remote server used through a browser. An online shop takes the search term, queries a database and formats the results; it may hold separate product, customer and sales data. Bug bounty programmes pay for in-scope vulnerability reports.
 
+---
+
+### Three Databases, One Page
+
+A shop may keep products, customers and sales separately. A flaw in the page that talks to them can expose whichever the application's account can read.
+
+---
+
 ### Q1: What do you need to access a web application?
 
 Browser
@@ -74,6 +82,14 @@ The customer sees one page; the attacker sees every system behind it.
 | Injection | Input not validated or sanitised |
 | Cryptographic failures | HTTP for sensitive data, weak algorithms, default keys |
 
+---
+
+### Examples of Weak Cryptography
+
+Plain HTTP exposes everything sent. A simple letter shift is trivially reversed. A strong algorithm with a key such as a short number is still weak. Identification says who you claim to be; authentication proves it.
+
+---
+
 ### Q1: Unlimited login attempts belong to which category?
 
 Identification and Authentication Failure
@@ -91,6 +107,14 @@ Cryptographic Failures
 ### Key Learning
 
 IDOR happens when the server uses a user-supplied identifier without checking permission. Sequential IDs make others easy to guess. Here the activity page trusted `user_id`; changing it showed other employees' actions, including the malicious changes to tyre shipments.
+
+---
+
+### Sequential Identifiers
+
+If a user can see record 16, the neighbouring numbers are easy to try, whether they are users, products or files. The server must decide, for each request, whether this user may have that object. The exercise's inventory system let one employee's identifier be swapped for another and the sabotage be traced and reverted.
+
+---
 
 ### Q1: Flag after reverting the malicious changes?
 

@@ -57,6 +57,14 @@ No answer needed.
 
 Design states what the agent is for, may access, must never do, how it handles doubt and where people are involved. "Investigate alerts" becomes: gather approved evidence, correlate, summarise, recommend priority and hand to the engineer.
 
+---
+
+### Autonomy Needs a Specification
+
+Because an agent chooses tools and branches during execution, anything left undefined is decided at run time. The aim is the simplest behaviour that safely supports the workflow, not the most autonomous.
+
+---
+
 ### Q1: What defines behaviour before implementation?
 
 Agent design
@@ -76,6 +84,14 @@ Risk
 ### Key Learning
 
 Starts when an alert is available; ends with a summary and recommendation. No blocking, disabling, closing, changing controls, deleting evidence, inventing facts or looping.
+
+---
+
+### Four Questions for a Role
+
+What does it help with, what may it use, what does it produce and which decisions stay human. A role like "handles alerts automatically" fails all four.
+
+---
 
 ### Q1: What describes responsibility?
 
@@ -102,6 +118,14 @@ The prompt describes the role; the **tools** define real capability.
 
 Ask whether a tool is safe and necessary for this role, not whether it is useful to security. The agent can recommend an action instead of performing it.
 
+---
+
+### Recommending Instead of Acting
+
+Rejecting an action tool still leaves a way to be useful: the agent states that containment should be considered, or that evidence suggests low priority pending review.
+
+---
+
 ### Q1: What extends capability?
 
 Tools
@@ -122,6 +146,14 @@ Nay
 | State | What the workflow tracks: evidence checked, missing items, confidence, review flag |
 | Memory | Reused across runs; approved notes only, with source shown, treated as supporting and possibly stale |
 
+---
+
+### Too Much Context
+
+Unrelated employee data, every historical alert or unverified material adds privacy risk and can mislead the model.
+
+---
+
 ### Q1: What tracks progress?
 
 State
@@ -137,6 +169,14 @@ Context
 ### Key Learning
 
 Require review for missing or contradictory evidence, possible account compromise, high or critical priority, low confidence or unavailable sources. Stop on repeated tool errors, out-of-scope requests and the retry limit. Uncertainty is a valid result; an unreachable reputation source does not mean the address is clean.
+
+---
+
+### Review Points Versus Stop Conditions
+
+A review point means a person must look; a stop condition means the agent must not go further. Retries need a limit, after which evidence is marked unavailable.
+
+---
 
 ### Q1: Who owns the final decision?
 
@@ -163,6 +203,14 @@ Output is a separate contract from state: alert ID, run status, summary, entitie
 | ready_for_review, needs_human_input, insufficient_evidence, tool_failure, out_of_scope | low, medium, high, critical, undetermined |
 
 A model-generated confidence percentage means little unless its calculation is defined.
+
+---
+
+### Validating the Result
+
+Check required fields, allowed values, a source for each finding, visible gaps, a stop reason for halted runs and no claim that any containment happened.
+
+---
 
 ### Q1: Value when evidence supports no priority?
 

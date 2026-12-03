@@ -74,6 +74,14 @@ From ISECOM (version 3): metrics over opinion. Five channels: human, physical, w
 
 Reports use the STAR format. Rigorous and comparable, but hard to learn.
 
+---
+
+### Measurement as the Idea
+
+Other frameworks produce judgements; OSSTMM tries to produce numbers that two testers could reproduce. Its five channels exist because a strong firewall is irrelevant if someone can walk into the server room or talk a help desk into a reset.
+
+---
+
 ### Q1: Metric balancing attack surface and controls?
 
 Risk Assessment Values
@@ -89,6 +97,14 @@ Inquiry
 ### Key Learning
 
 Over 90 test cases in twelve categories, identified like `WSTG-INPV-01`, spread across the development life cycle: (1) before development, (2) definition and design, (3) development, (4) deployment, (5) maintenance. Thorough and current, with a risk of checklist thinking.
+
+---
+
+### Testing Across the Life Cycle
+
+The guide is not only a penetration test checklist. Requirements are set before coding, threats modelled at design, code reviewed during development, configuration verified at deployment and tests repeated after changes.
+
+---
 
 ### Q1: Identifier for input validation tests?
 
@@ -113,6 +129,14 @@ Technical guide to security testing, broader than penetration testing. Phases: *
 
 Flexible and credible; it is guidance and enforces nothing.
 
+---
+
+### Findings That Can Be Acted On
+
+The standard expects more than naming a flaw: which part is affected, what data is at risk, which control failed and how to fix it. Not every assessment needs to reach exploitation.
+
+---
+
 ### Q1: Technique category before exploiting 15 scanner findings?
 
 Target vulnerability validation
@@ -124,6 +148,14 @@ Target vulnerability validation
 ### Key Learning
 
 Seven phases mirroring a real engagement: pre-engagement, intelligence gathering, threat modelling, vulnerability analysis, exploitation, post-exploitation, reporting (executive and technical). Practical but dated in tool guidance.
+
+---
+
+### Where PTES Spends Effort
+
+Scoping gets detail because it is where disputes start. Threat modelling chooses which assets and paths deserve effort, and post-exploitation turns access into business impact.
+
+---
 
 ### Q1: Phase number for scope and authorisation?
 
@@ -160,6 +192,14 @@ A knowledge base of observed adversary behaviour, not a testing method. Columns 
 | Cached credential extraction | T1003 |
 | Reuse of authentication material | T1550 |
 | Collection from repositories | T1213 |
+
+---
+
+### A Medical Dictionary, Not a Procedure
+
+ATT&CK names what was done so that findings from any method can be compared with real adversary behaviour and with existing detections.
+
+---
 
 ### Q1: What do columns represent?
 
@@ -206,6 +246,14 @@ CSA Cloud Controls Matrix
 ### Key Learning
 
 Ask about target type, regulation, whether results must be measurable over time, and team expertise. Engagements often combine a primary method with supplements.
+
+---
+
+### Combining Frameworks
+
+A hospital portal might use PTES for flow, WSTG for the web part and ATT&CK for reporting. A mobile banking application needs both mobile test cases and card industry requirements. Regulation takes precedence over preference.
+
+---
 
 ### Q1: US federal internal network assessment?
 
