@@ -137,9 +137,6 @@ By default Volatility 2 shipped profiles from Windows XP to Windows 10 and `imag
 
 ---
 
-
----
-
 ## Task 7: Listing Processes and Connections
 
 **Room Objective:**  
@@ -334,9 +331,6 @@ Recommended reading is The Art of Memory Forensics. No answer needed.
 ### What the Room Does Not Cover
 
 The room describes this as a thin slice of memory forensics. Linux and macOS analysis, symbol handling and deeper kernel work are left for further study.
-
----
-
 
 ---
 

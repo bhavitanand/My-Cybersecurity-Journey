@@ -95,8 +95,6 @@ CAPA analyzes binaries to detect:
 
 ---
 
----
-
 ## Task 2: Tool Usage
 
 ---
@@ -139,8 +137,6 @@ Get-Content .\cryptbot.txt
 ### Insight
 
 > Real DFIR rarely runs tools live → mostly analyze outputs
-
----
 
 ---
 
@@ -200,8 +196,6 @@ Defense Evasion → Obfuscated Files → T1027
 
 ---
 
----
-
 ## Task 4: Malware Behavior Catalogue (MBC)
 
 ---
@@ -258,8 +252,6 @@ DATA → Encode Data → Base64 → C0026.001
 
 ---
 
----
-
 ## Task 5: Namespaces
 
 ---
@@ -306,8 +298,6 @@ reference anti-VM strings → anti-analysis → anti-vm/vm-detection
 ### Insight
 
 > Namespace = context → helps fast triage
-
----
 
 ---
 

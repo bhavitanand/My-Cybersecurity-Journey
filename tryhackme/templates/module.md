@@ -8,14 +8,14 @@
 
 ---
 
-## 📘 Module Overview
+## Module Overview
 
 This module focuses on learning and practicing concepts related to **[briefly describe the topic]**.  
 It consists of multiple rooms, each broken down into tasks that build on one another.
 
 ---
 
-## 🗂️ Rooms in This Module
+## Rooms in This Module
 
 | Order | Room Name | Primary Focus | Status |
 |------|----------|--------------|--------|
@@ -25,7 +25,7 @@ It consists of multiple rooms, each broken down into tasks that build on one ano
 
 ---
 
-## 🧠 Key Concepts Covered (Module-Level)
+## Key Concepts Covered (Module-Level)
 
 - Concept 1 — short explanation in your own words
 - Concept 2
@@ -34,11 +34,11 @@ It consists of multiple rooms, each broken down into tasks that build on one ano
 
 ---
 
-## 🔍 Room Notes & Task Breakdown
+## Room Notes & Task Breakdown
 
 ---
 
-### 🔹 Room: [Room Name]
+### Room: [Room Name]
 
 **Room Objective:**  
 What this room is meant to teach.
@@ -78,7 +78,7 @@ What this room is meant to teach.
 
 ---
 
-### 🔹 Room: [Next Room Name]
+### Room: [Next Room Name]
 
 **Room Objective:**  
 What this room adds compared to the previous one.
@@ -99,7 +99,7 @@ What this room adds compared to the previous one.
 
 ---
 
-## 🛠️ Tools / Technologies Used in This Module
+## Tools / Technologies Used in This Module
 
 - Tool / Technology — what it is used for
 - Tool / Technology
@@ -107,9 +107,10 @@ What this room adds compared to the previous one.
 
 ---
 
-## 📌 Commands, Syntax & Patterns to Remember
+## Commands, Syntax & Patterns to Remember
 
 ```text
 # Example commands or patterns
 command --option value
 another_command | grep something
+```

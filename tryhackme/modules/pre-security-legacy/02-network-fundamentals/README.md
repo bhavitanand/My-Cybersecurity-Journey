@@ -29,7 +29,7 @@ This module builds the networking base: what a network is, how LANs work, the OS
 
 ---
 
-## 🔹 What is Networking?
+## What is Networking?
 
 ### Core Concepts
 
@@ -53,7 +53,7 @@ Public IP addresses are routable on the internet.
 
 ---
 
-## 🔹 Intro to LAN
+## Intro to LAN
 
 ### LAN (Local Area Network)
 
@@ -71,7 +71,7 @@ Key components:
 
 ---
 
-## 🔹 OSI Model
+## OSI Model
 
 7-Layer Model:
 
@@ -92,7 +92,7 @@ Example:
 
 ---
 
-## 🔹 Packets & Frames
+## Packets & Frames
 
 ### Encapsulation Process
 
@@ -114,7 +114,7 @@ UDP:
 
 ---
 
-## 🔹 Extending Your Network
+## Extending Your Network
 
 ### Key Concepts
 

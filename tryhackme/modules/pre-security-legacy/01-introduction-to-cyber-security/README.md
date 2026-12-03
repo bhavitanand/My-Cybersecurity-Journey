@@ -27,7 +27,7 @@ This module introduces the offensive and defensive sides of cyber security and t
 
 ---
 
-## 🔹 Offensive Security Intro
+## Offensive Security Intro
 
 ### Room Objective
 Introduce the concept of offensive security and ethical hacking.
@@ -53,7 +53,7 @@ Ethical constraints are critical. All testing must be authorized.
 
 ---
 
-## 🔹 Defensive Security Intro
+## Defensive Security Intro
 
 ### Room Objective
 Understand defensive security and Blue Team operations.
@@ -86,7 +86,7 @@ Defensive operations rely heavily on logs and telemetry.
 
 ---
 
-## 🔹 Careers in Cyber
+## Careers in Cyber
 
 ### Room Objective
 Explore cybersecurity career paths.

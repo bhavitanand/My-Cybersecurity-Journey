@@ -31,7 +31,7 @@ This section builds command-line literacy and system-level understanding.
 
 ---
 
-## 🔹 Linux Fundamentals Part 1 – CLI & File System
+## Linux Fundamentals Part 1 – CLI & File System
 
 ### Core Concepts
 
@@ -92,7 +92,7 @@ man ls
 
 ---
 
-## 🔹 Linux Fundamentals Part 2 – Permissions & SSH
+## Linux Fundamentals Part 2 – Permissions & SSH
 
 ### Users & Permissions
 
@@ -154,7 +154,7 @@ Security relevance:
 
 ---
 
-## 🔹 Linux Fundamentals Part 3 – Processes & Logs
+## Linux Fundamentals Part 3 – Processes & Logs
 
 ### Processes
 

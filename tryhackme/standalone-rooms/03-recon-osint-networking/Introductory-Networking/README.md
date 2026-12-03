@@ -122,9 +122,6 @@ The same payload is called data, then segment or datagram, packet, frame and bit
 
 ---
 
-
----
-
 ## Task 4: The TCP/IP Model
 
 ### Key Learning
@@ -151,9 +148,6 @@ Early vendors used incompatible methods. A shared model let equipment from diffe
 
 ---
 
-
----
-
 ## Task 5: Ping
 
 ### Key Learning
@@ -173,9 +167,6 @@ Uses ICMP (network layer) to test reachability and shows the resolved address.
 ### Two Uses of One Command
 
 Besides testing reachability, ping resolves a name and shows the address in use. It is available on almost every networked device, including many embedded ones.
-
----
-
 
 ---
 
@@ -215,9 +206,6 @@ The two lookup prompts needed no answer.
 ### What Registrars Do
 
 Domains are leased through registrars for a period. A lookup shows the registrar, renewal dates and name servers; European personal details are redacted, while some other records remain detailed, as the exercise's large companies show.
-
----
-
 
 ---
 

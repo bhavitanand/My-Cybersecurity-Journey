@@ -29,7 +29,7 @@ Windows dominates enterprise environments. Understanding its structure is essent
 
 ---
 
-## 🔹 Windows Fundamentals 1 – Core OS Structure
+## Windows Fundamentals 1 – Core OS Structure
 
 ---
 
@@ -142,7 +142,7 @@ Critical for:
 
 ---
 
-## 🔹 Windows Fundamentals 2 – System Utilities
+## Windows Fundamentals 2 – System Utilities
 
 ---
 
@@ -266,7 +266,7 @@ ComSpec = %SystemRoot%\system32\cmd.exe
 
 ---
 
-## 🔹 Windows Fundamentals 3 – Security Mechanisms
+## Windows Fundamentals 3 – Security Mechanisms
 
 ---
 

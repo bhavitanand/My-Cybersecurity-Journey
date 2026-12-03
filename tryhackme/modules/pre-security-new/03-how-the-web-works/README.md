@@ -26,4 +26,4 @@ Unchanged rooms from the Legacy path. Full notes live in the Legacy module.
 
 # Room Notes & Key Learnings
 
-Notes for these rooms are in the Legacy path: [`03-how-the-web-works`](../../pre-securiy-legacy/03-how-the-web-works).
+Notes for these rooms are in the Legacy path: [`03-how-the-web-works`](../../pre-security-legacy/03-how-the-web-works).

@@ -1,6 +1,6 @@
 # Pre Security (New) — TryHackMe Journey
 
-This section documents my progression through the new **TryHackMe Pre Security** path, which replaced the [Legacy path](../pre-securiy-legacy). Sections 1–3 are carried over unchanged from Legacy, so their notes are linked rather than duplicated. Sections 4–7 are new or restructured and are documented here.
+This section documents my progression through the new **TryHackMe Pre Security** path, which replaced the [Legacy path](../pre-security-legacy). Sections 1–3 are carried over unchanged from Legacy, so their notes are linked rather than duplicated. Sections 4–7 are new or restructured and are documented here.
 
 **Path:** Pre Security (New)  
 **Difficulty:** Beginner  
@@ -113,7 +113,7 @@ This path marks the shift from “how systems work” to “how systems are atta
 
 ---
 
-# 📌 Cross-Platform Command Comparison
+# Cross-Platform Command Comparison
 
 | Function | Linux | Windows CMD / PowerShell |
 |----------|--------|--------------------------|

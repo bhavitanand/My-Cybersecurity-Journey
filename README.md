@@ -1,40 +1,39 @@
-# My-Cybersecurity-Journey
+# My Cybersecurity Journey
 
-## Repository Index
+My notes and writeups while learning defensive security, with a focus on SOC work and incident response.
 
-This repository documents my cybersecurity learning journey with a focus on defensive security, SOC workflows, and incident response. Below is a structured index to navigate the content efficiently.
+TryHackMe profile: [tryhackme.com/p/bhavit](https://tryhackme.com/p/bhavit)
 
-### 📄 Featured Writeups
-- **Have a Break (KitKat Heist) — DFIR & OSINT Investigation**  
-  Multi-source investigation involving email forensics, log analysis, insider threat detection, and OSINT pivoting to uncover attacker identity.  
-  → [`writeups/have-a-break-ctf`](writeups/have-a-break-ctf)
+---
 
-- **First Shift CTF — SOC Investigation (First CTF Attempt)**  
-  Hands-on SOC-style investigation covering alert triage, infrastructure analysis, and malware context.  
-  → [`writeups/first-shift-ctf`](writeups/first-shift-ctf)
+## Start Here
 
-- **Rakshna Recruitment CTF 2026 — Multi-Domain Challenge**  
-  Multi-domain CTF covering forensics, cryptography, OSINT, and web security.  
-  → [`writeups/rakshna-recruitment-ctf-2026`](writeups/rakshna-recruitment-ctf-2026)
+| If you want | Go to |
+|-------------|-------|
+| Investigations written up end to end | [CTF writeups](writeups) |
+| Notes by TryHackMe learning path | [Learning paths](tryhackme/modules/README.md) |
+| Notes for rooms outside the paths | [Stand-alone rooms](tryhackme/standalone-rooms/README.md) |
+| The format the notes follow | [Templates](tryhackme/templates) |
 
-### 🧪 TryHackMe Learning (Module writeups, summaries and recaps)
-- Modules & learning paths  
-  → [`tryhackme/modules`](tryhackme/modules)
-- Hands-on labs & exercises  
-  → [`tryhackme/labs`](tryhackme/labs)
-- Notes & reflections  
-  → [`tryhackme/notes`](tryhackme/notes)
+---
 
-### 🛠 Tools & Scripts
-- Small tools, experiments, and helpers  
-  → [`tools`](tools)
+## Featured Writeups
 
-### 📚 Notes & Resources
-- Concepts, summaries, and reference material  
-  → [`notes`](notes)
-- Curated external resources  
-  → [`resources`](resources)
+| Writeup | What it covers |
+|---------|----------------|
+| [Have a Break (KitKat Heist)](writeups/have-a-break-ctf) | Email forensics, log analysis, insider threat and OSINT pivoting |
+| [First Shift CTF](writeups/first-shift-ctf) | My first CTF: SOC alert triage, infrastructure analysis and malware context |
+| [Rakshna Recruitment CTF 2026](writeups/rakshna-recruitment-ctf-2026) | Forensics, cryptography, OSINT and web security |
+| [BYTE Recruitment Task 2026](writeups/byte-recruitment-ctf-2026) | Recruitment tasks |
 
-### 🏁 Competitions
-- CTF participation and competition notes  
-  → [`competitions`](competitions)
+---
+
+## Learning Paths
+
+| Path | Focus |
+|------|-------|
+| [SOC Level 1](tryhackme/modules/SOC-Level-1/README.md) | Alert triage, monitoring, phishing, SIEM |
+| [Security Engineer](tryhackme/modules/Security-Engineer/README.md) | Hardening, risk, secure development, incident management |
+| [AI Security](tryhackme/modules/AI-Security/README.md) | Prompt injection, supply chain, data poisoning |
+| [Cyber Security 101](tryhackme/modules/Cyber-Security-101/README.md) | Offensive and defensive foundations |
+| [Pre Security](tryhackme/modules/pre-security-new/README.md) | Networking, web and operating system basics |

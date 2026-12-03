@@ -28,7 +28,7 @@ This module follows a web request end to end: DNS resolution, HTTP mechanics, th
 
 ---
 
-## 🔹 DNS in Detail
+## DNS in Detail
 
 ### DNS Purpose
 
@@ -64,7 +64,7 @@ Security relevance:
 
 ---
 
-## 🔹 HTTP in Detail
+## HTTP in Detail
 
 ### HTTP Structure
 
@@ -109,7 +109,7 @@ HTTP is stateless. Sessions rely on cookies.
 
 ---
 
-## 🔹 How Websites Work
+## How Websites Work
 
 ### Frontend
 
@@ -139,7 +139,7 @@ Security exposure areas:
 
 ---
 
-## 🔹 Putting It All Together
+## Putting It All Together
 
 Full request flow:
 

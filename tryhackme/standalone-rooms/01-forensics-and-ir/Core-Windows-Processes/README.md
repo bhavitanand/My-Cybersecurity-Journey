@@ -277,9 +277,6 @@ Also learn RuntimeBroker.exe and taskhostw.exe. No answer needed.
 
 ---
 
-
----
-
 # Tools / Technologies Introduced
 
 - Task Manager, Process Explorer, Process Hacker, sc.exe, tasklist

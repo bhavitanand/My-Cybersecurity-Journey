@@ -57,7 +57,7 @@ By the end of the module, I developed a foundational understanding of how packet
 
 ---
 
-## 🔹 Room: Networking Concepts
+## Room: Networking Concepts
 
 **Room Objective:**  
 Introduce the fundamental theoretical models and protocols that form the basis of modern networking.
@@ -225,7 +225,7 @@ Host: telnet.thm
 
 ---
 
-## 🔹 Room: Networking Essentials
+## Room: Networking Essentials
 
 **Room Objective:**  
 Introduce the infrastructure protocols responsible for automatically configuring and maintaining network communication.
@@ -309,7 +309,7 @@ Example:
 
 ---
 
-## 🔹 Room: Networking Core Protocols
+## Room: Networking Core Protocols
 
 **Room Objective:**  
 Introduce core application-layer protocols used across Internet services.
@@ -431,7 +431,7 @@ Port:
 
 ---
 
-## 🔹 Room: Networking Secure Protocols
+## Room: Networking Secure Protocols
 
 **Room Objective:**  
 Introduce protocols that secure communication.
@@ -495,7 +495,7 @@ Examples:
 
 ---
 
-## 🔹 Room: Wireshark: The Basics
+## Room: Wireshark: The Basics
 
 **Room Objective:**  
 Introduce Wireshark for packet analysis.
@@ -526,7 +526,7 @@ dns
 
 ---
 
-## 🔹 Room: Tcpdump: The Basics
+## Room: Tcpdump: The Basics
 
 **Room Objective:**  
 Introduce CLI packet capture.
@@ -549,7 +549,7 @@ tcpdump udp
 
 ---
 
-## 🔹 Room: Nmap: The Basics
+## Room: Nmap: The Basics
 
 **Room Objective:**  
 Introduce network scanning and enumeration.
@@ -584,7 +584,7 @@ nmap -A target_ip
 
 ---
 
-# 📌 Commands, Syntax & Patterns to Remember
+# Commands, Syntax & Patterns to Remember
 
 | Command | Purpose |
 |--------|--------|
@@ -602,7 +602,7 @@ nmap -A target_ip
 
 ---
 
-# 📌 Common Ports, Protocols & Their Usage
+# Common Ports, Protocols & Their Usage
 
 *(Kept exactly as-is, already perfect — no formatting fix needed beyond table cleanup)*
 

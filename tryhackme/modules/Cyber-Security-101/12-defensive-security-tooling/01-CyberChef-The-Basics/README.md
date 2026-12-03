@@ -84,8 +84,6 @@ Understand CyberChef purpose.
 
 ---
 
----
-
 ## Task 2: Accessing the Tool
 
 **Methods:**
@@ -98,8 +96,6 @@ Understand CyberChef purpose.
 ### Key Learning
 
 - No installation required (web-based)
-
----
 
 ---
 
@@ -154,8 +150,6 @@ Understand CyberChef purpose.
 
 ---
 
----
-
 ## Task 4: Thought Process
 
 ---
@@ -185,8 +179,6 @@ Understand CyberChef purpose.
 ### Insight
 
 > CyberChef is logic-driven, not trial-and-error
-
----
 
 ---
 
@@ -228,8 +220,6 @@ Understand CyberChef purpose.
 ### Insight
 
 > Logs = noise → CyberChef extracts signal
-
----
 
 ---
 
@@ -284,8 +274,6 @@ Understand CyberChef purpose.
 
 - Not knowing which encoding is used  
 - Wrong operation order  
-
----
 
 ---
 
