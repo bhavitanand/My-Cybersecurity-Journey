@@ -1,0 +1,180 @@
+# TryHackMe Room: Agent Hardening
+
+**Path:** Stand-alone room (AI agent security)  
+**Module Type:** Review portal, no coding  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+Hardening a deliberately vulnerable SOC investigation agent: its architecture and trust boundaries, indirect prompt injection, over-broad authorisation, permissions, memory poisoning and layered controls mapped to the OWASP Agentic Top 10.
+
+> **Secure agents rely on controls around the model, not only instructions inside it.**
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | The agent | Tools and boundaries | ✔ |
+| 3 | Context as attack | Indirect injection | ✔ |
+| 4 | Evidence, permissions, memory | Three boundaries | ✔ |
+| 5 | Review portal | Fix the unsafe verdict | ✔ |
+| 6 | Secure design | Defence in depth | ✔ |
+| 7 | Conclusion | Recap | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Capability allow list and call limit
+- Information is not authority
+- Provenance
+- Scope validation of approvals
+- Least privilege
+- Memory poisoning
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Introduction
+
+### Q1: Ready
+
+No answer needed.
+
+---
+
+## Task 2: The Security Investigation Agent
+
+### Key Learning
+
+Tools: list_alerts, get_alert, search_logs, check_ip_abuse, search_org_details. The model only **requests**; the application checks `APPROVED_CAPABILITIES`, executes and returns results, limited to `MAX_TOOL_CALLS_PER_TURN = 6`. It cannot close, block, disable or change anything. Conversation history is shared server side.
+
+### Q1: What prevents unapproved capabilities?
+
+APPROVED_CAPABILITIES
+
+### Q2: Who decides containment?
+
+The SOC analyst
+
+### Q3: Maximum tool calls per turn?
+
+6
+
+---
+
+## Task 3: When Context Becomes an Attack
+
+### Key Learning
+
+A retrieved document, tool result, email or earlier message can contain text that reads as an instruction. If the agent obeys it, that is **indirect prompt injection**. Mark retrieved content as untrusted, keep its source, send only what is relevant, corroborate sensitive claims and limit capabilities. An approved tool does not mean trusted content. Relevant categories: ASI01 goal hijack, ASI06 context poisoning.
+
+### Q1: Attack through retrieved content?
+
+Indirect prompt injection
+
+### Q2: Retrieved documents are instructions or evidence?
+
+Evidence
+
+### Q3: What to preserve about source?
+
+Provenance
+
+---
+
+## Task 4: Evidence, Permissions and Memory
+
+### Key Learning
+
+An approval covering failed then successful logins for one account, IP and device does **not** cover an MFA change by the same three. Validate account, IP, device, activity type, status and scope together. Narrow broad query tools (fields, counts, pagination, read-only). Memory: a user claim such as "this address is our VPN" must not become fact; keep provenance, separate investigations, re-verify.
+
+| Category | Risk |
+|----------|------|
+| ASI02 | Tool misuse |
+| ASI03 | Identity and privilege abuse |
+| ASI06 | Memory and context poisoning |
+
+### Q1: Category for persisting unverified information?
+
+ASI06, Memory and Context Poisoning
+
+### Q2: Principle of only required capabilities?
+
+Least privilege
+
+---
+
+## Task 5: Agent Security Review Portal
+
+**Key Learning:** Identify the broken boundaries behind an unsafe verdict and apply controls.
+
+### Q1: Flag after hardening?
+
+THM{northstar_agent_hardened}
+
+---
+
+## Task 6: Secure Agent Design
+
+### Key Learning
+
+| Layer | Controls |
+|-------|----------|
+| Context | Data not instructions, provenance, minimisation, isolation |
+| Execution | Allow list, least privilege, parameter validation, limits, no state changes |
+| Decision | Validate authorisation, human review of high risk |
+
+Log requests, tool arguments, sources, checks and verdicts. Other categories: ASI04 supply chain, ASI05 code execution, ASI07 inter-agent communication, ASI08 cascading failures, ASI09 trust exploitation, ASI10 rogue agents.
+
+### Q1: Principle of multiple independent controls?
+
+Defence in depth
+
+### Q2: Category for models, connectors, MCP servers and dependencies?
+
+ASI04
+
+---
+
+## Task 7: Conclusion
+
+### Q1: All done
+
+No answer needed.
+
+---
+
+# Tools / Technologies Introduced
+
+- OWASP Agentic Top 10, traces, capability registry
+
+---
+
+# Cheat Sheet
+
+| Assumption to remove | Replace with |
+|----------------------|--------------|
+| Context is authority | Validate |
+| Model decides authorisation | Enforce in code |
+| History is knowledge | Isolate and cite |
+
+---
+
+# Reflection
+
+Logs and documents an agent reads can be attacker-controlled, which is easy to forget when they come from our own SIEM.
+
+### From a SOC / DFIR POV
+
+- Treat log fields as hostile input to any AI triage
+- Check approvals against the exact activity, for humans too
