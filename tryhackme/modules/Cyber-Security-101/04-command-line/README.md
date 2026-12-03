@@ -46,7 +46,7 @@ Understanding CLI environments is critical for cybersecurity professionals becau
 
 ---
 
-## 🔹 Room: Windows Command Line
+## Room: Windows Command Line
 
 **Room Objective:**  
 Introduce the Windows command-line interpreter and teach the essential commands used for system administration, networking, and file management.
@@ -438,7 +438,7 @@ shutdown /a
 
 ---
 
-## 🔹 Room: Windows PowerShell
+## Room: Windows PowerShell
 
 **Room Objective:**  
 Introduce PowerShell and demonstrate how its object-oriented architecture allows advanced automation and system management.
@@ -715,7 +715,7 @@ Invoke-Command -ComputerName RoyalFortune -ScriptBlock { Get-Service }
 
 ---
 
-## 🔹 Room: Linux Shells
+## Room: Linux Shells
 
 **Room Objective:**  
 Introduce Linux shell environments, command usage, and shell scripting fundamentals.
@@ -944,7 +944,7 @@ under the table
 
 ---
 
-# 📌 Commands, Syntax & Patterns to Remember
+# Commands, Syntax & Patterns to Remember
 
 ```
 

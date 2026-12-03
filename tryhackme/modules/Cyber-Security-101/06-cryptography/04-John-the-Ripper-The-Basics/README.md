@@ -110,7 +110,7 @@ john --format=<type> --wordlist=<path> <file>
 
 ---
 
-### ⚠️ Common Mistake (Real Experience)
+### Common Mistake (Real Experience)
 
 stat: hash2.txt: No such file or directory
 
@@ -157,7 +157,7 @@ Cracked passwords are stored in `john.pot`.
 
 ---
 
-### ⚠️ Common Mistake
+### Common Mistake
 
 Error: No format matched requested name 'raw-ntlm'
 
@@ -221,7 +221,7 @@ Loaded 1 password hash (sha512crypt) 1234 (root) Session completed
 
 ---
 
-### ⚠️ Common Mistake
+### Common Mistake
 
 john --single hash07.txt → no result
 

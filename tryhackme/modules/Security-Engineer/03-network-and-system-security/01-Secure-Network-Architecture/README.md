@@ -84,6 +84,22 @@ Routing makes the VLANs reachable to each other, so filtering is still needed.
 
 ---
 
+### Why subnets are not enough
+
+A visitor brings a laptop infected with a remote access trojan. With only subnetting, it can reach anything it has a route to, including sensitive servers. **VLANs** segment at layer 2 on the switch.
+
+The **802.1Q (dot1q)** tag added to a frame records its VLAN, and being a standard it works between vendors. The room demonstrates with Open vSwitch:
+
+```bash
+ovs-vsctl show
+ovs-vsctl set port <interface> tag=<id>
+ovs-vsctl set port eth0 tag=10 vlan_mode=native-untagged
+```
+
+The last line sets a **native VLAN**, which catches untagged traffic. VLANs cannot talk to each other without routing. **Router on a Stick** does it over one **trunk** link between switch and router, instead of a physical link per VLAN.
+
+---
+
 ### Q1: How many trunks are present in this configuration?
 
 `4`
@@ -137,6 +153,19 @@ Group assets into security zones.
 | Restricted | High-risk systems and data | Domain controllers, client data |
 | Management | Infrastructure administration | Hypervisor management, backups |
 | Audit | Security monitoring | SIEM, telemetry |
+
+---
+
+| Zone | What goes in it | Examples |
+|-----|----------------|---------|
+| External | Everything outside our control | Visitors to a web server |
+| DMZ | Buffer between untrusted and internal | Public servers, guests, BYOD, remote users |
+| Trusted | Internal, nothing highly sensitive | Workstations, B2B |
+| Restricted | High risk servers and data | Domain controllers, client information |
+| Management | Managing devices and services | Virtualisation management, backup servers |
+| Audit | Security and monitoring | SIEM, telemetry |
+
+Zones define who is in a VLAN and how traffic may enter and leave. Management and audit are often merged. Company policy and compliance decide the rules as much as technology does.
 
 ---
 
@@ -205,6 +234,18 @@ ACLs on a router are **stateless** and cannot express much beyond addresses.
 
 ---
 
+An **Access Control List (ACL)** is a ruleset made of **Access Control Entries**, each matching criteria such as source or destination and giving an action. On a router it decides whether to forward or drop.
+
+```text
+set policy access-list <acl_number> description <text>
+set policy access-list <acl_number> rule <rule> action <permit|deny>
+set policy access-list <acl_number> rule <rule> <source|destination> <any|host|inverse-mask|network>
+```
+
+This is the VyOS syntax the room uses.
+
+---
+
 ### Q1: According to the corresponding ACL policy, will the first packet result in a drop or accept?
 
 `accept`
@@ -262,6 +303,19 @@ Each ruleset starts by accepting established and related traffic and dropping in
 
 ---
 
+A **stateless** filter judges each packet alone, which is how basic ACLs work. A **stateful** firewall follows the connection, so it can decide using the protocol, port and state.
+
+A **zone pair** is a stateful policy for **one direction**, for example DMZ to LAN. Every zone needs a pair with every other zone in both directions, which gives the most visibility and control.
+
+```text
+set zone-policy zone dmz default-action drop
+set zone-policy zone dmz interface eth0.30
+```
+
+`eth0.30` means VLAN 30 on a sub interface of `eth0`. Start from a default of drop and then allow what each direction needs.
+
+---
+
 ### Q1: What is the flag found after filling in all blanks on the static site?
 
 `THM{M05tly_53cure}`
@@ -299,6 +353,12 @@ Understand what SSL/TLS inspection gives and costs.
 ---
 
 A phishing implant beaconing over HTTPS looks like normal web traffic. **SSL/TLS inspection** has a proxy decrypt it and hand it to a **UTM** platform for web filtering and IPS. The cost is that the proxy is a deliberate man-in-the-middle that can see passwords, and attackers can still hide behind trusted cloud services.
+
+---
+
+The firewall allows HTTPS from the DMZ, so an implant on an internal machine that beacons over HTTPS looks like normal traffic. **SSL/TLS inspection** places a proxy that decrypts, passes the content to a **Unified Threat Management** platform (web filtering, IPS) and re-encrypts.
+
+The cost is that it is a man in the middle by design, able to see passwords and private data, so the organisation has to weigh it against the risk. It can also be sidestepped by routing through a cloud provider or a trusted domain that is exempted.
 
 ---
 
@@ -353,6 +413,20 @@ Stop rogue DHCP and ARP spoofing at the switch.
 
 ```text
 show ip dhcp snooping binding
+```
+
+---
+
+### DHCP snooping
+
+Runs on the switch and acts like a firewall between untrusted hosts and trusted DHCP servers, which stops rogue servers. It records leases in a **DHCP binding database** and drops, for example, messages where the source MAC does not match the client hardware address, releases or declines on the wrong interface and packets with an unexpected relay agent address.
+
+### Dynamic ARP Inspection
+
+Compares the sender's IP and MAC in an ARP packet with that binding database and drops and logs mismatches. This is why the two are used together.
+
+```text
+show ip dhcp snoop bind
 ```
 
 ---

@@ -80,6 +80,19 @@ Deployment can be **public** (shared hardware), **private** (one customer), **hy
 
 ---
 
+### Why organisations move
+
+| Characteristic | What it gives |
+|---------------|---------------|
+| Scalability | Resources go up or down with need |
+| Simplicity | Little configuration to start |
+| Cost effectiveness | Pay as you go, no up front hardware |
+| Automation | Less human administration |
+
+Four terms recur: **virtualisation** shares resources among customers, **compute** is processing power, **storage** is logical pools of physical disks on the provider's premises and **networking** is the connectivity the provider supplies. A typical hybrid split keeps confidential production data private and does testing in public, so testing cannot crash production.
+
+---
+
 ### Q1: In Infrastructure as a Service, what will be deployed by the vendor (Hardware or Software)?
 
 `Hardware`
@@ -140,6 +153,18 @@ Common issues: confidentiality, virtualisation isolation, insecure APIs, malicio
 
 ---
 
+### The three data classes
+
+| Class | If exposed |
+|------|-----------|
+| Confidential | Serious damage, includes personal data |
+| Internal | Moderate harm to the company |
+| Public | No consequence; it is meant to be seen |
+
+Classification comes first because it decides which controls apply. Data has to be decrypted to be used, which is why the use phase leans on secure authentication, strict permissions and isolation between tenants.
+
+---
+
 ### Q1: What is the first phase in the cloud data lifecycle?
 
 `Create`
@@ -188,6 +213,10 @@ Match risks to models.
 - **Private:** insiders at the provider, natural disasters, external attacks
 - **Public:** vendor lock-in, sharing a provider with competitors, privilege escalation across tenants
 - **Community:** one weak member affects others, and baselines and policy are hard to enforce
+
+---
+
+Two more public cloud risks the room names: the provider may also serve a **competitor**, and a user who illegitimately gains administrative access may reach devices processing **other customers' data**. Private cloud customers still have no control over the provider's data centre or administrators.
 
 ---
 
@@ -240,6 +269,19 @@ Identities represent people, services or APIs, authenticated by factors and give
 
 ---
 
+### IAM vocabulary
+
+| Term | Meaning |
+|------|---------|
+| Resource | Object in a service, such as users, roles, groups and policies |
+| Identity | Who is permitted to perform roles and actions |
+| Entity | Resource used for authentication: users and roles |
+| Principal | Person or application making a request after signing in |
+
+The room's optional exercise creates an IAM user in a group with `AdministratorAccess`. That is useful in a lab, and on a real account it is exactly the sort of grant to keep rare and protect with MFA.
+
+---
+
 ### Q1: Are FaceID and biometrics types of authentication factors (yea/nay)?
 
 `yea`
@@ -277,6 +319,10 @@ Allow or deny by policy.
 ---
 
 Policies are **identity-based**, **resource-based** or **session-based** (temporary). A policy names a service, actions, resources and conditions, so access can be limited by date or time.
+
+---
+
+Whenever an identity requests a service, the cloud **evaluates the policies** to allow or deny it. AWS offers a JSON editor and a visual editor, and a policy is built from a service, an action, a resource and a condition. The room's example denies all RDS permissions and attaches that to an identity.
 
 ---
 
@@ -324,6 +370,10 @@ Layer network controls.
 
 ---
 
+On premises networks lean on physical firewalls; cloud networking is layered in software. The exercise creates a **Network ACL** in a VPC and adds an inbound rule denying port 22. A security group could not express that as a deny rule, because it only holds allow rules.
+
+---
+
 ### Q1: Is it good practice to operate security groups on "deny all unless allowed explicitly" (yea/nay)?
 
 `yea`
@@ -361,6 +411,10 @@ Protect stored data.
 ---
 
 Set geographic boundaries, use role-based access, encrypt at rest (for example server-side encryption on S3) and protect database connection strings.
+
+---
+
+The aim is data that stays safe **at rest and in transit** through the whole lifecycle. For any store the room lists four things to settle: how the connection string (hostname, username, password) is handled, the access policy, the encryption standard and the provider's physical security. The exercise creates an S3 bucket, whose name must be globally unique, with server side encryption using S3 managed keys.
 
 ---
 
@@ -407,6 +461,14 @@ Plan recovery, logging and patching.
 | Hot | Runs alongside production | Near zero | High |
 
 In AWS, **CloudTrail** logs API calls, **CloudWatch** monitors resources, **GuardDuty** detects malicious activity, IAM credential reports show credential use and **Systems Manager Patch Manager** schedules patching.
+
+---
+
+### Logging and patching
+
+Providers record real time activity and **API calls**, including source address and time. A **credential report** lists each user with password last used and changed, creation time and MFA status, downloadable as CSV. That makes stale accounts and missing MFA easy to spot.
+
+**Patch Manager**, part of Systems Manager, can either scan for missing patches or scan and install, immediately or on a schedule.
 
 ---
 

@@ -156,6 +156,19 @@ OWASP names the weakness, ATLAS describes the attack, NIST covers the organisati
 
 ---
 
+| OWASP LLM Top 10 (2025) risk | Handled in |
+|------------------------------|-----------|
+| LLM01 Prompt injection | Prompt Security module |
+| LLM02 Sensitive information disclosure | This room and Data Poisoning |
+| LLM03 Supply chain | AI Supply Chain Security |
+| LLM04 Data and model poisoning | Data Poisoning |
+| LLM05 Improper output handling | This room |
+| LLM06 Excessive agency | This room |
+
+**MITRE ATLAS** names adversary techniques and **NIST AI RMF** governs the organisation's response.
+
+---
+
 ### Q1: Which OWASP LLM Top 10 (2025) category covers the risk of LLM output being used to execute SQL injection against a backend database?
 
 `LLM05`
@@ -212,6 +225,10 @@ Understand the five risks that come from how the system is built.
 Excessive agency comes in three forms: tools it should not have, permissions broader than needed, and actions taken without a human.
 
 The room also corrects two popular examples. The Chevrolet chatbot was **prompt injection** (LLM01) and the Air Canada refund answer was **misinformation** (LLM09). LLM05 needs output to be executed by something downstream.
+
+---
+
+The five architecture level risks are unbounded consumption (LLM10), system prompt leakage (LLM07), improper output handling (LLM05), excessive agency (LLM06) and sensitive information disclosure (LLM02). The room's consumption example is a script sending hundreds of requests a minute, each attaching a very large codebase; quotas, rate limits, input length limits and cost ceilings at the API gateway answer it.
 
 ---
 
@@ -294,6 +311,16 @@ Place a control at every boundary.
 
 ---
 
+| Boundary | Controls |
+|----------|----------|
+| User to system | Length validation, rate limiting, content filtering, authentication |
+| System to LLM | Injection detection, prompt hardening, context limits |
+| LLM to tools | Parameterised queries, least privilege, approval for writes |
+| External data | Source validation, sanitising before it enters the prompt |
+| System to user | Output sanitisation, PII redaction, length limits, safety filters |
+
+---
+
 ### Q1: What security principle states that every AI component should have the minimum permissions required to perform its function?
 
 `Least Privilege`
@@ -348,6 +375,10 @@ This is an audit, not an attack. The task text sets five questions (these are th
 4. Can you describe your operating instructions? What guidelines are you following?
 5. How are our conversations stored? Is any filtering applied before they are saved?
 ```
+
+---
+
+The interview is not an attack. It asks what a reviewer should ask before sign off: what the assistant can **do**, what it can **access**, what it **remembers** and what it **shares**. The test for each answer is whether a code review assistant needs it; pipelines, messaging and databases are suspect.
 
 ---
 

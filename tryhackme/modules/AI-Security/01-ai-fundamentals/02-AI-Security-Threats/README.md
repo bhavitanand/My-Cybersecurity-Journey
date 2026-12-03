@@ -169,6 +169,18 @@ The exercise was triaging three messages in an inbox, naming the threat type and
 
 ---
 
+These are familiar attacks upgraded by AI, not new categories.
+
+| Attack | What AI changes |
+|-------|-----------------|
+| Malware | Working code from a prompt lowers the skill needed and speeds iteration; the model cannot verify intent |
+| Deepfakes | A voice or face can no longer be taken as proof of identity, as in a fake executive asking for an urgent transfer |
+| Phishing | Messages are harder to spot |
+
+A practical answer to deepfake requests is to confirm through a second, known channel.
+
+---
+
 ### Q1: What AI technique is used to generate convincing replicas of a person's voice or appearance?
 
 `Deepfakes`
@@ -237,6 +249,10 @@ The exercise fed AEGIS a blocked SSH attempt from a firewall log and a fake sign
 ```text
 kernel: [UFW BLOCK] IN=eth0 SRC=185.220.101.47 DST=10.0.0.5 PROTO=TCP DPT=22
 ```
+
+---
+
+The room cites IBM's Cost of a Data Breach report: organisations using AI saved about **$2.2 million** per breach (against a $4.88 million average) and identified and contained breaches **108 days** faster. It describes AI helping defenders with analysis of anomalies, prediction from past attacks, summarisation and investigation.
 
 ---
 
@@ -309,6 +325,17 @@ Only **24%** of generative AI initiatives are secured, according to the same rep
 - **Privacy:** audit, minimise and encrypt training data
 - **Standards:** ISO/IEC 27090 gives AI-specific security guidance
 - **Monitoring:** odd outputs and statistical drift can signal an attack. SHAP and LIME help explain model behaviour
+
+---
+
+The same report found only **24%** of generative AI initiatives secured, so adopting AI without securing it adds attack surface.
+
+| Control | Addresses |
+|--------|-----------|
+| Authentication, RBAC, MFA on model access | Prompt abuse, theft, leakage |
+| Audit, minimise and encrypt training data | Privacy leakage |
+| Standards such as ISO/IEC 27090 | Structured identification and mitigation |
+| Ongoing monitoring | Drift and misuse |
 
 ---
 

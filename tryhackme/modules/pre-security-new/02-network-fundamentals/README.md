@@ -27,4 +27,4 @@ Unchanged rooms from the Legacy path. Full notes live in the Legacy module.
 
 # Room Notes & Key Learnings
 
-Notes for these rooms are in the Legacy path: [`02-network-fundamentals`](../../pre-securiy-legacy/02-network-fundamentals).
+Notes for these rooms are in the Legacy path: [`02-network-fundamentals`](../../pre-security-legacy/02-network-fundamentals).

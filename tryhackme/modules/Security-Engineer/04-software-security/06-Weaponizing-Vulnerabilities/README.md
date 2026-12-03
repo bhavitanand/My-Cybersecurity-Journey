@@ -110,6 +110,19 @@ Product launch, discovery, proof of concept, patch development, patch release an
 
 ---
 
+The room cites the US Department of Defense framework, with stages **discovery, coordination, mitigation, management and lessons learned**, and walks one flaw through them:
+
+1. Product launched
+2. Vulnerability discovered (a **0-day** if not yet public)
+3. Proof of concept or exploit developed
+4. Patch developed
+5. Patch released
+6. Patch installed
+
+The last two steps are separate, and the gap between them is where many attacks happen.
+
+---
+
 ### Q1: A vulnerability not patched by the vendor and unknown to most people is called a?
 
 `0-day`
@@ -168,6 +181,10 @@ A **0-day** can take days to years to find and develop and is usually targeted. 
 
 ---
 
+An **n-day** is an exploit for a flaw that already has a patch, n being days since release. Attackers can reverse engineer a patch to find the flaw, and the room notes most public exploits appear in the first week after release. Some vendors delay the CVE announcement to give customers time.
+
+---
+
 ### Q1: Can it take days, months or even years to develop a 0-day exploit? (yea/nay)
 
 `yea`
@@ -214,6 +231,19 @@ Know the stages of a chain.
 ---
 
 Reconnaissance, initial exploit, privilege escalation, persistence, lateral movement and finally remote code execution at the level the attacker wants. Patching and segmentation can break the chain at any link.
+
+---
+
+| Stage | What the attacker does |
+|------|-------------------------|
+| Reconnaissance | Learn the target and its weaknesses |
+| Initial exploit | First access |
+| Privilege escalation | Gain higher rights |
+| Persistence | Keep access after a patch |
+| Lateral movement | Reach other systems |
+| RCE | Run arbitrary code with the highest rights |
+
+Individually minor flaws can matter greatly once chained.
 
 ---
 
@@ -272,6 +302,10 @@ Turn SQL injection into remote code execution.
 ---
 
 The target web app's login form responded differently to a plain email than to one carrying a single quote, a classic sign of **SQL injection**. From there, an automated SQL injection tool was pointed at the vulnerable parameter; once the injection was confirmed, the tool used the database's own file-write features to drop a small helper file onto the web server, giving a basic command-execution foothold. From that foothold, the room has you place a second, attacker-controlled script in the web root that accepts a command parameter and runs it, turning a one-off injection into a standing backdoor. The lesson is the chain itself: one input-validation flaw led to file write access, which led to persistent code execution, each step only possible because the one before it worked.
+
+---
+
+The case study is a ChatAI web app where the chain is **SQL injection → arbitrary file upload → remote code execution**. The first clue is a differing response when a quote is added to a valid email on the login form, compared with the plain address.
 
 ---
 
@@ -343,6 +377,16 @@ Use scripts and platforms to scale security work.
 - **SOAR platforms** (such as Shuffler.io, Splunk) centralise and automate incident response and integrate with firewalls, IDS and SIEM
 
 Good practice: test in a controlled environment first, document scripts, log what runs, review regularly and keep tools patched.
+
+---
+
+| Means | Use |
+|------|-----|
+| Scripts (Python, PowerShell, Bash, PHP) | Log searching, scanning, data collection |
+| Schedulers (cron, Task Scheduler) | Run scans, backups and updates on time |
+| SOAR | Orchestrate and automate response |
+
+Automation reduces time and human error. The room's example reads an error log for suspicious words; test such scripts, since a variable name mismatch silently finds nothing.
 
 ---
 

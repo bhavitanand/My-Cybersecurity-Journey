@@ -25,4 +25,4 @@ Unchanged rooms from the Legacy path. Full notes live in the Legacy module.
 
 # Room Notes & Key Learnings
 
-Notes for these rooms are in the Legacy path: [`01-introduction-to-cyber-security`](../../pre-securiy-legacy/01-introduction-to-cyber-security).
+Notes for these rooms are in the Legacy path: [`01-introduction-to-cyber-security`](../../pre-security-legacy/01-introduction-to-cyber-security).

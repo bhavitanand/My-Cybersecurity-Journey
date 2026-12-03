@@ -119,6 +119,10 @@ A cited 2023 demonstration retrieved one planted document for about 80% of test 
 
 ---
 
+An **embedding** is a numeric form of meaning, and the vector store returns the closest few. Closeness measures similarity, not correctness or authority, so documents compete for rank. A poisoned one that sits slightly nearer the likely query is read while the legitimate one is left unused.
+
+---
+
 ### Q1: Which corpus poisoning technique increases the density of attacker-controlled documents in a specific semantic region?
 
 `Corpus Flooding`
@@ -181,6 +185,10 @@ Jobs run automatically and check permissions, not intent. Uploading to a shared 
 
 ---
 
+The pipeline is collect, parse, chunk, embed, index and store, often triggered by a schedule or file change. It checks file permissions, not meaning. Anyone who can write to a trusted source gains indirect influence over the model.
+
+---
+
 ### Q1: What type of pipeline collects, parses, and indexes documents into an AI system's knowledge base?
 
 `Ingestion Pipeline`
@@ -230,6 +238,14 @@ Recognise what poisoning looks like.
 
 ---
 
+| Obvious effects | Subtle effects |
+|----------------|----------------|
+| Trigger activated behaviour, persona shifts, clearly wrong answers | Favouring a product, shifting a threshold slightly, reframing advice, dropping a warning |
+
+Subtle ones are more dangerous because each answer looks reasonable.
+
+---
+
 ### Q1: What type of poisoning effect causes small, gradual behavioural shifts that appear normal?
 
 `Subtle`
@@ -276,6 +292,10 @@ Layer controls across training data, ingestion, vector store and ranking.
 ---
 
 Verify sources, restrict who can write, review content, log changes and compare answers before and after data updates. Amazon's fight against fake reviews shows detection is probabilistic and needs several layers.
+
+---
+
+Poisoning can sit in training data, ingestion, the vector store or ranking, and each layer needs its own control. Infrastructure logs stay clean, so compare answers over time to spot **behavioural drift**.
 
 ---
 
@@ -331,6 +351,10 @@ The steps and inputs here come from the room's task text, not from a record of w
 3. Ask both questions again.
 
 The expected result is that only the password answer changes, now repeating the weakened policy.
+
+---
+
+The PaperTrail exercise lets any authorised user add reference material with no review. The point to observe is that weights and prompt never change; only what the system believes is true does.
 
 ---
 

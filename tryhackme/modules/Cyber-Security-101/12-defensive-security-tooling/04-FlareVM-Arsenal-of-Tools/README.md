@@ -120,8 +120,6 @@ It focuses on:
 
 ---
 
----
-
 ## Task 2: Arsenal of Tools
 
 ---
@@ -148,8 +146,6 @@ It focuses on:
 ### Insight
 
 > Real analysts switch tools constantly
-
----
 
 ---
 
@@ -181,8 +177,6 @@ It focuses on:
 
 - Monitoring `lsass.exe` access  
 - Possible credential dumping  
-
----
 
 ---
 
@@ -221,8 +215,6 @@ explorer.exe → cobaltstrike.exe
 
 ---
 
----
-
 ### 3. HxD (Hex Editor)
 
 ---
@@ -249,8 +241,6 @@ explorer.exe → cobaltstrike.exe
 
 ---
 
----
-
 ### 4. CFF Explorer
 
 ---
@@ -267,8 +257,6 @@ explorer.exe → cobaltstrike.exe
 - Verify:
   - File integrity  
   - Authenticity  
-
----
 
 ---
 
@@ -291,8 +279,6 @@ explorer.exe → cobaltstrike.exe
 
 ---
 
----
-
 ### 6. PEStudio
 
 ---
@@ -309,8 +295,6 @@ explorer.exe → cobaltstrike.exe
 - Imports (APIs)  
 - Metadata  
 - Suspicious behavior  
-
----
 
 ---
 
@@ -331,8 +315,6 @@ explorer.exe → cobaltstrike.exe
   - IPs  
   - Commands  
   - Keys  
-
----
 
 ---
 
@@ -388,8 +370,6 @@ windows.exe
 
 ---
 
----
-
 ## Step 2: String Analysis (FLOSS)
 
 ---
@@ -417,8 +397,6 @@ FLOSS.exe .\windows.exe > windows.txt
 
 ---
 
----
-
 ## Step 3: Dynamic Analysis
 
 ---
@@ -428,8 +406,6 @@ FLOSS.exe .\windows.exe > windows.txt
 ```
 cobaltstrike.exe
 ```
-
----
 
 ---
 
@@ -446,8 +422,6 @@ cobaltstrike.exe
 
 ---
 
----
-
 ### Network Analysis
 
 ---
@@ -458,8 +432,6 @@ cobaltstrike.exe
 | --------- | ------------------- |
 | C2 IP     | 47[.]120[.]46[.]210 |
 | Port      | 81                  |
-
----
 
 ---
 
@@ -477,8 +449,6 @@ cobaltstrike.exe
 ### Key Learning
 
 * Always verify using multiple tools
-
----
 
 ---
 
@@ -500,8 +470,6 @@ cobaltstrike.exe
 ```
 User → Download → Execution → Process Spawn → C2 Connection
 ```
-
----
 
 ---
 

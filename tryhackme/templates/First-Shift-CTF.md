@@ -7,7 +7,7 @@
 
 ---
 
-## 📌 Scenario Overview
+## Scenario Overview
 
 This room simulates a SOC analyst’s first shift, starting with a suspicious VPN login alert and escalating into a full malware and threat intelligence investigation.
 
@@ -15,7 +15,7 @@ The objective was to validate alerts, analyze infrastructure, investigate a susp
 
 ---
 
-## 🎯 Investigation Objectives
+## Investigation Objectives
 
 - Validate a suspicious VPN login using threat intelligence
 - Assess IP reputation and associated services
@@ -26,9 +26,9 @@ The objective was to validate alerts, analyze infrastructure, investigate a susp
 
 ---
 
-## 🧭 Investigation Walkthrough
+## Investigation Walkthrough
 
-### 🔹 Task 3: Initial Alert Triage — Suspicious VPN Login
+### Task 3: Initial Alert Triage — Suspicious VPN Login
 
 **Alert:**  
 Unusual VPN login for `susan.martin@probablyfine.thm` from Singapore.
@@ -46,7 +46,7 @@ User confirmation is critical — false assumptions lead to missed incidents.
 
 ---
 
-### 🔹 Task 4: IP Intelligence & Infrastructure Context
+### Task 4: IP Intelligence & Infrastructure Context
 
 **Tools Used:**
 - TryDetectThis (Threat Intelligence)
@@ -61,7 +61,7 @@ Infrastructure reuse is often more reliable than single IP reputation.
 
 ---
 
-### 🔹 Task 5: Malware Identification (Binary Analysis)
+### Task 5: Malware Identification (Binary Analysis)
 
 **Suspicious File:**
 - Filename: `zY9sqWs.exe`
@@ -77,7 +77,7 @@ Infrastructure reuse is often more reliable than single IP reputation.
 
 ---
 
-### 🔹 Task 6: Infrastructure & Campaign Correlation
+### Task 6: Infrastructure & Campaign Correlation
 
 **Observed Domains:**
 - `joyfulhezart.tech`
@@ -94,7 +94,7 @@ Certificates are powerful for identifying malware campaigns.
 
 ---
 
-### 🔹 Task 7: Threat Intelligence Report Correlation
+### Task 7: Threat Intelligence Report Correlation
 
 **Report Identified:**
 > *Behind the Curtain: How Lumma Affiliates Operate*
@@ -106,7 +106,7 @@ Certificates are powerful for identifying malware campaigns.
 
 ---
 
-### 🔹 Task 8: Affiliate Behavior & MITRE ATT&CK Mapping
+### Task 8: Affiliate Behavior & MITRE ATT&CK Mapping
 
 **Notable Affiliate Activity:**
 - Mexican-based affiliate using multiple infostealers
@@ -120,7 +120,7 @@ Affiliates used AnonRDP to acquire anonymous VPS infrastructure for operations.
 
 ---
 
-## 🔧 Tools & Platforms Used
+## Tools & Platforms Used
 
 - TryHackMe
 - TryDetectThis
@@ -130,7 +130,7 @@ Affiliates used AnonRDP to acquire anonymous VPS infrastructure for operations.
 
 ---
 
-## 🧠 Key Lessons Learned
+## Key Lessons Learned
 
 1. Threat intel is about **patterns**, not single indicators
 2. Malware ecosystems are **collaborative**, not isolated
@@ -139,7 +139,7 @@ Affiliates used AnonRDP to acquire anonymous VPS infrastructure for operations.
 
 ---
 
-## 📚 Concepts to Revisit
+## Concepts to Revisit
 
 - Malware-as-a-Service (MaaS)
 - Certificate-based infrastructure clustering
@@ -148,7 +148,7 @@ Affiliates used AnonRDP to acquire anonymous VPS infrastructure for operations.
 
 ---
 
-## 🔗 References
+## References
 
 - TryHackMe — First Shift CTF
 - Recorded Future — Lumma Affiliate Analysis

@@ -115,6 +115,17 @@ PCI DSS requires audit logs retained for a year, with 90 days immediately availa
 
 ---
 
+SIEMs are typically built from a **forwarder** (sends), an **indexer** (stores and indexes) and a **search head** (queries). Ingestion can be by agent or forwarder, port forwarding, syslog or manual upload.
+
+| Storage | For | Media |
+|--------|-----|-------|
+| Hot | Frequently accessed data | Fast storage |
+| Cold | Rarely accessed archives | Low cost disks or tape |
+
+Ingestion is the main point of failure for accountability, and storage fails more through accidents, such as a deleted index or corrupted device, than through attackers. Compliance may require keeping logs for a set period, and they must still be demonstrably unaltered.
+
+---
+
 ### Q1: What component of an SIEM is responsible for searching data?
 
 `search head`
@@ -170,6 +181,16 @@ A single log type rarely tells the whole story; combining types lets one validat
 
 ---
 
+| Kind | Examples |
+|------|----------|
+| Manual | Change logs |
+| Automated | System and application logs |
+| Other, often for compliance | Email and messaging logs |
+
+A good source gives the detail an investigation needs. Two kinds can validate each other, for example a firewall log against a system log. Overlapping sources that raise the same alerts add noise and cost.
+
+---
+
 ### Q1: A change log is an example of what log source?
 
 `Manual`
@@ -219,6 +240,10 @@ Correlate sources into one story.
 
 ---
 
+**Correlation** builds relationships between data so they tell one story. If a user creates a suspicious DLL, browser history may show they were searching for an installer, while an email log showing a likely phish just before would point the other way. Enrichment adds context to the same effort.
+
+---
+
 ### Q1: What is the process of using multiple log types and sources as part of incident response formally known as?
 
 `correlation`
@@ -256,6 +281,10 @@ Correlate a real dataset in Splunk.
 ---
 
 Working in the provided Splunk instance, the questions build from the total indexed events down to one user's specific activity, tracing a suspicious utility and the process event that followed it.
+
+---
+
+The exercise uses a preloaded Splunk dataset. The purpose is to correlate several log sources so that an action can be tied to a user with evidence that holds up.
 
 ---
 

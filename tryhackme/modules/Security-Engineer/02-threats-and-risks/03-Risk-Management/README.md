@@ -72,6 +72,10 @@ Coffee near a keyboard can be handled three ways: keep it away (avoidance), drin
 
 ---
 
+The room starts with coffee at the desk: finish the coffee first (**avoidance**), drink while working knowing it could spill (**acceptance**) or buy a spill resistant keyboard (**reduction**). Risk management is identifying, assessing and responding to risk, and for information systems that means threats to the system and its resources.
+
+---
+
 ### Q1: You decide to carry an extra laptop to a workshop in case your main laptop fails. What would you call this response to risk?
 
 `Risk Reduction`
@@ -125,6 +129,16 @@ Define the words used throughout.
 | Risk | Probability of a threat exploiting a vulnerability and harming the business |
 
 Threats are **human-made** (cyber attack, arson, unrest), **technical** (power or hardware failure) or **natural** (flood, earthquake). Assets include hardware, software, data and documentation.
+
+---
+
+| Threat category | Examples |
+|----------------|---------|
+| Human made | Cyber attacks, war, unrest, industrial accidents, arson |
+| Technical | Power cuts, hardware or software failure, breaches |
+| Natural | Earthquakes, floods, which depend on location |
+
+A human made threat need not be technical: arson can stop a business as completely as an attack. A vulnerability can come from a bug, misconfiguration or outdated protection. Assets are anything of value the organisation relies on, tangible or not.
 
 ---
 
@@ -200,6 +214,10 @@ The room follows four NIST steps: frame, assess, respond and monitor.
 
 ---
 
+NIST SP 800-30 describes four activities that repeat: **frame, assess, respond, monitor**.
+
+---
+
 ### Q1: What is the name of the risk assessment methodology developed by NIST?
 
 `NIST SP 800-30`
@@ -218,6 +236,117 @@ The NIST publication for risk assessment.
 ### Common Struggles
 
 - Choosing a heavy method for a small question
+
+---
+
+## Task 4: Frame Risk
+
+**Room Objective:**  
+Set the context that later decisions work within.
+
+---
+
+### Key Learning
+
+- Framing produces the **risk management strategy**
+- It records assumptions, constraints, tolerance and priorities
+
+---
+
+| Element | Question | Accounting firm example (data theft) |
+|--------|----------|--------------------------------------|
+| Assumptions | Likelihood and impact? | Client data makes it a target; impact on reputation would be disastrous |
+| Constraints | What limits the response? | Mainly budget for security, training and staff |
+| Tolerance | What is acceptable? | Data theft cannot be tolerated |
+| Priorities and trade offs | What matters most? | A trustworthy reputation for confidentiality and integrity |
+
+---
+
+### Insight
+
+> Without an agreed tolerance, nobody can say whether a risk is acceptable
+
+---
+
+### Common Struggles
+
+- Assessing risks before agreeing what the business can live with
+
+---
+
+## Task 5: Assess Risk
+
+**Room Objective:**  
+Determine threats, vulnerabilities, impact and likelihood.
+
+---
+
+### Key Learning
+
+- Four things to establish: **threat, vulnerability, impact, likelihood**
+- A severe impact with negligible likelihood can matter less than a likely, moderate one
+
+---
+
+| Example | Threat | Vulnerability | Impact | Likelihood |
+|--------|--------|--------------|--------|-----------|
+| Beachfront office with no recorded tsunami | Tsunami | Office by the sea | Equipment destroyed | Negligible |
+| Prestigious university | Ransomware groups | Data held on computer systems | Work disrupted until restored from backup | High |
+
+The university's research has no resale value, but that does not protect it: ransomware only needs the owner to want it back.
+
+---
+
+### Insight
+
+> Ask what the data is worth to its owner, not only to a thief
+
+---
+
+### Common Struggles
+
+- Judging risk by impact alone
+
+---
+
+## Task 6: Risk Analysis
+
+**Room Objective:**  
+Rate risks with words or with money.
+
+---
+
+### Key Learning
+
+- **Qualitative:** ratings such as high, medium and low
+- **Quantitative:** money values
+- `SLE = AssetValue x EF` and `ALE = SLE x ARO`
+
+---
+
+Qualitative analysis matches probability against impact: unlikely and trivial is low, likely and significant is high.
+
+| Term | Meaning | Laptop and ransomware example |
+|------|---------|------------------------------|
+| Asset value | Money value | $10,000 (laptop $1,000, data $9,000) |
+| EF, exposure factor | Share of value lost | 90% |
+| SLE, single loss expectancy | Loss from one occurrence | $9,000 |
+| ARO, annualised rate of occurrence | Times per year | 0.5 (once every two years) |
+| ALE, annualised loss expectancy | Expected loss per year | $4,500 per laptop |
+
+The example assumes there is no backup copy.
+
+---
+
+### Insight
+
+> ALE is the number that a safeguard's cost is compared against
+
+---
+
+### Common Struggles
+
+- Using the laptop's price and forgetting the value of the data
 
 ---
 
@@ -250,6 +379,25 @@ Value of safeguard = ALE before - ALE after - annual cost
 ```
 
 Antivirus costing 120 a year that drops ARO from 0.5 to 0.02 gives 4,500 - 180 - 120 = **4,200**, so it is justified. A negative value means it is not.
+
+---
+
+| Response | Meaning | Example |
+|---------|---------|---------|
+| Avoid | Stop the risky activity | No internet access on a bank's computers |
+| Transfer | Share it | Fire insurance |
+| Mitigate | Reduce it with controls | Antivirus instead of blocking everything |
+| Accept | Keep it knowingly | Countermeasure costs more than the loss |
+
+**Ignoring** a risk is not one of the options: accepting means it was analysed first.
+
+### Is a safeguard worth it?
+
+```text
+Value of safeguard = ALE before - ALE after - annual cost of safeguard
+```
+
+A positive value justifies it. The room's case prices antivirus at $120 per laptop per year against an ALE of $4,500 before it. The safeguard may change the exposure factor, the rate or both, so ALE is recalculated.
 
 ---
 
@@ -297,6 +445,14 @@ Keep checking after responding.
 
 ---
 
+| Monitoring | Watches for | Example |
+|-----------|-------------|---------|
+| Effectiveness | Controls that stopped working | Complex password rules leading to passwords on sticky notes |
+| Change | New business or systems | Acquisitions, new equipment, migrations |
+| Compliance | New laws, policies and audit findings | Unaddressed findings can bring fines |
+
+---
+
 ### Q1: You want to confirm whether the new policy enforcing laptop disk encryption is helping mitigate data breach risk. What are you monitoring?
 
 `Effectiveness`
@@ -327,6 +483,42 @@ Legal and regulatory change is compliance monitoring.
 
 ---
 
+## Task 9: Supply Chain Risk Management
+
+**Room Objective:**  
+Count the risk that arrives through suppliers.
+
+---
+
+### Key Learning
+
+- Risk comes with **hardware, software and services**
+- Good internal controls do not cover a compromised supplier
+
+---
+
+| Supplier type | Risk | Accounting firm example |
+|--------------|------|------------------------|
+| Hardware | Hardware Trojan | Computers from a local shop that also maintains them |
+| Software | Trojan added, even to source code | Accounting software from a developer |
+| Service | Downtime or breach | Email provider |
+
+Check a provider's security programme before relying on it.
+
+---
+
+### Insight
+
+> My risk includes the security of people I do not employ
+
+---
+
+### Common Struggles
+
+- Assessing only systems the organisation owns
+
+---
+
 ## Task 10: Putting It All Together
 
 **Room Objective:**  
@@ -345,6 +537,10 @@ Apply the formulas to several safeguards.
 **Supply chain risk** (the previous task) comes from hardware, software and service suppliers: a hardware Trojan, code planted in accounting software or a breached email provider. Your own controls do not cover a supplier's.
 
 For each safeguard here, work out the ALE before and after, then subtract the annual cost.
+
+---
+
+For each safeguard I calculate ALE twice, before with the current rate and after with the reduced one, then subtract the annual cost. A negative result means the control costs more than it saves.
 
 ---
 

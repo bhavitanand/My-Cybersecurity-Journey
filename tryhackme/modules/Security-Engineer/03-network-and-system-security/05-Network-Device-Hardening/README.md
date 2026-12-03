@@ -78,6 +78,17 @@ Know what the devices face.
 
 ---
 
+**Endpoints** create and consume data (laptops, phones, printers, servers, IoT). **Network devices** move and filter it (switches, routers, load balancers, VPN and IPS devices).
+
+| Threat | Typical vectors |
+|-------|----------------|
+| Unauthorised access | Password attacks, exploits, phishing administrators |
+| Denial of service | Floods, resource handling flaws, crafted packets |
+| Man in the middle | ARP and DNS spoofing, rogue access points |
+| Privilege escalation | Shared or weak admin passwords, flaws, misconfiguration |
+
+---
+
 ### Q1: The device that is used to control and manage network resources is called?
 
 `Network device`
@@ -131,6 +142,16 @@ Patch, disable unused services and ports, apply least privilege, change default 
 | SNMP traps | Event notifications |
 | NetFlow | Traffic flow records |
 | Packet capture | Full traffic |
+
+---
+
+- Patch operating systems and applications
+- Disable unneeded services and ports
+- Least privilege
+- Monitor logs and back up configurations
+- Replace default passwords; at least ten mixed characters
+- MFA for administration
+- Use HTTPS, SSH, TLS and IPsec, and block insecure protocols
 
 ---
 
@@ -195,6 +216,17 @@ Also keep the software updated and run it under a dedicated low-privilege accoun
 
 ---
 
+OpenVPN settings are in `/etc/openvpn/server/server.conf`:
+
+```bash
+sudo nano /etc/openvpn/server/server.conf
+sudo systemctl restart openvpn-server@server.service
+```
+
+The `cipher` directive picks the encryption, for example `AES-256-CBC` (AES, 256 bit key, Cipher Block Chaining). The room groups hardening into strong encryption, secure authentication including MFA, and keeping the software updated.
+
+---
+
 ### Q1: Update the config file to use cipher AES-128-CBC. What is the flag value linked with the cipher directive?
 
 `THM{CIPHER_UPDATED_1101}`
@@ -255,6 +287,18 @@ In the web interface:
 - **Administration:** change the default password, configure SSH and keys
 - **Startup:** remove unneeded scripts and watch for added ones
 - **Wi-Fi:** WPA2 or WPA3, new passwords
+
+---
+
+On the OpenWrt router in the lab:
+
+| Step | Where |
+|-----|-------|
+| Hostname, time zone, logging level | System → System |
+| Change default password | System → Administration |
+| Enable secure management protocols | HTTPS and SSH |
+
+Correct time is what lets router logs be compared with other sources.
 
 ---
 
@@ -330,6 +374,16 @@ Review rules and add enterprise controls.
 
 ---
 
+| Technique | Use |
+|----------|-----|
+| Traffic rules | For example block a known C2 destination (Network → Firewall → Traffic Rules) |
+| Monitor traffic | Realtime graphs; unexplained large uploads are a warning |
+| Port forwarding | Expose only what is needed; attackers can add rules for C2 |
+| Scheduled tasks | Check cron entries for additions |
+| Firmware updates | Apply regularly |
+
+---
+
 ### Q1: What is the name of the rule that accepts ICMP traffic from source zone WAN to this device?
 
 `Allow-Ping`
@@ -385,6 +439,15 @@ Know the common monitoring tools.
 ---
 
 Nagios, SolarWinds Network Performance Monitor, PRTG and Zabbix give real-time performance and availability views with alerting, which also surfaces security problems.
+
+---
+
+| Tool | Use |
+|-----|----|
+| Nagios | Open source monitoring and alerting |
+| SolarWinds NPM | Performance, mapping and discovery |
+| PRTG | All in one monitoring with traffic analysis |
+| Zabbix | Open source real time monitoring |
 
 ---
 

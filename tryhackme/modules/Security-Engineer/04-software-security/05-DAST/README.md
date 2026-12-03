@@ -128,6 +128,10 @@ ZAP's ordinary spider parses HTML and misses links that scripts create. The **AJ
 
 ---
 
+ZAP's ordinary **spider** (Tools → Spider) follows links found in the HTML, with options to recurse or stay within the subtree. It has no JavaScript engine, so a link built by script, like the lab's `/nospiders-gallery.php`, is missed. The **AJAX spider** drives a real browser and reads the rendered result.
+
+---
+
 ### Q1: What are browsers without a Graphical User Interface called?
 
 `Headless`
@@ -186,6 +190,15 @@ In Scan Policy Manager, **threshold** sets how sure ZAP must be (lower means mor
 
 ---
 
+A **scan policy** (Analyse → Scan Policy Manager) matches tests to the technology. The lab app is Linux, Apache 2.4 and plain PHP with no database, so SQL injection tests waste time.
+
+| Setting | Controls | Trade off |
+|--------|----------|-----------|
+| Threshold | How sure ZAP must be to report | Low gives false positives, high gives false negatives |
+| Strength | How many tests run | Higher finds more and takes longer |
+
+---
+
 ### Q1: Will disabling some test categories help speed up the scanning phase? (Yea/Nay)
 
 `Yea`
@@ -235,6 +248,10 @@ Record the login as a **ZEST script**, create a context, attach the script and a
 
 ---
 
+Pages behind a login are invisible until ZAP can sign in and tell that it is still signed in. The room records the login as a **ZEST script** (a saved series of requests) while browsing through the proxy, then removes requests that are not part of authentication. The HUD should be off for this.
+
+---
+
 ### Q1: Which type of script was used to record the authentication process in ZAP?
 
 `ZEST scripts`
@@ -281,6 +298,10 @@ Scan an API from its description.
 ---
 
 APIs cannot be spidered well, so import the **OpenAPI** (Swagger), SOAP or GraphQL definition (here `/swagger.json`) and active scan it.
+
+---
+
+APIs cannot be spidered, because endpoints do not link to one another. Instead the developers supply a description, and ZAP can import **OpenAPI** (Swagger), **SOAP** or **GraphQL**. The `paths` section lists each endpoint, method and parameter, for example `GET /asciiart/{art_id}`.
 
 ---
 
@@ -338,6 +359,10 @@ zap-api-scan.py -t <url>/swagger.json -f openapi
 ```
 
 The baseline scan is quick enough for each commit but sends no attacks, so it will not show injection flaws.
+
+---
+
+Three decisions to agree with developers: which **stage** runs scans, what **triggers** them (each commit or a schedule) and how **intense** they are. In the lab, code lives in Gitea, Jenkins builds a Docker instance on every commit, and `zap2docker` scans a subset of tests so the pipeline stays quick.
 
 ---
 

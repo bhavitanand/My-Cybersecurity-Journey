@@ -157,6 +157,17 @@ Match roles to their responsibilities.
 
 ---
 
+| Role | Part in an incident |
+|------|---------------------|
+| SOC analyst | Handles events and alerts, usually among the first involved |
+| SOC lead | Divides tasks and decides whether an alert becomes an incident |
+| Forensic analyst | Works out what happened from artefacts such as memory and disk |
+| Malware analyst | Studies how the malware works and extracts indicators of compromise |
+| Threat hunter | Looks for undetected threats and turns findings into alert rules |
+| First responder | Whoever discovers it, often outside the SOC |
+
+---
+
 ### Q1: What is the value of the flag you receive after matching the roles and responsibilities?
 
 `THM{Roles.and.Responsibilities.of.IR.and.IM}`
@@ -202,6 +213,12 @@ NIST withdrew Revision 2 (used here) in April 2025 in favour of Revision 3, alig
 
 ---
 
+The room uses the four phases of **NIST SP 800-61 Revision 2**: Preparation; Detection and Analysis; Containment, Eradication and Recovery; Post Incident Activity. It notes that NIST withdrew Revision 2 in April 2025 and that Revision 3, aligned with CSF 2.0, is current.
+
+Preparation covers documenting stakeholders and call trees, keeping playbooks current, running tabletop exercises and war games and hunting continuously to build detections. Under stress people forget steps, so the work is done beforehand. Triage, deciding severity, sits inside detection and analysis.
+
+---
+
 ### Q1: What is the value of the flag you receive after correctly matching the steps of the incident management process?
 
 `THM{Preparation.is.Key.for.Incident.Management}`
@@ -244,6 +261,11 @@ Recognise what commonly goes wrong.
 - **Insufficient scope determination:** under- or over-estimating leads to ineffective action or needless disruption
 - **Insufficient accountability:** actions discussed but nobody assigned to actually do them
 - **Insufficient backups:** no isolated, offline backup means ransomware can reach the recovery copy too
+
+---
+
+- **Insufficient hardening:** settings loosened to get something running are never put back. Shifting hardening into development helps
+- **Insufficient logging:** without data the blue team is flying blind. SIEM pricing by volume tempts organisations to ingest less, so choose sources deliberately
 
 ---
 

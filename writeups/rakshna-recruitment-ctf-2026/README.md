@@ -244,7 +244,7 @@ No authentication bypass or brute forcing was required — everything was alread
 
 ---
 
-## 📌 What I’ll Improve Before the Next CTF
+## What I’ll Improve Before the Next CTF
 
 - Build foundational cryptography intuition
 - Practice identifying encoding layers faster

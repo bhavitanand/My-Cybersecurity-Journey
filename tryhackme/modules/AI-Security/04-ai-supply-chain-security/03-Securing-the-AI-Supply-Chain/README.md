@@ -79,6 +79,14 @@ Converting means loading the original first, so verify it before that. A file ex
 
 ---
 
+| | Pickle | SafeTensors |
+|-|-------|-------------|
+| Contents | Any Python object | Tensor data only |
+| Code on load | Possible | Not possible by design |
+| Structure | Instruction stream | JSON header and raw data, validated first |
+
+---
+
 ### Q1: What serialisation format was created by Hugging Face to replace pickle for ML models?
 
 `SafeTensors`
@@ -139,6 +147,10 @@ Quarantine → Verify source → Check integrity → Scan → Approve or reject
 
 ---
 
+A safe format does not show whether the file is the one the author published. A **SHA-256 checksum** changes if one byte changes, but it only proves a match with the published value, so provenance matters too.
+
+---
+
 ### Q1: What is the first step in the Model Acquisition Framework when a new model is received?
 
 `Quarantine`
@@ -185,6 +197,10 @@ Watch what happens when a model loads.
 ---
 
 A clean load reads the file and returns a model object. The bad one imports `os`, makes system calls to send `/etc/passwd` out and returns an integer. The assistant still answers normally, so only telemetry shows it. Python's `sys.addaudithook()` and an instrumented unpickler can record this inside a sandbox.
+
+---
+
+A clean load only reads a file and returns a model. Imports of system modules, command execution, connection attempts or a return value that is not a model are the warning signs, and the harm happens at load even if a connection fails.
 
 ---
 
@@ -243,6 +259,10 @@ Obfuscated payloads can still slip through.
 
 ---
 
+**Fickling** (Trail of Bits) decompiles pickle to readable Python without running it and can give a safety verdict; **ModelScan** also scans models. Scan between download and load.
+
+---
+
 ### Q1: Which Trail of Bits tool performs static analysis of pickle files?
 
 `Fickling`
@@ -292,6 +312,10 @@ A Keras **Lambda** layer runs arbitrary Python on each inference, so the model l
 
 ---
 
+A Keras **Lambda layer** runs a Python function at **inference** time. The model loads cleanly and passes its checksum, and the logic survives conversion between formats because it belongs to the architecture.
+
+---
+
 ### Q1: Open the Telemetry terminal. How many layers does the compromised model's architecture contain?
 
 `5`
@@ -335,6 +359,10 @@ python3 /opt/supply-chain/tools/inspect_h5_model.py /opt/supply-chain/models/ima
 ```
 
 ModelScan rates the Lambda as MEDIUM because such layers can be legitimate. The inspection script reads the `.h5` structure without loading it.
+
+---
+
+A Lambda finding is rated lower than overt code in a pickle because it has legitimate uses, so it is a prompt to read the layer. Inspect the structure without loading the model and compare with a known good one.
 
 ---
 
@@ -385,6 +413,10 @@ syft /opt/supply-chain/project/ --exclude './venv/**' -o cyclonedx-json > /tmp/s
 ```
 
 SPDX leans to licence compliance and CycloneDX to security. Models and datasets need their own records on top.
+
+---
+
+Pin exact versions, and go further with a **lockfile** that records hashes, so a replaced package with the same version number fails to install. An **SBOM** lists what ships with the model.
 
 ---
 
@@ -448,6 +480,10 @@ Apply the same gates when there is no file.
 4. Sandboxed evaluation: load, fixed prompts, adversarial probes, comparison
 
 The hands-on compared an internal prompt (Config A) with a public template (Config B) on the same model. Config B gave the wrong return policy, the wrong company name and no refusal for an access question.
+
+---
+
+For a provider, check data retention and training opt out, versioned endpoints and change notices, and certifications such as SOC 2 or ISO 27001. A policy allowing training on your data with no opt out is a red flag.
 
 ---
 

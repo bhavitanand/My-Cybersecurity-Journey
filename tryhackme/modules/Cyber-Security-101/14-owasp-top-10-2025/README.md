@@ -11,7 +11,7 @@ It is essential for understanding **modern attack vectors and defensive strategi
 ---
 
 ### 01 — IAAA Failures  
-[`01-OWASP Top 10 (2025) — IAAA Failures`](./01-OWASP Top 10 (2025) — IAAA Failures)
+[`01-IAAA-Failures`](./01-IAAA-Failures)
 
 - Broken Access Control  
 - Authentication Failures  
@@ -21,7 +21,7 @@ It is essential for understanding **modern attack vectors and defensive strategi
 ---
 
 ### 02 — Application Design Flaws  
-[`02-OWASP Top 10 (2025) — Application Design Flaws`](./02-OWASP Top 10 (2025) — Application Design Flaws)
+[`02-Application-Design-Flaws`](./02-Application-Design-Flaws)
 
 - Security Misconfiguration  
 - Supply Chain Attacks  
@@ -31,7 +31,7 @@ It is essential for understanding **modern attack vectors and defensive strategi
 ---
 
 ### 03 — Insecure Data Handling  
-[`03-OWASP Top 10 (2025) — Insecure Data Handling`](./03-OWASP Top 10 (2025) — Insecure Data Handling)
+[`03-Insecure-Data-Handling`](./03-Insecure-Data-Handling)
 
 - Cryptographic Failures  
 - Injection (SSTI, SQLi, etc.)  

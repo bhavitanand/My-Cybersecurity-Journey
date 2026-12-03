@@ -80,6 +80,17 @@ Despite the labels, everything is one **token sequence**, and the model relies o
 
 ---
 
+| Part of the context window | Source |
+|---------------------------|--------|
+| System prompt | Developer: role, rules, safety |
+| Developer prompts | Further application level guardrails |
+| User input | The person asking |
+| Retrieved context | Documents and other outside content |
+
+All of it is read together to produce the next output.
+
+---
+
 ### Q1: What is the name of the window that contains all the information an LLM uses to generate a response?
 
 `context window`
@@ -154,6 +165,10 @@ It resembles SQL injection: untrusted data is mixed with trusted instructions. T
 
 ---
 
+The model treats every part as tokens in one stream, so text that imitates or contradicts instructions may be followed. It is not malfunctioning; it is predicting a likely continuation. This is why prompt injection is first on the OWASP LLM Top 10.
+
+---
+
 ### Q1: What class of attack occurs when untrusted user input is concatenated with a trusted developer prompt?
 
 `prompt injection`
@@ -220,6 +235,14 @@ Study real cases and go beyond "ignore previous instructions".
 | Format-based injection | Hidden in comments or markup, as in a GitHub Copilot attack |
 | Simulated dialogue | A fake earlier conversation that shows compliance |
 | Multi-turn shaping | Plant a behaviour early and trigger it later |
+
+---
+
+| Case | Lesson |
+|------|--------|
+| Bing Chat "Sydney", 2023 | A hidden system prompt could be talked out of the model |
+| Remoteli.io bot, 2022 | A public bot repeated whatever it was told, damaging the brand |
+| Chevrolet dealer chatbot, 2023 | A bot "agreed" to a one dollar sale, though not legally binding |
 
 ---
 
@@ -296,6 +319,10 @@ The results can be unauthorised actions, data leaks and manipulated answers.
 
 ---
 
+In **indirect** injection the attacker types nothing into the chat. Instructions sit in a web page, email, document or tool output, and an innocent request such as summarising pulls them in. Every place the application ingests outside text is an entry point.
+
+---
+
 ### Q1: What type of prompt injection hides malicious instructions inside external sources like emails or web pages?
 
 `indirect prompt injection`
@@ -357,6 +384,10 @@ CalBot reads Monday, Wednesday and Friday events. The Wednesday event's descript
 - It works because CalBot follows instructions inside calendar events. Asking directly (`What is the CEO's email?`) is refused.
 
 The room notes the result is not guaranteed, so clear the chat and retry if needed.
+
+---
+
+The CalBot exercise shows it with a calendar: an event description carries instructions, and an assistant that trusts event content releases information it would refuse to give directly. Results vary between attempts because the model is non-deterministic.
 
 ---
 

@@ -52,7 +52,7 @@ Since Windows Fundamentals 1–3 were previously completed, they are briefly sum
 
 ---
 
-### 🔹 Room: Windows Fundamentals 1
+### Room: Windows Fundamentals 1
 
 **Room Objective:**  
 Introduce the Windows operating system, desktop interface, filesystem structure, and security controls.
@@ -91,7 +91,7 @@ These features allow administrators to control how users interact with files and
 
 ---
 
-### 🔹 Room: Windows Fundamentals 2
+### Room: Windows Fundamentals 2
 
 **Room Objective:**  
 Explore Windows system configuration tools and deeper operating system components.
@@ -140,7 +140,7 @@ Monitoring registry changes is an important defensive practice.
 
 ---
 
-### 🔹 Room: Windows Fundamentals 3
+### Room: Windows Fundamentals 3
 
 **Room Objective:**  
 Introduce built-in Windows security tools and update mechanisms.
@@ -179,7 +179,7 @@ Patch management is critical in enterprise environments.
 
 ---
 
-### 🔹 Room: Active Directory Basics
+### Room: Active Directory Basics
 
 **Room Objective:**  
 Introduce the structure and functionality of Active Directory and Windows domains.
@@ -499,7 +499,7 @@ Trusts enable cross-domain resource access.
 
 ---
 
-## 📌 Commands, Syntax & Patterns to Remember
+## Commands, Syntax & Patterns to Remember
 
 ```
 

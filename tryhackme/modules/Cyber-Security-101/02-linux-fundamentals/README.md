@@ -53,7 +53,7 @@ The module consists of three rooms that progressively build Linux skills:
 
 ---
 
-### 🔹 Room: Linux Fundamentals Part 1
+### Room: Linux Fundamentals Part 1
 
 **Room Objective:**  
 Introduce the Linux terminal, essential commands, and filesystem interaction.
@@ -143,7 +143,7 @@ echo tryhackme >> passwords
 
 ---
 
-### 🔹 Room: Linux Fundamentals Part 2
+### Room: Linux Fundamentals Part 2
 
 **Room Objective:**  
 Introduce remote system access, command flags, filesystem management, permissions, and important Linux directories.
@@ -283,7 +283,7 @@ Security relevance:
 
 ---
 
-### 🔹 Room: Linux Fundamentals Part 3
+### Room: Linux Fundamentals Part 3
 
 **Room Objective:**  
 Introduce system utilities, process management, automation, logging, and package management.
@@ -463,7 +463,7 @@ Example investigation from the lab:
 
 ---
 
-## 📌 Commands, Syntax & Patterns to Remember
+## Commands, Syntax & Patterns to Remember
 
 ```
 

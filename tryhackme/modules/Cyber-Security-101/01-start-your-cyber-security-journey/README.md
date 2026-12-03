@@ -61,7 +61,7 @@ The third builds structured research and information-validation skills.
 
 ---
 
-# 🔹 Room: Offensive Security Intro
+# Room: Offensive Security Intro
 
 **Room Objective:**  
 Reinforce how ethical hackers simulate attacks to identify vulnerabilities.
@@ -84,7 +84,7 @@ This serves as conceptual reinforcement rather than new technical depth.
 
 ---
 
-# 🔹 Room: Defensive Security Intro
+# Room: Defensive Security Intro
 
 **Room Objective:**  
 Reinforce defensive security roles and structured incident response methodology.
@@ -112,7 +112,7 @@ Reinforces:
 
 ---
 
-# 🔹 Room: Search Skills
+# Room: Search Skills
 
 **Room Objective:**  
 Develop structured research techniques and specialized cyber-security search workflows.
@@ -147,7 +147,7 @@ Critical for:
 
 ### 2️⃣ Advanced Search Operators
 
-## 🔎 Google Search Operators
+## Google Search Operators
 
 | Operator | Function | Example |
 |----------|----------|----------|
@@ -175,7 +175,7 @@ Used for:
 
 ---
 
-## 🛰 Shodan
+## Shodan
 
 Search engine for internet-connected devices.
 
@@ -348,7 +348,7 @@ Security relevance:
 
 ---
 
-# 📌 Commands & Key Terms to Remember
+# Commands & Key Terms to Remember
 
 ```text
 man <command>        # View Linux manual

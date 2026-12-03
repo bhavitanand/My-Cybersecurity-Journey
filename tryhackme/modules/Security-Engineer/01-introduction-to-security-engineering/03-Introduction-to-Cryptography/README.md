@@ -75,6 +75,19 @@ An algorithm is only considered secure if recovering the plaintext is infeasible
 
 ---
 
+### Classical ciphers
+
+The **Caesar cipher** shifts every letter by a fixed number. With a shift of 3, "TRY HACK ME" becomes "WUB KDFN PH". There are only 25 useful keys, so trying them all breaks it at once.
+
+| Type | What it changes | Example |
+|------|----------------|---------|
+| Substitution | Which letter appears | Caesar, mono-alphabetic |
+| Transposition | The order of letters | Writing in columns, reading in rows |
+
+A mono-alphabetic substitution has far too many keys to try one by one, yet it still falls to analysis of letter patterns. A large keyspace alone does not make a cipher secure. A cipher is practically secure when breaking it is infeasible in any useful time.
+
+---
+
 ### Q1: You have received an encrypted message starting "Xjnvw lc sluxjmw jsqm wjpmcqbg jg wqcxqmnvw..." You can guess that it is a quote. Who said it?
 
 `Miyamoto Musashi`
@@ -124,6 +137,21 @@ openssl aes-256-cbc -pbkdf2 -iter 10000 -d -in encrypted -out original.txt
 ```
 
 Decryption must use the same options as encryption. `-pbkdf2` with `-iter` makes password guessing slower.
+
+---
+
+### Terms
+
+**Plaintext** is the original message, **ciphertext** the encrypted form, the **cipher** is the algorithm and the **key** is what it needs. Symmetric encryption uses the same key both ways, so both sides must share it first.
+
+| Algorithm | Note |
+|----------|------|
+| DES (1977) | 56 bit key, broken by brute force in the late 1990s |
+| 3DES | Built on DES and being retired |
+| AES (2001) | 128, 192 or 256 bit keys, current standard |
+| Others in GPG | IDEA, CAST5, Blowfish, Twofish, Camellia |
+
+AES repeats four steps over a 4 by 4 byte state: **SubBytes, ShiftRows, MixColumns, AddRoundKey**. These are **block ciphers**, which encrypt fixed blocks, usually 128 bits.
 
 ---
 
@@ -201,6 +229,19 @@ In the text dump, `prime1` is p, `prime2` is q, `modulus` is N and the exponents
 
 ---
 
+### Which key does what
+
+| Goal | Encrypt with | Decrypt with |
+|------|-------------|--------------|
+| Confidentiality | Recipient's public key | Recipient's private key |
+| Authenticity and nonrepudiation | Sender's private key (of a hash) | Sender's public key |
+
+Asymmetric encryption removes the need for a secret channel; the channel only has to deliver public keys without altering them. It is slower than symmetric encryption, so the two are combined.
+
+**RSA** (Rivest, Shamir, Adleman) multiplies two primes to make N, picks e and d that are inverses modulo ϕ(N), then encrypts with y = x^e mod N and decrypts with x = y^d mod N. Its security rests on the difficulty of factoring N.
+
+---
+
 ### Q1: Bob has received the file ciphertext_message sent to him from Alice. What is the first word of the original plaintext?
 
 `Perception`
@@ -272,6 +313,27 @@ openssl dhparam -in dhparams.pem -text -noout
 
 ---
 
+### Worked example from the room
+
+Public values q = 29 and g = 3.
+
+| Step | Alice | Bob |
+|-----|-------|-----|
+| Secret | a = 13 | b = 15 |
+| Sends | A = 3^13 mod 29 = 19 | B = 3^15 mod 29 = 26 |
+| Key | 26^13 mod 29 = 10 | 19^15 mod 29 = 10 |
+
+An eavesdropper sees q, g, A and B but cannot practically recover the key when the numbers are large.
+
+```bash
+openssl dhparam -out dhparams.pem 2048
+openssl dhparam -in dhparams.pem -text -noout
+```
+
+The exchange does not prove who is on the other end, so a man in the middle can run one exchange with each side.
+
+---
+
 ### Q1: A set of Diffie-Hellman parameters can be found in the file dhparam.pem. What is the size of the prime number in bits?
 
 `4096`
@@ -326,6 +388,19 @@ SHA224 to SHA512 and RIPEMD160 are still considered secure. **MD5** and **SHA-1*
 sha256sum order.json
 openssl dgst -sha256 -hmac 'KEY' order.txt
 ```
+
+---
+
+### What a hash gives
+
+A fixed size digest for input of any size: SHA256 is always 256 bits, 64 hex characters, for 4 bytes or 5 GB. Changing a single bit gives a completely different digest.
+
+| Status | Algorithms |
+|-------|------------|
+| Considered secure | SHA224, SHA256, SHA384, SHA512, RIPEMD160 |
+| Broken (collisions) | MD5, SHA-1 |
+
+**HMAC** (RFC 2104) mixes a secret key with a hash using an inner and outer pad. A plain hash shows data changed, an HMAC also shows it came from someone holding the key.
 
 ---
 
@@ -398,6 +473,25 @@ openssl x509 -in cert.pem -text
 
 ---
 
+### Why certificates are needed
+
+In the attack on Diffie-Hellman, Mallory sends their own value to both sides and ends up sharing a different key with each, reading and changing everything. PKI adds identity: a **Certificate Authority** signs a certificate that binds a public key to a name, and the browser trusts that CA.
+
+```bash
+openssl req -new -nodes -newkey rsa:4096 -keyout key.pem -out cert.csr
+```
+
+| Option | Meaning |
+|-------|---------|
+| `req -new` | New certificate signing request |
+| `-nodes` | Private key saved without a passphrase |
+| `-newkey rsa:4096` | Generate a 4096 bit RSA key |
+| `-keyout`, `-out` | Where to save key and request |
+
+A self signed certificate is encrypted traffic with no third party vouching for the name.
+
+---
+
 ### Q1: Inspect the certificate file cert.pem. What is the size of the public key in bits?
 
 `4096`
@@ -456,6 +550,19 @@ Task 8 ties it together: on an HTTPS login the client validates the server's sig
 
 ---
 
+### From worst to better
+
+| Storage | Weakness |
+|--------|----------|
+| Plaintext | A breach reveals every password |
+| Hash | Rainbow tables look common passwords up |
+| Hash with salt | Each user must be attacked separately |
+| Key derivation (PBKDF2) | Many iterations make every guess expensive |
+
+A **salt** is a random value added before hashing and stored beside the result.
+
+---
+
 ### Q1: You were auditing a system when you discovered that the MD5 hash of the admin password is 3fc0a7acf087f549ac2b266baf94b8b1. What is the original password?
 
 `qwerty123`
@@ -474,6 +581,46 @@ A common password, so its unsalted MD5 can simply be looked up.
 ### Common Struggles
 
 - Believing a hash alone is enough without a salt
+
+---
+
+## Task 8: Cryptography and Data - Example
+
+**Room Objective:**  
+Put the pieces together for one HTTPS login.
+
+---
+
+### Key Learning
+
+- The certificate is checked first, then keys are agreed
+- Session traffic uses symmetric encryption
+- The server stores a salted hash, not the password
+
+---
+
+| Step | What happens | Cryptography used |
+|-----|--------------|-------------------|
+| 1 | Client asks for the server's certificate | |
+| 2 | Server sends it | |
+| 3 | Client verifies the CA signature | Hash and public key |
+| 4 | TLS handshake agrees a key and cipher | Key exchange |
+| 5 | Session is encrypted | Symmetric |
+| 6 | Server checks the password | Salted hash comparison |
+
+A certificate signature is a hash of the certificate encrypted with the CA's private key. If the CA is not trusted, the connection does not continue automatically.
+
+---
+
+### Insight
+
+> One login uses nearly everything in this room
+
+---
+
+### Common Struggles
+
+- Thinking HTTPS uses the public key for all the traffic
 
 ---
 

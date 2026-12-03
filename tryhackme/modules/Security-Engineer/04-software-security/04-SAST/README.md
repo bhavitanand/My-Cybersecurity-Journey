@@ -134,6 +134,16 @@ grep -rn 'include(' --include=*.php
 
 ---
 
+Manual review starts by searching for **insecure functions**. For SQL injection in PHP with MySQL that means calls such as `mysqli_query()`, `mysql_query()`, `prepare()` and `query()`:
+
+```bash
+grep -r -n 'mysqli_query('
+```
+
+`-r` searches recursively and `-n` gives line numbers. A matching line is only a lead: whether it is vulnerable depends on where the data in the query comes from, which has to be traced back.
+
+---
+
 ### Q1: Which of require(), include(), require_once() and include_once() is used in the project?
 
 `include()`
@@ -206,6 +216,17 @@ SAST needs no running application, covers the whole codebase and points to the l
 | Control flow | Order of operations: race conditions, null use, leaks |
 | Structural | Language practice: dead code, weak keys |
 | Configuration | Settings such as `allow_url_include = On` |
+
+---
+
+| Pros | Cons |
+|------|------|
+| No running application needed | Source is not always available |
+| Broad coverage, fast | False positives |
+| Points to the exact line | Misses problems that only appear at run time |
+| Easy to put in CI/CD | Mostly language specific |
+
+Tools usually do two things: turn the source into an abstract model, commonly an **Abstract Syntax Tree**, then analyse that model. Anything the tool cannot translate into the model is unlikely to be checked. SAST sits beside DAST and Software Composition Analysis.
 
 ---
 
@@ -290,6 +311,16 @@ Compared with manual review, `$sql2` was a **false positive** and `$sql3` a **fa
 
 ---
 
+**Psalm** is configured in `psalm.xml`: `projectFiles` chooses what is scanned (`html`, ignoring `vendor`), and `errorLevel` sets strictness, where a **lower** number reports more.
+
+```bash
+./vendor/bin/psalm --no-cache
+```
+
+A default run reports structural errors, such as an `if` that assigns with `=` where a comparison was meant. Security findings need its further analysis, so an empty first run is not a clean bill of health.
+
+---
+
 ### Q1: What type of error occurs when the tool reports a vulnerability that isn't present in the code?
 
 `false positive`
@@ -336,6 +367,15 @@ Put the tools where developers work.
 ---
 
 Run quick checks in the IDE and heavier taint analysis in CI/CD on pull requests or merges. The task uses the Psalm and Semgrep VS Code plugins on an old version of ReciPHP.
+
+---
+
+| Placement | Gives |
+|----------|-------|
+| IDE plugin | Feedback while typing |
+| CI/CD on pull request or merge | A gate before code is merged or released |
+
+Scanning only at merges avoids making every developer wait. Using both is reasonable: quick structural checks in the editor and slower dataflow or taint analysis in the pipeline. Findings still need manual validation.
 
 ---
 

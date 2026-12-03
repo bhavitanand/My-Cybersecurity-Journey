@@ -111,6 +111,10 @@ The loop does not end at deployment, because the world the model describes keeps
 
 ---
 
+**AI** is a system doing tasks that would otherwise need human reasoning; research began in the 1950s. **Machine learning** is the subfield that learns from data without explicit instructions. Its lifecycle is: define the problem, collect and clean data, train, evaluate and tune, deploy, then monitor and retrain. **Overfitting** means memorising the training data and failing on new data.
+
+---
+
 ### Q1: What is the term for when a model becomes too familiar with its training data and fails to generalise to new data?
 
 `Overfitting`
@@ -166,6 +170,17 @@ Every algorithm repeats three steps: a **decision process** makes a prediction, 
 | Reinforcement | Rewards and penalties from an environment | Game playing, autonomous systems |
 
 The exercise was four mission scenarios in a chat agent, each needing the correct type and a one-line reason.
+
+---
+
+Every algorithm loops through a decision process, an error function and an optimisation step.
+
+| Type | Learns from | Example |
+|------|------------|---------|
+| Supervised | Labelled data | Spam classification, house prices |
+| Unsupervised | Unlabelled data | Customer groups, traffic anomalies |
+| Semi supervised | A little labelled, a lot unlabelled | When labelling is costly |
+| Reinforcement | Rewards and penalties from actions | Game playing |
 
 ---
 
@@ -236,6 +251,10 @@ The exercise walks an input of your choice through NEURON-1: raw features, then 
 
 ---
 
+A network has an **input** layer, **hidden** layers and an **output** layer, with a weight on each connection. A 4x4 image needs 16 input nodes. Early layers find edges and curves and deeper ones combine them. More than three layers is **deep learning**, which the room presents as not needing labelled data because it works out features itself (deep networks can also be trained with labels).
+
+---
+
 ### Q1: What is the first layer in a neural network that receives raw input data?
 
 `Input layer`
@@ -297,6 +316,10 @@ An LLM generates text by repeatedly **predicting the next word**.
 4. **RLHF:** human reviewers rate and flag outputs, and the model is adjusted. This turns a raw model into a usable assistant.
 
 GPUs made the parallel processing practical at this scale.
+
+---
+
+An LLM predicts the next word repeatedly. In **pre-training** it guesses a hidden word, compares and adjusts billions of parameters by **backpropagation**. This is possible because of GPUs and the **transformer** (the 2017 paper "Attention Is All You Need"). Human feedback (RLHF) then shapes it into a useful assistant.
 
 ---
 

@@ -85,6 +85,10 @@ nmap -p 22,80,443,5432 -sV 10.10.45.0/24
 
 ---
 
+AI deployments are many services on unfamiliar ports: model servers, orchestration and tracking, vector databases, notebooks and storage. Several expose both gRPC (fast transfer of large tensors) and HTTP (easy for clients).
+
+---
+
 ### Q1: What is the IP address of the host running an HTTP service on port 8888 in your scan results?
 
 `10.10.45.20`
@@ -149,6 +153,10 @@ grpcurl -plaintext 10.10.45.15:8001 list
 curl http://10.10.45.18:6333/collections
 curl http://10.10.45.20:8888/api/kernels
 ```
+
+---
+
+Default service detection often mislabels these, so read **headers**, JSON structure, error messages and endpoint names. The room notes TorchServe and Triton identify themselves in headers unless a reverse proxy hides them, and OpenAI compatible servers answer with a recognisable model listing.
 
 ---
 
@@ -217,6 +225,10 @@ IBM X-Force documented the chain: notebook credentials to MLflow to S3 model fil
 
 ---
 
+Fingerprinting says what a service is; **enumeration** says what it holds. For an open MLflow server the chain is experiments, registered models, model versions (artifact storage paths and creators) and training runs (parameters and tags). Names and tags can reveal projects and code references.
+
+---
+
 ### Q1: What MLflow REST API endpoint would you use to retrieve the artifact storage location for a specific model version?
 
 `/api/2.0/mlflow/model-versions/search`
@@ -268,6 +280,10 @@ Connect separate findings into paths.
 - Supply chain clues: Hugging Face tokens in `.env` files, unclaimed internal package names, model download paths
 
 **ShadowRay (CVE-2023-48022):** unauthenticated Ray job submission led to credential theft, lateral movement and cryptomining.
+
+---
+
+The map is the **connections** between findings. Inference, vector store, registry and notebooks talk constantly, so one service bound to all interfaces can expose the mesh, and missing mutual TLS is common. MLflow had no authentication by default before 2.x, and the room cites later MLflow flaws in default credentials and artifact path handling.
 
 ---
 
@@ -327,6 +343,10 @@ Make the work repeatable and see it from the defender's side.
 Log signatures: bursts of `/v2/models` requests, registry API calls with no UI session, `/metrics` reads from unknown hosts, sequential AI port scans, `../` against artifact paths and Jupyter API calls without a session.
 
 Quick wins: enable MLflow authentication, require Jupyter tokens and do not bind to `0.0.0.0`, block AI ports at the perimeter, restrict `/metrics`, scope and rotate tokens, tighten bucket policies.
+
+---
+
+The method starts **passively** (internet search engines for banners, leaked credentials in code, papers, container images, job adverts) and then scans the AI specific ports. The same steps leave traces, so a defender can look for one source touching many of those ports and listing endpoints.
 
 ---
 
