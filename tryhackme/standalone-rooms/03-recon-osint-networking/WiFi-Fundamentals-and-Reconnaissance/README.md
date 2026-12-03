@@ -1,0 +1,244 @@
+# TryHackMe Room: Wi-Fi Fundamentals and Reconnaissance
+
+**Path:** Stand-alone room (first of a Wi-Fi assessment module)  
+**Module Type:** Hands-on with simulated radios  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+Wireless pushes part of the attack surface outside the building. This room builds a picture of the airspace: how 802.11 works, which frames matter, monitor mode, scanning with airodump-ng across both bands, recovering a hidden network name and recording the results. Only for networks you are authorised to test.
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1 | Introduction | Scope | ✔ |
+| 2 | How Wi-Fi Works | AP, station, names, bands | ✔ |
+| 3 | 802.11 Frames | Management, control, data | ✔ |
+| 4 | Monitor Mode | airmon-ng | ✔ |
+| 5 | airodump-ng | Reading a scan | ✔ |
+| 6 | Hidden Networks | Cloaking | ✔ |
+| 7 | Organising Recon | Capture files | ✔ |
+| 8 | Conclusion | Recap | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- BSSID versus ESSID
+- 2.4, 5 and 6 GHz channels
+- Beacons and probe requests
+- Unauthenticated management frames
+- Monitor versus managed mode
+- Security columns: ENC, CIPHER, AUTH
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Introduction
+
+### Q1: Deploy and read
+
+No answer needed.
+
+---
+
+## Task 2: How Wi-Fi Works
+
+### Key Learning
+
+An **access point** creates the network; **stations** are clients. AP plus associated stations form a BSS.
+
+| Term | Meaning |
+|------|---------|
+| BSSID | MAC address of one AP radio |
+| ESSID / SSID | Network name, possibly shared by many APs |
+
+2.4 GHz reaches further but is crowded (use channels 1, 6, 11); 5 GHz has more channels and speed; 6 GHz arrived with Wi-Fi 6E and 7. A monitor radio hears one channel at a time, so tools hop, often only on 2.4 GHz by default.
+
+### Q1: MAC address uniquely identifying an AP?
+
+BSSID
+
+### Q2: Human-readable network name?
+
+ESSID
+
+### Common Struggles
+
+- Scanning only 2.4 GHz and missing enterprise networks
+
+---
+
+## Task 3: 802.11 Frames
+
+### Key Learning
+
+| Class | Role |
+|-------|------|
+| Management | Join and leave: beacon, probe, authentication, association, deauthentication |
+| Control | RTS, CTS, ACK |
+| Data | Payload (encrypted body, readable header) |
+
+Beacons (about ten a second) advertise BSSID, name, channel, rates and security. **Probe requests** often name previously joined networks, which lets an attacker imitate one. Under WPA2, deauthentication frames are not authenticated and can be spoofed; 802.11w (Management Frame Protection) addresses this.
+
+### Q1: Frame an AP broadcasts periodically?
+
+Beacon
+
+### Q2: Frame a client sends to search by name?
+
+Probe request
+
+---
+
+## Task 4: Monitor Mode
+
+### Key Learning
+
+Managed mode filters to your own traffic; monitor mode captures everything on the channel. NetworkManager, wpa_supplicant, dhclient and avahi interfere.
+
+```bash
+sudo airmon-ng check kill
+sudo airmon-ng start wlan0
+iw dev
+```
+
+Restore with `airmon-ng stop` and restart NetworkManager.
+
+### Q1: Name of the monitor interface created?
+
+wlan0mon
+
+---
+
+## Task 5: Scanning with airodump-ng
+
+### Key Learning
+
+```bash
+sudo airodump-ng --band bg wlan0mon
+sudo airodump-ng --band a -c 44 wlan0mon
+```
+
+| Column | Meaning |
+|--------|---------|
+| PWR | Signal in dBm, nearer 0 is stronger |
+| Beacons / #Data | Liveness and activity |
+| ENC | OPN, WEP, WPA, WPA2, WPA3 |
+| CIPHER | CCMP, TKIP, WEP |
+| AUTH | PSK, SAE, MGT (802.1X), OWE |
+| ESSID | `<length: N>` means hidden |
+
+The station list shows which client is on which AP, and unassociated clients with the names they probe for. A probed name with no AP present is a rogue access point opportunity.
+
+### Q1: AUTH value for enterprise networks?
+
+MGT
+
+### Q2: Channel of the enterprise networks?
+
+44
+
+### Q3: Access points broadcasting CorpNet?
+
+2
+
+---
+
+## Task 6: Uncovering Hidden Networks
+
+### Key Learning
+
+Cloaking removes the name from beacons only. It still appears in association and probe exchanges, and the length leaks. Two ways to recover it:
+
+- **Passive:** capture a client reconnecting (needs a client)
+- **Active:** probe with candidate names; the AP replies only to the right one
+
+With no client on the target, the active method was used:
+
+```bash
+sudo mdk4 wlan0mon p -t <bssid> -f ssid-names.txt
+```
+
+Joining uses a managed-mode interface and a wpa_supplicant profile with `scan_ssid=1`. The gateway panel still had default credentials.
+
+### Q1: SSID uncovered?
+
+Staff-Net
+
+### Q2: Channel?
+
+11
+
+### Q3: N in `<length: N>`?
+
+9
+
+### Q4: Option to probe by name?
+
+scan_ssid
+
+### Q5: Flag from the gateway panel?
+
+THM{0e6521916c3adf08e5b6830f6675351e4eebec92}
+
+### Insight
+
+The real failures were no encryption and default credentials; hiding the name protected neither.
+
+---
+
+## Task 7: Organising Your Recon
+
+### Key Learning
+
+`-w <prefix>` saves numbered sets: `.cap` (packets), `.csv`, Kismet CSV and netxml, and a log. `--output-format csv` keeps only the summary. Maintain an inventory of ESSID, BSSID, channel, security and clients.
+
+### Q1: Flag that writes captures to files?
+
+-w
+
+---
+
+## Task 8: Conclusion
+
+### Q1: Complete
+
+No answer needed.
+
+---
+
+# Tools / Technologies Introduced
+
+- airmon-ng, airodump-ng, mdk4, wpa_supplicant, iw
+
+---
+
+# Cheat Sheet
+
+```bash
+sudo airmon-ng check kill && sudo airmon-ng start wlan0
+sudo airodump-ng -c <ch> --bssid <bssid> -w <prefix> wlan0mon
+iw dev
+```
+
+---
+
+# Reflection
+
+Almost everything came from listening, because networks and clients announce themselves.
+
+### From a SOC / DFIR POV
+
+- Require 802.11w and WPA3 where possible
+- Alert on deauthentication floods and unknown APs using corporate names
+- Have devices forget networks they no longer need

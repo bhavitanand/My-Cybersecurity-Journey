@@ -1,0 +1,215 @@
+# TryHackMe Room: Google Dorking
+
+**Path:** Stand-alone room (OSINT)  
+**Module Type:** Theory with light practice  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+To use a search engine well you need to know how it collects pages. The room covers crawlers and indexing, SEO, `robots.txt`, sitemaps and the advanced operators known as Google dorking.
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1 | Search engines | Indexers | ✔ |
+| 2 | Crawlers | Discovery and keywords | ✔ |
+| 3 | SEO | Ranking | ✔ |
+| 4 | robots.txt | Crawler rules | ✔ |
+| 5 | Sitemaps | Routes | ✔ |
+| 6 | Dorking | Operators | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Crawling and indexing
+- Ranking factors
+- robots.txt directives
+- XML sitemaps
+- Search operators and legality
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Ye Ol' Search Engine
+
+### Key Learning
+
+Search engines are huge indexers that use crawlers (spiders) to collect content.
+
+### Q1: Roger dodger
+
+No answer needed.
+
+---
+
+## Task 2: Crawlers
+
+### Key Learning
+
+Crawlers find content directly and by following links. They record keywords in an index; a second site is discovered simply because the first links to it.
+
+### Q1: Collection of resources and their locations?
+
+Index
+
+### Q2: Technique used to retrieve website information?
+
+Crawling
+
+### Q3: Example of content gathered?
+
+Keywords
+
+---
+
+## Task 3: Search Engine Optimisation
+
+### Key Learning
+
+Easier-to-index sites rank better: responsive design, crawlability and sitemaps, keywords. Exact algorithms are private, and ranking can also be bought through advertising.
+
+### Q1: Compare SEO tool results
+
+No answer needed.
+
+### Insight
+
+Attackers abuse ranking too (SEO poisoning) to place malicious downloads high in results.
+
+---
+
+## Task 4: Robots.txt
+
+**Room Objective:**  
+Read and write crawler rules.
+
+### Key Learning
+
+Served from the web root. A deny list: what is not disallowed may be indexed.
+
+| Keyword | Function |
+|---------|----------|
+| User-agent | Which crawler (`*` all) |
+| Allow | May index |
+| Disallow | Should not index |
+| Sitemap | Sitemap location |
+
+Patterns such as a trailing `$` can exclude file types.
+
+### Q1: Location on ablog.com?
+
+ablog.com/robots.txt
+
+### Q2: Where would a sitemap be?
+
+/sitemap.xml
+
+### Q3: Only allow Bingbot?
+
+User-agent: Bingbot
+
+### Q4: Block `/dont-index-me/`?
+
+Disallow: /dont-index-me/
+
+### Q5: Linux configuration file extension to hide?
+
+.conf
+
+### Insight
+
+Listing a secret path in robots.txt advertises it. Protect it with authentication.
+
+---
+
+## Task 5: Sitemaps
+
+### Key Learning
+
+XML files listing the routes to content, saving the crawler the work of discovering them.
+
+### Q1: File structure?
+
+XML
+
+### Q2: Real-life comparison?
+
+Map
+
+### Q3: Keyword for the path to content?
+
+Route
+
+---
+
+## Task 6: What is Google Dorking?
+
+**Room Objective:**  
+Refine queries.
+
+### Key Learning
+
+| Operator | Effect |
+|----------|--------|
+| `"phrase"` | Exact match |
+| `site:` | One domain |
+| `filetype:` | Extension |
+| `intitle:` | Words in title |
+| `cache:` | Cached copy (since retired by Google) |
+
+```text
+site:bbc.co.uk filetype:pdf
+```
+
+Searching public index data is legal; what you do with results, including accessing exposed systems, may not be.
+
+### Q1: Query bbc.co.uk about flood defences?
+
+site: bbc.co.uk flood defences
+
+### Q2: Search by file type?
+
+filetype:
+
+### Q3: Look for login pages?
+
+intitle: login
+
+**Explanation:** The space after the colon is how the room's answers are formatted. In real queries write operators with no space.
+
+---
+
+# Tools / Technologies Introduced
+
+- Google operators, SEO checkers
+
+---
+
+# Cheat Sheet
+
+```text
+site:example.com filetype:pdf
+site:example.com intitle:login
+"exact phrase" site:example.com
+```
+
+---
+
+# Reflection
+
+Running these against your own domain is a cheap exposure audit.
+
+### From a SOC / DFIR POV
+
+- Check periodically for indexed configuration, backup and log files
+- Warn users that top results can be malicious
