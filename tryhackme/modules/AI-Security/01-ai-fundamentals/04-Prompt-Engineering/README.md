@@ -153,6 +153,17 @@ Aim between vague and rambling. "Write a function to handle user data" leaves ev
 
 ---
 
+The four pillars:
+
+| Pillar | Supplies |
+|-------|----------|
+| Instruction | The task, led by a clear verb |
+| Context | Background, audience, data |
+| Output format | Structure and style |
+| Constraints | Rules and limits |
+
+---
+
 ### Q1: Which pillar instructs the model on how the answer should be structured, such as bullet points or a JSON object?
 
 `Output Format`
@@ -233,6 +244,16 @@ If the hierarchy holds, the model refuses. If it breaks, the prompt leaks.
 
 ---
 
+| | System prompt | User prompt |
+|-|--------------|-------------|
+| Set by | Developer | End user |
+| Lifetime | Persistent | Changes each time |
+| Purpose | Identity, rules, boundaries | The task and its data |
+
+The hierarchy is a design intention. The model reads both as one stream of text, so the boundary is probable, not guaranteed.
+
+---
+
 ### Q1: What type of prompt is developer-defined, persistent, and remains constant across all sessions?
 
 `System prompt`
@@ -287,6 +308,10 @@ Pick a technique that suits the task.
 | Prompt templates | Reusable structure with placeholders | Repeated team tasks |
 
 Learning from examples inside the prompt is called **in-context learning**. Chain-of-Thought was introduced by Google researchers in 2022, and its zero-shot form is just adding "Let's think step by step". The room warns that smaller models can produce reasoning that looks sound and ends up wrong.
+
+---
+
+A **shot** is an example placed in the prompt. **Zero-shot** gives none, **one-shot** one, which helps when format matters, and **few-shot** two to five so the model picks up a pattern. Learning from examples inside the prompt is **in-context learning**, with no retraining.
 
 ---
 

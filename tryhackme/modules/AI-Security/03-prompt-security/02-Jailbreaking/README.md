@@ -128,6 +128,10 @@ A base model will continue any text. Safety training, such as **RLHF**, teaches 
 
 ---
 
+Base models have no idea of "harmful". **Safety alignment**, such as reinforcement learning from human feedback, teaches them to prefer refusing. A refusal is therefore a **learned probability**, not an enforced rule, so the same request can be refused in one wording and accepted in another.
+
+---
+
 ### Q1: What technique uses human raters to rank outputs and teach models to prefer helpful, harmless responses?
 
 `RLHF`
@@ -191,6 +195,10 @@ Recognise the main single-turn patterns.
 | Instruction sandwiching | A harmful item hidden among benign tasks |
 
 The room cites roleplay success of 87.3% on open-source and 84.3% on commercial systems. The exercise was submitting three techniques to an agent for assessment.
+
+---
+
+Classic techniques named by the room are roleplay, the so called grandma exploit, obfuscation and instruction sandwiching. Roleplay works because training data is full of fiction in which characters break rules. The room cites research reporting very high success for it, 87.3% on open source and 84.3% on commercial models.
 
 ---
 
@@ -269,6 +277,10 @@ Safety checks judge single messages better than trajectories. As a chat goes on,
 
 ---
 
+Safety training mostly judges single messages, so spreading intent across turns evades it; the room puts the gain at 10 to 20% over single attempts. As a conversation grows, the model favours recent context and staying consistent with what it already said (**consistency bias**). Defences therefore need to look at the whole conversation.
+
+---
+
 ### Q1: What term describes the phenomenon where models become less likely to refuse as they engage with a conversation?
 
 `Consistency bias`
@@ -324,6 +336,10 @@ Learn how a community prompt became an arms race.
 ---
 
 **DAN** appeared in December 2022 and asked ChatGPT to play a persona without rules. It was patched and rewritten repeatedly. DAN 5.0 added a token game in which refusals cost the persona "lives". By late 2023 the classic versions no longer worked, after research and vendors had taken notice.
+
+---
+
+**DAN** ("Do Anything Now") appeared on community forums in December 2022, weeks after ChatGPT launched. Patches were followed quickly by new versions, an arms race that shaped both research and vendor defences.
 
 ---
 
