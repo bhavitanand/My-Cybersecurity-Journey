@@ -369,8 +369,6 @@ Query audit logs for failed logins.
 
 ---
 
-Logs (Task 5) serve troubleshooting, performance monitoring, auditing and compliance. On Linux they sit in `/var/log`, handled by rsyslog, syslog-ng or journald. Centralise them, parse them and alert on them.
-
 ```bash
 aureport --summary
 aureport --failed
