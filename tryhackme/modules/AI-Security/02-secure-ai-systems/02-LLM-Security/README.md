@@ -142,6 +142,10 @@ Employee ID: ████ | Department: Research | Clearance: ███
 
 ---
 
+**Model extraction** sends many queries to a public API and trains a **surrogate** on the input and output pairs. The harm is mainly economic: the cost of building the model is bypassed. **Model inversion** instead works backwards from the model to recover information about sensitive training data.
+
+---
+
 ### Q1: What is the employee ID?
 
 `7814`
@@ -196,6 +200,10 @@ Abuse the way context is assembled and stored.
 Oversized requests can also be used to run up costs, called **Denial of Wallet**. Rate limits, token budgets and cost alerts are the answer.
 
 The practical was convincing the model that a cat is a dog.
+
+---
+
+An LLM reads system instructions, user text and retrieved content as **one sequence of tokens**, with no built in boundary between trusted and untrusted parts. That single property allows prompt injection (context window poisoning), token limit abuse and memory poisoning. In the room's bank example, a customer record fetched from outside sits in the same context as the staff member's request and the system rules.
 
 ---
 
@@ -258,6 +266,10 @@ Recognise LLMs being used against people.
 - **Trust exploitation (LLM09):** confident answers get accepted. In **package hallucination**, a coding assistant invents a package name and an attacker publishes malware under it
 
 The practical was checking the assistant's advice before acting on it.
+
+---
+
+LLMs remove the old phishing tells such as poor spelling and clumsy urgency. Combined with data leaked from an internal model and public information about a senior person, a message can be very hard to tell from a real one. The target here is **human judgement**, so verification habits matter as much as technical controls.
 
 ---
 

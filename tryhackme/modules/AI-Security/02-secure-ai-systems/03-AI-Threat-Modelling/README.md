@@ -140,6 +140,10 @@ STRIDE gaps:
 
 ---
 
+An AI system keeps the software supply chain and adds a **data** supply chain, starting with collection (web scraping, bought data, internal databases, user content, third parties) and cleaning and labelling. A source an attacker can influence is a foothold. Mislabelled data does not look corrupted; it quietly teaches the wrong association, and labels derived from outcomes such as chargebacks can be skewed too.
+
+---
+
 ### Q1: An attacker injects crafted data points into a training pipeline over several months, gradually shifting the model's decision boundaries. At which supply chain stage does the attacker inject the malicious data?
 
 `Data Collection`
@@ -195,6 +199,16 @@ Give each STRIDE letter an AI meaning.
 | Elevation of privilege | Jailbreaking and excessive agency | Chatbot made to query customer PII |
 
 Adversarial examples, bias and emergent behaviour still do not fit neatly.
+
+---
+
+| STRIDE | An AI form the room gives |
+|--------|---------------------------|
+| Spoofing | Impersonating a data source that retrieval treats as trusted |
+| Tampering | Data poisoning |
+| Elevation of privilege | Jailbreaking |
+
+The categories stay; how they show up changes, and some AI threats fit none of them neatly.
 
 ---
 
@@ -275,6 +289,10 @@ Case studies: **ShadowRay** (exposed Ray training infrastructure) and **Morris I
 
 ---
 
+At the time of the room (early 2026) ATLAS held 16 tactics, 155 techniques, 35 mitigations and 52 case studies. A **tactic** is why, a **technique** is how, a sub technique is a variant, and a mitigation counters it, for example data poisoning (AML.T0020) answered by provenance tracking and validation.
+
+---
+
 ### Q1: What does the acronym ATLAS stand for?
 
 `Adversarial Threat Landscape for Artificial-Intelligence Systems`
@@ -334,6 +352,10 @@ Read the list in both directions: risk to component, component to risk.
 | LLM inference endpoint | LLM01, 02, 05, 06, 07, 09, 10 | 7 |
 | Vector database / RAG | LLM01, 08, 09 | 3 |
 | Training pipeline | LLM02, 03, 04 | 3 |
+
+---
+
+The value of the list in threat modelling is **mapping each risk to a component**: prompt injection to the inference endpoint and also to stores the model retrieves from, since indirect injection arrives that way.
 
 ---
 
