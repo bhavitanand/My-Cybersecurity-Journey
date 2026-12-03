@@ -1,0 +1,162 @@
+# TryHackMe Room: Introduction to Flask
+
+**Path:** Stand-alone room (Python web development and security)  
+**Module Type:** Hands-on  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+Building a small Flask application (setup, routes, methods, templates, uploads) and then seeing how one coding mistake turns the template engine into a server-side injection point. Payload strings are not reproduced here.
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1-2 | Introduction, installation | Setup | ✔ |
+| 3 | Routing | URLs | ✔ |
+| 4 | Methods and templates | GET, POST | ✔ |
+| 5 | File upload | request.files | ✔ |
+| 6 | Flask injection | SSTI | ✔ |
+| 7 | References | Close | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Microframework and virtual environments
+- Routes and HTTP methods
+- Jinja2 templates
+- Server-Side Template Injection
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Tasks 1-2: Introduction and Installation
+
+### Key Learning
+
+Flask is a small framework extended by libraries. Create a virtual environment per project, set `FLASK_APP`, then `flask run` (add `--host=0.0.0.0` to expose it on the network).
+
+### Q1: Variable to set to run Flask?
+
+FLASK_APP
+
+---
+
+## Task 3: Syntax and Routing
+
+### Key Learning
+
+`@app.route` maps a URL to a function.
+
+```python
+from flask import Flask
+app = Flask(__name__)
+
+@app.route("/")
+def hello():
+    return "Hello"
+```
+
+### Q1: Default port?
+
+5000
+
+### Q2: Can it be changed?
+
+yay
+
+---
+
+## Task 4: Methods and Templates
+
+### Key Learning
+
+Routes answer GET by default; `methods=` adds POST. `render_template` renders HTML files.
+
+### Q1: Does Flask support POST?
+
+yay
+
+### Q2: Markup language for templates?
+
+HTML
+
+---
+
+## Task 5: File Upload
+
+### Key Learning
+
+Files arrive in `request.files` and are saved with `save()`. The form needs `enctype="multipart/form-data"`. In real applications also validate type and size, sanitise names and store outside the web root.
+
+### Q1: Awesome
+
+No answer needed.
+
+---
+
+## Task 6: Flask Injection
+
+### Key Learning
+
+Jinja2 evaluates expressions in double curly braces. If user input is concatenated **into the template source**, the user's text is evaluated on the server, which can expose objects, read files or lead to remote code execution. Passing input as a **template variable** keeps it as data.
+
+| Unsafe | Safe |
+|--------|------|
+| Building the template string from input | Fixed template, input passed as a parameter |
+
+### Q1: Contents of /home/flask/flag.txt?
+
+THM{flask_1njected}
+
+### Insight
+
+The task text describes the fix in terms of quoting, but what matters is that user input never becomes part of the template that gets rendered.
+
+### Common Struggles
+
+- Confusing this with client-side script injection; SSTI runs on the server
+
+---
+
+## Task 7: References
+
+### Q1: See you next room
+
+No answer needed.
+
+---
+
+# Tools / Technologies Introduced
+
+- Flask, Jinja2, venv, pip
+
+---
+
+# Cheat Sheet
+
+```bash
+python3 -m venv venv
+export FLASK_APP=app.py
+flask run
+```
+
+---
+
+# Reflection
+
+Same lesson as SQL injection: keep code and data separate.
+
+### From a SOC / DFIR POV
+
+- Template delimiters in request parameters are worth alerting on
+- Do not run debug servers exposed to a network

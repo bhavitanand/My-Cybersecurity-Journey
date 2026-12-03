@@ -1,0 +1,186 @@
+# TryHackMe Room: SDLC
+
+**Path:** Stand-alone room (DevSecOps)  
+**Module Type:** Theory with a management simulation  
+**Difficulty:** Easy  
+**Status:** Completed  
+
+---
+
+# Summary
+
+The Software Development Lifecycle standardises how software is built. The room walks through its phases, the CALMS view of DevOps adoption, the delivery metrics teams watch and a factory simulation about allocating effort.
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1 | Introduction | Objectives | ✔ |
+| 2 | SDLC | Phases and models | ✔ |
+| 3 | Phases Part 1 | Plan to build | ✔ |
+| 4 | Phases Part 2 | Test to maintain | ✔ |
+| 5 | CALMS | Adoption | ✔ |
+| 6 | DevOps Metrics | Measurement | ✔ |
+| 7 | Production of the Droids | Simulation | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Six to eight phases
+- Requirements and design documents (SRS, architecture review)
+- Test cases, environments and execution
+- Waterfall, Agile, DevOps
+- Delivery and recovery metrics
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Task 1: Introduction
+
+### Q1: Ready to start
+
+No answer needed.
+
+---
+
+## Task 2: SDLC
+
+### Key Learning
+
+A framework of tasks per stage, aiming for quality, predictable outcomes and cost and deadline control. Phases: planning, requirements definition, design and prototyping, development, testing, deployment, operations and maintenance. Teams split or merge them.
+
+### Q1: How many phases (X-Y)?
+
+6-8
+
+---
+
+## Task 3: Phases Part 1
+
+### Key Learning
+
+| Phase | Output |
+|-------|--------|
+| Planning (feasibility) | Scope, purpose, resources, schedule |
+| Requirements | What it must do; SRS document |
+| Design and prototyping | Interfaces, architecture, platform, communication, security measures |
+| Development | Code and documentation, with secure coding guidance |
+
+### Q1: Phase determining the first prototype idea?
+
+Requirements definition
+
+### Q2: "Feasibility stage"?
+
+Planning
+
+### Q3: When are user interfaces and network requirements outlined?
+
+Design and prototyping
+
+### Insight
+
+Security requirements are cheapest to add before design is fixed.
+
+---
+
+## Task 4: Phases Part 2
+
+### Key Learning
+
+Testing has its own cycle: design repeatable cases, set up a realistic environment, execute, report and regression test. Deployment can be automated (Netlify, Argo CD) and should support rollback. Operations handles user-reported issues, with standard tooling, automation and "as code" configuration that itself needs securing.
+
+### Q1: Phase handling end-user bugs?
+
+Operations and maintenance
+
+### Q2: Phase releasing new versions?
+
+Deployment
+
+### Q3: Phase ensuring requirements are met?
+
+Testing
+
+---
+
+## Task 5: CALMS
+
+### Key Learning
+
+| Letter | Meaning |
+|--------|---------|
+| Culture | Small increments, everyone adapts |
+| Automation | Repeatable integration, configuration as code |
+| Lean | Small tasks, early versions, feedback |
+| Measurement | Metrics driving improvement |
+| Sharing | Joint responsibility |
+
+### Q1: What does CALMS stand for?
+
+Culture, Automation, Lean, Measurement, Sharing
+
+---
+
+## Task 6: DevOps Metrics
+
+### Key Learning
+
+Mean time to production, deployment frequency and speed, lead time, change failure rate, mean time to recover. Different teams mean different things by "risk"; learning theirs helps security win support.
+
+### Q1: Two metrics for deployment agility?
+
+Deployment speed and frequency
+
+### Q2: Rate showing whether code meets security requirements?
+
+Failure rate
+
+### Q3: Measurement of recovery time?
+
+MTTR
+
+---
+
+## Task 7: Production of the Droids
+
+**Key Learning:** Allocate budget, developers and sprints across phases. Brooks's law: adding people to a late project makes it later.
+
+### Q1: Flag after doubling the investment?
+
+THM{Ruler.of.the.SDLC.Droids}
+
+---
+
+# Tools / Technologies Introduced
+
+- Netlify, Argo CD, Terraform, Ansible, Vagrant
+
+---
+
+# Cheat Sheet
+
+| Phase | Security activity |
+|-------|-------------------|
+| Requirements | Security requirements |
+| Design | Threat modelling |
+| Development | Secure coding, review |
+| Testing | SAST, DAST, pentest |
+| Operations | Patching, monitoring |
+
+---
+
+# Reflection
+
+The last table connects this room to the SSDLC, SAST and DAST rooms in the Security Engineer path.
+
+### From a SOC / DFIR POV
+
+- Deployment records help explain whether a spike of errors is a release or an attack
+- Rollback capability is also a containment option

@@ -1,0 +1,195 @@
+# TryHackMe Room: Source Code Security
+
+**Path:** Stand-alone room (DevSecOps)  
+**Module Type:** Hands-on with GitLab  
+**Difficulty:** Medium  
+**Status:** Completed  
+
+---
+
+# Summary
+
+Version control and Git, hosted platforms with CI/CD, and the most common failure around them: credentials left in code. The exercise replaces hard-coded secrets in a Go project with environment variables managed by the platform.
+
+---
+
+# Rooms in This Module
+
+| Order | Section | Primary Focus | Status |
+|------|---------|---------------|--------|
+| 1-2 | Introduction, Git history | Background | ✔ |
+| 3 | Version control | Centralised vs distributed | ✔ |
+| 4 | Cloud version control | GitHub, GitLab | ✔ |
+| 5 | Credential hygiene | Risks and fixes | ✔ |
+| 6 | Branching | Commands | ✔ |
+| 7 | USCSS Nostromo | Remove hard-coded secrets | ✔ |
+| 8 | Secret management | Platform variables | ✔ |
+
+---
+
+# Key Concepts Covered (Module-Level)
+
+- Repository and working copy
+- Snapshots, commits and branches
+- CI/CD pipelines and runners
+- Secret sprawl
+- Environment variables and secret managers
+
+---
+
+# Room Notes & Task Breakdown
+
+---
+
+## Tasks 1-2: Introduction and Git
+
+### Key Learning
+
+Linus Torvalds wrote Git in 2005 after the kernel lost access to BitKeeper. It is fast, open-source and protects history with hashing.
+
+### Q1: When was Git released?
+
+2005
+
+### Q2: Kernel's earlier DVCS?
+
+BitKeeper
+
+---
+
+## Task 3: Version Control Concepts
+
+### Key Learning
+
+Developers edit a working copy and commit to a repository. Centralised systems have one repository; distributed ones give each user a full copy to push from.
+
+### Q1: What type is Git?
+
+Distributed
+
+---
+
+## Task 4: Cloud Based Version Control
+
+### Key Learning
+
+GitHub (Actions workflows) and GitLab (built-in CI/CD with runners) host code and automate build, test and deploy.
+
+### Q1: When was GitHub founded?
+
+2007
+
+### Q2: Where is code stored?
+
+Repositories
+
+---
+
+## Task 5: Insufficient Credential Hygiene
+
+### Key Learning
+
+Secrets leak through repositories, build logs, container layers and lack of rotation. Apply least privilege, do not share credentials across contexts, prefer temporary ones, restrict where they work, scan commits and keep them out of output and artefacts.
+
+### Q1: Solution to use secrets without revealing them?
+
+Environment variables
+
+### Q2: Do environment variables make you safe from compromise?
+
+No
+
+---
+
+## Task 6: Git Branches
+
+### Key Learning
+
+```bash
+git clone <url>
+git branch -a
+git checkout -b <branch>
+git add <file>
+git commit -m "message"
+git push -u origin <branch>
+```
+
+Git stores snapshots; branches are lightweight lines of development.
+
+### Q1: Isolated lines of development?
+
+Branches
+
+### Q2: Name for the repository cloned from?
+
+origin
+
+### Q3: Command to copy a remote repository?
+
+git clone
+
+---
+
+## Task 7: USCSS Nostromo
+
+**Room Objective:** Credentials were hard-coded in `nostromo.go`. Replace them with `os.Getenv` reads, on a branch, and push.
+
+### Q1: Package needed for os.getenv?
+
+os
+
+### Q2: Hidden flag?
+
+THM-3LL3N-RIPL3Y
+
+### Insight
+
+Removing a secret in a new commit leaves it in history. The credential must also be rotated.
+
+---
+
+## Task 8: Secret Management
+
+### Key Learning
+
+In GitLab, add variables under Settings, CI/CD, Variables and mark them protected (and masked where supported). `.gitlab-ci.yml` defines pipeline jobs.
+
+### Q1: Hidden flag?
+
+THM_S3CUr3_4L13NS
+
+### Q2: What else is needed besides environment variables?
+
+Secret management
+
+### Q3: File configuring CI/CD jobs?
+
+.gitlab-ci.yml
+
+---
+
+# Tools / Technologies Introduced
+
+- Git, GitHub Actions, GitLab CI/CD
+
+---
+
+# Cheat Sheet
+
+| Leak point | Control |
+|------------|---------|
+| Source | Pre-commit and repository scanning |
+| Logs | Masking |
+| Images | Never bake secrets into layers |
+| Age | Rotation |
+
+---
+
+# Reflection
+
+The CI configuration is code that runs with secrets, so who can edit it matters as much as the secrets.
+
+### From a SOC / DFIR POV
+
+- On a leaked key: revoke first, then review its usage logs
+- Alert on pipeline definition changes and new runners
