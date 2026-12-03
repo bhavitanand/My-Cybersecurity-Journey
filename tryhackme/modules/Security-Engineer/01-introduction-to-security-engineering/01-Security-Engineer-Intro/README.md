@@ -78,6 +78,22 @@ The role is broad and defined differently in each company. The usual entry requi
 
 ---
 
+### Why the role exists
+
+Organisations cannot protect their digital side by giving up technology, so they protect it the way they protect physical assets: with people whose job it is. The goal is never security for its own sake, it is letting the business reach its objective without being stopped.
+
+The security engineer is the person who **owns the overall security posture**. In practice that means keeping risk low, designing and building secure networks and systems, testing them periodically, planning fixes for the weak points and agreeing security procedures with other teams.
+
+The job is loosely defined and differs between companies. What stays the same is the method: take a large problem, break it into smaller ones and solve them.
+
+| Typically asked for |
+|--------------------|
+| 0 to 2 years in IT administration, helpdesk, networking or security operations |
+| Basic networking, operating systems and programming |
+| Basic security concepts, including Governance, Risk and Compliance (GRC) |
+
+---
+
 ### Q1: Who ensures that an organization's cyber security risk is minimized at all times?
 
 `Security engineer`
@@ -121,6 +137,20 @@ Learn the four areas the role is usually responsible for.
 | Assessment and assurance | Scheduling assessments, audits, red and purple teaming, then prioritising the findings |
 
 You cannot protect what you do not know you have, which is why the inventory comes first. Assessments matter because defenders have to get everything right while an attacker only needs one gap. The engineer may not run those tests personally, but often arranges them, for example by writing a Request for Quotation (RFQ) for an external firm.
+
+---
+
+### What a useful inventory records
+
+An engineer cannot own the security of assets nobody has listed. Each entry should carry the name, type, IP address, physical location, place in the network, applications running on it, whether it is internal or public facing, and its **owner**.
+
+### Policies and exceptions
+
+Policies are written from established security principles and applied across the organisation, in both letter and spirit. Business needs sometimes require an exception. The engineer weighs it against the same principles, allows or refuses it and suggests mitigations for the risk it leaves.
+
+### Assessment and assurance
+
+A secure design is the start. An attacker needs only one gap, so assessments, audits, red team and purple team exercises are scheduled regularly. The engineer may not run them personally but helps arrange them, writes requests for quotation for outside providers and prioritises the findings.
 
 ---
 
@@ -188,6 +218,20 @@ The room's risk example is a business-critical application stuck on a vulnerable
 
 ---
 
+### Managing risk, with the room's example
+
+A supply chain system depends on database software that only runs on a vulnerable Linux version. Moving it would take over a year, needs the vendor and could break operations. The engineer does not force the upgrade. Instead they **mitigate**: harden the operating system and put a reverse proxy in front so the vulnerable system is not exposed to the internet. Risk is reduced, not removed, and the decision to accept what remains belongs to the business.
+
+### Change management
+
+New things change the posture. For a new e-commerce module, a risk assessment, vulnerability assessment and penetration test come **before** it is joined to the website, and it has to follow existing policy.
+
+### Compliance
+
+Depending on industry, clients and location an organisation may fall under PCI DSS, HIPAA, SOC 2, ISO 27001 or NIST 800-53. The engineer works with internal and external auditors to find and close gaps and keep certifications.
+
+---
+
 ### Q1: What is considered the weakest link in an organization's security?
 
 `humans`
@@ -239,6 +283,16 @@ Know the extra work the role may pick up.
 
 ---
 
+| Extra duty | What it involves |
+|-----------|------------------|
+| Managing security tooling | Configuring and tuning SIEM, firewalls, WAF and EDR, and advising on purchases |
+| Tabletop exercises | Walking a scenario, such as a phished endpoint, with each person explaining their step in the playbook |
+| Disaster recovery and crisis management | Planning so the business continues through a serious incident |
+
+A tabletop exercise changes nothing on any system. Its value is finding the step nobody owns before a real incident does.
+
+---
+
 ### Q1: What is a theoretical exercise carried out to gauge the operational readiness of an organization from a security point of view?
 
 `Tabletop exercise`
@@ -285,6 +339,10 @@ Make decisions that balance security against the business.
 ---
 
 The safest system is one that is switched off, but it achieves nothing. Every decision weighs security against operations, cost, ease of implementation and ease of use. The task is a static site where those choices are made.
+
+---
+
+The room's point is that the most secure computer is one that is switched off and disconnected, and it achieves nothing for the business. Every decision in the exercise weighs security against operations, cost, effort and ease of use.
 
 ---
 
