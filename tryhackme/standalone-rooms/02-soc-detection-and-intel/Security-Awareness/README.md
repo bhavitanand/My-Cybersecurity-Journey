@@ -58,6 +58,14 @@ No answer needed.
 
 Remote work and personal devices widen exposure. The room cites an average breach cost of $3.86 million, plus damage to trust. Training helps prevent breaches, reduce risk, strengthen defences and keep customer confidence; Proofpoint figures show large reductions in malware, phishing and fraud after training.
 
+---
+
+### What Training Changes
+
+Awareness reduces the chance that a routine action opens the door: an unexpected attachment opened, a password reused, a caller believed. It cannot remove risk, so it works alongside technical controls, and its other benefit is that people report things sooner.
+
+---
+
 ### Q1: Read the above
 
 No answer needed.
@@ -72,6 +80,14 @@ Know what attackers want.
 ### Key Learning
 
 Obtaining data, or holding it to ransom, is a main criminal goal. HR holds employee records; finance holds payment details. Know what data you hold, why it matters and how to protect it.
+
+---
+
+### Departments Hold Different Data
+
+HR holds identity details, finance holds payment information, and others hold customer or business data. Knowing what your own role can reach tells you what an attacker would want from your account.
+
+---
 
 ### Q1: How many people were affected by the eBay breach?
 
@@ -118,6 +134,14 @@ Match actors to motives.
 | Terrorist group | Ideological violence |
 | Thrill seeker | Satisfaction |
 | Insider | Discontent |
+
+---
+
+### Why Motive Matters
+
+Motive predicts behaviour. A criminal wants payment and may move quickly to ransom or fraud; a state actor may stay quiet for a long time; a hacktivist wants the act seen; an insider already has access and knows where things are.
+
+---
 
 ### Q1: Who would most likely exploit a business?
 

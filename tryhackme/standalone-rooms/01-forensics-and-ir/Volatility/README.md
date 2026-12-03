@@ -128,6 +128,15 @@ Volatility 2 needed a profile matching the exact operating system build, which w
 
 ---
 
+### Identifying the Image
+
+By default Volatility 2 shipped profiles from Windows XP to Windows 10 and `imageinfo` ranked likely candidates, which meant testing more than one when results looked wrong. In Volatility 3, `windows.info`, `linux.info` and `mac.info` describe the host directly, so this step is a quick confirmation rather than a guessing exercise.
+
+---
+
+
+---
+
 
 ---
 

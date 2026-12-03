@@ -68,6 +68,14 @@ Know what each layer does.
 
 TCP is connection-based and resends lost data; UDP favours speed.
 
+---
+
+### Following Data Down the Stack
+
+A program hands data to the application layer; presentation standardises it; session keeps this conversation separate from others (such as two browser tabs); transport splits it and chooses TCP or UDP; network adds IP addresses and routes; data link adds MAC addresses and an error check; physical sends signals. MAC addresses are set by the manufacturer but can be spoofed.
+
+---
+
 ### Questions
 
 | # | Question | Answer |
@@ -125,6 +133,15 @@ Four layers (RFC 1122): Application (OSI 5-7), Transport, Internet (OSI 3), Netw
 | SYN is short for | Synchronise |
 | Second handshake step | SYN/ACK |
 | Short name for Acknowledgement | ACK |
+
+---
+
+### Why Standards Were Needed
+
+Early vendors used incompatible methods. A shared model let equipment from different makers interoperate. TCP/IP is also a suite of protocols, named after its two central ones, and TCP's handshake plus retransmission is what makes delivery appear lossless.
+
+---
+
 
 ---
 
@@ -194,6 +211,14 @@ Order: hosts file, local cache, recursive server, root server, TLD server, autho
 | Very first place looked | Hosts file |
 | Google's other public resolver | 8.8.4.4 |
 | TTL of 24 hours as shown | 86400 |
+
+---
+
+### Reading dig Output
+
+The status line says whether the query succeeded, the answer section holds the records, and the number in its second column is the remaining TTL. A recursive server does the walking for you: root servers point to the TLD servers, which point to the authoritative servers that hold the real records.
+
+---
 
 ### Insight
 

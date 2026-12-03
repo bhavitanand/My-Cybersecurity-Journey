@@ -63,6 +63,14 @@ No answer needed.
 
 Talking to an employee is active reconnaissance even without a packet.
 
+---
+
+### Two Readers of the Same Data
+
+An attacker uses recon to find weaknesses; a defender uses the same sources to learn what an attacker can discover and reduce it. Reconnaissance is an early phase in both the Cyber Kill Chain and the Unified Kill Chain. Organisations increasingly monitor their own footprint with Shodan or Censys alerts and certificate watchers.
+
+---
+
 ### Q1: Browsing the company's Facebook page for names (A/P)?
 
 P
@@ -89,6 +97,14 @@ Read domain registration data.
 ### Key Learning
 
 WHOIS (RFC 3912, TCP 43) gives registrar, registrant details (usually redacted), creation, update and expiry dates, name servers, status codes such as `clientTransferProhibited`, and abuse contacts. For generic TLDs it was sunset in January 2025 in favour of **RDAP**: HTTPS, structured JSON, better privacy controls. whoxy gives history.
+
+---
+
+### Using Registration Data Without Personal Details
+
+Privacy rules mean names and addresses are usually withheld, but the remaining fields still help. The registrar suggests how a registrar-themed phishing mail might look, name servers show who hosts DNS, status codes show whether transfers are locked, and historical records can reveal past ownership or migrations. RDAP's JSON is easier to script than free-text WHOIS output.
+
+---
 
 ### Q1: When was TryHackMe.com registered?
 
@@ -132,6 +148,14 @@ dig example.com TXT
 nslookup -type=A example.com
 ```
 
+---
+
+### Authoritative and Cached Answers
+
+Each domain's records live on authoritative servers, configured by the owner. Public resolvers cache them for the TTL, so their replies are labelled non-authoritative. The SOA serial number tells secondary servers when to copy the zone again. Querying a public resolver keeps your traffic away from the target's own servers. Where addresses belong to a CDN, they may front many services and fall outside scope.
+
+---
+
 ### Q1: Flag in the TXT records of thmlabs.com?
 
 THM{a5b83929888ed36acb0272971e438d78}
@@ -150,6 +174,14 @@ Find names you did not know.
 ### Key Learning
 
 DNS lookups only resolve names you already have. DNSDumpster aggregates public data (no brute force). **Certificate Transparency** logs (crt.sh, `%.example.com`) list certificate names and are the most productive passive source; Censys, SecurityTrails and Subfinder help too. Forgotten subdomains expose old CMSs and dev panels.
+
+---
+
+### Why Forgotten Subdomains Matter
+
+Old test hosts, development panels and shadow IT tend to be unpatched and unwatched. Certificate logs reveal them because every publicly trusted certificate is recorded with its names, often producing far more results than aggregators. The free service can be overloaded, so cross-check with another front end. A DNS record pointing at a service no longer in use risks subdomain takeover.
+
+---
 
 ### Q1: One of the top three Services/Banners entries for tryhackme.com?
 
@@ -170,6 +202,14 @@ Find exposed services without scanning.
 
 Shodan scans continuously and indexes banners: IP, ASN, provider, location, ports, versions, tags. Filters: `hostname:`, `org:`, `port:`, `country:`, `product:`.
 
+---
+
+### Reading a Shodan Host Page
+
+It shows address and network owner, hosting provider, location, open ports with banners and tags such as CDN or possible vulnerability. A version-based vulnerability tag is a lead to verify, not proof.
+
+---
+
 ### Q1: Top country for public Apache servers?
 
 United States
@@ -187,6 +227,14 @@ United States
 ---
 
 ## Task 7: Summary
+
+---
+
+### Limits of Passive Data
+
+Results change as addresses rotate and records are redacted, and a quiet method does not remove the need to stay within an authorised scope.
+
+---
 
 ### Q1: Note the points and syntax
 

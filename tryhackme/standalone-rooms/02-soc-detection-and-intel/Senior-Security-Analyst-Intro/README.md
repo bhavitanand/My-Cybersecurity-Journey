@@ -46,6 +46,14 @@ A roadmap from SOC Level 1 to Level 2: the wider duties, the soft skills and own
 
 Covers how responsibilities differ, which skills are needed and a typical L2 day.
 
+---
+
+### The Step Up
+
+Level 2 is presented as the natural next role, in which someone new grows into an experienced person trusted with decisions.
+
+---
+
 ### Q1: Let's get started
 
 No answer needed.
@@ -60,6 +68,14 @@ Define the L2 analyst.
 ### Key Learning
 
 A middle or senior technical role that investigates escalated alerts and responds to threats, with strong log analysis and some engineering and IR. Besides shift triage, without a dedicated L3 or DFIR team L2 may build detections and hunt, work with IT on secure configuration, clean infections and rotate credentials, and lead major response. The biggest difference from L1 is responsibility, attitude and communication.
+
+---
+
+### How the Week Splits
+
+Part is shift-based triage of escalations, which remains the core duty, and part is supporting work whose breadth depends on whether the company has separate Level 3 and incident response staff. Mentoring and communicating with other teams are part of the job description, not extras.
+
+---
 
 ### Q1: Tech skills, soft skills or both to become L2?
 
@@ -86,6 +102,14 @@ See the areas of growth.
 
 Only large MSSPs usually keep L2 purely analytical.
 
+---
+
+### Why Side Tasks Help
+
+Simulating an attack and writing the rule for it teaches both how attacks look and how SIEM and EDR logic actually works. Working with IT shows how services are exposed and patched, which is usually how a breach really happens. The role is meant to push beyond one favourite activity.
+
+---
+
 ### Q1: Does exploring new security areas help you grow?
 
 Yea
@@ -107,6 +131,14 @@ Never ignore a security concern, whoever raised it.
 | IIS spawns PowerShell running only `whoami` | Harmless command | Likely web shell test; assume breach and investigate |
 
 Attacker mindset, with MITRE ATT&CK and the Kill Chain, helps reconstruct what happened before an alert and what comes next.
+
+---
+
+### Applying Assume Breach
+
+The web server example is worth unpacking: the command itself is harmless, but a web server process should not normally start a shell. The senior treats that parent and child pair as the finding, then looks for how it got there (new files, odd requests) and what followed. Ruling it out takes evidence, not a shrug.
+
+---
 
 ### Q1: Which mindset helps predict how incidents unfold?
 
@@ -143,6 +175,14 @@ THM{much_more_than_alert_triage}
 | Attacker mindset | Red teaming rooms, past incidents, threat reports |
 | Broader awareness | Learn other teams' work, volunteer for engineering and IR tasks |
 | Validation | A practical SOC or IR certification such as SAL2 |
+
+---
+
+### Turning It Into a Plan
+
+The suggestions combine study (paths and certification), practice (challenges, historical incidents, threat reports) and visibility at work (volunteering for a rule fix or incident task, watching how current Level 2 staff operate).
+
+---
 
 ### Q1: Complete the room
 

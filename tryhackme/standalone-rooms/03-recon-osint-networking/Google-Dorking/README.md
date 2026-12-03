@@ -58,6 +58,14 @@ No answer needed.
 
 Crawlers find content directly and by following links. They record keywords in an index; a second site is discovered simply because the first links to it.
 
+---
+
+### Following Links
+
+The room's example shows a crawler recording keywords from one site, finding a link to a second and indexing that too. A page can therefore be indexed without its owner ever submitting it, simply because something links to it.
+
+---
+
 ### Q1: Collection of resources and their locations?
 
 Index
@@ -77,6 +85,14 @@ Keywords
 ### Key Learning
 
 Easier-to-index sites rank better: responsive design, crawlability and sitemaps, keywords. Exact algorithms are private, and ranking can also be bought through advertising.
+
+---
+
+### Why Rank Is Opaque
+
+Responsiveness, crawlability and keywords count, but the engines do not publish how they are weighed.
+
+---
 
 ### Q1: Compare SEO tool results
 
@@ -105,6 +121,14 @@ Served from the web root. A deny list: what is not disallowed may be indexed.
 | Sitemap | Sitemap location |
 
 Patterns such as a trailing `$` can exclude file types.
+
+---
+
+### Directive Patterns
+
+Rules can be given per crawler: allow one and refuse another. Disallowing a subdirectory leaves the rest of its parent indexable. Pattern matching can exclude whole file types, useful for configuration files, though excluding them from search does not stop anyone requesting them.
+
+---
 
 ### Q1: Location on ablog.com?
 
@@ -137,6 +161,14 @@ Listing a secret path in robots.txt advertises it. Protect it with authenticatio
 ### Key Learning
 
 XML files listing the routes to content, saving the crawler the work of discovering them.
+
+---
+
+### Sitemaps and Efficiency
+
+A sitemap hands the crawler its routes, much as a wordlist saves guessing. Easy crawling helps ranking.
+
+---
 
 ### Q1: File structure?
 
@@ -172,6 +204,14 @@ site:bbc.co.uk filetype:pdf
 ```
 
 Searching public index data is legal; what you do with results, including accessing exposed systems, may not be.
+
+---
+
+### Narrowing Results
+
+Quotation marks force an exact phrase and `site:` removes other domains, which can move a wanted source from far down to the top. The legality of searching does not extend to using what is found, such as opening an exposed login or downloading private files.
+
+---
 
 ### Q1: Query bbc.co.uk about flood defences?
 

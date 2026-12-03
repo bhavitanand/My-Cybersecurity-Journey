@@ -56,6 +56,14 @@ A SOC watches an organisation's systems and steps in when something is wrong.
 
 Typical duties: stopping malware on a laptop, investigating phishing against finance, helping with large data theft incidents, building detection rules, and training staff. Defensive roles usually begin with analyst experience.
 
+---
+
+### The Roles Together
+
+The roles depend on each other. The engineer's configuration decides what the analyst can see, the manager unblocks problems and carries information upward, and the responder takes over when an incident is too large for the shift.
+
+---
+
 ### Q1: True or false: when the SOC detects hackers, they hack them back.
 
 Answer not saved.
@@ -80,6 +88,14 @@ Picture a normal shift.
 ### Key Learning
 
 The analyst watches system activity, decides whether something is malicious and reports it. A shift often starts with security news. Daily work: reviewing alerts, team discussions, working with other departments and keeping up with new techniques. The exercise walks through a colleague's journal for one Monday.
+
+---
+
+### Awareness as Part of the Job
+
+Besides alerts, the analyst keeps up with breaches, campaigns and new vulnerabilities, because any of them may concern the organisation that day, and works with other teams when something affects them.
+
+---
 
 ### Q1: Flag after retracing the working day?
 

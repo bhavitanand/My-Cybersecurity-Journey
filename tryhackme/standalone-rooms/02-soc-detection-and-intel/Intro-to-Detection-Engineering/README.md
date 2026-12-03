@@ -73,6 +73,14 @@ It combines threat intelligence, data engineering and security analysis. Placeme
 | Tuning | Reduce false positives without creating blind spots |
 | Management | Document, version, retire |
 
+---
+
+### Analyst Versus Detection Engineer
+
+An analyst reacts to what the tools surface. A detection engineer decides beforehand what should surface, studying techniques before they are used against the organisation. The failed alerts in the room's opening scenario were all somebody's design choice, including what to ignore. Teams also often absorb automation, intelligence and hunting, because there is no standard scope.
+
+---
+
 ### Q1: First flag?
 
 THM{PR0ACT1V3_D3T3CT10N_3NG1N33R}
@@ -94,6 +102,14 @@ The cycle runs from prioritisation and threat research through data review, desi
 
 - **CREDO:** Creation, Review, Evaluation, Deployment, Operations
 - **ADS (Alerting and Detection Strategy):** a template recording goal, ATT&CK technique, data sources and expected false positives
+
+---
+
+### Why Call It Engineering
+
+A query that matches something bad once is not enough. It needs research behind it, validation against real data, accuracy testing, documentation, version control, monitoring for drift and revision. The two feedback loops matter: failed tests go back to design, and changed attacker behaviour restarts the research.
+
+---
 
 ### Q1: Third flag?
 
@@ -125,6 +141,18 @@ Decide what is worth detecting.
 |---------|----------|---------|
 | Precision | Of alerts fired, how many were real? | Analyst fatigue |
 | Recall | Of real attacks, how many fired? | Silent false negatives |
+
+---
+
+### The Defender's Advantage
+
+The attacker must succeed at several steps without being noticed; the defender needs to notice one. That is the argument for choosing a few durable detections over trying to cover everything. Renaming a binary defeats a name-based rule, but the underlying action (such as reading credential memory) is harder to avoid.
+
+### A Worked Trade-off
+
+Suppose a rule fires 100 times and 5 are real: precision is 5%. If there were 20 real events in total, recall is 25%. Narrowing the rule may raise precision while dropping the other real events, so both numbers need tracking from actual case outcomes. These figures are my own illustration.
+
+---
 
 ### Q1: Fifth flag?
 
@@ -164,6 +192,14 @@ Anticipate failure modes.
 
 Remedies: a data inventory mapping each detection to its log source, and a named owner and review date per rule.
 
+---
+
+### Treating Causes
+
+Missing logs and parsing errors are silent, which makes them worse than noise: nothing indicates the rule is blind. A data inventory and automatic checks before deployment expose them. Decay and fatigue are ownership problems, addressed with a named owner, review date and performance data for retirement decisions.
+
+---
+
 ### Q1: Seventh flag?
 
 THM{D3_G03S_B3Y0ND_RUL3S}
@@ -175,6 +211,14 @@ THM{D3T3CT10N_L1BR4RY_D3GR4D3S}
 ---
 
 ## Task 6: Conclusion
+
+---
+
+### Maintenance Is the Long Part
+
+Deployment starts the operating life of a rule. Environments, attacker methods and log formats keep changing, so an untouched detection steadily loses value.
+
+---
 
 ### Q1: Ready to create detections
 

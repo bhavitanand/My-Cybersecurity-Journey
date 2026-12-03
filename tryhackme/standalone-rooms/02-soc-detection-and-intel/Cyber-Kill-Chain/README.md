@@ -47,6 +47,14 @@ Lockheed Martin's seven-stage model (2011), with attacker examples and counterme
 
 ## Task 1: Introduction
 
+---
+
+### Origin and Use
+
+The idea comes from military kill chains and was applied to intrusions by Lockheed Martin. Its value is the sequence: if each step depends on the previous one, a defender has several places to interrupt, and knowing which step an alert belongs to says what has probably already happened and what comes next.
+
+---
+
 ### Q1: How many phases?
 
 7
@@ -60,6 +68,14 @@ Lockheed Martin's seven-stage model (2011), with attacker examples and counterme
 Passive: no direct contact (WHOIS, DNS, crawling, social media, Google dorking). Active: interaction (port and vulnerability scans, social engineering, visiting premises).
 
 **Counter:** publish less, use WHOIS privacy, monitor traffic and service logs for scanning.
+
+---
+
+### What the Attacker Is Collecting
+
+Contacts and dates from registration records, servers and addresses from DNS, content from crawling, people and habits from social media, exposed files through search engines, and, if they accept the noise, open ports, weaknesses and physical routines. Defence is partly publishing less and partly watching service logs, since active probing leaves entries.
+
+---
 
 ### Q1: Using search engines to reveal sensitive files?
 
@@ -79,6 +95,14 @@ Tailor or adapt an exploit, often obfuscated or encrypted and wrapped in an Offi
 
 **Counter:** user training (distrust encrypted attachments with the password in the email), remove unused software and plugins, restrict macros by Group Policy.
 
+---
+
+### From Knowledge to a Deliverable
+
+The output of this stage is a file or exploit ready to send. Not every format can carry code, which is why macro-capable Office documents keep appearing. Controls here act before anything arrives: removing unused software and plugins, restricting macros to signed or trusted sources through Group Policy, and teaching people that an encrypted archive with the password in the same message is a warning sign.
+
+---
+
 ### Q1: Technique that makes malicious code hard to analyse?
 
 Obfuscation
@@ -96,6 +120,14 @@ Macros
 Phishing (including double extensions such as `invoice.pdf.exe`), spear phishing, malicious links with spoofed or shortened domains, file-sharing services, malvertising, smishing, social engineering and dropped USB media.
 
 **Counter:** training, email and web filtering, WAF, monitoring, patching.
+
+---
+
+### Choosing a Route
+
+Delivery methods follow from reconnaissance. A convincing context is the common factor, whether it is a sender who looks like a manager, a familiar file-sharing service, an advert on a trusted site or a physical disc described as a catalogue. Layering matters because each filter covers only some routes: mail filtering does nothing about a USB stick.
+
+---
 
 ### Q1: Ads on legitimate sites redirecting to malicious pages?
 
@@ -115,6 +147,14 @@ Weak or default passwords, phished credentials, software vulnerabilities (includ
 
 **Counter:** password policy and MFA, patching, scanning, IPS, WAF.
 
+---
+
+### Three Ways In
+
+Credentials (weak, default or phished), software flaws on clients or services, and misconfiguration. Some flaws need no login at all. MFA addresses the first, patching and scanning the second, and IPS or WAF can block known exploit traffic while a patch is pending.
+
+---
+
 ### Q1: Exploit used before the vendor is aware?
 
 Zero-day exploit
@@ -132,6 +172,20 @@ MFA
 The keyword is persistence: scheduled tasks, cron, startup scripts, services and daemons, backdoors, rootkits, LOLBins, and web shells.
 
 **Counter:** analyse new processes with parent context, EDR, baseline audits, application allowlisting.
+
+---
+
+### Persistence by Platform
+
+| Windows | Linux |
+|---------|-------|
+| Scheduled tasks | Cron jobs |
+| Services | Daemons |
+| Startup entries | Startup scripts and configuration |
+
+Using built-in tools hides activity among legitimate administration, so judging a process needs its parent and surrounding actions, not just its name. Comparing against a secure baseline finds new accounts and services.
+
+---
 
 ### Q1: Tactic for running OS commands through a browser?
 
@@ -157,6 +211,14 @@ Allowlisting
 
 **Counter:** IDS/IPS, DNS monitoring for long or high-volume queries, web filtering, TLS inspection, honeypots.
 
+---
+
+### Resilient Control
+
+A single hard-coded domain is easy to take down, so operators use many generated candidates or rapidly rotating addresses behind proxies. This is why blocking one indicator often fails and why behaviour (long or very frequent DNS queries, regular connections to new domains) is the better detection.
+
+---
+
 ### Q1: Hiding data in DNS queries?
 
 DNS tunnelling
@@ -175,6 +237,19 @@ Destruction, ransomware, fraud, exfiltration, lateral movement, ICS manipulation
 
 **Counter:** DLP, tested backups, segmentation, least privilege, user activity monitoring, EDR.
 
+---
+
+### Matching Controls to Goals
+
+| Goal | Control |
+|------|---------|
+| Destruction or ransom | Tested backups and recovery plan |
+| Theft | DLP, least privilege |
+| Spread | Segmentation |
+| Fraud or odd access | User activity monitoring |
+
+---
+
 ### Q1: Stealing sensitive files is called?
 
 Data exfiltration
@@ -192,6 +267,14 @@ Ransomware
 ## Task 9: Conclusion
 
 **Key Learning:** To place an action, ask what the attacker is trying to achieve at that moment.
+
+---
+
+### The Sorting Method
+
+Ask what the attacker is trying to achieve at that moment: learning, building, sending, executing, staying, communicating or finishing the job.
+
+---
 
 ### Q1: Flag after the static site?
 

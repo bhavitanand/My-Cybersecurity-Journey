@@ -62,6 +62,14 @@ No answer needed.
 - `robots.txt` asks crawlers to skip paths; it is not access control and often lists sensitive ones
 - `sitemap.xml` lists wanted pages, sometimes including staging or hidden ones; parameters such as `id=` suggest input points
 
+---
+
+### Why These Files Exist
+
+Both serve search engines. `robots.txt` asks crawlers to stay out of places, and `sitemap.xml` invites them to others. Neither enforces anything, so each reveals something about how the owner sees the site.
+
+---
+
 ### Q1: Directory disallowed in robots.txt?
 
 /staff-portal
@@ -77,6 +85,14 @@ No answer needed.
 ### Key Learning
 
 `curl -v` shows `Server`, `X-Powered-By` and custom headers. Once the framework is known, its documentation gives default paths and credentials.
+
+---
+
+### Fingerprint, Then Read the Manual
+
+Headers, page comments, copyright notices and favicons point to a framework. Its public documentation then describes default directories, admin paths and default credentials, turning a fingerprint into specific places to check.
+
+---
 
 ### Q1: Flag in the X-FLAG header?
 
@@ -108,6 +124,14 @@ Default credentials turn a discovered path into an immediate compromise.
 
 Wappalyzer identifies the technology stack.
 
+---
+
+### Search as a Source
+
+Dorking asks the search engine what it already indexed, so nothing is sent to the target for the search itself. Operators combine to narrow results, for instance by domain and file type. Technology profilers add version numbers that help match known issues.
+
+---
+
 ### Q1: Operator that limits to one site?
 
 site:
@@ -123,6 +147,14 @@ Wappalyzer
 ### Key Learning
 
 The Wayback Machine shows removed pages. GitHub **commit history** keeps secrets deleted later. S3 buckets (`https://name.s3.amazonaws.com`) with names like `company-backup` are often misconfigured.
+
+---
+
+### History Does Not Disappear
+
+Archived snapshots may show pages removed from the live site whose endpoints still respond. In Git, each commit is kept, and organisations often forget that a cleaned-up file still exists earlier in history. Bucket names tend to follow the company name plus a purpose, which makes them guessable.
+
+---
 
 ### Q1: Wayback Machine address?
 
@@ -144,6 +176,14 @@ A leaked secret must be rotated; deleting the commit later does not undo exposur
 
 Modes `dir`, `dns`, `vhost`. Flags: `-u` URL, `-w` wordlist, `-t` threads, `-o` output, `--delay`, `-x` extensions, `-r` follow redirects, `-k` skip TLS checks, `-s` status codes. SecLists supplies wordlists.
 
+---
+
+### Choosing a Wordlist
+
+Results can only be as good as the list. A small common list is fast for a first pass; a larger one covers more at the cost of time and noise. Status codes need reading: a redirect or a forbidden response still shows that something exists.
+
+---
+
 ### Q1: Directory starting with /mo?
 
 /monthly
@@ -160,6 +200,14 @@ Modes `dir`, `dns`, `vhost`. Flags: `-u` URL, `-w` wordlist, `-t` threads, `-o` 
 
 A **subdomain** is resolved by DNS; a **virtual host** is chosen by the web server from the Host header. `vhost` mode cycles that header; `--append-domain` builds names and `--exclude-length` filters the default response.
 
+---
+
+### Setting Up Name Resolution
+
+Lab domains do not exist in public DNS, so the room configures the resolver and hosts file first. In vhost mode the server returns a default page for unknown names, which is why filtering by response size matters. A scan finding nothing is also a result: it suggests concentrating on the main site.
+
+---
+
 ### Q1: Besides dns and -w, which flag is required?
 
 -d
@@ -175,6 +223,14 @@ A **subdomain** is resolved by DNS; a **virtual host** is chosen by the web serv
 ---
 
 ## Task 8: Conclusion
+
+---
+
+### Method Order
+
+Manual checks give quick findings, open sources show what is already public, and automation supplies breadth. Their results feed the next testing stage.
+
+---
 
 ### Q1: Completed
 

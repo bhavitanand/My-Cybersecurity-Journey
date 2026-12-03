@@ -64,6 +64,18 @@ Attackers often chain small facts: public social media details unlock informatio
 
 **Defences:** strong or deliberately false security answers stored safely, never use unknown media, verify callers through a known channel. Legitimate staff do not ask for your password.
 
+---
+
+### The Snowball Effect
+
+Social engineering is rarely a single trick. Each small success supplies the proof needed for the next request, so information that seems harmless on its own (a pet's name, a provider, a billing detail) can end in account takeover. Often the person manipulated is not even the victim but someone who can act on their account, which is why providers' verification habits matter as much as your own.
+
+### Why Stuxnet Is in This Room
+
+The target network was cut off from the internet, so network defences were not the weak point. The bridge was a person carrying a USB drive inside. Because the worm also replicated, it later spread far beyond its intended target.
+
+---
+
 ### Q1: Read and watch
 
 No answer needed.
@@ -93,6 +105,14 @@ SMS phishing is smishing and voice is vishing. Messages create urgency and push 
 
 **Defences:** report and delete, no unexpected attachments, navigate to sites yourself, keep software current, limit public contact details. If caught, change passwords and tell IT.
 
+---
+
+### Anatomy of a Phishing Campaign
+
+A message is sent, some recipients open it and follow the link, they enter details into a copy of a familiar page, the page stores or forwards them, and the attacker logs in to the real service. A common refinement redirects the victim to the genuine site afterwards so nothing seems wrong. Cloning a page takes little skill, which is why appearance is no evidence of legitimacy.
+
+---
+
 ### Q1: Click View Site
 
 No answer needed.
@@ -113,6 +133,14 @@ Understand infection and first response.
 Malware steals, damages or runs commands, often connecting to command and control. Ransomware encrypts as much as possible and demands cryptocurrency, often spreading through known vulnerabilities. Delivery includes macro documents ("Enable Content"), executables, scripts and HTA files, and exploitation of public servers.
 
 **If infected:** do not pay; contain by disconnecting; contact authorities; **do not power off**, which can destroy chances of recovering keys.
+
+---
+
+### Command and Control in Everyday Malware
+
+Once running, much malware connects back to a server and waits for instructions, with functions such as keylogging built in. Ransomware adds scale: it aims to reach as many systems as possible and make as much data unreadable as possible with a key only the attacker holds. Delivery is mostly persuasion (a document that asks you to enable content) or exploitation of an exposed server.
+
+---
 
 ### Q1: Currency WannaCry demanded?
 
@@ -136,6 +164,14 @@ Length beats complexity; random is best; name-year-symbol patterns are weak; reu
 | Credential stuffing | Known pairs reused elsewhere |
 
 Have I Been Pwned gives early warning.
+
+---
+
+### Why Hashing and Not Encryption
+
+At login the service hashes what you typed and compares. It never needs the original, so there is no key whose theft would reveal every password. A leaked database then forces an attacker to guess candidates, and length is what makes that expensive. If the plaintext or a weak hash leaks, the pair gets tried against other services.
+
+---
 
 ### Q1-Q2: Deploy the cracker and load the wordlist
 
@@ -164,6 +200,14 @@ Strengthen authentication.
 
 Factors: something you have, know and are. SMS codes can be redirected, so use an authenticator app that generates TOTP offline. Managers store unique random passwords in an encrypted vault behind one strong master password (1Password, LastPass, KeePass, Bitwarden).
 
+---
+
+### Factors and Their Weaknesses
+
+Smart cards, hardware keys and TOTP are things you have; passwords are things you know; fingerprints and iris scans are things you are. Two weaker factors still force an attacker to do two different jobs. A password manager moves the risk to one place, so the master password and MFA on the manager deserve the most care.
+
+---
+
 ### Q1: SMS or App for TOTP?
 
 App
@@ -179,6 +223,14 @@ Reduce risk on untrusted Wi-Fi.
 
 A rogue access point enables man-in-the-middle capture, and any network member can see your device. Prefer a hotspot or use a reputable VPN. HTTPS uses TLS. **A padlock means the connection is encrypted, not that the site is honest.** Do not proceed past certificate errors.
 
+---
+
+### What a VPN Does and Does Not Do
+
+It encrypts traffic between you and the provider, so a hostile local network sees little. It also means trusting the provider instead, which is why the room warns about free services. It does not make a malicious website safe.
+
+---
+
 ### Q1-Q2: Interactive demonstration
 
 No answer needed.
@@ -190,6 +242,14 @@ No answer needed.
 ### Key Learning
 
 **3-2-1:** three copies, two media, one off-site, taken often enough to matter.
+
+---
+
+### Backups as Ransomware Insurance
+
+Frequency should follow how much work you can afford to lose: a business handling sensitive data may back up several times a day, a home user weekly.
+
+---
 
 ### Q1: Minimum number of up-to-date copies?
 
@@ -210,6 +270,14 @@ For ransomware, at least one copy also needs to be offline or immutable, and res
 ### Key Learning
 
 EternalBlue, leaked in April 2017, gave remote full control of Windows; MS17-010 fixed it, yet WannaCry used it months later against unpatched systems. End-of-life software must be replaced or isolated. Antivirus signatures must update.
+
+---
+
+### End of Life and Signatures
+
+Software that no longer receives fixes accumulates known holes, so it should be replaced or isolated. Signature-based antivirus is only as current as its database, though it has other detection methods too.
+
+---
 
 ### Q1: Optionally complete Blue
 
