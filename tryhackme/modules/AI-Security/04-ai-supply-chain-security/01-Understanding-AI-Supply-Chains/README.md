@@ -75,6 +75,10 @@ Understand upstream trust in ordinary software.
 
 ---
 
+A supply chain is the network of dependencies behind a product, and the product is only as safe as its weakest part. Installing one Python package also trusts every **transitive dependency** it pulls in.
+
+---
+
 ### Q1: In the SolarWinds attack, where in the supply chain was the malicious code injected?
 
 `Build Process`
@@ -128,6 +132,10 @@ A model is the product of architecture, training data, training process and **se
 | Datasets | Hugging Face Datasets, Kaggle |
 | Frameworks | PyTorch, TensorFlow, scikit-learn |
 | Dependencies | NumPy, SciPy, tokenizers |
+
+---
+
+A trained model is more than code: it is an **architecture**, **training data**, a **training process** and **serialised weights** saved to a file. The room likens the weights file to a game save from a stranger: it can behave correctly while carrying something extra.
 
 ---
 
@@ -187,6 +195,17 @@ With a **downloaded** model you can scan and pin the file. With an **API** you c
 
 ---
 
+| Format | Risk at load |
+|-------|--------------|
+| Pickle based formats | Can run code on loading |
+| SafeTensors | Raw weights only, no code |
+| Keras native | Not pickle, but architecture can hold code |
+| GGUF (local LLMs) | No serialisation exploit; weight level backdoors still apply |
+
+The other way to consume AI is a hosted API, which has a different risk profile.
+
+---
+
 ### Q1: What is the dominant file format for running local large language models such as LLaMA, Mistral, and Qwen?
 
 `gguf`
@@ -231,6 +250,10 @@ Place each attack in a layer.
 | Infrastructure | Stolen credentials, compromised repositories and CI/CD |
 
 Removing executable code only deals with the serialisation level.
+
+---
+
+The four layers for downloaded models are **model**, **dependency**, **data** and **infrastructure**, each needing different defences and leaving different forensic traces.
 
 ---
 
@@ -298,6 +321,10 @@ Tie the layers to real events.
 
 ---
 
+The incidents include the December 2022 **PyTorch nightly** dependency confusion, where a public package shadowed an internal one and stole keys and files over encrypted DNS for five days, and **Hugging Face** token exposure found in late 2023 (over 1,500 tokens, 655 able to write).
+
+---
+
 ### Q1: The torchtriton package exploited pip's version resolution to install a public package over an internal one. Which of the four attack layers does this target?
 
 `Dependency Layer`
@@ -344,6 +371,10 @@ Compare a suspicious model page with a verified one.
 ---
 
 Check the model card, file formats, security scan, publisher, downloads, age and community warnings, then compare with `google-bert/bert-base-uncased`.
+
+---
+
+Signals to compare on a repository page: the model card's depth, file format, scanner results, the organisation's verification and age, download counts and community warnings. A model that performs its advertised task can still be malicious.
 
 ---
 

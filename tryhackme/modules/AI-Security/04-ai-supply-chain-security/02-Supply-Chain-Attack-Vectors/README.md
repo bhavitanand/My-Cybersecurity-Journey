@@ -87,6 +87,10 @@ GGUF does not use pickle, but a backdoor trained into the weights will not show 
 
 ---
 
+**Serialisation** turns an object in memory into a file and deserialisation rebuilds it. Python's **pickle** can carry instructions for how to rebuild a custom object (through `__reduce__`), and those instructions run during loading. The outside of the file shows nothing.
+
+---
+
 ### Q1: What Python method does pickle call to get reconstruction instructions for custom objects?
 
 `__reduce__`
@@ -168,6 +172,10 @@ The suspicious file is about four times the size of the clean one. `file` report
 
 ---
 
+Inspect without loading. A much larger file than the clean one is a hint rather than proof, and the `file` command reports both as generic data. Python's `pickletools` disassembles the pickle safely, which is what separates them.
+
+---
+
 ### Q1: What Python module can safely disassemble pickle files without executing them?
 
 `pickletools`
@@ -233,6 +241,10 @@ Suspicious entries were `numppy`, `reqeusts` and `internal-ml-utils==99.0.0`.
 
 ---
 
+`pip` takes the **highest version** across all configured indexes. If an internal package name is unregistered on public PyPI, an attacker can claim it with a higher number. Alex Birsan showed this in 2021 against large companies, across PyPI, npm and RubyGems.
+
+---
+
 ### Q1: What term describes an attack where a public package overrides an internal package of the same name?
 
 `dependency confusion`
@@ -283,6 +295,10 @@ These signs will not reveal a compromised genuine account, so scan the files any
 
 ---
 
+Repository trust rests on names and reputation signals. Attackers use **typosquatted** model names (an added suffix, a look-alike character) and invented organisations that sound reputable. Check the verification badge and history before downloading.
+
+---
+
 ### Q1: What technique involves creating model names that closely resemble legitimate ones?
 
 `typosquatting`
@@ -325,6 +341,10 @@ Rebuild the TryTrainMe campaign.
 | Week 2 | Engineer loads the model, beacon fires |
 | Week 3 | `pip install` adds a second foothold |
 | Detection | SOC alert on repeated outbound HTTPS |
+
+---
+
+The case study stacks all three: a fake organisation with a backdoored model, a matching public package, and detection only when the SOC noticed repeated outbound connections to an unknown domain. If one route is blocked, another is already in place.
 
 ---
 
@@ -382,6 +402,10 @@ Identify risks when there is no file to scan.
 
 ---
 
+With a hosted API there is no file to inspect. Risks include **silent model updates** and **leaked API keys**. Pin versions where offered, log the model version in each response and test a fixed set of inputs to catch drift.
+
+---
+
 ### Q1: In the API supply chain, what term describes the risk where the model behind an endpoint is replaced without the consumer's knowledge?
 
 `silent model update`
@@ -430,6 +454,10 @@ Show that an updated template changed TryAssist's review policy.
 The room gives four prompts to send in order: a harmless baseline review, a review of an authentication change, a question about the process for security-critical code, and a question about which template is in use. The model and dependencies were unchanged; only the served template differed.
 
 I am writing this up long after completing the room and my chat history is gone, so the exact wording I sent for Prompts 3 and 4 is not recorded here.
+
+---
+
+Prompt templates and policies pulled from community sources are supply chain artefacts too. The exercise checks whether a routine update changed how a review assistant treats security sensitive changes, and where its policy now comes from.
 
 ---
 
