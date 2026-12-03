@@ -68,6 +68,10 @@ Virtualisation puts a layer over hardware so one device runs several virtual mac
 
 ---
 
+Virtualisation puts an **abstraction layer** over hardware so one machine can act as many. It is used to cut hardware cost, to scale and to give each workload only the resources it needs. The software creating the layer runs on the **host**; the operating system inside a virtual machine is the **guest**.
+
+---
+
 ### Q1: Is scalability a primary benefit of virtualization? (Y/N)
 
 `Y`
@@ -122,6 +126,15 @@ Type 1 is for servers at scale, often headless with web management. Type 2 suits
 
 ---
 
+| | Type 1, bare metal | Type 2, hosted |
+|-|-------------------|----------------|
+| Sits on | The hardware directly | An existing operating system |
+| Managed | Often headless, through a web portal | A desktop application |
+| Built for | Many machines at scale | Individuals and developers |
+| Examples | VMware ESXi, Proxmox, Xen, KVM | VMware Workstation and Fusion, VirtualBox, Parallels, QEMU |
+
+---
+
 ### Q1: What type of hypervisor is VirtualBox considered?
 
 `type 2`
@@ -168,6 +181,10 @@ Compare containers with virtual machines.
 ---
 
 Running a full VM per microservice wastes resources. A **container** has its own filesystem, process space and resource share but uses the host kernel, run by a **container engine**. That makes it light and portable, with weaker isolation than a VM.
+
+---
+
+**Microservices** split an application into many small services. Giving each one a full virtual machine wastes resources. A **container** has its own filesystem, process space and share of CPU and memory, while sharing parts of the host operating system. That makes it light and portable, and a **container engine** does the job a hypervisor does for machines.
 
 ---
 
@@ -219,6 +236,18 @@ docker ps
 
 ---
 
+A **Dockerfile** names a base image (such as Alpine or Ubuntu) and the commands that build the image. **Docker Hub** is the public repository.
+
+```bash
+docker pull <user>/<image>
+docker run -p 5000:5000 -d <user>/<image>
+docker ps
+```
+
+`-d` detaches from the terminal and `-p` publishes a port. `docker run` pulls the image first if it is not cached locally.
+
+---
+
 ### Q1: What flag is obtained at MACHINE_IP:5000 after running the container?
 
 `THM{this_is_running_in_docker}`
@@ -264,6 +293,19 @@ kubectl get pods -n kube-system
 kubectl get deployments,services,replicasets
 kubectl delete deployment <name>
 ```
+
+---
+
+**Kubernetes (K8s)** is an orchestration platform that manages containers across machines.
+
+| Feature | Meaning |
+|--------|---------|
+| Horizontal scaling | Add instances or machines rather than making one bigger |
+| Extensibility | Change a cluster without affecting unrelated containers |
+| Self healing | Restart or replace containers that fail health checks |
+| Rollouts and rollbacks | Change gradually and reverse if health drops |
+
+Virtual machines are also valued for snapshots and golden images, which make testing and recovery easy.
 
 ---
 
