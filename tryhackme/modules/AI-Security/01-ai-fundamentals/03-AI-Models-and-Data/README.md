@@ -145,6 +145,10 @@ See the security cost of ordinary training decisions.
 
 ---
 
+An **epoch** is one full pass over the dataset. Too many and the model **overfits**: it memorises the training data, does worse on new data and becomes more likely to reproduce sensitive details. A **validation set** is held back and tested at intervals; training accuracy rising while validation accuracy stalls or falls is the sign. The room also covers quantisation and federated learning as choices with security trade offs that are rarely documented.
+
+---
+
 ### Q1: What term describes one complete pass of the training algorithm through the entire dataset?
 
 `Epoch`
@@ -219,6 +223,16 @@ Fine-tuning changes tone and domain behaviour. It does not undo what was learned
 
 ---
 
+Most organisations start from a **pre-trained** model (open weights such as LLaMA, or an API such as GPT) and **fine-tune** it on their own data.
+
+| Fine-tuning changes | Fine-tuning does not change |
+|--------------------|-----------------------------|
+| Task behaviour, tone, domain knowledge | What pre-training put into the base model, which the user never saw |
+
+Biases and other hidden properties are inherited. The room adds that safety alignment can erode with as few as ten adversarial examples and that fine-tuned models are more open to prompt injection than their base.
+
+---
+
 ### Q1: What is the process of taking a pre-trained model and continuing to train it on a smaller, task-specific dataset?
 
 `Fine-tuning`
@@ -278,6 +292,10 @@ A **model card** (proposed by Google researchers in 2019) fills part of the gap:
 | Licence | What you may legally do |
 
 Cards are mostly voluntary and often thin or missing. A sparse card is a warning sign in itself.
+
+---
+
+Weights are billions of numbers with no readable record of why the model behaves as it does. Benchmarking and red teaming **sample** behaviour; they do not audit it. A **model card** (introduced by Google researchers in 2019) should state training data and known gaps, intended and unintended uses and evaluation results. Cards are voluntary, often incomplete and sometimes missing.
 
 ---
 

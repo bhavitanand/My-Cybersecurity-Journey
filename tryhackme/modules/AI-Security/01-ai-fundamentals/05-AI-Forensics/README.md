@@ -147,6 +147,10 @@ See the techniques used in four areas.
 
 ---
 
+For images and video, **convolutional neural networks** learn patterns with small filters. The room cites a 2024 study that ran **Error Level Analysis** (which highlights compression inconsistencies) before a CNN to classify forged regions, reaching 94% accuracy, and notes CNNs are also used against deepfakes.
+
+---
+
 ### Q1: What type of neural network is commonly used in image and video forensics due to its ability to learn spatial patterns in visual data?
 
 `Convolutional Neural Network`
@@ -218,6 +222,10 @@ Know when AI-derived findings can be challenged.
 | Privacy | Evidence sent to public cloud tools | Offline or controlled systems |
 
 The room's examples: AI-flagged emails excluded because nobody could explain why they were flagged, wrongful arrests linked to biased facial recognition, and findings challenged because an LLM summary of phone data broke the chain of custody.
+
+---
+
+**Explainability** is central: forensic findings must be defensible. The room gives a civil case where emails flagged "suspicious" by an LLM were excluded because nobody could explain the reasoning, and mentions the US **Daubert** test for expert evidence. Bias and chain of custody matter too. AI output is a lead for a human expert to verify.
 
 ---
 
