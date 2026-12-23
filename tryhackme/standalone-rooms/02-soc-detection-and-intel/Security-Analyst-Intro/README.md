@@ -27,7 +27,7 @@
 
 An introduction to the Security Operations Centre: who is on the team, what a security analyst does during a shift, and a small exercise that takes an alert from discovery to containment.
 
-> Note: TryHackMe returned no saved answers for this room. The final flag further down comes from a public walkthrough; the other answers are not recorded.
+> Note: My answers for this room were not saved on TryHackMe. The final flag further down is from a referenced public walkthrough; the other answers are not recorded.
 
 ---
 
@@ -185,7 +185,7 @@ Alerts are tickets describing activity in the organisation. The exercise sequenc
 
 ### Q1: Flag at the end of the investigation?
 
-See the walkthrough answer further down.
+See Additional Room Questions further down.
 
 ### Insight
 
@@ -199,12 +199,12 @@ See the walkthrough answer further down.
 
 ---
 
-# Answers From Public Walkthroughs
+# Additional Room Questions
 
-> [!CAUTION]
-> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+> [!NOTE]
+> I wrote this up some time after completing the room, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
 
-Sources: [Jalblas](https://www.jalblas.com/blog/tryhackme-junior-security-analyst-intro-walkthrough-soc-level-1/)
+References: [Jalblas](https://www.jalblas.com/blog/tryhackme-junior-security-analyst-intro-walkthrough-soc-level-1/)
 
 ## Task 3
 

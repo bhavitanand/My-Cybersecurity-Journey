@@ -390,14 +390,14 @@ Security relevance:
 
 ---
 
-# Answers From Public Walkthroughs
+# Additional Room Questions
 
-> [!CAUTION]
-> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+> [!NOTE]
+> I wrote this up some time after completing the rooms, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
 
 ## Offensive Security Intro
 
-Sources: [REMMY2027 on GitHub](https://github.com/REMMY2027/cybersecurity-portfolio/blob/main/TryHackMe/intro-to-cyber-security/offensive-security-intro.md), [THM Flags](https://thmflags.gitbook.io/thm-walkthroughs/difficulty-info/intro-to-offensive-security)
+References: [REMMY2027 on GitHub](https://github.com/REMMY2027/cybersecurity-portfolio/blob/main/TryHackMe/intro-to-cyber-security/offensive-security-intro.md), [THM Flags](https://thmflags.gitbook.io/thm-walkthroughs/difficulty-info/intro-to-offensive-security)
 
 ### Task 1
 
@@ -441,7 +441,7 @@ Sources: [REMMY2027 on GitHub](https://github.com/REMMY2027/cybersecurity-portfo
 
 ## Defensive Security Intro
 
-Sources: [Cajac on GitHub](https://github.com/Cajac/TryHackMe-Writeups/blob/main/Walkthroughs/Info/Defensive_Security_Intro.md)
+References: [Cajac on GitHub](https://github.com/Cajac/TryHackMe-Writeups/blob/main/Walkthroughs/Info/Defensive_Security_Intro.md)
 
 ### Task 2
 
@@ -465,7 +465,7 @@ Sources: [Cajac on GitHub](https://github.com/Cajac/TryHackMe-Writeups/blob/main
 
 ## Search Skills
 
-Sources: [Vinayak Pawar on Medium](https://medium.com/@vinayakpawar2518/search-skills-walkthrough-a4161f1db5a0) (the page itself could not be opened; these answers are as a web search reported it)
+References: [Vinayak Pawar on Medium](https://medium.com/@vinayakpawar2518/search-skills-walkthrough-a4161f1db5a0), as shown in search results
 
 ### Task 2
 

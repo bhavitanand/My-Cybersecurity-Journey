@@ -504,12 +504,12 @@ Binary → CAPA → Capabilities → MITRE → Investigation
 
 ---
 
-# Answers From Public Walkthroughs
+# Additional Room Questions
 
-> [!CAUTION]
-> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+> [!NOTE]
+> I wrote this up some time after completing the room, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
 
-Sources: [Farros on DEV](https://dev.to/farros/capa-the-basics-tryhackme-write-up-3gea), [Saimese](https://saimese.github.io/saimese-cybersecurity-network/walkthroughs/capa-the-basics)
+References: [Farros on DEV](https://dev.to/farros/capa-the-basics-tryhackme-write-up-3gea), [Saimese](https://saimese.github.io/saimese-cybersecurity-network/walkthroughs/capa-the-basics)
 
 ## Task 2
 

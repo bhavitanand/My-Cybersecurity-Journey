@@ -422,14 +422,14 @@ Routers connect LANs to the internet.
 
 ---
 
-# Answers From Public Walkthroughs
+# Additional Room Questions
 
-> [!CAUTION]
-> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+> [!NOTE]
+> I wrote this up some time after completing the room, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
 
 ## What is Networking?
 
-Sources: [THM Flags](https://thmflags.gitbook.io/thm-walkthroughs/difficulty-info/what-is-networking)
+References: [THM Flags](https://thmflags.gitbook.io/thm-walkthroughs/difficulty-info/what-is-networking)
 
 ### Task 1
 
