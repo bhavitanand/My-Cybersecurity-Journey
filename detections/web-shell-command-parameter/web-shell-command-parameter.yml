@@ -1,0 +1,29 @@
+title: Web Shell Command Parameter in Request
+id: 6e0b8c2a-5d94-4f37-9b1e-3a7f4c2d8e60
+status: experimental
+description: Successful request to a server side script with a command execution parameter. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/08-web-security-monitoring/03-Detecting-Web-Shells
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.t1505.003
+logsource:
+    category: webserver
+detection:
+    selection_script:
+        cs-uri-stem|endswith:
+            - '.php'
+            - '.phtml'
+            - '.asp'
+            - '.aspx'
+            - '.jsp'
+    selection_parameter:
+        cs-uri-query|re|i: '(^|&)(cmd|exec|command)='
+    selection_status:
+        sc-status: 200
+    condition: all of selection_*
+falsepositives:
+    - Applications with a legitimate parameter of the same name
+level: high

@@ -1,0 +1,36 @@
+title: Suspicious Scheduled Task Created
+id: b7c4e2d9-6a13-4f8b-9e25-1c0d7a3f8b20
+status: experimental
+description: Scheduled task that runs a script interpreter or a file in a user writable folder. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/09-windows-security-monitoring/04-Windows-Threat-Detection-3
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1053.005
+logsource:
+    product: windows
+    service: security
+detection:
+    selection_event:
+        EventID: 4698
+    selection_content:
+        TaskContent|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'cmd.exe'
+            - 'mshta'
+            - 'rundll32'
+            - 'wscript'
+            - 'cscript'
+            - 'FromBase64String'
+            - '\AppData\'
+            - '\Users\Public\'
+            - '\Temp\'
+            - '\ProgramData\'
+    condition: all of selection_*
+falsepositives:
+    - Software updaters and IT maintenance tasks
+level: medium

@@ -17,6 +17,7 @@ TryHackMe profile: [tryhackme.com/p/bhavit](https://tryhackme.com/p/bhavit)
 | If you want | Go to |
 |-------------|-------|
 | Investigations written up end to end | [CTF writeups](writeups) |
+| Detection rules built from the writeups | [Detections](detections/README.md) |
 | Notes by TryHackMe learning path | [Learning paths](tryhackme/modules/README.md) |
 | Notes for rooms outside the paths | [Stand-alone rooms](tryhackme/standalone-rooms/README.md) |
 | The format the notes follow | [Templates](tryhackme/templates) |

@@ -1,0 +1,40 @@
+title: Web Server Spawns Shell or Recon Tool
+id: 9a3d5e7f-4b26-4c18-a0f9-8e1b2c6d7a50
+status: experimental
+description: A web server process started a shell, discovery command or download tool. Untested against real logs.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/08-web-security-monitoring/03-Detecting-Web-Shells
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.execution
+    - attack.t1505.003
+    - attack.t1059.004
+logsource:
+    category: process_creation
+    product: linux
+detection:
+    selection_parent:
+        - ParentImage|endswith:
+              - '/apache2'
+              - '/httpd'
+              - '/nginx'
+        - ParentImage|contains: '/php-fpm'
+    selection_child:
+        Image|endswith:
+            - '/sh'
+            - '/bash'
+            - '/dash'
+            - '/whoami'
+            - '/id'
+            - '/uname'
+            - '/wget'
+            - '/curl'
+            - '/nc'
+            - '/ncat'
+            - '/socat'
+    condition: all of selection_*
+falsepositives:
+    - Applications that run system commands by design
+level: high

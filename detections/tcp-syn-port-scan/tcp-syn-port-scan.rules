@@ -1,0 +1,2 @@
+# See README.md in this folder for what this rule has been run against.
+alert tcp any any -> $HOME_NET any (msg:"LOCAL TCP SYN scan"; flags:S,CE; flow:stateless; threshold:type both, track by_src, count 100, seconds 10; classtype:attempted-recon; sid:1000103; rev:1;)

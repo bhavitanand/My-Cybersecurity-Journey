@@ -1,0 +1,2 @@
+# Untested against real traffic. See README.md in this folder.
+alert icmp $HOME_NET any -> $EXTERNAL_NET any (msg:"LOCAL ICMP large outbound echo requests, possible exfiltration"; itype:8; dsize:>64; threshold:type both, track by_src, count 5, seconds 60; classtype:policy-violation; sid:1000102; rev:1;)

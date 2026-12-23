@@ -1,0 +1,2 @@
+# See README.md in this folder for what this rule has been run against.
+alert udp $HOME_NET any -> any 53 (msg:"LOCAL DNS long query label, possible tunnelling"; byte_test:1,!&,0x80,2; byte_test:1,>,39,12; byte_test:1,<,64,12; threshold:type both, track by_src, count 20, seconds 60; classtype:policy-violation; sid:1000101; rev:2;)

@@ -1,0 +1,55 @@
+title: Windows Failed Network Logon
+id: 3a9f4c1e-7b52-4d0a-9c3e-5f1a2b8d6e01
+name: windows_failed_network_logon
+status: experimental
+description: Single failed network or RDP logon from a remote address. Building block for the brute force correlation below. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/09-windows-security-monitoring/02-Windows-Threat-Detection-1
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+        LogonType:
+            - 3
+            - 10
+    filter_local:
+        IpAddress:
+            - '127.0.0.1'
+            - '::1'
+    condition: selection and not filter_local
+falsepositives:
+    - Users mistyping a password
+level: low
+---
+title: Windows Logon Brute Force From One Source
+id: 3a9f4c1e-7b52-4d0a-9c3e-5f1a2b8d6e02
+status: experimental
+description: Ten or more failed network or RDP logons from one address against one host in five minutes. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/09-windows-security-monitoring/02-Windows-Threat-Detection-1
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.t1110.001
+correlation:
+    type: event_count
+    rules:
+        - windows_failed_network_logon
+    group-by:
+        - IpAddress
+        - Computer
+    timespan: 5m
+    condition:
+        gte: 10
+falsepositives:
+    - Stale stored credentials
+    - Authorised vulnerability scanners
+level: medium
