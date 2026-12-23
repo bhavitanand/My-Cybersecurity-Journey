@@ -280,3 +280,64 @@ It directly supports my progression toward:
 > [!NOTE]
 > **Explanation:**  
 > Gain compared with the cost of training.
+
+---
+
+# Additional Room Questions
+
+> [!NOTE]
+> I completed this room a long time ago and no longer have my answers to these questions, so these particular answers are taken from the sources referenced here, with credit to their authors. All other answers in this writeup are my own.
+
+## Careers in Cyber
+
+References: the answer options shown in the room
+
+### Task 1
+
+#### Q1: Which statement about demand is true?
+
+`Millions of roles are unfilled, and people from all backgrounds can fill them`
+
+> [!NOTE]
+> **Explanation:**  
+> The field has a large skills gap.
+
+### Task 2
+
+#### Q1: Which statement about getting started is true?
+
+`Certifications alone can get you to a well-paying role, faster than most people expect`
+
+> [!NOTE]
+> **Explanation:**  
+> A degree is not the only route.
+
+### Task 3
+
+#### Q1: Which statement about the impact of the work is true?
+
+`Cyber professionals protect hospitals, power grids, factories, and much more`
+
+> [!NOTE]
+> **Explanation:**  
+> The work protects physical services too.
+
+### Task 4
+
+#### Q1: Which statement about choosing a role is true?
+
+`There are many roles in cyber security, and the right one depends on how your mind works`
+
+> [!NOTE]
+> **Explanation:**  
+> Different roles suit different strengths.
+
+### Task 5
+
+#### Q1: Which statement about growth is true?
+
+`Cyber security is one of the fastest growing fields, and every new technology expands it further`
+
+> [!NOTE]
+> **Explanation:**  
+> New technology brings new things to defend.
