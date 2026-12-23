@@ -419,3 +419,108 @@ Routers connect LANs to the internet.
 > [!NOTE]
 > **Explanation:**  
 > Awarded for connecting to the right port.
+
+---
+
+# Answers From Public Walkthroughs
+
+> [!CAUTION]
+> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+
+## What is Networking?
+
+Sources: [THM Flags](https://thmflags.gitbook.io/thm-walkthroughs/difficulty-info/what-is-networking)
+
+### Task 1
+
+#### Q1: Key term for connected devices?
+
+`Network`
+
+> [!NOTE]
+> **Explanation:**  
+> Devices linked to share data.
+
+### Task 2
+
+#### Q1: Who invented the World Wide Web?
+
+`Tim Berners-Lee`
+
+> [!NOTE]
+> **Explanation:**  
+> The web runs on top of the internet.
+
+### Task 3
+
+#### Q1: What does IP stand for?
+
+`Internet Protocol`
+
+> [!NOTE]
+> **Explanation:**  
+> It addresses and routes packets.
+
+#### Q2: Name of each section of an IP address?
+
+`Octet`
+
+> [!NOTE]
+> **Explanation:**  
+> Each is eight bits.
+
+#### Q3: Sections in an IPv4 address?
+
+`4`
+
+> [!NOTE]
+> **Explanation:**  
+> Four octets make 32 bits.
+
+#### Q4: What does MAC stand for?
+
+`Media Access Control`
+
+> [!NOTE]
+> **Explanation:**  
+> The hardware address of an interface.
+
+#### Q5: Flag after spoofing the MAC address?
+
+`THM{YOU_GOT_ON_TRYHACKME}`
+
+> [!NOTE]
+> **Explanation:**  
+> The lab trusts the MAC address, which can be changed.
+
+### Task 4
+
+#### Q1: Protocol that ping uses?
+
+`ICMP`
+
+> [!NOTE]
+> **Explanation:**  
+> Echo request and echo reply.
+
+#### Q2: Command to ping 10.10.10.10?
+
+`ping 10.10.10.10`
+
+> [!NOTE]
+> **Explanation:**  
+> `ping` followed by the address.
+
+#### Q3: Flag from pinging 8.8.8.8?
+
+`THM{I_PINGED_THE_SERVER}`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown by the lab after the ping.
+
+### Task 5
+
+#### Q1: Join the Intro to LAN room
+
+No answer needed.

@@ -29,7 +29,7 @@ Before scanning ports you need to know which hosts exist. This room explains hos
 
 > **Any response, even a refusal, proves the host is there.**
 
-> Note: TryHackMe returned no saved answers for the graded questions in this room, so they are listed as not saved.
+> Note: TryHackMe returned no saved answers for the graded questions in this room, so the answers further down come from public walkthroughs.
 
 ---
 
@@ -151,7 +151,7 @@ An ARP query is a link-layer broadcast. A router does not forward it, so ARP can
 
 ### Simulator questions (ARP request visibility and replies)
 
-Answers not saved.
+See the walkthrough answers further down.
 
 ---
 
@@ -171,7 +171,7 @@ A same-subnet ping first needs the target's hardware address, so ARP traffic pre
 
 ### Simulator questions
 
-Answers not saved.
+See the walkthrough answers further down.
 
 ---
 
@@ -198,7 +198,7 @@ Listing targets first catches a wrong mask or range before packets are sent, whi
 
 ### Q1-Q2: First address of a /29 target, and size of a range
 
-Answers not saved.
+See the walkthrough answers further down.
 
 ---
 
@@ -224,7 +224,7 @@ A host firewall may drop echo and a perimeter firewall may pass only certain por
 
 ### Q1: Hosts alive on the connection subnet
 
-Answer not saved.
+See the walkthrough answers further down.
 
 ---
 
@@ -250,7 +250,7 @@ Administrators who block echo sometimes forget timestamp or address mask request
 
 ### Q1-Q3: Option names
 
-Answers not saved (the table above is from the task text).
+See the walkthrough answers further down.
 
 ---
 
@@ -276,7 +276,7 @@ A SYN probe is answered by SYN/ACK from an open port or a reset from a closed on
 
 ### Q1-Q3
 
-Answers not saved.
+See the walkthrough answers further down.
 
 ---
 
@@ -296,7 +296,7 @@ Names such as a mail server or domain controller identify roles quickly. Records
 
 ### Q1
 
-Answer not saved.
+See the walkthrough answers further down.
 
 ---
 
@@ -320,6 +320,189 @@ Comparing the host counts from several probes shows what a filter on the path dr
 ### Q1: Note the options
 
 No answer needed.
+
+---
+
+# Answers From Public Walkthroughs
+
+> [!CAUTION]
+> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+
+Sources: [George Nadejde](https://georgenadejde.github.io/tryhackme/NetworkSecurity/NmapLiveHostDiscovery/README.html)
+
+## Task 2
+
+### Q1: Devices that see the ARP request from computer1?
+
+`4`
+
+> [!NOTE]
+> **Explanation:**  
+> A broadcast stays inside its subnet.
+
+### Q2: Did computer6 receive it? (yea/nay)
+
+`nay`
+
+> [!NOTE]
+> **Explanation:**  
+> computer6 is on another subnet.
+
+### Q3: Devices that see the ARP request from computer4?
+
+`4`
+
+> [!NOTE]
+> **Explanation:**  
+> The broadcast reaches that subnet only.
+
+### Q4: Did computer6 reply? (yea/nay)
+
+`yea`
+
+> [!NOTE]
+> **Explanation:**  
+> It shares a subnet with the sender.
+
+## Task 3
+
+### Q1: Packet computer1 sent before the ping?
+
+`ARP Request`
+
+> [!NOTE]
+> **Explanation:**  
+> It needs the target's hardware address.
+
+### Q2: Packet computer1 received before it could ping?
+
+`ARP Response`
+
+> [!NOTE]
+> **Explanation:**  
+> The reply supplies that address.
+
+### Q3: Computers that answered the ping?
+
+`1`
+
+> [!NOTE]
+> **Explanation:**  
+> Only the target replies to an echo request.
+
+### Q4: First device to answer the first ARP request?
+
+`Router`
+
+> [!NOTE]
+> **Explanation:**  
+> Traffic to another subnet goes through the router.
+
+### Q5: First device to answer the second ARP request?
+
+`computer5`
+
+> [!NOTE]
+> **Explanation:**  
+> The router then resolves the target.
+
+### Q6: Did a second ping need new ARP requests? (yea/nay)
+
+`nay`
+
+> [!NOTE]
+> **Explanation:**  
+> Addresses stay in the ARP cache.
+
+## Task 4
+
+### Q1: First address scanned for `10.10.12.13/29`?
+
+`10.10.12.8`
+
+> [!NOTE]
+> **Explanation:**  
+> A /29 block holds eight addresses.
+
+### Q2: Addresses scanned for `10.10.0-255.101-125`?
+
+`6400`
+
+> [!NOTE]
+> **Explanation:**  
+> 256 times 25.
+
+## Task 5
+
+### Q1: Hosts alive on the connection subnet?
+
+`3`
+
+> [!NOTE]
+> **Explanation:**  
+> Found with a ping scan of the /24.
+
+## Task 6
+
+### Q1: Option for ICMP timestamp discovery?
+
+`-PP`
+
+> [!NOTE]
+> **Explanation:**  
+> Timestamp request.
+
+### Q2: Option for ICMP address mask discovery?
+
+`-PM`
+
+> [!NOTE]
+> **Explanation:**  
+> Address mask request.
+
+### Q3: Option for ICMP echo discovery?
+
+`-PE`
+
+> [!NOTE]
+> **Explanation:**  
+> Echo request.
+
+## Task 7
+
+### Q1: TCP ping that still sends its named packet without privileges?
+
+`TCP SYN ping`
+
+> [!NOTE]
+> **Explanation:**  
+> A normal connection attempt starts with a SYN.
+
+### Q2: TCP ping that needs privileges to send its named packet?
+
+`TCP ACK Ping`
+
+> [!NOTE]
+> **Explanation:**  
+> A bare ACK needs raw sockets.
+
+### Q3: Option for a SYN ping on the telnet port?
+
+`-PS23`
+
+> [!NOTE]
+> **Explanation:**  
+> Telnet uses port 23.
+
+## Task 8
+
+### Q1: Option for reverse DNS on every address?
+
+`-R`
+
+> [!NOTE]
+> **Explanation:**  
+> It includes hosts that do not respond.
 
 ---
 
