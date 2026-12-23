@@ -352,7 +352,7 @@ User settings
 
 ### Q3: Change shortcuts?
 
-Misc  
+`Hotkeys`  
 
 > [!NOTE]
 > **Explanation:**  
@@ -474,7 +474,7 @@ Understand application mapping.
 
 ### Q1: Flag from unusual endpoint?
 
-(Found via site exploration)
+`THM{NmNlZTliNGE1MWU1ZTQzMzgzNmFiNWVk}`
 
 > [!NOTE]
 > **Explanation:**  

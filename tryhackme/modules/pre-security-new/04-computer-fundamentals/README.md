@@ -174,3 +174,167 @@ Modern SOC & DFIR investigations often involve:
 - Cloud audit logs
 - Identity misuse
 - Misconfigured storage buckets
+
+---
+
+# Room Questions and Answers
+
+## Client-Server Basics
+
+### Task 2
+
+#### Q1: What identifies a service on a server?
+
+`Port`
+
+> [!NOTE]
+> **Explanation:**  
+> The port number.
+
+#### Q2: What is a server's address called?
+
+`Internet protocol address`
+
+> [!NOTE]
+> **Explanation:**  
+> Its IP address.
+
+### Task 3
+
+#### Q1: Host in the example URL?
+
+`www.iamlearning.thm`
+
+> [!NOTE]
+> **Explanation:**  
+> The domain between the scheme and the path.
+
+#### Q2: Scheme in the example URL?
+
+`https`
+
+> [!NOTE]
+> **Explanation:**  
+> The part before `://`.
+
+---
+
+## Cloud Computing Fundamentals
+
+### Task 2
+
+#### Q1: Cloud trait that handles a sudden rise in use?
+
+`Scalability`
+
+> [!NOTE]
+> **Explanation:**  
+> Capacity grows with demand.
+
+#### Q2: Most common deployment type?
+
+`Public Cloud`
+
+> [!NOTE]
+> **Explanation:**  
+> The public cloud.
+
+#### Q3: Service model where you only develop the application?
+
+`PaaS`
+
+> [!NOTE]
+> **Explanation:**  
+> Platform as a Service manages the infrastructure.
+
+### Task 3
+
+#### Q1: Total cost with two study machines stopped?
+
+`30`
+
+> [!NOTE]
+> **Explanation:**  
+> Stopped machines stop adding cost.
+
+#### Q2: Monthly cost of an m5.large?
+
+`70`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the lab's price list.
+
+#### Q3: Cost with only the new instances running?
+
+`150`
+
+> [!NOTE]
+> **Explanation:**  
+> Summed from the running instances.
+
+#### Q4: Cost after adding a third t3a.small?
+
+`188`
+
+> [!NOTE]
+> **Explanation:**  
+> The new machine is added to the total.
+
+---
+
+## Virtualisation Basics
+
+### Task 2
+
+#### Q1: What do multiple applications share with virtualisation?
+
+`physical server`
+
+> [!NOTE]
+> **Explanation:**  
+> One physical server.
+
+### Task 3
+
+#### Q2: What suits many small applications on one machine?
+
+`containers`
+
+> [!NOTE]
+> **Explanation:**  
+> Containers share the host kernel and stay light.
+
+### Task 4
+
+#### Q1: Longest running lab machine?
+
+`Monitoring-SYS`
+
+> [!NOTE]
+> **Explanation:**  
+> Compared by uptime.
+
+#### Q2: Machine using the most memory?
+
+`DB-Cluster-01`
+
+> [!NOTE]
+> **Explanation:**  
+> Compared by memory use.
+
+#### Q3: Running VMs after fixing Mail-SERVER?
+
+`8`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted after the fix.
+
+#### Q4: Physical host with most VMs?
+
+`HV-PROD-02`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted per host.

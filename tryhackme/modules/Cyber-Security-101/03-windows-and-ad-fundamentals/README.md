@@ -153,6 +153,56 @@ These features allow administrators to control how users interact with files and
 
 ---
 
+#### Windows Fundamentals 1 Questions
+
+##### Task 3
+
+###### Q2: Option that hides the Task View button?
+
+`Show Task View button`
+
+> [!NOTE]
+> **Explanation:**  
+> Found on the taskbar's right-click menu.
+
+##### Task 6
+
+###### Q1: Name of the other user account?
+
+`tryhackmebilly`
+
+> [!NOTE]
+> **Explanation:**  
+> Listed under local users.
+
+###### Q2: Groups this user belongs to?
+
+`Remote Desktop Users,Users`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown in the account's group membership.
+
+###### Q4: Account description?
+
+`window$Fun1!`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown in the account properties.
+
+##### Task 8
+
+###### Q1: Last item in the Control Panel small icons view?
+
+`Windows Defender Firewall`
+
+> [!NOTE]
+> **Explanation:**  
+> Items are listed alphabetically.
+
+---
+
 ### Room: Windows Fundamentals 2
 
 **Room Objective:**  
@@ -202,6 +252,102 @@ Monitoring registry changes is an important defensive practice.
 
 ---
 
+#### Windows Fundamentals 2 Questions
+
+##### Task 2
+
+###### Q1: Service whose manufacturer is Systems Internals?
+
+`PsShutdown`
+
+> [!NOTE]
+> **Explanation:**  
+> Seen on the Services tab of System Configuration.
+
+###### Q2: Who is Windows registered to?
+
+`Windows User`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown in the System Information details.
+
+###### Q3: Command for Windows Troubleshooting?
+
+`C:\Windows\System32\control.exe /name Microsoft.Troubleshooting`
+
+> [!NOTE]
+> **Explanation:**  
+> Listed on the Tools tab of System Configuration.
+
+###### Q4: Executable that opens the Control Panel?
+
+`control.exe`
+
+> [!NOTE]
+> **Explanation:**  
+> `control.exe` can be run directly.
+
+##### Task 3
+
+###### Q1: Executable that opens UAC settings?
+
+`UserAccountControlSettings.exe`
+
+> [!NOTE]
+> **Explanation:**  
+> Listed on the Tools tab.
+
+##### Task 4
+
+###### Q2: When is the npcapwatchdog task set to run?
+
+`At system startup`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown in Task Scheduler.
+
+###### Q3: Name of the hidden shared folder?
+
+`sh4r3dF0Ld3r`
+
+> [!NOTE]
+> **Explanation:**  
+> Listed under Shared Folders in Computer Management.
+
+##### Task 5
+
+###### Q2: What is listed under System Name?
+
+`THM-WINFUN2`
+
+> [!NOTE]
+> **Explanation:**  
+> The computer name in System Information.
+
+##### Task 7
+
+###### Q1: Full command for Internet Protocol Configuration?
+
+`C:\Windows\System32\cmd.exe /k %windir%\system32\ipconfig.exe`
+
+> [!NOTE]
+> **Explanation:**  
+> Listed on the Tools tab.
+
+##### Task 8
+
+###### Q1: Executable that opens the Registry Editor?
+
+`regedt32.exe`
+
+> [!NOTE]
+> **Explanation:**  
+> `regedt32.exe` opens the registry.
+
+---
+
 ### Room: Windows Fundamentals 3
 
 **Room Objective:**  
@@ -238,6 +384,30 @@ These tools help protect endpoints from:
 - Vulnerabilities due to outdated software
 
 Patch management is critical in enterprise environments.
+
+---
+
+#### Windows Fundamentals 3 Questions
+
+##### Task 2
+
+###### Q1: Date the two definition updates were installed?
+
+`5/3/2021`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the Windows Update history.
+
+##### Task 5
+
+###### Q1: Firewall profile likely on airport Wi-Fi?
+
+`Public network`
+
+> [!NOTE]
+> **Explanation:**  
+> Untrusted networks should use the public profile.
 
 ---
 
@@ -546,6 +716,76 @@ Types:
 | Two-way trust | Both domains trust each other |
 
 Trusts enable cross-domain resource access.
+
+---
+
+#### Active Directory Basics Questions
+
+##### Task 4
+
+###### Q1: Flag on Sophie's desktop?
+
+`THM{thanks_for_contacting_support}`
+
+> [!NOTE]
+> **Explanation:**  
+> Read after signing in as that user with the delegated reset.
+
+##### Task 5
+
+###### Q1: Computers in the Workstations OU after sorting?
+
+`7`
+
+> [!NOTE]
+> **Explanation:**  
+> Workstations are moved out of the default Computers container.
+
+###### Q2: Separate OUs for servers and workstations? (yay/nay)
+
+`yay`
+
+> [!NOTE]
+> **Explanation:**  
+> Different machine types need different policies.
+
+##### Task 6
+
+###### Q2: Can a GPO apply to users and computers? (yay/nay)
+
+`yay`
+
+> [!NOTE]
+> **Explanation:**  
+> A GPO has both a user and a computer configuration.
+
+##### Task 7
+
+###### Q1: Is NetNTLM the preferred default on current Windows? (yay/nay)
+
+`nay`
+
+> [!NOTE]
+> **Explanation:**  
+> Kerberos is preferred.
+
+###### Q3: Is the password sent over the network with NetNTLM? (yay/nay)
+
+`nay`
+
+> [!NOTE]
+> **Explanation:**  
+> It uses a challenge and response.
+
+##### Task 8
+
+###### Q2: What lets a user in Domain A access Domain B?
+
+`A Trust Relationship`
+
+> [!NOTE]
+> **Explanation:**  
+> A trust relationship allows authentication across domains.
 
 ---
 

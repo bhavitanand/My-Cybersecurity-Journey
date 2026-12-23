@@ -163,3 +163,259 @@ UDP:
 NAT allows multiple private devices to share one public IP.
 
 Routers connect LANs to the internet.
+
+---
+
+# Room Questions and Answers
+
+## Extending Your Network
+
+### Task 2
+
+#### Q1: OSI layers that firewalls work at?
+
+`3 & 4`
+
+> [!NOTE]
+> **Explanation:**  
+> Network and transport.
+
+#### Q2: Firewall that tracks the whole connection?
+
+`stateful`
+
+> [!NOTE]
+> **Explanation:**  
+> Stateful inspection.
+
+#### Q3: Firewall that checks single packets?
+
+`stateless`
+
+> [!NOTE]
+> **Explanation:**  
+> Stateless filtering.
+
+### Task 3
+
+#### Q1: Flag from the firewall exercise?
+
+`THM{FIREWALLS_RULE}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded once the rule blocks the attack.
+
+### Task 4
+
+#### Q1: VPN technology listed for authenticating data?
+
+`PPP`
+
+> [!NOTE]
+> **Explanation:**  
+> The room's answer for Point-to-Point Protocol.
+
+#### Q2: VPN technology that uses the IP framework?
+
+`IPSec`
+
+> [!NOTE]
+> **Explanation:**  
+> IPSec secures IP traffic.
+
+### Task 5
+
+#### Q2: Two layers that switches work at?
+
+`Layer 2,Layer 3`
+
+> [!NOTE]
+> **Explanation:**  
+> Layer 2 switches frames, layer 3 also routes.
+
+### Task 6
+
+#### Q1: Flag from the network simulator?
+
+`THM{YOU'VE_GOT_DATA}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded once the data is delivered.
+
+---
+
+## Intro to LAN
+
+### Task 1
+
+#### Q4: Cost-efficient topology to set up?
+
+`Bus Topology`
+
+> [!NOTE]
+> **Explanation:**  
+> A bus uses one shared cable.
+
+#### Q5: Expensive topology to set up and maintain?
+
+`Star Topology`
+
+> [!NOTE]
+> **Explanation:**  
+> A star needs a cable per device and central hardware.
+
+#### Q6: Flag from the topology lab?
+
+`THM{TOPOLOGY_FLAWS}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded at the end of the lab.
+
+### Task 2
+
+#### Q1: Term for splitting a network into smaller pieces?
+
+`Subnetting`
+
+> [!NOTE]
+> **Explanation:**  
+> Subnetting separates a network into parts.
+
+#### Q2: Bits in a subnet mask?
+
+`32`
+
+> [!NOTE]
+> **Explanation:**  
+> An IPv4 mask is 32 bits.
+
+#### Q3: Range of one octet?
+
+`0-255`
+
+> [!NOTE]
+> **Explanation:**  
+> Eight bits cover 0 to 255.
+
+#### Q5: Address that identifies a device within a network?
+
+`Host Address`
+
+> [!NOTE]
+> **Explanation:**  
+> The host address.
+
+#### Q6: Device that sends data to another network?
+
+`Default Gateway`
+
+> [!NOTE]
+> **Explanation:**  
+> The default gateway.
+
+### Task 3
+
+#### Q1: What does ARP stand for?
+
+`Address Resolution Protocol`
+
+> [!NOTE]
+> **Explanation:**  
+> It maps IP addresses to MAC addresses.
+
+#### Q2: ARP message that asks who has an address?
+
+`Request`
+
+> [!NOTE]
+> **Explanation:**  
+> A request is answered by a reply.
+
+### Task 4
+
+#### Q1: DHCP message used to find an address?
+
+`DHCP Discover`
+
+> [!NOTE]
+> **Explanation:**  
+> The client broadcasts a Discover.
+
+#### Q2: DHCP message sent after an offer?
+
+`DHCP Request`
+
+> [!NOTE]
+> **Explanation:**  
+> The client requests the offered address.
+
+#### Q3: Last DHCP message from the server?
+
+`DHCP ACK`
+
+> [!NOTE]
+> **Explanation:**  
+> The acknowledgement confirms the lease.
+
+---
+
+## Packets & Frames
+
+### Task 2
+
+#### Q1: TCP header field that protects integrity?
+
+`checksum`
+
+> [!NOTE]
+> **Explanation:**  
+> The checksum detects corruption.
+
+#### Q2: Order of the three-way handshake?
+
+`SYN,SYN/ACK,ACK`
+
+> [!NOTE]
+> **Explanation:**  
+> It opens a TCP connection.
+
+### Task 3
+
+#### Q1: Flag at the end of the conversation?
+
+`THM{TCP_CHATTER}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded for ordering the handshake.
+
+### Task 4
+
+#### Q1: What does UDP stand for?
+
+`User Datagram Protocol`
+
+> [!NOTE]
+> **Explanation:**  
+> Connectionless transport.
+
+#### Q2: Type of connection UDP is?
+
+`stateless`
+
+> [!NOTE]
+> **Explanation:**  
+> No state is kept between packets.
+
+### Task 5
+
+#### Q1: Flag from the port challenge?
+
+`THM{YOU_CONNECTED_TO_A_PORT}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded for connecting to the right port.

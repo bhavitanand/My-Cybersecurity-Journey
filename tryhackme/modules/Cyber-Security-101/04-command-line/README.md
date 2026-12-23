@@ -777,6 +777,48 @@ Invoke-Command -ComputerName RoyalFortune -ScriptBlock { Get-Service }
 
 ---
 
+### Windows PowerShell Questions
+
+#### Task 3
+
+##### Q2: Cmdlet that `echo` is an alias for?
+
+`Write-Output`
+
+> [!NOTE]
+> **Explanation:**  
+> Many familiar commands are aliases for cmdlets.
+
+#### Task 4
+
+##### Q2: Command to list the contents of `C:\Users`?
+
+`Get-ChildItem -Path C:\Users`
+
+> [!NOTE]
+> **Explanation:**  
+> `Get-ChildItem` lists items at a path.
+
+##### Q3: Items returned by that command?
+
+`4`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted from the output.
+
+#### Task 7
+
+##### Q2: Property of `Get-NetTCPConnection` that identifies the process?
+
+`OwningProcess`
+
+> [!NOTE]
+> **Explanation:**  
+> The owning process ID links a connection to a program.
+
+---
+
 ## Room: Linux Shells
 
 **Room Objective:**  

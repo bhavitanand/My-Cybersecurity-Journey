@@ -283,6 +283,40 @@ Understand CyberChef purpose.
 
 ---
 
+### Q1: Hidden email address?
+
+`hidden@hotmail.com`
+
+> [!NOTE]
+> **Explanation:**  
+> Extracted with the email address operation.
+
+### Q2: Hidden IP address ending in .232?
+
+`102.20.11.232`
+
+> [!NOTE]
+> **Explanation:**  
+> Extracted with the IP address operation.
+
+### Q4: Binary value of decimal 78?
+
+`01001110`
+
+> [!NOTE]
+> **Explanation:**  
+> 64 + 8 + 4 + 2.
+
+### Q5: URL encoding of the careers link?
+
+`https%3A%2F%2Ftryhackme%2Ecom%2Fr%2Fcareers`
+
+> [!NOTE]
+> **Explanation:**  
+> URL encode with all special characters.
+
+---
+
 ### Insight
 
 > [!TIP]

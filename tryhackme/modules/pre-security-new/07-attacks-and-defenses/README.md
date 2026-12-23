@@ -146,3 +146,189 @@ hydra -l admin -P passlist.txt target http-post-form
 
 **SOC Alignment:**
 Mirrors real-world blue team workflows.
+
+---
+
+# Room Questions and Answers
+
+## Become a Hacker (earlier version)
+
+### Task 1
+
+#### Q1: Simulating a hacker to find weaknesses is called?
+
+`Offensive Security`
+
+> [!NOTE]
+> **Explanation:**  
+> Offensive security tests a system the way an attacker would, with permission.
+
+### Task 2
+
+#### Q1: Hidden page discovered?
+
+`login`
+
+> [!NOTE]
+> **Explanation:**  
+> Found by enumerating paths on the practice site.
+
+### Task 3
+
+#### Q1: Secret message discovered?
+
+`born_to_be_a_hacker`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown once the hidden page is reached.
+
+---
+
+## Become a Defender
+
+### Task 2
+
+#### Q2: Reviewing logs to learn what happened is called?
+
+`Analysis`
+
+> [!NOTE]
+> **Explanation:**  
+> Analysis.
+
+#### Q3: Flag for mapping the city infrastructure?
+
+`THM{mapping_infrastructure!}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded on completing the map.
+
+### Task 3
+
+#### Q1: Principle of guarding the most critical systems first?
+
+`Risk Prioritization`
+
+> [!NOTE]
+> **Explanation:**  
+> Prioritise by risk.
+
+#### Q2: Flag for defending the city?
+
+`THM{defensive_techniques!}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded on completing the defence.
+
+---
+
+## Become a Hacker
+
+### Task 2
+
+#### Q1: Hidden page found?
+
+`/login`
+
+> [!NOTE]
+> **Explanation:**  
+> Found by directory enumeration.
+
+#### Q2: Status code for the hidden page?
+
+`200`
+
+> [!NOTE]
+> **Explanation:**  
+> 200 means it exists.
+
+### Task 3
+
+#### Q1: Admin password discovered?
+
+`qwerty`
+
+> [!NOTE]
+> **Explanation:**  
+> A very common password, found by a dictionary attack.
+
+#### Q2: Secret message after logging in?
+
+`THM{born_to_hack!}`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown on the admin page.
+
+#### Q3: Failed attempts before success?
+
+`17`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted from the Hydra output.
+
+---
+
+## Cryptography Concepts
+
+### Task 2
+
+#### Q1: Flag from the Secret Message Rescue game?
+
+`THM{CAESAR_CIPHER_MASTER_2026}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded after all levels.
+
+#### Q2: CYBER with a Caesar key of 5?
+
+`HDGJW`
+
+> [!NOTE]
+> **Explanation:**  
+> Each letter moves five places.
+
+#### Q3: Decode the secret message?
+
+`SIMPLE CAESAR CIPHER`
+
+> [!NOTE]
+> **Explanation:**  
+> Try shifts until the text reads.
+
+### Task 3
+
+#### Q2: Public key encrypts and only the private key decrypts? (Yay/Nay)
+
+`Yay`
+
+> [!NOTE]
+> **Explanation:**  
+> That is how asymmetric encryption works.
+
+---
+
+## The CIA Triad
+
+### Task 3
+
+#### Q1: Flag from the exercise?
+
+`THM{CIA_IS_ABOUT_BALANCE}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded on solving it.
+
+#### Q2: Type of mindset the CIA triad is?
+
+`Security mindset`
+
+> [!NOTE]
+> **Explanation:**  
+> It is a way of thinking about every system.

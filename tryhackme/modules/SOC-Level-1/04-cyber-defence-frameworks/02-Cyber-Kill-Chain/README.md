@@ -678,6 +678,78 @@ The model is simple and good for explaining incidents, but it centres on getting
 
 ---
 
+# Questions From the Original Room Version
+
+## Task 2
+
+### Q1: Web collection of open-source intelligence tools?
+
+`OSINT Framework`
+
+> [!NOTE]
+> **Explanation:**  
+> OSINT Framework indexes tools by task.
+
+### Q2: Term for gathering email addresses in reconnaissance?
+
+`email harvesting`
+
+> [!NOTE]
+> **Explanation:**  
+> Addresses feed later phishing.
+
+## Task 4
+
+### Q1: Attack that infects a site the target group visits?
+
+`Watering hole attack`
+
+> [!NOTE]
+> **Explanation:**  
+> A watering hole.
+
+## Task 6
+
+### Q1: Technique that alters file time attributes?
+
+`Timestomping`
+
+> [!NOTE]
+> **Explanation:**  
+> Timestomping hides new or changed files.
+
+## Task 7
+
+### Q1: C2 that uses regular DNS requests?
+
+`DNS Tunneling`
+
+> [!NOTE]
+> **Explanation:**  
+> DNS tunnelling.
+
+## Task 8
+
+### Q1: Windows technology for snapshots and backups?
+
+`Shadow Copy`
+
+> [!NOTE]
+> **Explanation:**  
+> Attackers often delete Shadow Copies.
+
+## Task 9
+
+### Q1: Flag from the static site?
+
+`THM{7HR347_1N73L_12_4w35om3}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded on completing the chain.
+
+---
+
 # Tools / Technologies Introduced
 
 - WHOIS, DNS lookups

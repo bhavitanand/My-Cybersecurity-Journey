@@ -254,6 +254,40 @@ explorer.exe → cobaltstrike.exe
 
 ---
 
+### Q6: SHA-256 of `cryptominer.bin`?
+
+`E9627EBAAC562067759681DCEBA8DDE8D83B1D813AF8181948C549E342F67C0E`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown by PEStudio.
+
+### Q7: Number of functions in `cryptominer.bin`?
+
+`102`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted in PEStudio's functions view.
+
+### Q9: MD5 of `possible_medusa.txt`?
+
+`646698572AFBBF24F50EC5681FEB2DB7`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown by CFF Explorer.
+
+### Q10: Value in the DOS header?
+
+`5A4D`
+
+> [!NOTE]
+> **Explanation:**  
+> `5A4D` is the `MZ` signature of a Windows executable.
+
+---
+
 ### Insight
 
 > [!TIP]
@@ -366,6 +400,16 @@ explorer.exe → cobaltstrike.exe
 ---
 
 ## Task 4: Malware Analysis (Hands-On)
+
+---
+
+### Q5: Imphash of `cobaltstrike.exe`?
+
+`92EEF189FB188C541CBD83AC8BA4ACF5`
+
+> [!NOTE]
+> **Explanation:**  
+> The import hash groups related binaries.
 
 ---
 

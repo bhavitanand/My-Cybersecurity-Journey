@@ -258,3 +258,25 @@ It directly supports my progression toward:
 **SOC Analyst → DFIR → Threat Intelligence**
 
 ---
+
+# Room Questions and Answers
+
+## Training Impact on Teams
+
+### Task 3
+
+#### Q1: Value asked for in the training cost scenario?
+
+`40000`
+
+> [!NOTE]
+> **Explanation:**  
+> Worked from the team figures given.
+
+#### Q2: Return on investment?
+
+`400%`
+
+> [!NOTE]
+> **Explanation:**  
+> Gain compared with the cost of training.
