@@ -393,7 +393,7 @@ Security relevance:
 # Additional Room Questions
 
 > [!NOTE]
-> I completed the rooms a long time ago and no longer have access to them or to my answers for these questions, so these particular answers are taken from the walkthroughs referenced here, with credit to their authors. All other answers in this writeup are my own.
+> I completed these rooms a long time ago and no longer have my answers to these questions, so these particular answers are taken from the sources referenced here, with credit to their authors. All other answers in this writeup are my own.
 
 ## Offensive Security Intro
 
@@ -441,7 +441,17 @@ References: [REMMY2027 on GitHub](https://github.com/REMMY2027/cybersecurity-por
 
 ## Defensive Security Intro
 
-References: [Cajac on GitHub](https://github.com/Cajac/TryHackMe-Writeups/blob/main/Walkthroughs/Info/Defensive_Security_Intro.md)
+References: the room's [Security Hub lab](https://static-labs.tryhackme.cloud/apps/dsi-explorer/) and answer options
+
+### Task 1
+
+#### Q1: What does a defender do when a hack is detected?
+
+`Investigate and stop the hackers`
+
+> [!NOTE]
+> **Explanation:**  
+> Understand the attack, then contain it.
 
 ### Task 2
 
@@ -457,15 +467,25 @@ References: [Cajac on GitHub](https://github.com/Cajac/TryHackMe-Writeups/blob/m
 
 #### Q1: Latest URL the attacker found?
 
-`https://fakebank.com/admin`
+`https://fakebank.thm/admin`
 
 > [!NOTE]
 > **Explanation:**  
 > An admin page should not be exposed.
 
+### Task 4
+
+#### Q1: Flag shown when the attacker is stopped?
+
+`THM{threat_stopped}`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown once the attacker is blocked.
+
 ## Search Skills
 
-References: [Vinayak Pawar on Medium](https://medium.com/@vinayakpawar2518/search-skills-walkthrough-a4161f1db5a0), as shown in search results
+References: [Alexandroskw on GitHub](https://github.com/Alexandroskw/soc-analyst-writeups/blob/HEAD/TryHackMe/Cybersecurity%20101/01_Start%20your%20cybersecurity%20journey/TryHackMe%20%E2%80%94%20Search%20skills.md)
 
 ### Task 2
 
@@ -506,6 +526,16 @@ References: [Vinayak Pawar on Medium](https://medium.com/@vinayakpawar2518/searc
 > [!NOTE]
 > **Explanation:**  
 > Manual pages include usage examples.
+
+### Task 6
+
+#### Q1: Script in the repository that demonstrates the vulnerability?
+
+`exploit.py`
+
+> [!NOTE]
+> **Explanation:**  
+> Public repositories often hold proof of concept scripts.
 
 ---
 

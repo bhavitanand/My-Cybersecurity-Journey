@@ -338,3 +338,166 @@ Modern SOC & DFIR investigations often involve:
 > [!NOTE]
 > **Explanation:**  
 > Counted per host.
+
+---
+
+# Additional Room Questions
+
+> [!NOTE]
+> I completed these rooms a long time ago and no longer have my answers to these questions, so these particular answers are taken from the sources referenced here, with credit to their authors. All other answers in this writeup are my own.
+
+## Inside a Computer System
+
+References: the room's [Cold Boot lab](https://labs.tryhackme.com/rooms/coldboot)
+
+### Task 1
+
+#### Q1: Code for completing stage 1, the processor?
+
+`cpu`
+
+> [!NOTE]
+> **Explanation:**  
+> Stage 1 fits the CPU.
+
+#### Q2: Code for completing stage 2, the memory?
+
+`ram`
+
+> [!NOTE]
+> **Explanation:**  
+> Stage 2 fits the RAM.
+
+#### Q3: Code for completing stage 3, the storage?
+
+`ssd`
+
+> [!NOTE]
+> **Explanation:**  
+> Stage 3 fits the SSD.
+
+#### Q4: Code for completing stage 4, the graphics card?
+
+`gpu`
+
+> [!NOTE]
+> **Explanation:**  
+> Stage 4 fits the GPU.
+
+#### Q5: Code for completing stage 5, the power supply?
+
+`psu`
+
+> [!NOTE]
+> **Explanation:**  
+> Stage 5 fits the PSU.
+
+#### Q6: Code for completing stage 6, networking?
+
+`network-adapter`
+
+> [!NOTE]
+> **Explanation:**  
+> Stage 6 fits the network adapter.
+
+#### Q7: Code for completing stage 7, the external ports?
+
+`io-panel`
+
+> [!NOTE]
+> **Explanation:**  
+> Stage 7 fits the I/O panel.
+
+#### Q8: Primary function of the GPU?
+
+`Renders images and visual output to the screen`
+
+> [!NOTE]
+> **Explanation:**  
+> The GPU handles visual output.
+
+#### Q9: What does the PSU do?
+
+`Converts mains electricity into the voltages each component needs`
+
+> [!NOTE]
+> **Explanation:**  
+> Components cannot use mains power directly.
+
+#### Q10: What happens if the CPU is missing?
+
+`Nothing executes — the machine cannot function at all`
+
+> [!NOTE]
+> **Explanation:**  
+> The CPU runs every instruction.
+
+#### Q11: Role of the motherboard?
+
+`It connects and routes communication between all components`
+
+> [!NOTE]
+> **Explanation:**  
+> Every part plugs into it.
+
+#### Q12: Code for completing the room?
+
+`flag`
+
+> [!NOTE]
+> **Explanation:**  
+> The lab's final step after the boot.
+
+## Computer Types
+
+References: the room's [Data Trail lab](https://labs.tryhackme.com/rooms/datatrail)
+
+### Task 1
+
+#### Q1: Machine that processed the surveillance footage?
+
+`workstation`
+
+> [!NOTE]
+> **Explanation:**  
+> Heavy video work suits a workstation.
+
+#### Q2: Machine that holds the network log?
+
+`server`
+
+> [!NOTE]
+> **Explanation:**  
+> The log is searched on the server.
+
+#### Q3: Machine that holds the recovered browser profile?
+
+`laptop`
+
+> [!NOTE]
+> **Explanation:**  
+> A portable everyday computer.
+
+#### Q4: Machine that scanned the archive?
+
+`desktop`
+
+> [!NOTE]
+> **Explanation:**  
+> The everyday office machine.
+
+#### Q5: Device that received the location SMS?
+
+`mobile`
+
+> [!NOTE]
+> **Explanation:**  
+> A handheld device with a camera scans the QR code.
+
+#### Q6: Class of device disabled to stop the intrusion?
+
+`iot-devices`
+
+> [!NOTE]
+> **Explanation:**  
+> Connected single-purpose devices widen the attack surface.

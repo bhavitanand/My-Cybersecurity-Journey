@@ -27,7 +27,7 @@
 
 An introduction to the Security Operations Centre: who is on the team, what a security analyst does during a shift, and a small exercise that takes an alert from discovery to containment.
 
-> Note: I completed this room a long time ago and no longer have my answers. The final flag further down is from a referenced public walkthrough; the other answers are not recorded.
+> Note: I completed this room a long time ago and no longer have my answers, so those further down are taken from the room's own labs.
 
 ---
 
@@ -124,7 +124,7 @@ The roles depend on each other. The engineer's configuration decides what the an
 
 ### Q1: True or false: when the SOC detects hackers, they hack them back.
 
-Answer not saved.
+See Additional Room Questions further down.
 
 > [!CAUTION]
 > **Study note:** The task text describes the SOC as monitoring, investigating and responding; attacking an intruder's systems is not among the duties and would generally be unlawful.
@@ -160,7 +160,7 @@ Besides alerts, the analyst keeps up with breaches, campaigns and new vulnerabil
 
 ### Q1: Flag after retracing the working day?
 
-Answer not saved.
+See Additional Room Questions further down.
 
 ### Insight
 
@@ -202,19 +202,39 @@ See Additional Room Questions further down.
 # Additional Room Questions
 
 > [!NOTE]
-> I completed the room a long time ago and no longer have access to it or to my answers for these questions, so these particular answers are taken from the walkthroughs referenced here, with credit to their authors. All other answers in this writeup are my own.
+> I completed this room a long time ago and no longer have my answers to these questions, so these particular answers are taken from the sources referenced here, with credit to their authors. All other answers in this writeup are my own.
 
-References: [Jalblas](https://www.jalblas.com/blog/tryhackme-junior-security-analyst-intro-walkthrough-soc-level-1/)
+References: the room's [shift journal](https://static-labs.tryhackme.cloud/apps/jrsocl1-day-in-the-life/) and [investigation lab](https://static-labs.tryhackme.cloud/apps/junior-soc-analyst-refresh), and its answer options
+
+## Task 1
+
+### Q1: True or false: when the SOC detects hackers, they hack them back.
+
+`False`
+
+> [!NOTE]
+> **Explanation:**  
+> The SOC monitors and responds; it does not attack back.
+
+## Task 2
+
+### Q1: Flag after retracing the working day?
+
+`THM{journal_reviewed}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded at the end of the shift journal.
 
 ## Task 3
 
 ### Q1: Flag after investigating the alert and stopping the attacker?
 
-`THM{UNTIL-WE-MEET-AGAIN}`
+`THM{until-we-meet-again}`
 
 > [!NOTE]
 > **Explanation:**  
-> Shown when the exercise is complete.
+> Shown after the address is blocked.
 
 ---
 

@@ -576,7 +576,7 @@ Example investigation from the lab:
 # Additional Room Questions
 
 > [!NOTE]
-> I completed the rooms a long time ago and no longer have access to them or to my answers for these questions, so these particular answers are taken from the walkthroughs referenced here, with credit to their authors. All other answers in this writeup are my own.
+> I completed these rooms a long time ago and no longer have my answers to these questions, so these particular answers are taken from the sources referenced here, with credit to their authors. All other answers in this writeup are my own.
 
 ## Linux Fundamentals Part 1
 
@@ -648,7 +648,27 @@ References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linu
 
 ## Linux Fundamentals Part 2
 
-References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt2), [Jalblas](https://www.jalblas.com/blog/thm-linux-fundamentals-part-2-walkthrough/)
+References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt2), [Jalblas](https://www.jalblas.com/blog/thm-linux-fundamentals-part-2-walkthrough/), the room's own answer options and task text
+
+### Task 2
+
+#### Q1: What is the TryHackMe AttackBox?
+
+`Like my personal computer, I use this to solve TryHackMe tasks.`
+
+> [!NOTE]
+> **Explanation:**  
+> A virtual machine used from the browser.
+
+### Task 3
+
+#### Q1: What is needed to log in to the machine?
+
+`The IP address and the username and password of an account on the computer we are logging into.`
+
+> [!NOTE]
+> **Explanation:**  
+> SSH needs an address and an account.
 
 ### Task 4
 
@@ -697,6 +717,14 @@ References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linu
 > Root's home is outside `/home`.
 
 ### Task 7
+
+#### Q1: Command to switch to user2?
+
+`su -l user2`
+
+> [!NOTE]
+> **Explanation:**  
+> `-l` starts a login shell for that user.
 
 #### Q2: Flag in `important` as user2?
 
