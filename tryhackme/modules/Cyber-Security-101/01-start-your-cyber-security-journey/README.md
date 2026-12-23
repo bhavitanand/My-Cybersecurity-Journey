@@ -390,6 +390,125 @@ Security relevance:
 
 ---
 
+# Answers From Public Walkthroughs
+
+> [!CAUTION]
+> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+
+## Offensive Security Intro
+
+Sources: [REMMY2027 on GitHub](https://github.com/REMMY2027/cybersecurity-portfolio/blob/main/TryHackMe/intro-to-cyber-security/offensive-security-intro.md), [THM Flags](https://thmflags.gitbook.io/thm-walkthroughs/difficulty-info/intro-to-offensive-security)
+
+### Task 1
+
+#### Q1: Term for simulating an attacker to find weaknesses?
+
+`Offensive Security`
+
+> [!NOTE]
+> **Explanation:**  
+> Testing with permission.
+
+### Task 2
+
+#### Q1: Bank account number in FakeBank?
+
+`8881`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown on the account page.
+
+### Task 3
+
+#### Q1: The other hidden URL?
+
+`http://fakebank.thm/bank-transfer`
+
+> [!NOTE]
+> **Explanation:**  
+> Found by directory enumeration.
+
+### Task 4
+
+#### Q1: Green words after the balance turns positive?
+
+`BANK-HACKED`
+
+> [!NOTE]
+> **Explanation:**  
+> The room's confirmation message.
+
+## Defensive Security Intro
+
+Sources: [Cajac on GitHub](https://github.com/Cajac/TryHackMe-Writeups/blob/main/Walkthroughs/Info/Defensive_Security_Intro.md)
+
+### Task 2
+
+#### Q1: Address the attack is coming from?
+
+`32.122.195.63`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the dashboard alerts.
+
+### Task 3
+
+#### Q1: Latest URL the attacker found?
+
+`https://fakebank.com/admin`
+
+> [!NOTE]
+> **Explanation:**  
+> An admin page should not be exposed.
+
+## Search Skills
+
+Sources: [Vinayak Pawar on Medium](https://medium.com/@vinayakpawar2518/search-skills-walkthrough-a4161f1db5a0)
+
+### Task 2
+
+#### Q1: Domain tied to 185.243.115.47?
+
+`tryhackme.thm`
+
+> [!NOTE]
+> **Explanation:**  
+> Found by searching the address.
+
+### Task 3
+
+#### Q1: Vendors that flagged the file?
+
+`52`
+
+> [!NOTE]
+> **Explanation:**  
+> Counts change as vendors update.
+
+### Task 4
+
+#### Q1: CVSS rating of the vulnerability?
+
+`10`
+
+> [!NOTE]
+> **Explanation:**  
+> The top of the scale.
+
+### Task 5
+
+#### Q1: Example command from the manual page?
+
+`nc host.example.com 42`
+
+> [!NOTE]
+> **Explanation:**  
+> Manual pages include usage examples.
+
+---
+
 # Tools & Resources Introduced
 
 - Google Advanced Search Operators

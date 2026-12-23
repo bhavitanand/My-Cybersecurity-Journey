@@ -504,6 +504,243 @@ Binary → CAPA → Capabilities → MITRE → Investigation
 
 ---
 
+# Answers From Public Walkthroughs
+
+> [!CAUTION]
+> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+
+Sources: [Farros on DEV](https://dev.to/farros/capa-the-basics-tryhackme-write-up-3gea), [Saimese](https://saimese.github.io/saimese-cybersecurity-network/walkthroughs/capa-the-basics)
+
+## Task 2
+
+### Q1: Shortest option that lists the tool's parameters?
+
+`-h`
+
+> [!NOTE]
+> **Explanation:**  
+> Help lists every option.
+
+### Q2: Option for detailed capability information?
+
+`-v`
+
+> [!NOTE]
+> **Explanation:**  
+> Verbose output.
+
+### Q3: Option for very verbose information?
+
+`-vv`
+
+> [!NOTE]
+> **Explanation:**  
+> Shows how each rule matched.
+
+### Q4: Cmdlet that reads the content of a file?
+
+`Get-Content`
+
+> [!NOTE]
+> **Explanation:**  
+> Used to read the saved report.
+
+## Task 3
+
+### Q1: SHA-256 of `cryptbot.bin`?
+
+`ae7bc6b6f6ecb206a7b957e4bb86e0d11845c5b2d9f7a00a482bef63b567ce4c`
+
+> [!NOTE]
+> **Explanation:**  
+> Listed in the general information block.
+
+### Q2: Technique ID for Obfuscated Files or Information?
+
+`T1027`
+
+> [!NOTE]
+> **Explanation:**  
+> A MITRE ATT&CK technique.
+
+### Q3: Sub-technique ID for Indicator Removal from Tools?
+
+`T1027.005`
+
+> [!NOTE]
+> **Explanation:**  
+> A sub-technique adds a suffix to the parent ID.
+
+### Q4: MAEC value for a file that writes a file and then runs it?
+
+`Launcher`
+
+> [!NOTE]
+> **Explanation:**  
+> It launches other code.
+
+### Q5: MAEC value for fetching more payloads from the internet?
+
+`Downloader`
+
+> [!NOTE]
+> **Explanation:**  
+> It retrieves further stages.
+
+## Task 4
+
+### Q1: Catalogue of malware objectives and behaviours?
+
+`Malware Behavior Catalogue`
+
+> [!NOTE]
+> **Explanation:**  
+> MBC complements ATT&CK.
+
+### Q2: Field based on ATT&CK tactics?
+
+`Objective`
+
+> [!NOTE]
+> **Explanation:**  
+> The goal the behaviour serves.
+
+### Q3: Identifier of the Create Process micro-behaviour?
+
+`C0017`
+
+> [!NOTE]
+> **Explanation:**  
+> Micro-behaviour IDs start with C.
+
+### Q4: Behaviour with the identifier B0009?
+
+`Virtual Machine Detection`
+
+> [!NOTE]
+> **Explanation:**  
+> Behaviour IDs start with B.
+
+### Q5: Micro-behaviour for obfuscating data with Base64 and XOR?
+
+`Encode Data`
+
+> [!NOTE]
+> **Explanation:**  
+> Encoding covers both.
+
+### Q6: Micro-behaviour for starting HTTP communications?
+
+`HTTP Communication`
+
+> [!NOTE]
+> **Explanation:**  
+> A communication micro-behaviour.
+
+## Task 5
+
+### Q1: Top-level namespace for obfuscation, packing and anti-debugging?
+
+`anti-analysis`
+
+> [!NOTE]
+> **Explanation:**  
+> Rules for evading analysis.
+
+### Q2: Namespace for virtual machine detection?
+
+`anti-vm/vm-detection`
+
+> [!NOTE]
+> **Explanation:**  
+> It sits under `anti-analysis`.
+
+### Q3: Top-level namespace for maintaining access?
+
+`persistence`
+
+> [!NOTE]
+> **Explanation:**  
+> Covers surviving a restart.
+
+### Q4: Namespace for known obfuscators?
+
+`obfuscation`
+
+> [!NOTE]
+> **Explanation:**  
+> It sits under `anti-analysis`.
+
+### Q5: Top-level namespace for rules that are not yet polished?
+
+`nursery`
+
+> [!NOTE]
+> **Explanation:**  
+> A staging area for new rules.
+
+## Task 6
+
+### Q1: Rule file behind "check HTTP status code"?
+
+`check-http-status-code.yml`
+
+> [!NOTE]
+> **Explanation:**  
+> Rule files are named after the capability.
+
+### Q2: Capability for `reference-anti-vm-strings.yml`?
+
+`reference anti-VM strings`
+
+> [!NOTE]
+> **Explanation:**  
+> The name matches the file name.
+
+### Q3: Top-level namespace holding "run expression"?
+
+`load-code`
+
+> [!NOTE]
+> **Explanation:**  
+> Covers running code at run time.
+
+### Q4: API ending in `Ex` in the Windows Sandbox registry rule?
+
+`RegOpenKeyEx`
+
+> [!NOTE]
+> **Explanation:**  
+> The rule looks for a registry key being opened.
+
+## Task 7
+
+### Q1: Parameter that writes the result as JSON?
+
+`-j`
+
+> [!NOTE]
+> **Explanation:**  
+> Needed for the web explorer.
+
+### Q2: Tool for exploring results in a browser?
+
+`CAPA Web Explorer`
+
+> [!NOTE]
+> **Explanation:**  
+> It loads the JSON output.
+
+### Q3: Feature that filters results in that tool?
+
+`Global Search Box`
+
+> [!NOTE]
+> **Explanation:**  
+> One box filters across the results.
+
+---
+
 # Reflection
 
 CAPA is **critical for DFIR + Threat Intel**

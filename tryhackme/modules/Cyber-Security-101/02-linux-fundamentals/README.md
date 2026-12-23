@@ -573,6 +573,141 @@ Example investigation from the lab:
 
 ---
 
+# Answers From Public Walkthroughs
+
+> [!CAUTION]
+> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+
+## Linux Fundamentals Part 1
+
+Sources: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt1)
+
+### Task 2
+
+#### Q1: Command that shows who you are?
+
+`whoami`
+
+> [!NOTE]
+> **Explanation:**  
+> Prints the current user.
+
+#### Q2: Command that outputs text?
+
+`echo`
+
+> [!NOTE]
+> **Explanation:**  
+> Prints its arguments.
+
+### Task 3
+
+#### Q1: Folders in the current directory?
+
+`4`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted with `ls`.
+
+#### Q2: Folder that contains a file?
+
+`folder4`
+
+> [!NOTE]
+> **Explanation:**  
+> Found by listing each one.
+
+### Task 4
+
+#### Q1: Flag found by searching `access.log`?
+
+`THM{ACCESS}`
+
+> [!NOTE]
+> **Explanation:**  
+> `grep` filters the log.
+
+### Task 5
+
+#### Q1: Operator that runs the next command after the first finishes?
+
+`&&`
+
+> [!NOTE]
+> **Explanation:**  
+> The second runs only on success.
+
+#### Q2: Redirector that appends instead of overwriting?
+
+`>>`
+
+> [!NOTE]
+> **Explanation:**  
+> A single `>` would overwrite.
+
+## Linux Fundamentals Part 2
+
+Sources: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt2), [Jalblas](https://www.jalblas.com/blog/thm-linux-fundamentals-part-2-walkthrough/)
+
+### Task 4
+
+#### Q1: Argument that shows a command's other arguments?
+
+`--help`
+
+> [!NOTE]
+> **Explanation:**  
+> Most commands support it.
+
+#### Q2: Name of the hidden folder?
+
+`.hiddenfolder`
+
+> [!NOTE]
+> **Explanation:**  
+> `ls -a` shows names that start with a dot.
+
+### Task 5
+
+#### Q1: Command to copy `important` to `homework`?
+
+`cp`
+
+> [!NOTE]
+> **Explanation:**  
+> `cp source destination`.
+
+### Task 6
+
+#### Q1: Directory where logs are expected?
+
+`/var/log`
+
+> [!NOTE]
+> **Explanation:**  
+> The usual log location.
+
+#### Q2: Where do the root user's files live?
+
+`/root`
+
+> [!NOTE]
+> **Explanation:**  
+> Root's home is outside `/home`.
+
+### Task 7
+
+#### Q2: Flag in `important` as user2?
+
+`THM{SU_USER2}`
+
+> [!NOTE]
+> **Explanation:**  
+> Read after switching user.
+
+---
+
 ## Tools / Technologies Used in This Module
 
 - Linux Terminal
