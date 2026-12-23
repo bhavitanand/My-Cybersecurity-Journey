@@ -1,0 +1,24 @@
+title: Member Added to Local Administrators Group
+id: e4a8d1c6-9b37-4251-8f6c-2d5e0a7b9c30
+status: experimental
+description: A member was added to the built in Administrators group. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/09-windows-security-monitoring/04-Windows-Threat-Detection-3
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.persistence
+    - attack.privilege-escalation
+    - attack.t1098.007
+    - attack.t1136.001
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4732
+        TargetSid: 'S-1-5-32-544'
+    condition: selection
+falsepositives:
+    - Planned administration
+level: medium

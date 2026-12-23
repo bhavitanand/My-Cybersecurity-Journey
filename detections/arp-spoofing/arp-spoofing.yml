@@ -1,0 +1,97 @@
+title: ARP Reply
+id: 1d5f7a3c-8e62-4b09-a4d1-7c9e2f0b5a70
+name: arp_reply
+status: experimental
+description: Single ARP reply. Building block for the correlation below. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/07-network-security-monitoring/04-Man-in-the-Middle-Detection
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.collection
+    - attack.t1557.002
+logsource:
+    category: arp
+detection:
+    selection:
+        arp.opcode: 2
+    condition: selection
+level: informational
+---
+title: 'ARP Spoofing: One IP Claimed by Multiple MACs'
+id: 1d5f7a3c-8e62-4b09-a4d1-7c9e2f0b5a71
+status: experimental
+description: The same IP address claimed by two or more MAC addresses within ten minutes. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/07-network-security-monitoring/04-Man-in-the-Middle-Detection
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.collection
+    - attack.t1557.002
+correlation:
+    type: value_count
+    rules:
+        - arp_reply
+    group-by:
+        - arp.src.proto_ipv4
+    timespan: 10m
+    condition:
+        field: arp.src.hw_mac
+        gte: 2
+falsepositives:
+    - Failover pairs and address reassignment
+level: high
+---
+title: ARP Packet With Sender Address
+id: 1d5f7a3c-8e62-4b09-a4d1-7c9e2f0b5a72
+name: arp_with_sender
+status: experimental
+description: ARP request or reply that states a sender address. Building block for the correlation below. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/07-network-security-monitoring/04-Man-in-the-Middle-Detection
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.collection
+    - attack.t1557.002
+logsource:
+    category: arp
+detection:
+    selection:
+        arp.opcode:
+            - 1
+            - 2
+    filter_probe:
+        arp.src.proto_ipv4: '0.0.0.0'
+    condition: selection and not filter_probe
+level: informational
+---
+title: 'ARP Spoofing: One MAC Claiming Multiple IPs'
+id: 1d5f7a3c-8e62-4b09-a4d1-7c9e2f0b5a73
+status: experimental
+description: One MAC address claiming two or more IP addresses within ten minutes. See the README for what it has been run against.
+references:
+    - https://github.com/bhavitanand/My-Cybersecurity-Journey/tree/main/tryhackme/modules/SOC-Level-1/07-network-security-monitoring/04-Man-in-the-Middle-Detection
+author: Bhavit Anand
+date: 2026-12-23
+tags:
+    - attack.credential-access
+    - attack.collection
+    - attack.t1557.002
+correlation:
+    type: value_count
+    rules:
+        - arp_with_sender
+    group-by:
+        - arp.src.hw_mac
+    timespan: 10m
+    condition:
+        field: arp.src.proto_ipv4
+        gte: 2
+falsepositives:
+    - Routers with several addresses and proxy ARP
+level: medium
