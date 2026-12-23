@@ -393,7 +393,7 @@ Security relevance:
 # Additional Room Questions
 
 > [!NOTE]
-> I wrote this up some time after completing the rooms, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
+> I completed the rooms a long time ago and no longer have access to them or to my answers for these questions, so these particular answers are taken from the walkthroughs referenced here, with credit to their authors. All other answers in this writeup are my own.
 
 ## Offensive Security Intro
 
