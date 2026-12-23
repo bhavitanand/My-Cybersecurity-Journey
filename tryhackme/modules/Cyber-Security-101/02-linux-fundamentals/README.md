@@ -612,11 +612,11 @@ References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linu
 
 #### Q2: Folder that contains a file?
 
-`folder4`
+`folder1`
 
 > [!NOTE]
 > **Explanation:**  
-> Found by listing each one.
+> Found by listing each folder; the others are empty.
 
 #### Q3: What does the file say?
 
@@ -656,7 +656,7 @@ References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linu
 
 ## Linux Fundamentals Part 2
 
-References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt2), [Jalblas](https://www.jalblas.com/blog/thm-linux-fundamentals-part-2-walkthrough/), the room's own answer options and task text
+References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt2), [Jalblas](https://www.jalblas.com/blog/thm-linux-fundamentals-part-2-walkthrough/), the room's own answer options, task text and lab machine
 
 ### Task 2
 
@@ -690,7 +690,7 @@ References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linu
 
 #### Q2: Name of the hidden folder?
 
-`.hiddenfolder`
+`.secretfolder`
 
 > [!NOTE]
 > **Explanation:**  
@@ -705,6 +705,14 @@ References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linu
 > [!NOTE]
 > **Explanation:**  
 > `cp source destination`.
+
+#### Q2: Flag shown after copying `note` into `Documents`?
+
+`THM{COPY-MASTER}`
+
+> [!NOTE]
+> **Explanation:**  
+> Printed by the lab machine after `cp note Documents`.
 
 ### Task 6
 
