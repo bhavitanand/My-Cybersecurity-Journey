@@ -27,7 +27,7 @@
 
 An introduction to the Security Operations Centre: who is on the team, what a security analyst does during a shift, and a small exercise that takes an alert from discovery to containment.
 
-> Note: My answers for this room were not saved on TryHackMe. The final flag further down is from a referenced public walkthrough; the other answers are not recorded.
+> Note: I completed this room a long time ago and no longer have my answers. The final flag further down is from a referenced public walkthrough; the other answers are not recorded.
 
 ---
 
@@ -202,7 +202,7 @@ See Additional Room Questions further down.
 # Additional Room Questions
 
 > [!NOTE]
-> I wrote this up some time after completing the room, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
+> I completed the room a long time ago and no longer have access to it or to my answers for these questions, so these particular answers are taken from the walkthroughs referenced here, with credit to their authors. All other answers in this writeup are my own.
 
 References: [Jalblas](https://www.jalblas.com/blog/tryhackme-junior-security-analyst-intro-walkthrough-soc-level-1/)
 

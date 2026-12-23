@@ -507,7 +507,7 @@ Binary → CAPA → Capabilities → MITRE → Investigation
 # Additional Room Questions
 
 > [!NOTE]
-> I wrote this up some time after completing the room, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
+> I completed the room a long time ago and no longer have access to it or to my answers for these questions, so these particular answers are taken from the walkthroughs referenced here, with credit to their authors. All other answers in this writeup are my own.
 
 References: [Farros on DEV](https://dev.to/farros/capa-the-basics-tryhackme-write-up-3gea), [Saimese](https://saimese.github.io/saimese-cybersecurity-network/walkthroughs/capa-the-basics)
 
