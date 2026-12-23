@@ -305,6 +305,66 @@ Host: telnet.thm
 
 ---
 
+### Networking Concepts Questions
+
+#### Task 4
+
+##### Q1: Which listed address is not private?
+
+`49.69.147.197`
+
+> [!NOTE]
+> **Explanation:**  
+> Private ranges are 10/8, 172.16/12 and 192.168/16.
+
+##### Q2: Which listed address is not valid?
+
+`192.168.305.19`
+
+> [!NOTE]
+> **Explanation:**  
+> An octet cannot exceed 255.
+
+#### Task 5
+
+##### Q2: Approximate number of port numbers, in thousands?
+
+`65`
+
+> [!NOTE]
+> **Explanation:**  
+> Ports are 16-bit, so about 65,536.
+
+#### Task 6
+
+##### Q2: Name of the UDP data unit?
+
+`Datagram`
+
+> [!NOTE]
+> **Explanation:**  
+> UDP sends datagrams, TCP sends segments.
+
+#### Task 7
+
+##### Q1: HTTP server name and version from telnet?
+
+`lighttpd/1.4.63`
+
+> [!NOTE]
+> **Explanation:**  
+> The `Server` response header shows it.
+
+##### Q2: Flag in the page returned on port 80?
+
+`THM{TELNET_MASTER}`
+
+> [!NOTE]
+> **Explanation:**  
+> Returned after sending a manual `GET /` request.
+
+---
+
 ## Room: Networking Essentials
 
 **Room Objective:**  
@@ -386,6 +446,76 @@ Example:
 192.168.0.129 → 212.3.4.5
 
 ```
+
+---
+
+### Networking Essentials Questions
+
+#### Task 2
+
+##### Q2: Destination IP of a DHCP Discover?
+
+`255.255.255.255`
+
+> [!NOTE]
+> **Explanation:**  
+> The client broadcasts because it knows no server yet.
+
+##### Q3: Source IP while requesting an address?
+
+`0.0.0.0`
+
+> [!NOTE]
+> **Explanation:**  
+> The client has no address yet.
+
+#### Task 3
+
+##### Q1: Destination MAC of an ARP request?
+
+`ff:ff:ff:ff:ff:ff`
+
+> [!NOTE]
+> **Explanation:**  
+> ARP requests are broadcast.
+
+#### Task 4
+
+##### Q1: Value read from the ping screenshot?
+
+`40`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the captured echo request.
+
+##### Q2: IP header field that must reach zero for traceroute?
+
+`TTL`
+
+> [!NOTE]
+> **Explanation:**  
+> Each router lowers TTL and reports when it hits zero.
+
+#### Task 6
+
+##### Q2: Connections one public IP can track, in thousands?
+
+`65`
+
+> [!NOTE]
+> **Explanation:**  
+> Limited by the 16-bit port number.
+
+#### Task 7
+
+##### Q1: Flag from the site?
+
+`THM{computer_is_happy}`
+
+> [!NOTE]
+> **Explanation:**  
+> Given after following the site's instructions.
 
 ---
 
@@ -511,6 +641,76 @@ Port:
 
 ---
 
+### Networking Core Protocols Questions
+
+#### Task 3
+
+##### Q1: When was the x.com record created?
+
+`1993-04-02`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from WHOIS.
+
+##### Q2: When was the twitter.com record created?
+
+`2000-01-21`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from WHOIS.
+
+#### Task 4
+
+##### Q1: Hidden flag in `flag.html`?
+
+`THM{TELNET-HTTP}`
+
+> [!NOTE]
+> **Explanation:**  
+> Fetched with a manual HTTP request over telnet.
+
+#### Task 5
+
+##### Q1: Flag from `flag.txt` over FTP?
+
+`THM{FAST-FTP}`
+
+> [!NOTE]
+> **Explanation:**  
+> Downloaded with the `ftp` client.
+
+#### Task 7
+
+##### Q1: Name of the POP3 server?
+
+`Dovecot`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown in the server banner.
+
+##### Q2: Flag in the fourth message?
+
+`THM{TELNET_RETR_EMAIL}`
+
+> [!NOTE]
+> **Explanation:**  
+> Retrieved with `RETR 4`.
+
+#### Task 8
+
+##### Q1: IMAP command that fetches the fourth message?
+
+`FETCH 4 body[]`
+
+> [!NOTE]
+> **Explanation:**  
+> IMAP uses `FETCH` with the body section.
+
+---
+
 ## Room: Networking Secure Protocols
 
 **Room Objective:**  
@@ -575,6 +775,68 @@ Examples:
 
 ---
 
+### Networking Secure Protocols Questions
+
+#### Task 2
+
+##### Q1: Protocol that TLS upgraded?
+
+`SSL`
+
+> [!NOTE]
+> **Explanation:**  
+> TLS is the successor to SSL.
+
+##### Q2: Certificates that should not be trusted to prove a server?
+
+`self-signed certificate`
+
+> [!NOTE]
+> **Explanation:**  
+> Nobody independent has verified them.
+
+#### Task 3
+
+##### Q2: Packet containing `GET /login` over HTTPS?
+
+`10`
+
+> [!NOTE]
+> **Explanation:**  
+> Visible once the traffic is decrypted with the key log.
+
+#### Task 5
+
+##### Q1: Open-source implementation of SSH?
+
+`OpenSSH`
+
+> [!NOTE]
+> **Explanation:**  
+> OpenSSH is the common implementation.
+
+#### Task 6
+
+##### Q1: Flag from the site?
+
+`THM{Protocols_secur3d}`
+
+> [!NOTE]
+> **Explanation:**  
+> Given after following the site's instructions.
+
+#### Task 8
+
+##### Q1: Password the user submitted?
+
+`THM{B8WM6P}`
+
+> [!NOTE]
+> **Explanation:**  
+> Recovered from the decrypted packets.
+
+---
+
 ## Room: Wireshark: The Basics
 
 **Room Objective:**  
@@ -629,6 +891,84 @@ tcpdump udp
 
 ---
 
+### Tcpdump: The Basics Questions
+
+#### Task 1
+
+##### Q1: Library behind tcpdump?
+
+`libpcap`
+
+> [!NOTE]
+> **Explanation:**  
+> `libpcap` does the capturing.
+
+#### Task 2
+
+##### Q1: Option to show numeric addresses only?
+
+`-n`
+
+> [!NOTE]
+> **Explanation:**  
+> `-n` skips name resolution.
+
+#### Task 3
+
+##### Q1: ICMP packets in `traffic.pcap`?
+
+`26`
+
+> [!NOTE]
+> **Explanation:**  
+> Filtered with `icmp` and counted.
+
+##### Q2: Host that asked who has 192.168.124.137?
+
+`192.168.124.148`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the ARP request.
+
+##### Q3: Subdomain in the first DNS query?
+
+`mirrors.rockylinux.org`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the DNS filter output.
+
+#### Task 4
+
+##### Q1: Packets with only the RST flag?
+
+`57`
+
+> [!NOTE]
+> **Explanation:**  
+> Filtered on the TCP flags byte.
+
+##### Q2: Host that sent packets over 15000 bytes?
+
+`185.117.80.53`
+
+> [!NOTE]
+> **Explanation:**  
+> Found with the `greater` filter.
+
+#### Task 5
+
+##### Q1: MAC address that sent the ARP request?
+
+`52:54:00:7c:d3:5b`
+
+> [!NOTE]
+> **Explanation:**  
+> `-e` shows link layer headers.
+
+---
+
 ## Room: Nmap: The Basics
 
 **Room Objective:**  
@@ -648,6 +988,178 @@ nmap -O target_ip
 nmap -A target_ip
 
 ```
+
+---
+
+### Nmap: The Basics Questions
+
+#### Task 2
+
+##### Q1: Last address scanned for `192.168.0.1/27`?
+
+`192.168.0.31`
+
+> [!NOTE]
+> **Explanation:**  
+> A /27 covers 32 addresses, 0 to 31.
+
+#### Task 3
+
+##### Q2: Flag on the web page found by the scan?
+
+`THM{SECRET_PAGE_38B9P6}`
+
+> [!NOTE]
+> **Explanation:**  
+> Browse to the open web port.
+
+#### Task 4
+
+##### Q1: Web server name and version?
+
+`lighttpd 1.4.74`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown by version detection (`-sV`).
+
+#### Task 5
+
+##### Q1: `-T4` written with its name?
+
+`-T aggressive`
+
+> [!NOTE]
+> **Explanation:**  
+> T4 is the aggressive template.
+
+#### Task 6
+
+##### Q1: Option that enables debugging?
+
+`-d`
+
+> [!NOTE]
+> **Explanation:**  
+> `-d` raises the debug level.
+
+#### Task 7
+
+##### Q1: Scan type used without root?
+
+`Connect Scan`
+
+> [!NOTE]
+> **Explanation:**  
+> Without raw packets Nmap completes a full connection.
+
+---
+
+# Room Questions and Answers
+
+## OSI Model
+
+### Task 2
+
+#### Q2: Numbering system made of 0s and 1s?
+
+`Binary`
+
+> [!NOTE]
+> **Explanation:**  
+> The data link and physical layers move binary.
+
+#### Q3: Cables that connect devices?
+
+`Ethernet Cables`
+
+> [!NOTE]
+> **Explanation:**  
+> Ethernet carries the physical signals.
+
+### Task 3
+
+#### Q2: Hardware every networked device has?
+
+`Network Interface Card`
+
+> [!NOTE]
+> **Explanation:**  
+> The NIC holds the MAC address.
+
+### Task 4
+
+#### Q2: Do packets always take the best route? (Y/N)
+
+`Y`
+
+> [!NOTE]
+> **Explanation:**  
+> The answer the room expects for how routing chooses paths.
+
+#### Q3: What does OSPF stand for?
+
+`Open Shortest Path First`
+
+> [!NOTE]
+> **Explanation:**  
+> A routing protocol that picks the shortest path.
+
+#### Q4: What does RIP stand for?
+
+`Routing Information Protocol`
+
+> [!NOTE]
+> **Explanation:**  
+> A routing protocol based on hop count.
+
+### Task 5
+
+#### Q2: What does TCP stand for?
+
+`Transmission Control Protocol`
+
+> [!NOTE]
+> **Explanation:**  
+> Reliable, connection-based transport.
+
+#### Q3: What does UDP stand for?
+
+`User Datagram Protocol`
+
+> [!NOTE]
+> **Explanation:**  
+> Connectionless transport.
+
+### Task 7
+
+#### Q2: Main role of the presentation layer?
+
+`Translator`
+
+> [!NOTE]
+> **Explanation:**  
+> It translates data formats between applications.
+
+### Task 8
+
+#### Q2: Term for the software users interact with?
+
+`Graphical User Interface`
+
+> [!NOTE]
+> **Explanation:**  
+> The application layer is reached through a GUI.
+
+### Task 9
+
+#### Q1: Flag from the dungeon game?
+
+`THM{OSI_DUNGEON_ESCAPED}`
+
+> [!NOTE]
+> **Explanation:**  
+> Awarded for ordering the layers correctly.
 
 ---
 

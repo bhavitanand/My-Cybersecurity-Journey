@@ -362,6 +362,16 @@ Certificate
 
 ---
 
+### Q2: Where to get a free TLS certificate?
+
+`Let's Encrypt`
+
+> [!NOTE]
+> **Explanation:**  
+> A free, automated certificate authority.
+
+---
+
 ## Task 7: PGP and GPG
 
 PGP (Pretty Good Privacy) and GPG are used for:

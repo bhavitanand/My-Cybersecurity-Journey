@@ -167,3 +167,299 @@ Understanding:
 **Security Relevance:**
 - SQL injection awareness
 - SIEM query logic parallels
+
+---
+
+# Room Questions and Answers
+
+## Database SQL Basics
+
+### Task 2
+
+#### Q1: Name for the tables that hold data?
+
+`table`
+
+> [!NOTE]
+> **Explanation:**  
+> A database stores records in tables.
+
+### Task 3
+
+#### Q1: Rows returned when listing all orders?
+
+`50`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted from the result.
+
+#### Q2: First drink when sorted cheapest first?
+
+`Tea`
+
+> [!NOTE]
+> **Explanation:**  
+> Sorted ascending by price.
+
+#### Q3: First drink when sorted dearest first?
+
+`Latte`
+
+> [!NOTE]
+> **Explanation:**  
+> Sorted descending by price.
+
+---
+
+## Data Encoding
+
+### Task 2
+
+#### Q1: Decimal ASCII code for `@`?
+
+`64`
+
+> [!NOTE]
+> **Explanation:**  
+> ASCII gives each character a number.
+
+#### Q3: Name of control character 7?
+
+`BEL`
+
+> [!NOTE]
+> **Explanation:**  
+> BEL sounds the bell.
+
+### Task 3
+
+#### Q1: UTF-32 encoding of the emoji?
+
+`U+0001F60C`
+
+> [!NOTE]
+> **Explanation:**  
+> UTF-32 uses four bytes per code point.
+
+#### Q2: UTF-16 encoding of the katakana character?
+
+`U+30B7`
+
+> [!NOTE]
+> **Explanation:**  
+> Similar looking characters have different code points.
+
+#### Q3: Character for U+2615?
+
+`☕`
+
+> [!NOTE]
+> **Explanation:**  
+> Looked up by code point.
+
+#### Q4: Character for U+2658?
+
+`♘`
+
+> [!NOTE]
+> **Explanation:**  
+> Looked up by code point.
+
+---
+
+## Data Representation
+
+### Task 2
+
+#### Q1: Colour of `#3BC81E` in one word?
+
+`green`
+
+> [!NOTE]
+> **Explanation:**  
+> Green is the strongest channel.
+
+#### Q2: Binary form of `#EB0037`?
+
+`11101011 00000000 00110111`
+
+> [!NOTE]
+> **Explanation:**  
+> Each hex pair is one byte.
+
+#### Q3: Decimal form of `#D4D8DF`?
+
+`212 216 223`
+
+> [!NOTE]
+> **Explanation:**  
+> Each pair converts on its own.
+
+### Task 3
+
+#### Q1: Hex FF in binary?
+
+`1111 1111`
+
+> [!NOTE]
+> **Explanation:**  
+> Each hex digit is four bits.
+
+#### Q2: Hex AB in decimal?
+
+`171`
+
+> [!NOTE]
+> **Explanation:**  
+> 10 times 16 plus 11.
+
+#### Q3: FFFFFF as one decimal number, rounded in millions?
+
+`17`
+
+> [!NOTE]
+> **Explanation:**  
+> It equals 16,777,215.
+
+---
+
+## JavaScript: Simple Demo
+
+### Task 2
+
+#### Q1: Keyword that declares a variable?
+
+`let`
+
+> [!NOTE]
+> **Explanation:**  
+> `let` can be reassigned.
+
+#### Q2: Keyword that declares a constant?
+
+`const`
+
+> [!NOTE]
+> **Explanation:**  
+> `const` cannot be reassigned.
+
+#### Q3: Method that prints to the screen?
+
+`console.log()`
+
+> [!NOTE]
+> **Explanation:**  
+> Writes to the console.
+
+### Task 3
+
+#### Q1: Method that converts input to a number?
+
+`parseInt()`
+
+> [!NOTE]
+> **Explanation:**  
+> Input arrives as text.
+
+### Task 4
+
+#### Q1: Output for a guess of 15?
+
+`Too high, try again.`
+
+> [!NOTE]
+> **Explanation:**  
+> Higher than the secret.
+
+#### Q2: Output for a guess of 35?
+
+`That number is out of range. Try again.`
+
+> [!NOTE]
+> **Explanation:**  
+> Outside the allowed range.
+
+### Task 5
+
+#### Q1: Loop used in the task?
+
+`while`
+
+> [!NOTE]
+> **Explanation:**  
+> Repeats while the guess is wrong.
+
+#### Q2: Variable counting wrong guesses?
+
+`tries`
+
+> [!NOTE]
+> **Explanation:**  
+> Increased on each attempt.
+
+#### Q3: How is not equal written?
+
+`!==`
+
+> [!NOTE]
+> **Explanation:**  
+> Strict inequality also compares type.
+
+---
+
+## Python: Simple Demo
+
+### Task 2
+
+#### Q1: Function that prints text?
+
+`print()`
+
+> [!NOTE]
+> **Explanation:**  
+> Writes to the screen.
+
+#### Q2: Function that converts input to an integer?
+
+`int()`
+
+> [!NOTE]
+> **Explanation:**  
+> Input arrives as text.
+
+### Task 3
+
+#### Q1: Python for else if?
+
+`elif`
+
+> [!NOTE]
+> **Explanation:**  
+> `elif` adds another condition.
+
+#### Q2: Output for an input of 50?
+
+`That number is out of range. Try again.`
+
+> [!NOTE]
+> **Explanation:**  
+> Outside the allowed range.
+
+### Task 4
+
+#### Q1: Type of loop used?
+
+`while`
+
+> [!NOTE]
+> **Explanation:**  
+> Repeats until the guess is right.
+
+#### Q2: Message for success in three tries?
+
+`You got it in 3 tries!`
+
+> [!NOTE]
+> **Explanation:**  
+> Includes the attempt count.

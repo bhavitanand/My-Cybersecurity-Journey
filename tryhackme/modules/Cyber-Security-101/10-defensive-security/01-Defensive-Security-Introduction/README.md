@@ -344,6 +344,50 @@ Apply SOC workflow using SIEM.
 
 ---
 
+# Questions From the Updated Room Version
+
+## Task 2
+
+### Q1: Username in the Suspicious Login alert?
+
+`dave.saunders`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the alert.
+
+## Task 3
+
+### Q1: Value shown after locking the account?
+
+`THM{ACCOUNT-LOCKED}`
+
+> [!NOTE]
+> **Explanation:**  
+> Appears once the account is locked.
+
+## Task 4
+
+### Q1: Value shown after adding the page and username tried?
+
+`THM{INTEL-UPDATED}`
+
+> [!NOTE]
+> **Explanation:**  
+> Records what the attacker targeted.
+
+## Task 5
+
+### Q1: Identifier of the incident report?
+
+`SEC-2026-341`
+
+> [!NOTE]
+> **Explanation:**  
+> Generated when the report is submitted.
+
+---
+
 # Tools / Technologies Introduced
 
 - SIEM (Security Information and Event Management)  

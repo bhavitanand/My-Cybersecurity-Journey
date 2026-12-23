@@ -505,6 +505,74 @@ Example investigation from the lab:
 
 ---
 
+#### Linux Fundamentals Part 3 Questions
+
+##### Task 3
+
+###### Q2: Flag from editing `task3` with Nano?
+
+`THM{TEXT_EDITORS}`
+
+> [!NOTE]
+> **Explanation:**  
+> Open the file in Nano to read it.
+
+##### Task 4
+
+###### Q3: Flag from the downloaded `.flag.txt`?
+
+`THM{WGET_WEBSERVER}`
+
+> [!NOTE]
+> **Explanation:**  
+> Fetched with `wget` while a Python web server was serving it.
+
+##### Task 5
+
+###### Q2: If the previous PID was 300, the next is?
+
+`301`
+
+> [!NOTE]
+> **Explanation:**  
+> Process IDs are handed out in increasing order.
+
+###### Q4: Flag from the running process?
+
+`THM{PROCESSES}`
+
+> [!NOTE]
+> **Explanation:**  
+> Listing processes shows it.
+
+###### Q5: Command to stop `myservice`?
+
+`systemctl stop myservice`
+
+> [!NOTE]
+> **Explanation:**  
+> `systemctl` controls services.
+
+###### Q6: Command to start `myservice` at boot?
+
+`systemctl enable myservice`
+
+> [!NOTE]
+> **Explanation:**  
+> `enable` sets a service to start automatically.
+
+##### Task 6
+
+###### Q2: When does the crontab run?
+
+`@reboot`
+
+> [!NOTE]
+> **Explanation:**  
+> `@reboot` runs the job at every start-up.
+
+---
+
 ## Tools / Technologies Used in This Module
 
 - Linux Terminal

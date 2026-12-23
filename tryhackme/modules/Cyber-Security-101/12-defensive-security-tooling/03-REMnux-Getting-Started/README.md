@@ -216,6 +216,32 @@ Start-Process $TempFile;
 
 ---
 
+### Q2: Parameter that selects a data stream?
+
+`-s`
+
+> [!NOTE]
+> **Explanation:**  
+> `oledump.py -s` picks the stream.
+
+### Q6: First value from scanning the Agent Tesla document?
+
+`16`
+
+> [!NOTE]
+> **Explanation:**  
+> Counted from the tool output.
+
+### Q7: Second value from scanning the Agent Tesla document?
+
+`8`
+
+> [!NOTE]
+> **Explanation:**  
+> Read from the tool output.
+
+---
+
 ### Insight
 
 > [!TIP]
@@ -277,6 +303,24 @@ sudo wget https://MACHINE_IP/second_payload.zip --no-check-certificate
 
 ---
 
+### Q1: Flag from the downloaded `flag.txt`?
+
+`Tryhackme{remnux_edition}`
+
+> [!NOTE]
+> **Explanation:**  
+> Served by the fake network.
+
+### Q2: HTTP method used to fetch the file?
+
+`GET`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown in the INetSim report.
+
+---
+
 ### Insight
 
 > [!TIP]
@@ -335,6 +379,32 @@ strings wcry.mem > wcry.strings.ascii.txt
 strings -e l wcry.mem > wcry.strings.unicode_little_endian.txt
 strings -e b wcry.mem > wcry.strings.unicode_big_endian.txt
 ```
+
+---
+
+### Q4: First process with suspected injected code?
+
+`csrss.exe`
+
+> [!NOTE]
+> **Explanation:**  
+> Flagged by Malfind.
+
+### Q5: Second process with suspected injected code?
+
+`winlogon.exe`
+
+> [!NOTE]
+> **Explanation:**  
+> Flagged by Malfind.
+
+### Q6: Path of `@WanaDecryptor@.exe`?
+
+`C:\Intel\ivecuqmanpnirkt615`
+
+> [!NOTE]
+> **Explanation:**  
+> Shown by DllList.
 
 ---
 
