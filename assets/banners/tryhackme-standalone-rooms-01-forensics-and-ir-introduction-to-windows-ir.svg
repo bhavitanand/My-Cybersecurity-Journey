@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Introduction to Windows IR">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1402"/><stop offset="1" stop-color="#78350f"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<text class="p" style="animation-delay:0.0s" x="790" y="55" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">B6 9C 44 8C 0D 3C E4 E0 0F CC 0B</text>
+<text class="p" style="animation-delay:0.3s" x="790" y="77" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">FD F4 23 95 0A 92 D8 CF B3 E8 9B</text>
+<text class="p" style="animation-delay:0.6s" x="790" y="99" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">B1 AA FF CF E4 EE 81 C9 F1 07 CB</text>
+<text class="p" style="animation-delay:0.9s" x="790" y="121" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">8C 65 03 67 1B C4 3A CF D8 B9 0A</text>
+<text class="p" style="animation-delay:1.2s" x="790" y="143" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">F4 6E 2D 82 56 CF 43 24 FC 17 D3</text>
+<text class="p" style="animation-delay:1.5s" x="790" y="165" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">A3 C2 D4 E2 7C BA A2 5B 31 46 E6</text>
+<text class="p" style="animation-delay:1.8s" x="790" y="187" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">14 4E 81 23 6E 63 A0 C3 4A 60 79</text>
+<text class="p" style="animation-delay:2.1s" x="790" y="209" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">E7 08 FB E1 CB 94 92 E2 55 F6 CB</text>
+<text class="p" style="animation-delay:2.4s" x="790" y="231" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">B8 AE 5E 40 F6 79 64 4F 73 01 99</text>
+<rect class="scan" x="782" y="38" width="370" height="20" fill="#f87171" fill-opacity=".28" rx="4"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#fbbf24">FORENSICS AND IR</text>
+<text x="56" y="118" font-size="52" font-weight="800" fill="#ffffff">Introduction to Windows</text><text x="56" y="178" font-size="52" font-weight="800" fill="#ffffff">IR</text>
+<rect x="56" y="216" width="62" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="87.0" y="236" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Easy</text><rect x="130" y="216" width="372" height="30" rx="15" fill="#f87171" fill-opacity=".18" stroke="#f87171"/><text x="316.0" y="236" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Theory with simulated customer calls and</text><rect x="514" y="216" width="105" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="566.5" y="236" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

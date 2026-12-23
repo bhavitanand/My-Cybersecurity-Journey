@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-04-cyber-defence-frameworks-03-unified-kill-chain.svg" alt="Unified Kill Chain banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Unified Kill Chain
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Attack Frameworks)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/unifiedkillchain"><img src="https://cdn-images.tryhackme.com/room-icons/f41ca18ac58ffaae35cc78ba615f238d.png" width="110" alt="Unified Kill Chain room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/unifiedkillchain"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("In: initial foothold")
+    n1("Through: network propagation")
+    n2("Out: actions on objectives")
+    n0 --> n1
+    n1 --> n2
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Unified Kill Chain))
+    Introduction
+      Room goals
+    What is a Kill Chain
+      Origin
+    Threat Modelling
+      Reducing risk
+    Introducing UKC
+      Overview
+    Goal In
+      Initial foothold
+    Goal Through
+      Network propagation
+    Goal Out
+      Actions on objectives
+    Practical
+      Matching phases
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -70,13 +134,15 @@ Having a framework gives a team a common vocabulary and a way to spot gaps in co
 
 ### Insight
 
+> [!TIP]
 > A framework is a map, not a defence in itself
 
 ---
 
 ### Common Struggles
 
-- Learning framework names without using them
+> [!WARNING]
+> - Learning framework names without using them
 
 ---
 
@@ -106,20 +172,23 @@ Knowing the path means controls can be placed along it, so one failure does not 
 
 `Military`
 
-**Explanation:**  
-It described the stages of an attack.
+> [!NOTE]
+> **Explanation:**  
+> It described the stages of an attack.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Several places to break the chain beats one strong wall
 
 ---
 
 ### Common Struggles
 
-- Thinking only about the entry point
+> [!WARNING]
+> - Thinking only about the entry point
 
 ---
 
@@ -153,20 +222,23 @@ Frameworks such as STRIDE, DREAD and CVSS can support the process. The output is
 
 `Asset`
 
-**Explanation:**  
-Assets are what threat modelling protects.
+> [!NOTE]
+> **Explanation:**  
+> Assets are what threat modelling protects.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > I cannot protect what I have not listed
 
 ---
 
 ### Common Struggles
 
-- Treating it as a one time document
+> [!WARNING]
+> - Treating it as a one time document
 
 ---
 
@@ -202,8 +274,9 @@ Real attackers loop: they discover, escalate, move and discover again on the nex
 
 `2017`
 
-**Explanation:**  
-Published by Paul Pols.
+> [!NOTE]
+> **Explanation:**  
+> Published by Paul Pols.
 
 ---
 
@@ -211,8 +284,9 @@ Published by Paul Pols.
 
 `18`
 
-**Explanation:**  
-Grouped into broader goals for study.
+> [!NOTE]
+> **Explanation:**  
+> Grouped into broader goals for study.
 
 ---
 
@@ -220,8 +294,9 @@ Grouped into broader goals for study.
 
 `Defense Evasion`
 
-**Explanation:**  
-Avoiding firewalls, antivirus and IDS.
+> [!NOTE]
+> **Explanation:**  
+> Avoiding firewalls, antivirus and IDS.
 
 ---
 
@@ -229,8 +304,9 @@ Avoiding firewalls, antivirus and IDS.
 
 `Exfiltration`
 
-**Explanation:**  
-Stealing the collected data.
+> [!NOTE]
+> **Explanation:**  
+> Stealing the collected data.
 
 ---
 
@@ -238,20 +314,23 @@ Stealing the collected data.
 
 `Objectives`
 
-**Explanation:**  
-The strategic goal of the attack.
+> [!NOTE]
+> **Explanation:**  
+> The strategic goal of the attack.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Intrusions loop, so my timeline should be allowed to
 
 ---
 
 ### Common Struggles
 
-- Forcing every event into one forward sequence
+> [!WARNING]
+> - Forcing every event into one forward sequence
 
 ---
 
@@ -293,8 +372,9 @@ The aim of this group is a reliable position inside. Pivoting appears here as we
 
 `Phishing`
 
-**Explanation:**  
-A common delivery route for initial access.
+> [!NOTE]
+> **Explanation:**  
+> A common delivery route for initial access.
 
 ---
 
@@ -302,8 +382,9 @@ A common delivery route for initial access.
 
 `Social Engineering`
 
-**Explanation:**  
-It manipulates a person.
+> [!NOTE]
+> **Explanation:**  
+> It manipulates a person.
 
 ---
 
@@ -311,8 +392,9 @@ It manipulates a person.
 
 `Weaponization`
 
-**Explanation:**  
-Preparing infrastructure.
+> [!NOTE]
+> **Explanation:**  
+> Preparing infrastructure.
 
 ---
 
@@ -320,8 +402,9 @@ Preparing infrastructure.
 
 `Exploitation`
 
-**Explanation:**  
-Code execution through a weakness.
+> [!NOTE]
+> **Explanation:**  
+> Code execution through a weakness.
 
 ---
 
@@ -329,8 +412,9 @@ Code execution through a weakness.
 
 `Pivoting`
 
-**Explanation:**  
-One host is used to reach another.
+> [!NOTE]
+> **Explanation:**  
+> One host is used to reach another.
 
 ---
 
@@ -338,20 +422,23 @@ One host is used to reach another.
 
 `Persistence`
 
-**Explanation:**  
-It keeps access over time.
+> [!NOTE]
+> **Explanation:**  
+> It keeps access over time.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The first host is rarely the target
 
 ---
 
 ### Common Struggles
 
-- Closing an incident after cleaning the entry host
+> [!WARNING]
+> - Closing an incident after cleaning the entry host
 
 ---
 
@@ -389,8 +476,9 @@ Each step feeds the next: discovery shows what exists, credentials open it and l
 
 `Privilege Escalation`
 
-**Explanation:**  
-The attacker wants higher permissions.
+> [!NOTE]
+> **Explanation:**  
+> The attacker wants higher permissions.
 
 ---
 
@@ -398,20 +486,23 @@ The attacker wants higher permissions.
 
 `Credential Access`
 
-**Explanation:**  
-It steals passwords and hashes.
+> [!NOTE]
+> **Explanation:**  
+> It steals passwords and hashes.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Valid stolen credentials make an attacker harder to spot
 
 ---
 
 ### Common Struggles
 
-- Monitoring only the perimeter
+> [!WARNING]
+> - Monitoring only the perimeter
 
 ---
 
@@ -447,8 +538,9 @@ Mapping the final phase to the CIA triad helps describe business damage to peopl
 
 `Exfiltration`
 
-**Explanation:**  
-A lot of data is leaving.
+> [!NOTE]
+> **Explanation:**  
+> A lot of data is leaving.
 
 ---
 
@@ -456,20 +548,23 @@ A lot of data is leaving.
 
 `Confidentiality`
 
-**Explanation:**  
-Data was disclosed without authorisation.
+> [!NOTE]
+> **Explanation:**  
+> Data was disclosed without authorisation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Say which part of CIA was affected and the impact becomes clear
 
 ---
 
 ### Common Struggles
 
-- Mixing up Collection with Exfiltration
+> [!WARNING]
+> - Mixing up Collection with Exfiltration
 
 ---
 
@@ -496,20 +591,23 @@ I grouped first by In, Through or Out and then chose the phase, which narrows th
 
 `THM{UKC_SCENARIO}`
 
-**Explanation:**  
-Awarded when each action was in the right phase.
+> [!NOTE]
+> **Explanation:**  
+> Awarded when each action was in the right phase.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Choose the goal first, then the phase
 
 ---
 
 ### Common Struggles
 
-- Confusing Pivoting with Lateral Movement
+> [!WARNING]
+> - Confusing Pivoting with Lateral Movement
 
 ---
 
@@ -532,13 +630,15 @@ UKC gives the order and purpose of an intrusion, and ATT&CK gives detailed techn
 
 ### Insight
 
+> [!TIP]
 > One framework for the story, another for the detail
 
 ---
 
 ### Common Struggles
 
-- Looking for a single framework that does everything
+> [!WARNING]
+> - Looking for a single framework that does everything
 
 ---
 
@@ -567,5 +667,6 @@ This fits incident reconstruction better than a strictly linear model.
 
 ### From a SOC / DFIR POV
 
-- Place each finding in a phase to see gaps in the timeline
-- Expect discovery and lateral movement to repeat
+> [!IMPORTANT]
+> - Place each finding in a phase to see gaps in the timeline
+> - Expect discovery and lateral movement to repeat

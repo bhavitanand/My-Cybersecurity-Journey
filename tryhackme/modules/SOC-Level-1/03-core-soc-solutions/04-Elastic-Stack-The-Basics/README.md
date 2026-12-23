@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-03-core-soc-solutions-04-elastic-stack-the-basics.svg" alt="Elastic Stack: The Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Elastic Stack: The Basics
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Log Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/investigatingwithelk101"><img src="https://cdn-images.tryhackme.com/room-icons/206122f33d716948bfb0ff1248467d95.png" width="110" alt="Elastic Stack: The Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/investigatingwithelk101"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,55 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Beats")
+    n1("Logstash")
+    n2("Elasticsearch")
+    n3("Kibana")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Elastic Stack The Basics))
+    Introduction
+      Room goals
+    Elastic Stack Overview
+      Components
+    Lab Connection
+      Setup
+    Discover Tab
+      Searching and filtering
+    KQL Overview
+      Queries
+    Creating Visualizations
+      Tables and charts
+    Creating Dashboards
+      Combining views
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -68,13 +133,15 @@ Understand how ELK is used for investigations.
 
 ### Insight
 
+> [!TIP]
 > Not a traditional SIEM by origin, but widely used as one
 
 ---
 
 ### Common Struggles
 
-- Treating Elastic and Kibana as the same part
+> [!WARNING]
+> - Treating Elastic and Kibana as the same part
 
 ---
 
@@ -120,8 +187,9 @@ Elasticsearch stores documents as JSON, which is why data of many formats can be
 
 `nay`
 
-**Explanation:**  
-Kibana visualises. Logstash processes.
+> [!NOTE]
+> **Explanation:**  
+> Kibana visualises. Logstash processes.
 
 ---
 
@@ -129,20 +197,23 @@ Kibana visualises. Logstash processes.
 
 `nay`
 
-**Explanation:**  
-It works with JSON formatted documents.
+> [!NOTE]
+> **Explanation:**  
+> It works with JSON formatted documents.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Kibana only shows what Elasticsearch holds
 
 ---
 
 ### Common Struggles
 
-- Swapping the roles of Logstash and Kibana
+> [!WARNING]
+> - Swapping the roles of Logstash and Kibana
 
 ---
 
@@ -177,8 +248,9 @@ Set the time range from 31 December 2021 to 2 February 2022 before answering.
 
 `2861`
 
-**Explanation:**  
-Read from the hit count above the chart.
+> [!NOTE]
+> **Explanation:**  
+> Read from the hit count above the chart.
 
 ---
 
@@ -186,8 +258,9 @@ Read from the hit count above the chart.
 
 `238.163.231.224`
 
-**Explanation:**  
-Used `NOT action: failed` and visualised Source_ip.
+> [!NOTE]
+> **Explanation:**  
+> Used `NOT action: failed` and visualised Source_ip.
 
 ---
 
@@ -195,8 +268,9 @@ Used `NOT action: failed` and visualised Source_ip.
 
 `James`
 
-**Explanation:**  
-Same query, visualised by UserName.
+> [!NOTE]
+> **Explanation:**  
+> Same query, visualised by UserName.
 
 ---
 
@@ -204,8 +278,9 @@ Same query, visualised by UserName.
 
 `107.14.1.247`
 
-**Explanation:**  
-Filtered on the user and checked the field's top value.
+> [!NOTE]
+> **Explanation:**  
+> Filtered on the user and checked the field's top value.
 
 ---
 
@@ -213,8 +288,9 @@ Filtered on the user and checked the field's top value.
 
 `172.201.60.191`
 
-**Explanation:**  
-Selected the spike in the timeline.
+> [!NOTE]
+> **Explanation:**  
+> Selected the spike in the timeline.
 
 ---
 
@@ -222,20 +298,23 @@ Selected the spike in the timeline.
 
 `48`
 
-**Explanation:**  
-Filtered the IP and added a negative filter on the state.
+> [!NOTE]
+> **Explanation:**  
+> Filtered the IP and added a negative filter on the state.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A spike on the timeline is the quickest place to start
 
 ---
 
 ### Common Struggles
 
-- Leaving an earlier filter applied to the next question
+> [!WARNING]
+> - Leaving an earlier filter applied to the next question
 
 ---
 
@@ -283,8 +362,9 @@ Brackets matter, because without them the `or` can pull in results from other co
 
 `161`
 
-**Explanation:**  
-Combined the country condition with an OR on the two users.
+> [!NOTE]
+> **Explanation:**  
+> Combined the country condition with an OR on the two users.
 
 ---
 
@@ -292,20 +372,23 @@ Combined the country condition with an OR on the two users.
 
 `1`
 
-**Explanation:**  
-Searched the user within dates after termination.
+> [!NOTE]
+> **Explanation:**  
+> Searched the user within dates after termination.
 
 ---
 
 ### Common Struggles
 
-- Forgetting brackets around OR conditions
-- Searching part of a word without a wildcard
+> [!WARNING]
+> - Forgetting brackets around OR conditions
+> - Searching part of a word without a wildcard
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Account activity after a leaving date is a finding on its own
 
 ---
@@ -335,8 +418,9 @@ Turn fields into tables and charts.
 
 `Simon`
 
-**Explanation:**  
-Top row of the failed attempts table.
+> [!NOTE]
+> **Explanation:**  
+> Top row of the failed attempts table.
 
 ---
 
@@ -344,20 +428,23 @@ Top row of the failed attempts table.
 
 `274`
 
-**Explanation:**  
-Count of failed events in the month.
+> [!NOTE]
+> **Explanation:**  
+> Count of failed events in the month.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A chart makes the outlier obvious
 
 ---
 
 ### Common Struggles
 
-- Visualising all events when only failures matter
+> [!WARNING]
+> - Visualising all events when only failures matter
 
 ---
 
@@ -385,13 +472,15 @@ Combine saved searches and visualisations.
 
 ### Insight
 
+> [!TIP]
 > A dashboard is for monitoring, Discover is for investigating
 
 ---
 
 ### Common Struggles
 
-- Forgetting to save a visualisation before adding it
+> [!WARNING]
+> - Forgetting to save a visualisation before adding it
 
 ---
 
@@ -411,13 +500,15 @@ Combine saved searches and visualisations.
 
 ### Insight
 
+> [!TIP]
 > Splunk and Elastic differ in syntax far more than in method
 
 ---
 
 ### Common Struggles
 
-- Writing SPL habits into KQL
+> [!WARNING]
+> - Writing SPL habits into KQL
 
 ---
 
@@ -447,5 +538,6 @@ Same goal as Splunk with a different query language.
 
 ### From a SOC / DFIR POV
 
-- A login after termination is a serious finding
-- Failed attempt tables expose brute force quickly
+> [!IMPORTANT]
+> - A login after termination is a serious finding
+> - Failed attempt tables expose brute force quickly

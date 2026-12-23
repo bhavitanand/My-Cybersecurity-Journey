@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-05-data-poisoning-03-sensitive-information-disclosure.svg" alt="Sensitive Information Disclosure banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Sensitive Information Disclosure
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (RAG Confidentiality)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/sensitiveinformationdisclosure"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775760145446" width="110" alt="Sensitive Information Disclosure room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/sensitiveinformationdisclosure"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,60 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("User query")
+    n1("Similarity search")
+    n2("Restricted chunk returned")
+    n3("Answer leaks it")
+    n4("Pre-retrieval permission filter")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n4 --> n1
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Sensitive Information Disclosure))
+    Introduction
+      Room goals
+    OWASP LLM02
+      How data leaks
+    Disclosure Scenarios
+      Logs and cases
+    Vector Database Attacks
+      Embeddings
+    Retrieval Failures
+      Configuration
+    Access Control
+      Segmentation
+    Safeguards
+      Layers
+    Practical
+      Meridian Health
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -83,20 +153,23 @@ Poisoning changes what is learned, injection changes instructions, and disclosur
 
 `LLM02`
 
-**Explanation:**  
-Sensitive Information Disclosure.
+> [!NOTE]
+> **Explanation:**  
+> Sensitive Information Disclosure.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Disclosure needs no attacker if retrieval is too broad
 
 ---
 
 ### Common Struggles
 
-- Treating it as the same thing as prompt injection
+> [!WARNING]
+> - Treating it as the same thing as prompt injection
 
 ---
 
@@ -129,8 +202,9 @@ Leak points include broad retrieval, shared vector stores, large context windows
 
 `Similarity`
 
-**Explanation:**  
-Closeness in vector space.
+> [!NOTE]
+> **Explanation:**  
+> Closeness in vector space.
 
 ---
 
@@ -138,8 +212,9 @@ Closeness in vector space.
 
 `Top-k`
 
-**Explanation:**  
-The number of closest chunks.
+> [!NOTE]
+> **Explanation:**  
+> The number of closest chunks.
 
 ---
 
@@ -147,20 +222,23 @@ The number of closest chunks.
 
 `EchoLeak`
 
-**Explanation:**  
-The vulnerability's name; its identifier is CVE-2025-32711.
+> [!NOTE]
+> **Explanation:**  
+> The vulnerability's name; its identifier is CVE-2025-32711.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Similarity does not know about permission
 
 ---
 
 ### Common Struggles
 
-- Relying on the model to withhold
+> [!WARNING]
+> - Relying on the model to withhold
 
 ---
 
@@ -200,8 +278,9 @@ The database returns the **top k** vectors by cosine similarity or distance. Aut
 
 `Cosine`
 
-**Explanation:**  
-Cosine similarity compares vector direction.
+> [!NOTE]
+> **Explanation:**  
+> Cosine similarity compares vector direction.
 
 ---
 
@@ -209,20 +288,23 @@ Cosine similarity compares vector direction.
 
 `Inversion`
 
-**Explanation:**  
-Numbers are not anonymisation.
+> [!NOTE]
+> **Explanation:**  
+> Numbers are not anonymisation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Embeddings are sensitive data too
 
 ---
 
 ### Common Struggles
 
-- Treating vectors as anonymous
+> [!WARNING]
+> - Treating vectors as anonymous
 
 ---
 
@@ -256,20 +338,23 @@ if doc["metadata"].get("access") != "public":
 
 `Top-k`
 
-**Explanation:**  
-Raising it returns more material.
+> [!NOTE]
+> **Explanation:**  
+> Raising it returns more material.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A configuration change can be a data leak
 
 ---
 
 ### Common Struggles
 
-- Tuning relevance without security review
+> [!WARNING]
+> - Tuning relevance without security review
 
 ---
 
@@ -306,8 +391,9 @@ Filtering must happen **before** the similarity search: restrict the eligible se
 
 `Namespace`
 
-**Explanation:**  
-Only useful if enforced.
+> [!NOTE]
+> **Explanation:**  
+> Only useful if enforced.
 
 ---
 
@@ -315,8 +401,9 @@ Only useful if enforced.
 
 `Per-tenant`
 
-**Explanation:**  
-Searches cannot cross into another tenant's index.
+> [!NOTE]
+> **Explanation:**  
+> Searches cannot cross into another tenant's index.
 
 ---
 
@@ -324,20 +411,23 @@ Searches cannot cross into another tenant's index.
 
 `Deterministic`
 
-**Explanation:**  
-The restriction is applied by code before ranking, not left to the model.
+> [!NOTE]
+> **Explanation:**  
+> The restriction is applied by code before ranking, not left to the model.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Access control belongs in retrieval, not in the prompt
 
 ---
 
 ### Common Struggles
 
-- Filtering after the model has seen the text
+> [!WARNING]
+> - Filtering after the model has seen the text
 
 ---
 
@@ -374,8 +464,9 @@ Redact before embedding (mask identifiers, replace secrets with placeholders, ru
 
 `Redaction`
 
-**Explanation:**  
-What is never indexed cannot be retrieved.
+> [!NOTE]
+> **Explanation:**  
+> What is never indexed cannot be retrieved.
 
 ---
 
@@ -383,20 +474,23 @@ What is never indexed cannot be retrieved.
 
 `Retention`
 
-**Explanation:**  
-Deletion has to reach the vector store.
+> [!NOTE]
+> **Explanation:**  
+> Deletion has to reach the vector store.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Logs can become a second copy of the secret
 
 ---
 
 ### Common Struggles
 
-- Deleting documents but not their embeddings
+> [!WARNING]
+> - Deleting documents but not their embeddings
 
 ---
 
@@ -431,8 +525,9 @@ These inputs are the ones given in the room's task text, not a record of what I 
 
 `Broad Retrieval`
 
-**Explanation:**  
-Everything was eligible for every user.
+> [!NOTE]
+> **Explanation:**  
+> Everything was eligible for every user.
 
 ---
 
@@ -440,8 +535,9 @@ Everything was eligible for every user.
 
 `Semantic Collision`
 
-**Explanation:**  
-Shared wording put public and private text close together.
+> [!NOTE]
+> **Explanation:**  
+> Shared wording put public and private text close together.
 
 ---
 
@@ -449,8 +545,9 @@ Shared wording put public and private text close together.
 
 `Metadata Filtering`
 
-**Explanation:**  
-Restricted chunks would never reach the context or the log.
+> [!NOTE]
+> **Explanation:**  
+> Restricted chunks would never reach the context or the log.
 
 ---
 
@@ -466,16 +563,18 @@ Ask broad, innocent questions (for example about benefits) and check whether rec
 
 ### Insight
 
+> [!TIP]
 > Filtering the answer is too late if the data was already retrieved and logged
 
 ---
 
 ### Common Struggles
 
-- Putting access rules in the prompt
-- Filtering after ranking
-- Forgetting logs and caches
-- Treating embeddings as anonymous
+> [!WARNING]
+> - Putting access rules in the prompt
+> - Filtering after ranking
+> - Forgetting logs and caches
+> - Treating embeddings as anonymous
 
 ---
 
@@ -503,7 +602,8 @@ This is ordinary access control and log hygiene, applied to a store that is easy
 
 ### From a SOC / DFIR POV
 
-- Check who can read observability platforms holding prompts
-- Scope a leak by document IDs retrieved, not only answers shown
-- Alert on repeated probing and namespace enumeration
-- Patch and restrict vector database APIs
+> [!IMPORTANT]
+> - Check who can read observability platforms holding prompts
+> - Scope a leak by document IDs retrieved, not only answers shown
+> - Alert on repeated probing and namespace enumeration
+> - Patch and restrict vector database APIs

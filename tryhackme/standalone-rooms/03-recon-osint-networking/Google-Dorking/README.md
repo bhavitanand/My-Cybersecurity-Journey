@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-03-recon-osint-networking-google-dorking.svg" alt="Google Dorking banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Google Dorking
 
 **Path:** Stand-alone room (OSINT)  
 **Module Type:** Theory with light practice  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/googledorking"><img src="https://cdn-images.tryhackme.com/room-icons/24de724519d5a2f65efc6ae06fc2bbd9.png" width="110" alt="Google Dorking room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/googledorking"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -35,6 +51,57 @@ To use a search engine well you need to know how it collects pages. The room cov
 - Search operators and legality
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Crawler")
+    n1("Index")
+    n2("Ranking")
+    n3("Search operators")
+    n4("Exposed files")
+    n5("robots.txt")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n5 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c1
+    class n1 c2
+    class n2 c3
+    class n3 c4
+    class n4 c5
+    class n5 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Google Dorking))
+    Search engines
+      Indexers
+    Crawlers
+      Discovery and keywords
+    SEO
+      Ranking
+    robots.txt
+      Crawler rules
+    Sitemaps
+      Routes
+    Dorking
+      Operators
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -114,7 +181,8 @@ No answer needed.
 
 ### Insight
 
-Attackers abuse ranking too (SEO poisoning) to place malicious downloads high in results.
+> [!TIP]
+> Attackers abuse ranking too (SEO poisoning) to place malicious downloads high in results.
 
 ---
 
@@ -185,7 +253,8 @@ Disallow: /dont-index-me/
 
 ### Insight
 
-Listing a secret path in robots.txt advertises it. Protect it with authentication.
+> [!TIP]
+> Listing a secret path in robots.txt advertises it. Protect it with authentication.
 
 ---
 
@@ -270,7 +339,8 @@ filetype:
 
 intitle: login
 
-**Explanation:** The space after the colon is how the room's answers are formatted. In real queries write operators with no space.
+> [!NOTE]
+> **Explanation:** The space after the colon is how the room's answers are formatted. In real queries write operators with no space.
 
 ---
 
@@ -296,5 +366,6 @@ Running these against your own domain is a cheap exposure audit.
 
 ### From a SOC / DFIR POV
 
-- Check periodically for indexed configuration, backup and log files
-- Warn users that top results can be malicious
+> [!IMPORTANT]
+> - Check periodically for indexed configuration, backup and log files
+> - Warn users that top results can be malicious

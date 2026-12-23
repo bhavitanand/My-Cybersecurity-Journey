@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-windows-forensics-2.svg" alt="Windows Forensics 2 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Windows Forensics 2
 
 **Path:** Stand-alone room (Digital Forensics)  
 **Module Type:** Hands-on  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsforensics2"><img src="https://cdn-images.tryhackme.com/room-icons/4444bd37a906e88428d1a00ab5ad22ef.png" width="110" alt="Windows Forensics 2 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsforensics2"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -39,6 +55,62 @@ Windows Forensics 1 stayed in the registry; this room moves to the file system. 
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("MFT record")
+    n1("Clusters on disk")
+    n2("Deletion")
+    n3("Marked free")
+    n4("Recoverable until overwritten")
+    n5("Execution")
+    n6("Prefetch and Jump Lists")
+    n0 --> n1
+    n2 --> n3
+    n3 --> n4
+    n5 --> n6
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c2
+    class n4 c5
+    class n5 c0
+    class n6 c2
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Windows Forensics 2))
+    Introduction
+      Scope
+    FAT file systems
+      FAT12/16/32, exFAT
+    NTFS
+      Journaling, ADS, MFT
+    Recovering deleted files
+      Disk images, Autopsy
+    Evidence of Execution
+      Prefetch, Timeline, Jump Lists
+    File and folder knowledge
+      LNK files, web cache
+    USB device forensics
+      setupapi.dev.log, LNK
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -58,11 +130,13 @@ No answer needed.
 
 ### Insight
 
-Two independent sources agreeing is far stronger than either alone.
+> [!TIP]
+> Two independent sources agreeing is far stronger than either alone.
 
 ### Common Struggles
 
-- Stopping at the registry
+> [!WARNING]
+> - Stopping at the registry
 
 ---
 
@@ -106,11 +180,13 @@ exFAT
 
 ### Insight
 
-FAT has no per-user permissions, so removable media rarely tells you who wrote a file.
+> [!TIP]
+> FAT has no per-user permissions, so removable media rarely tells you who wrote a file.
 
 ### Common Struggles
 
-- Assuming FAT32 uses 32 bits for cluster addressing
+> [!WARNING]
+> - Assuming FAT32 uses 32 bits for cluster addressing
 
 ---
 
@@ -159,15 +235,18 @@ Shadow copies give earlier versions of files, so their deletion shortly before e
 
 4096
 
-**Explanation:** The file size came from the parsed $MFT and the cluster size from `$Boot`.
+> [!NOTE]
+> **Explanation:** The file size came from the parsed $MFT and the cluster size from `$Boot`.
 
 ### Insight
 
-The MFT lists files you may never be able to open, including their sizes and times.
+> [!TIP]
+> The MFT lists files you may never be able to open, including their sizes and times.
 
 ### Common Struggles
 
-- Running the tools without an elevated prompt
+> [!WARNING]
+> - Running the tools without an elevated prompt
 
 ---
 
@@ -204,12 +283,14 @@ thm-4n6-2-4
 
 ### Insight
 
-The temporary `~RF...TMP` style files that Office leaves behind are themselves evidence that a document was edited.
+> [!TIP]
+> The temporary `~RF...TMP` style files that Office leaves behind are themselves evidence that a document was edited.
 
 ### Common Struggles
 
-- Continuing to use a drive you want to recover from
-- Expecting recovery from SSDs where TRIM has already cleared blocks
+> [!WARNING]
+> - Continuing to use a drive you want to recover from
+> - Expecting recovery from SSDs where TRIM has already cleared blocks
 
 ---
 
@@ -254,11 +335,13 @@ Notepad.exe
 
 ### Insight
 
-Prefetch answers "did it run and how often"; Timeline adds "for how long was the user actually looking at it".
+> [!TIP]
+> Prefetch answers "did it run and how often"; Timeline adds "for how long was the user actually looking at it".
 
 ### Common Struggles
 
-- Forgetting prefetch is typically disabled on Windows Server
+> [!WARNING]
+> - Forgetting prefetch is typically disabled on Windows Server
 
 ---
 
@@ -291,11 +374,13 @@ LNK files are created automatically when files are opened, including remote ones
 
 ### Insight
 
-LNK files outlive their targets, so they prove a deleted file once existed at a path.
+> [!TIP]
+> LNK files outlive their targets, so they prove a deleted file once existed at a path.
 
 ### Common Struggles
 
-- Swapping the meanings of the LNK creation and modification times
+> [!WARNING]
+> - Swapping the meanings of the LNK creation and modification times
 
 ---
 
@@ -323,11 +408,13 @@ setupapi.dev.log
 
 ### Insight
 
-Matching the volume serial in an LNK file to a seized stick ties a specific file open to specific hardware.
+> [!TIP]
+> Matching the volume serial in an LNK file to a seized stick ties a specific file open to specific hardware.
 
 ### Common Struggles
 
-- Not noting that setupapi timestamps are in local time
+> [!WARNING]
+> - Not noting that setupapi timestamps are in local time
 
 ---
 
@@ -372,6 +459,7 @@ Execution and file-knowledge artefacts overlap on purpose. The ChangeLog questio
 
 ### From a SOC / DFIR POV
 
-- Watch for shadow copy deletion as a ransomware precursor
-- Check Zone.Identifier to confirm a file came from the internet
-- Pull $UsnJrnl early; it rolls over
+> [!IMPORTANT]
+> - Watch for shadow copy deletion as a ransomware precursor
+> - Check Zone.Identifier to confirm a file came from the internet
+> - Pull $UsnJrnl early; it rolls over

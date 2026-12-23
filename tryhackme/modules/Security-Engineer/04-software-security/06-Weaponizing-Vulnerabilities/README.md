@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-04-software-security-06-weaponizing-vulnerabilities.svg" alt="Weaponizing Vulnerabilities banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Weaponizing Vulnerabilities
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (Exploit Chaining)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/weaponizingvulnerabilities"><img src="https://cdn-images.tryhackme.com/room-icons/1f60416e9819c99a9ccd7256153e8278.png" width="110" alt="Weaponizing Vulnerabilities room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/weaponizingvulnerabilities"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Disclosure")
+    n1("Patch window")
+    n2("Exploit chain")
+    n3("Remote code execution")
+    n4("Patching and segmentation")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n4 --> n2
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Weaponizing Vulnerabilities))
+    Introduction
+      Objectives
+    What is an Exploit?
+      Local and remote
+    Vulnerability Lifecycle
+      Discovery to patch
+    Opportunity for Weaponizing
+      Windows of exposure
+    Exploit Chaining
+      Stages
+    Chaining Case Study
+      SQLi to RCE
+    Automating Common Tasks
+      Scripts and SOAR
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -74,20 +142,23 @@ An exploit is code or a method that takes advantage of a vulnerability. A **loca
 
 `remote exploit`
 
-**Explanation:**  
-It works across a network without prior access to the machine.
+> [!NOTE]
+> **Explanation:**  
+> It works across a network without prior access to the machine.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A vulnerability is potential, an exploit is use
 
 ---
 
 ### Common Struggles
 
-- Mixing up the two
+> [!WARNING]
+> - Mixing up the two
 
 ---
 
@@ -127,8 +198,9 @@ The last two steps are separate, and the gap between them is where many attacks 
 
 `0-day`
 
-**Explanation:**  
-Defenders have had no time to fix it.
+> [!NOTE]
+> **Explanation:**  
+> Defenders have had no time to fix it.
 
 ---
 
@@ -136,8 +208,9 @@ Defenders have had no time to fix it.
 
 `Proof of concept`
 
-**Explanation:**  
-It shows the flaw is real.
+> [!NOTE]
+> **Explanation:**  
+> It shows the flaw is real.
 
 ---
 
@@ -145,20 +218,23 @@ It shows the flaw is real.
 
 `patch`
 
-**Explanation:**  
-The fix customers install.
+> [!NOTE]
+> **Explanation:**  
+> The fix customers install.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The window between patch and installation matters
 
 ---
 
 ### Common Struggles
 
-- Thinking only zero-days are dangerous
+> [!WARNING]
+> - Thinking only zero-days are dangerous
 
 ---
 
@@ -189,8 +265,9 @@ An **n-day** is an exploit for a flaw that already has a patch, n being days sin
 
 `yea`
 
-**Explanation:**  
-It depends on the target and the research needed.
+> [!NOTE]
+> **Explanation:**  
+> It depends on the target and the research needed.
 
 ---
 
@@ -198,20 +275,23 @@ It depends on the target and the research needed.
 
 `n-day`
 
-**Explanation:**  
-n is the number of days since the patch.
+> [!NOTE]
+> **Explanation:**  
+> n is the number of days since the patch.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > n-days are cheap because many hosts stay unpatched
 
 ---
 
 ### Common Struggles
 
-- Delaying patches for known flaws
+> [!WARNING]
+> - Delaying patches for known flaws
 
 ---
 
@@ -251,8 +331,9 @@ Individually minor flaws can matter greatly once chained.
 
 `Exploit chaining`
 
-**Explanation:**  
-Also called multi-stage exploitation.
+> [!NOTE]
+> **Explanation:**  
+> Also called multi-stage exploitation.
 
 ---
 
@@ -260,8 +341,9 @@ Also called multi-stage exploitation.
 
 `Privilege escalation`
 
-**Explanation:**  
-It raises the attacker's rights.
+> [!NOTE]
+> **Explanation:**  
+> It raises the attacker's rights.
 
 ---
 
@@ -269,20 +351,23 @@ It raises the attacker's rights.
 
 `persistence`
 
-**Explanation:**  
-Access survives a reboot or the first flaw being fixed.
+> [!NOTE]
+> **Explanation:**  
+> Access survives a reboot or the first flaw being fixed.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Low severity findings can add up
 
 ---
 
 ### Common Struggles
 
-- Rating each flaw in isolation
+> [!WARNING]
+> - Rating each flaw in isolation
 
 ---
 
@@ -313,8 +398,9 @@ The case study is a ChatAI web app where the chain is **SQL injection → arbitr
 
 `undefined`
 
-**Explanation:**  
-The malformed query breaks the application's normal response.
+> [!NOTE]
+> **Explanation:**  
+> The malformed query breaks the application's normal response.
 
 ---
 
@@ -322,8 +408,9 @@ The malformed query breaks the application's normal response.
 
 `nt authority\system`
 
-**Explanation:**  
-The web server process already ran with the highest local privilege.
+> [!NOTE]
+> **Explanation:**  
+> The web server process already ran with the highest local privilege.
 
 ---
 
@@ -331,8 +418,9 @@ The web server process already ran with the highest local privilege.
 
 `THM{010101_PAWNED}`
 
-**Explanation:**  
-Read directly once file access was gained.
+> [!NOTE]
+> **Explanation:**  
+> Read directly once file access was gained.
 
 ---
 
@@ -340,20 +428,23 @@ Read directly once file access was gained.
 
 `2`
 
-**Explanation:**  
-Counted after browsing the directory through the gained access.
+> [!NOTE]
+> **Explanation:**  
+> Counted after browsing the directory through the gained access.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Breaking any link stops the chain
 
 ---
 
 ### Common Struggles
 
-- Fixing only the final step
+> [!WARNING]
+> - Fixing only the final step
 
 ---
 
@@ -394,22 +485,25 @@ Automation reduces time and human error. The room's example reads an error log f
 
 `yea`
 
-**Explanation:**  
-An untrusted script is itself a way to get compromised.
+> [!NOTE]
+> **Explanation:**  
+> An untrusted script is itself a way to get compromised.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The web server account should never need system-level privilege for an ordinary login form
 
 ---
 
 ### Common Struggles
 
-- Treating a single flaw as the whole attack rather than one link
-- Underestimating how much a weak upload or file-write control enables
-- Running untested automation against production
+> [!WARNING]
+> - Treating a single flaw as the whole attack rather than one link
+> - Underestimating how much a weak upload or file-write control enables
+> - Running untested automation against production
 
 ---
 
@@ -440,6 +534,7 @@ Watching one injection point turn into full server control made patch timing and
 
 ### From a SOC / DFIR POV
 
-- A service account running as the highest local privilege is a finding on its own
-- Unexpected files appearing in a web root are a strong indicator of compromise
-- Database error-based timing differences in logs can show injection attempts
+> [!IMPORTANT]
+> - A service account running as the highest local privilege is a finding on its own
+> - Unexpected files appearing in a web root are a strong indicator of compromise
+> - Database error-based timing differences in logs can show injection attempts

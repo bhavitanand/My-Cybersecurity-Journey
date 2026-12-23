@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-mobile-acquisition.svg" alt="Mobile Acquisition banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Mobile Acquisition
 
 **Path:** Stand-alone room (Digital Forensics, mobile)  
 **Module Type:** Theory with a simulated acquisition suite  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/mobileacquisition"><img src="https://cdn-images.tryhackme.com/room-icons/5de96d9ca744773ea7ef8c00-1746735905728" width="110" alt="Mobile Acquisition room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/mobileacquisition"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -37,6 +53,58 @@ Phones hold some of the richest evidence and some of the strongest protections. 
 - Forensic soundness of invasive methods
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Locked phone")
+    n1("Manual")
+    n2("Logical")
+    n3("File system")
+    n4("Physical")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Mobile Acquisition))
+    Introduction
+      Objectives
+    Mobile devices in forensics
+      Evidence and entry point
+    Challenges
+      Protections, law, malware
+    APTs and mobile
+      Malicious apps, spyware
+    Acquisition Techniques
+      Four levels
+    Specialist Techniques
+      Jailbreak, boot, JTAG, cloud
+    Practical
+      Case and capture
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -80,7 +148,8 @@ Entry point
 
 ### Insight
 
-The data that builds an investigator's timeline builds an attacker's profile just as well.
+> [!TIP]
+> The data that builds an investigator's timeline builds an attacker's profile just as well.
 
 ---
 
@@ -124,7 +193,8 @@ Hardware
 
 ### Insight
 
-A phone that has not been unlocked since reboot exposes far less than one that has.
+> [!TIP]
+> A phone that has not been unlocked since reboot exposes far less than one that has.
 
 ---
 
@@ -157,7 +227,8 @@ Pegasus
 
 ### Insight
 
-Zero-click means user awareness training cannot be the only control; patching matters.
+> [!TIP]
+> Zero-click means user awareness training cannot be the only control; patching matters.
 
 ---
 
@@ -214,11 +285,13 @@ ADB
 
 ### Insight
 
-Airplane mode should be paired with checking that Wi-Fi and Bluetooth are actually off, or the device placed in a shielded bag.
+> [!TIP]
+> Airplane mode should be paired with checking that Wi-Fi and Bluetooth are actually off, or the device placed in a shielded bag.
 
 ### Common Struggles
 
-- Letting the screen lock before changing the timeout
+> [!WARNING]
+> - Letting the screen lock before changing the timeout
 
 ---
 
@@ -273,7 +346,8 @@ The exercise enters identifying details (IMEI, type, colour, operating system, i
 
 THM{MOBILE_ACQUISITION}
 
-**Explanation:** Evidence details (IMEI, type, colour, OS, investigator) were recorded before acquisition.
+> [!NOTE]
+> **Explanation:** Evidence details (IMEI, type, colour, OS, investigator) were recorded before acquisition.
 
 ---
 
@@ -308,5 +382,6 @@ State at seizure decides what is possible, more than the tool does.
 
 ### From a SOC / DFIR POV
 
-- Include phones in incident scope and in MDM
-- Document legal authority before touching personal data
+> [!IMPORTANT]
+> - Include phones in incident scope and in MDM
+> - Document legal authority before touching personal data

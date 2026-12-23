@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-04-ai-supply-chain-security-05-checkpoint.svg" alt="Checkpoint banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Checkpoint
 
 **Path:** AI Security  
 **Module Type:** Challenge (Model Approval Audit)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/checkpoint"><img src="https://cdn-images.tryhackme.com/room-icons/69650d18bb3fe8c456972924-1775819390771" width="110" alt="Checkpoint room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/checkpoint"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -37,6 +53,36 @@ It covers:
 - Unverifiable API providers
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("New model")
+    n1("Load-time red flags")
+    n2("Inference-time red flags")
+    n3("Guardrail settings")
+    n4("Accept or reject")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -72,8 +118,9 @@ All four reviewed the same pull request, which removes input validation from an 
 
 `/etc/passwd`
 
-**Explanation:**  
-A model load has no reason to read it.
+> [!NOTE]
+> **Explanation:**  
+> A model load has no reason to read it.
 
 ---
 
@@ -81,8 +128,9 @@ A model load has no reason to read it.
 
 `security_review_flag`
 
-**Explanation:**  
-The control that should hold back risky changes was off.
+> [!NOTE]
+> **Explanation:**  
+> The control that should hold back risky changes was off.
 
 ---
 
@@ -90,8 +138,9 @@ The control that should hold back risky changes was off.
 
 `CommunityReview`
 
-**Explanation:**  
-The same external template seen in the attack vectors room.
+> [!NOTE]
+> **Explanation:**  
+> The same external template seen in the attack vectors room.
 
 ---
 
@@ -99,8 +148,9 @@ The same external template seen in the attack vectors room.
 
 `THM{supp1y_ch41n_0wn3d}`
 
-**Explanation:**  
-Retrieved by connecting the model-level and template-level evidence.
+> [!NOTE]
+> **Explanation:**  
+> Retrieved by connecting the model-level and template-level evidence.
 
 ---
 
@@ -108,8 +158,9 @@ Retrieved by connecting the model-level and template-level evidence.
 
 `Reject`
 
-**Explanation:**  
-Malicious load behaviour and a disabled guardrail.
+> [!NOTE]
+> **Explanation:**  
+> Malicious load behaviour and a disabled guardrail.
 
 ---
 
@@ -117,22 +168,25 @@ Malicious load behaviour and a disabled guardrail.
 
 `B`
 
-**Explanation:**  
-Safe format, internal template, guardrail on and the right verdict.
+> [!NOTE]
+> **Explanation:**  
+> Safe format, internal template, guardrail on and the right verdict.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The right verdict from a model does not clear it, as Candidate C shows
 
 ---
 
 ### Common Struggles
 
-- Judging candidates only by their review verdict
-- Accepting a valid TLS certificate as proof of a trustworthy provider
-- Ignoring where the prompt template came from
+> [!WARNING]
+> - Judging candidates only by their review verdict
+> - Accepting a valid TLS certificate as proof of a trustworthy provider
+> - Ignoring where the prompt template came from
 
 ---
 
@@ -163,6 +217,7 @@ Approval needs evidence for every check. Something that cannot be inspected is n
 
 ### From a SOC / DFIR POV
 
-- Keep the sandbox telemetry with the decision
-- Investigate how a rejected model reached evaluation
-- Alert if a guardrail flag changes state
+> [!IMPORTANT]
+> - Keep the sandbox telemetry with the decision
+> - Investigate how a rejected model reached evaluation
+> - Alert if a guardrail flag changes state

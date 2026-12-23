@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-07-network-security-monitoring-01-network-security-essentials.svg" alt="Network Security Essentials banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Network Security Essentials
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Perimeter Monitoring)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/networksecurityessentials"><img src="https://cdn-images.tryhackme.com/room-icons/5e8dd9a4a45e18443162feab-1758766484482" width="110" alt="Network Security Essentials room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/networksecurityessentials"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Internet")
+    n1("VPN and DMZ")
+    n2("Firewall")
+    n3("Internal network")
+    n4("Servers and Active Directory")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Network Security Essentials))
+    Introduction
+      Room goals
+    Lab Connection
+      Setup
+    A Network Overview
+      Components
+    Network Visibility
+      Log types
+    Network Perimeter
+      Boundary
+    Monitoring and Protecting
+      Scenarios
+    Investigating the Breach
+      Log investigation
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -82,13 +150,15 @@ Knowing what the assets are comes first, because the same traffic means differen
 
 ### Insight
 
+> [!TIP]
 > I cannot judge traffic without knowing what it is talking to
 
 ---
 
 ### Common Struggles
 
-- Monitoring everything with equal priority
+> [!WARNING]
+> - Monitoring everything with equal priority
 
 ---
 
@@ -115,6 +185,7 @@ Understand the two log families.
 
 ### Insight
 
+> [!TIP]
 > Host logs show inside the room, network logs show who came and went
 
 ---
@@ -128,7 +199,8 @@ Understand the two log families.
 
 ### Common Struggles
 
-- Relying on only one family
+> [!WARNING]
+> - Relying on only one family
 
 ---
 
@@ -156,13 +228,15 @@ Perimeter devices see everything crossing the boundary, so they record reconnais
 
 ### Insight
 
+> [!TIP]
 > The perimeter log is often where an incident is first visible
 
 ---
 
 ### Common Struggles
 
-- Assuming anything inside is safe
+> [!WARNING]
+> - Assuming anything inside is safe
 
 ---
 
@@ -201,8 +275,9 @@ Field positions differ between files, so look at a few lines first. These are wa
 
 `203.0.113.10`
 
-**Explanation:**  
-It was blocked on many ports of one host in seconds.
+> [!NOTE]
+> **Explanation:**  
+> It was blocked on many ports of one host in seconds.
 
 ---
 
@@ -210,8 +285,9 @@ It was blocked on many ports of one host in seconds.
 
 `198.51.100.12`
 
-**Explanation:**  
-Filtering WAF logs on BLOCK points to it.
+> [!NOTE]
+> **Explanation:**  
+> Filtering WAF logs on BLOCK points to it.
 
 ---
 
@@ -219,8 +295,9 @@ Filtering WAF logs on BLOCK points to it.
 
 `90`
 
-**Explanation:**  
-Count of failed authentications.
+> [!NOTE]
+> **Explanation:**  
+> Count of failed authentications.
 
 ---
 
@@ -228,20 +305,23 @@ Count of failed authentications.
 
 `45.137.22.13`
 
-**Explanation:**  
-The source behind the failures.
+> [!NOTE]
+> **Explanation:**  
+> The source behind the failures.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Blocked is good news, but it still shows who is trying
 
 ---
 
 ### Common Struggles
 
-- Ignoring denied traffic entirely
+> [!WARNING]
+> - Ignoring denied traffic entirely
 
 ---
 
@@ -297,8 +377,9 @@ Once the login succeeds, the external IP stops appearing and the **internal VPN 
 
 `203.0.113.45`
 
-**Explanation:**  
-Most blocked probes in the firewall log.
+> [!NOTE]
+> **Explanation:**  
+> Most blocked probes in the firewall log.
 
 ---
 
@@ -306,8 +387,9 @@ Most blocked probes in the firewall log.
 
 `10.0.0.20`
 
-**Explanation:**  
-The finance server.
+> [!NOTE]
+> **Explanation:**  
+> The finance server.
 
 ---
 
@@ -315,8 +397,9 @@ The finance server.
 
 `svc_backup`
 
-**Explanation:**  
-Repeated failures then success.
+> [!NOTE]
+> **Explanation:**  
+> Repeated failures then success.
 
 ---
 
@@ -324,8 +407,9 @@ Repeated failures then success.
 
 `10.8.0.23`
 
-**Explanation:**  
-The attacker's VPN address.
+> [!NOTE]
+> **Explanation:**  
+> The attacker's VPN address.
 
 ---
 
@@ -333,8 +417,9 @@ The attacker's VPN address.
 
 `445`
 
-**Explanation:**  
-The SMB port.
+> [!NOTE]
+> **Explanation:**  
+> The SMB port.
 
 ---
 
@@ -342,8 +427,9 @@ The SMB port.
 
 `10.0.0.60`
 
-**Explanation:**  
-Seen in C2 beaconing alerts.
+> [!NOTE]
+> **Explanation:**  
+> Seen in C2 beaconing alerts.
 
 ---
 
@@ -351,8 +437,9 @@ Seen in C2 beaconing alerts.
 
 `198.51.100.77`
 
-**Explanation:**  
-Destination of the beacons.
+> [!NOTE]
+> **Explanation:**  
+> Destination of the beacons.
 
 ---
 
@@ -360,20 +447,23 @@ Destination of the beacons.
 
 `10.0.0.51`
 
-**Explanation:**  
-Large outbound uploads from it.
+> [!NOTE]
+> **Explanation:**  
+> Large outbound uploads from it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The pivot point is the address the VPN handed out
 
 ---
 
 ### Common Struggles
 
-- Continuing to search for the external IP after it has logged in
+> [!WARNING]
+> - Continuing to search for the external IP after it has logged in
 
 ---
 
@@ -403,5 +493,6 @@ A good example of why one alert is rarely the whole incident.
 
 ### From a SOC / DFIR POV
 
-- Pivot on one indicator across every log source
-- Service accounts need strong authentication
+> [!IMPORTANT]
+> - Pivot on one indicator across every log source
+> - Service accounts need strong authentication

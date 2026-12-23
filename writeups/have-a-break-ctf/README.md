@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../assets/banners/writeups-have-a-break-ctf.svg" alt="Have a Break: KitKat Heist banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # [Have a Break — KitKat Heist (TryHackMe)](https://tryhackme.com/room/haveabreak)
 
 **Date Completed:** April 2026  
 **Difficulty:** Easy–Medium  
 **Platform:** TryHackMe  
 **Focus Areas:** DFIR, SOC Analysis, Insider Threat Investigation, OSINT  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/haveabreak"><img src="https://cdn-images.tryhackme.com/room-icons/62ff64c3c859dc0042b2b9f6-1775205168545" width="110" alt="Have a Break room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/haveabreak"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 

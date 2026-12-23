@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-08-web-security-monitoring-03-detecting-web-shells.svg" alt="Detecting Web Shells banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Detecting Web Shells
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Web Shell Detection)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/detectingwebshells"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1753976128847" width="110" alt="Detecting Web Shells room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/detectingwebshells"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Upload or flaw")
+    n1("Web shell written")
+    n2("Odd POST requests")
+    n3("Process spawns commands")
+    n4("Persistence")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Detecting Web Shells))
+    Introduction
+      Room goals
+    Web Shell Overview
+      Concepts
+    Anatomy of a Web Shell
+      How it runs commands
+    Log-Based Detection
+      Access and audit logs
+    Beyond Logs
+      Files and traffic
+    Investigation
+      WordPress compromise
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -79,8 +145,9 @@ Deployment needs a file upload flaw, a misconfiguration or existing access. A pe
 
 `T1505.003`
 
-**Explanation:**  
-Server Software Component: Web Shell.
+> [!NOTE]
+> **Explanation:**  
+> Server Software Component: Web Shell.
 
 ---
 
@@ -88,20 +155,23 @@ Server Software Component: Web Shell.
 
 `.aspx`
 
-**Explanation:**  
-Exchange web components run on ASP.NET.
+> [!NOTE]
+> **Explanation:**  
+> Exchange web components run on ASP.NET.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A shell is a file, so it can be found on disk
 
 ---
 
 ### Common Struggles
 
-- Thinking web shells are only an initial access tool
+> [!WARNING]
+> - Thinking web shells are only an initial access tool
 
 ---
 
@@ -141,8 +211,9 @@ Shells range from one line to full interfaces with password protection and a fil
 
 `www-data`
 
-**Explanation:**  
-The shell runs as the web server's account.
+> [!NOTE]
+> **Explanation:**  
+> The shell runs as the web server's account.
 
 ---
 
@@ -150,20 +221,23 @@ The shell runs as the web server's account.
 
 `THM{W3b_Sh3ll_Usag3}`
 
-**Explanation:**  
-Listed with `ls`, then read with `cat`.
+> [!NOTE]
+> **Explanation:**  
+> Listed with `ls`, then read with `cat`.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The shell runs with whatever rights the web server has
 
 ---
 
 ### Common Struggles
 
-- Forgetting to URL encode spaces
+> [!WARNING]
+> - Forgetting to URL encode spaces
 
 ---
 
@@ -215,8 +289,9 @@ A suspicious POST in the web log plus a `creat` or `execve` event shows that a s
 
 `query strings`
 
-**Explanation:**  
-Commands passed to a GET based shell show up here.
+> [!NOTE]
+> **Explanation:**  
+> Commands passed to a GET based shell show up here.
 
 ---
 
@@ -224,20 +299,23 @@ Commands passed to a GET based shell show up here.
 
 `creat`
 
-**Explanation:**  
-It records file creation.
+> [!NOTE]
+> **Explanation:**  
+> It records file creation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Web log plus audit log shows request and consequence
 
 ---
 
 ### Common Struggles
 
-- Treating a missing referrer as proof
+> [!WARNING]
+> - Treating a missing referrer as proof
 
 ---
 
@@ -285,7 +363,8 @@ A capture can show the shell's source code inside the upload request. Another st
 
 `find /var/www/ -type f -name "*.php"`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `-type f` limits to files and `-name` matches the extension.
 
 ---
@@ -294,20 +373,23 @@ A capture can show the shell's source code inside the upload request. Another st
 
 `http.request.method == "PUT"`
 
-**Explanation:**  
-Matches on the HTTP method.
+> [!NOTE]
+> **Explanation:**  
+> Matches on the HTTP method.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A recently modified script nobody deployed is suspicious
 
 ---
 
 ### Common Struggles
 
-- Missing content stored in a database
+> [!WARNING]
+> - Missing content stored in a database
 
 ---
 
@@ -338,8 +420,9 @@ I looked for the source with the noisy requests first, then filtered the log on 
 
 `203.0.113.66`
 
-**Explanation:**  
-The source behind the probing and shell requests.
+> [!NOTE]
+> **Explanation:**  
+> The source behind the probing and shell requests.
 
 ---
 
@@ -347,8 +430,9 @@ The source behind the probing and shell requests.
 
 `/wordpress`
 
-**Explanation:**  
-The first successful response after failed guesses.
+> [!NOTE]
+> **Explanation:**  
+> The first successful response after failed guesses.
 
 ---
 
@@ -356,8 +440,9 @@ The first successful response after failed guesses.
 
 `upload_form.php`
 
-**Explanation:**  
-The page receiving the upload request.
+> [!NOTE]
+> **Explanation:**  
+> The page receiving the upload request.
 
 ---
 
@@ -365,8 +450,9 @@ The page receiving the upload request.
 
 `whoami`
 
-**Explanation:**  
-Seen in the query string.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the query string.
 
 ---
 
@@ -374,8 +460,9 @@ Seen in the query string.
 
 `linpeas.sh`
 
-**Explanation:**  
-A script that searches for privilege escalation paths.
+> [!NOTE]
+> **Explanation:**  
+> A script that searches for privilege escalation paths.
 
 ---
 
@@ -383,22 +470,25 @@ A script that searches for privilege escalation paths.
 
 `THM{W3b_Sh3ll_Int3rnals}`
 
-**Explanation:**  
-Found in the shell's source.
+> [!NOTE]
+> **Explanation:**  
+> Found in the shell's source.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A `linpeas.sh` download means the attacker is already working on becoming root
 
 ---
 
 ### Common Struggles
 
-- Trusting one indicator, such as an empty referrer, on its own
-- Stopping at the upload and not following the commands afterwards
-- Not decoding query strings
+> [!WARNING]
+> - Trusting one indicator, such as an empty referrer, on its own
+> - Stopping at the upload and not following the commands afterwards
+> - Not decoding query strings
 
 ---
 
@@ -431,6 +521,7 @@ The log told a clear story once I followed one IP: enumeration, upload, `whoami`
 
 ### From a SOC / DFIR POV
 
-- Preserve the shell file and its timestamps before removing it
-- Look for backup shells, since attackers often leave more than one
-- Fix the upload flaw, or the attacker can simply return
+> [!IMPORTANT]
+> - Preserve the shell file and its timestamps before removing it
+> - Look for backup shells, since attackers often leave more than one
+> - Fix the upload flaw, or the attacker can simply return

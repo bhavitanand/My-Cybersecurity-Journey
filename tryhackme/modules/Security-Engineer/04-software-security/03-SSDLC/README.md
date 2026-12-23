@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-04-software-security-03-ssdlc.svg" alt="SSDLC banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: SSDLC
 
 **Path:** Security Engineer  
 **Module Type:** Concept (Secure Development Lifecycle)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/securesdlc"><img src="https://cdn-images.tryhackme.com/room-icons/dc3dd894bab489096b17750748245e2d.png" width="110" alt="SSDLC room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/securesdlc"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,64 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Plan")
+    n1("Requirements")
+    n2("Design")
+    n3("Code")
+    n4("Test")
+    n5("Operate")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+    n5 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((SSDLC))
+    Introduction
+      Objectives
+    What is SSDLC?
+      Cost of late fixes
+    Implementing SSDLC
+      Posture and processes
+    Risk Assessment
+      Qualitative and quantitative
+    Threat Modelling
+      STRIDE, DREAD, PASTA
+    Secure Coding
+      Testing tools
+    Security Assessments
+      Assessment against pentest
+    SSDLC Methodologies
+      SDL, S-SDLC, SAMM, BSIMM
+    Secure Space Lifecycle
+      Exercise
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -75,20 +149,23 @@ Testing only at the end finds flaws late. The IBM study the room cites puts the 
 
 `15`
 
-**Explanation:**  
-Fifteen times the cost of finding them in design.
+> [!NOTE]
+> **Explanation:**  
+> Fifteen times the cost of finding them in design.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Finding a flaw late costs far more
 
 ---
 
 ### Common Struggles
 
-- Treating security as a final test
+> [!WARNING]
+> - Treating security as a final test
 
 ---
 
@@ -131,8 +208,9 @@ Before adding anything, understand the current **security posture**:
 
 `Security Posture`
 
-**Explanation:**  
-You need to know your current state and gaps.
+> [!NOTE]
+> **Explanation:**  
+> You need to know your current state and gaps.
 
 ---
 
@@ -140,8 +218,9 @@ You need to know your current state and gaps.
 
 `Planning and Requirements`
 
-**Explanation:**  
-Security requirements are gathered with functional ones.
+> [!NOTE]
+> **Explanation:**  
+> Security requirements are gathered with functional ones.
 
 ---
 
@@ -149,20 +228,23 @@ Security requirements are gathered with functional ones.
 
 `Threat Modelling`
 
-**Explanation:**  
-Design flaws can be found before code is written.
+> [!NOTE]
+> **Explanation:**  
+> Design flaws can be found before code is written.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Requirements are where security is cheapest to add
 
 ---
 
 ### Common Struggles
 
-- Adding tools before setting requirements
+> [!WARNING]
+> - Adding tools before setting requirements
 
 ---
 
@@ -200,8 +282,9 @@ Start by assuming the software **will be attacked** and consider what motivates 
 
 `Severity x Likelihood`
 
-**Explanation:**  
-Impact combined with probability.
+> [!NOTE]
+> **Explanation:**  
+> Impact combined with probability.
 
 ---
 
@@ -209,20 +292,23 @@ Impact combined with probability.
 
 `Quantitative Risk Assessment`
 
-**Explanation:**  
-It uses numbers instead of bands.
+> [!NOTE]
+> **Explanation:**  
+> It uses numbers instead of bands.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Ranking risks decides where effort goes
 
 ---
 
 ### Common Struggles
 
-- Treating all findings as equal
+> [!WARNING]
+> - Treating all findings as equal
 
 ---
 
@@ -268,8 +354,9 @@ DREAD and PASTA are the other methods the room names.
 
 `DREAD`
 
-**Explanation:**  
-It scores each threat.
+> [!NOTE]
+> **Explanation:**  
+> It scores each threat.
 
 ---
 
@@ -277,8 +364,9 @@ It scores each threat.
 
 `STRIDE`
 
-**Explanation:**  
-Its categories extend CIA.
+> [!NOTE]
+> **Explanation:**  
+> Its categories extend CIA.
 
 ---
 
@@ -286,20 +374,23 @@ Its categories extend CIA.
 
 `PASTA`
 
-**Explanation:**  
-It starts from business objectives.
+> [!NOTE]
+> **Explanation:**  
+> It starts from business objectives.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Do it during design
 
 ---
 
 ### Common Struggles
 
-- Modelling after the code is written
+> [!WARNING]
+> - Modelling after the code is written
 
 ---
 
@@ -338,8 +429,9 @@ Code review can be manual (thorough) or automated (fast). Use more than one tool
 
 `y`
 
-**Explanation:**  
-It needs no running application.
+> [!NOTE]
+> **Explanation:**  
+> It needs no running application.
 
 ---
 
@@ -347,8 +439,9 @@ It needs no running application.
 
 `DAST`
 
-**Explanation:**  
-It has no view of the source.
+> [!NOTE]
+> **Explanation:**  
+> It has no view of the source.
 
 ---
 
@@ -356,20 +449,23 @@ It has no view of the source.
 
 `SAST`
 
-**Explanation:**  
-It analyses the source directly.
+> [!NOTE]
+> **Explanation:**  
+> It analyses the source directly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > SAST reads code, DAST tests the running app
 
 ---
 
 ### Common Struggles
 
-- Swapping the two
+> [!WARNING]
+> - Swapping the two
 
 ---
 
@@ -410,8 +506,9 @@ A finding that looks low risk alone can matter when it gives leverage for someth
 
 `Vulnerability Assessment`
 
-**Explanation:**  
-It is largely automated.
+> [!NOTE]
+> **Explanation:**  
+> It is largely automated.
 
 ---
 
@@ -419,8 +516,9 @@ It is largely automated.
 
 `Penetration Testing`
 
-**Explanation:**  
-Exploitation shows the real risk.
+> [!NOTE]
+> **Explanation:**  
+> Exploitation shows the real risk.
 
 ---
 
@@ -428,20 +526,23 @@ Exploitation shows the real risk.
 
 `Operations & Maintenance`
 
-**Explanation:**  
-The system has all its parts working.
+> [!NOTE]
+> **Explanation:**  
+> The system has all its parts working.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > They answer different questions
 
 ---
 
 ### Common Struggles
 
-- Calling a scan a pentest
+> [!WARNING]
+> - Calling a scan a pentest
 
 ---
 
@@ -474,8 +575,9 @@ The room names Microsoft's **SDL**, OWASP's S-SDLC and **Software Security Touch
 
 `Microsoft SDL`
 
-**Explanation:**  
-Teams must complete its activities.
+> [!NOTE]
+> **Explanation:**  
+> Teams must complete its activities.
 
 ---
 
@@ -483,8 +585,9 @@ Teams must complete its activities.
 
 `SAMM`
 
-**Explanation:**  
-OWASP's model is shaped around the organisation's own risks.
+> [!NOTE]
+> **Explanation:**  
+> OWASP's model is shaped around the organisation's own risks.
 
 ---
 
@@ -492,20 +595,23 @@ OWASP's model is shaped around the organisation's own risks.
 
 `BSIMM`
 
-**Explanation:**  
-It compares you with others.
+> [!NOTE]
+> **Explanation:**  
+> It compares you with others.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > SAMM and BSIMM help measure maturity
 
 ---
 
 ### Common Struggles
 
-- Copying a model without adapting it
+> [!WARNING]
+> - Copying a model without adapting it
 
 ---
 
@@ -532,22 +638,25 @@ A game that asks which secure process belongs at each stage.
 
 `THM{D0-A-Barr3l-R011}`
 
-**Explanation:**  
-Shown after placing the processes correctly.
+> [!NOTE]
+> **Explanation:**  
+> Shown after placing the processes correctly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The tools matter less than whether their findings reach developers early enough to act
 
 ---
 
 ### Common Struggles
 
-- Remembering which phase each activity belongs to
-- Mixing up SAMM and BSIMM
-- Treating a scan as a penetration test
+> [!WARNING]
+> - Remembering which phase each activity belongs to
+> - Mixing up SAMM and BSIMM
+> - Treating a scan as a penetration test
 
 ---
 
@@ -578,6 +687,7 @@ The room tied together risk, threat modelling and testing that I had met separat
 
 ### From a SOC / DFIR POV
 
-- Dependency inventories from SCA speed up response to a new library flaw
-- RASP and application logs add detection inside the app
-- Incidents should feed back into requirements
+> [!IMPORTANT]
+> - Dependency inventories from SCA speed up response to a new library flaw
+> - RASP and application logs add detection inside the app
+> - Incidents should feed back into requirements

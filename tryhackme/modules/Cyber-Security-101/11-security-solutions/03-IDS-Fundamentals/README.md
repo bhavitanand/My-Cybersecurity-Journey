@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-11-security-solutions-03-ids-fundamentals.svg" alt="IDS Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: IDS Fundamentals
 
 **Path:** Security Solutions  
 **Module Type:** Concept + Practical (Detection / Network Security)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/idsfundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/1773417036283-idsfundamentals.png" width="110" alt="IDS Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/idsfundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,53 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Traffic")
+    n1("Sensor")
+    n2("Signature match")
+    n3("Alert")
+    n4("Anomaly from baseline")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n1 --> n4
+    n4 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c3
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((IDS Fundamentals))
+    Introduction
+      IDS basics
+    Types
+      IDS classifications
+    Snort
+      IDS example
+    Usage
+      Rules & commands
+    Lab
+      PCAP investigation
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -60,8 +123,9 @@ Understand the role of IDS.
 
 `Nay`
 
-**Explanation:**  
-IDS only detects and alerts — it does not block attacks.
+> [!NOTE]
+> **Explanation:**  
+> IDS only detects and alerts — it does not block attacks.
 
 ---
 
@@ -74,14 +138,16 @@ IDS only detects and alerts — it does not block attacks.
 
 ### Insight
 
+> [!TIP]
 > Firewall stops threats, IDS finds what slipped through
 
 ---
 
 ### Common Struggles
 
-- Confusing IDS with IPS  
-- Expecting IDS to block traffic  
+> [!WARNING]
+> - Confusing IDS with IPS  
+> - Expecting IDS to block traffic  
 
 ---
 
@@ -96,8 +162,9 @@ Understand IDS classifications.
 
 `Network Intrusion Detection System`
 
-**Explanation:**  
-Monitors entire network traffic.
+> [!NOTE]
+> **Explanation:**  
+> Monitors entire network traffic.
 
 ---
 
@@ -105,8 +172,9 @@ Monitors entire network traffic.
 
 `Hybrid IDS`
 
-**Explanation:**  
-Combines signature + anomaly detection.
+> [!NOTE]
+> **Explanation:**  
+> Combines signature + anomaly detection.
 
 ---
 
@@ -139,14 +207,16 @@ Combines signature + anomaly detection.
 
 ### Insight
 
+> [!TIP]
 > Detection = trade-off between accuracy and coverage
 
 ---
 
 ### Common Struggles
 
-- Not understanding false positives  
-- Ignoring baseline behavior  
+> [!WARNING]
+> - Not understanding false positives  
+> - Ignoring baseline behavior  
 
 ---
 
@@ -161,8 +231,9 @@ Understand Snort functionality.
 
 `Packet Logging Mode`
 
-**Explanation:**  
-Stores traffic for later analysis.
+> [!NOTE]
+> **Explanation:**  
+> Stores traffic for later analysis.
 
 ---
 
@@ -170,8 +241,9 @@ Stores traffic for later analysis.
 
 `Network Intrusion Detection System Mode`
 
-**Explanation:**  
-Real-time detection mode.
+> [!NOTE]
+> **Explanation:**  
+> Real-time detection mode.
 
 ---
 
@@ -195,14 +267,16 @@ Real-time detection mode.
 
 ### Insight
 
+> [!TIP]
 > Snort = rule-based detection engine
 
 ---
 
 ### Common Struggles
 
-- Using wrong mode  
-- Not understanding rule files  
+> [!WARNING]
+> - Using wrong mode  
+> - Not understanding rule files  
 
 ---
 
@@ -217,8 +291,9 @@ Understand rule creation and execution.
 
 `/etc/snort`
 
-**Explanation:**  
-Stores configs and rules.
+> [!NOTE]
+> **Explanation:**  
+> Stores configs and rules.
 
 ---
 
@@ -226,8 +301,9 @@ Stores configs and rules.
 
 `rev`
 
-**Explanation:**  
-Tracks rule version.
+> [!NOTE]
+> **Explanation:**  
+> Tracks rule version.
 
 ---
 
@@ -235,8 +311,9 @@ Tracks rule version.
 
 `icmp`
 
-**Explanation:**  
-Used for ping detection.
+> [!NOTE]
+> **Explanation:**  
+> Used for ping detection.
 
 ---
 
@@ -244,8 +321,9 @@ Used for ping detection.
 
 `local.rules`
 
-**Explanation:**  
-Used for user-defined rules.
+> [!NOTE]
+> **Explanation:**  
+> Used for user-defined rules.
 
 ---
 
@@ -299,15 +377,17 @@ sudo snort -q -l /var/log/snort -r file.pcap -A console -c /etc/snort/snort.conf
 
 ### Insight
 
+> [!TIP]
 > Rules = detection logic (like SIEM queries)
 
 ---
 
 ### Common Struggles
 
-* Incorrect rule syntax
-* Not understanding fields
-* Ignoring rule tuning
+> [!WARNING]
+> * Incorrect rule syntax
+> * Not understanding fields
+> * Ignoring rule tuning
 
 ---
 
@@ -322,8 +402,9 @@ Analyze PCAP traffic.
 
 `10.11.90.211`
 
-**Explanation:**
-Source of malicious SSH attempt.
+> [!NOTE]
+> **Explanation:**
+> Source of malicious SSH attempt.
 
 ---
 
@@ -331,8 +412,9 @@ Source of malicious SSH attempt.
 
 `Ping Detected`
 
-**Explanation:**
-ICMP traffic triggered rule.
+> [!NOTE]
+> **Explanation:**
+> ICMP traffic triggered rule.
 
 ---
 
@@ -340,8 +422,9 @@ ICMP traffic triggered rule.
 
 `1000002`
 
-**Explanation:**
-Unique identifier for detection rule.
+> [!NOTE]
+> **Explanation:**
+> Unique identifier for detection rule.
 
 ---
 
@@ -356,14 +439,16 @@ Unique identifier for detection rule.
 
 ### Insight
 
+> [!TIP]
 > PCAP = goldmine for DFIR investigations
 
 ---
 
 ### Common Struggles
 
-* Not correlating alerts
-* Ignoring multiple detections
+> [!WARNING]
+> * Not correlating alerts
+> * Ignoring multiple detections
 
 ---
 
@@ -399,6 +484,7 @@ You now understand:
 
 ### From a SOC / DFIR POV
 
-* IDS alerts = early warning signals
-* PCAP = evidence
-* Rules = detection logic
+> [!IMPORTANT]
+> * IDS alerts = early warning signals
+> * PCAP = evidence
+> * Rules = detection logic

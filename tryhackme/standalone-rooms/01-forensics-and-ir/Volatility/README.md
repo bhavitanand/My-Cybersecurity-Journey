@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-volatility.svg" alt="Volatility banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Volatility
 
 **Path:** Stand-alone room (Memory Forensics)  
 **Module Type:** Hands-on  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/volatility"><img src="https://cdn-images.tryhackme.com/room-icons/bdd7dca765920c9724b54dea1d17761f.png" width="110" alt="Volatility room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/volatility"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,60 @@ Why memory matters:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Memory image")
+    n1("Choose OS plugins")
+    n2("List processes")
+    n3("Scan for hidden ones")
+    n4("Injected code and hooks")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Volatility))
+    Introduction, Overview, Install
+      Framework and setup
+    Memory Extraction
+      Capture tools and VM files
+    Plugins Overview
+      v3 naming
+    Image Info
+      Identifying the OS
+    Processes and Connections
+      pslist, psscan, pstree
+    Hunting and Detection
+      malfind, yarascan
+    Advanced Forensics
+      Hooks and drivers
+    Practical Investigations
+      Two cases
+    Conclusion
+      Further study
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -73,7 +143,8 @@ No answers needed.
 
 ### Common Struggles
 
-- Copying Volatility 2 commands into Volatility 3
+> [!WARNING]
+> - Copying Volatility 2 commands into Volatility 3
 
 ---
 
@@ -103,7 +174,8 @@ Capturing memory from a physical machine takes time and the capture tool itself 
 
 ### Insight
 
-For a VM, the hypervisor's file avoids running any tool inside the compromised guest.
+> [!TIP]
+> For a VM, the hypervisor's file avoids running any tool inside the compromised guest.
 
 ---
 
@@ -161,7 +233,8 @@ For networking, when `netstat` is unreliable on an old build, carving packets wi
 
 ### Insight
 
-A process in psscan but not pslist is either terminated or deliberately hidden; check which.
+> [!TIP]
+> A process in psscan but not pslist is either terminated or deliberately hidden; check which.
 
 ---
 
@@ -185,7 +258,8 @@ Legitimate code is normally mapped from a file on disk. Memory that is executabl
 
 ### Common Struggles
 
-- Treating every malfind hit as malicious; JIT compilers also create executable memory
+> [!WARNING]
+> - Treating every malfind hit as malicious; JIT compilers also create executable memory
 
 ---
 
@@ -226,7 +300,8 @@ Security products hook too, so a finding is only meaningful against a baseline o
 
 ### Insight
 
-Start these after you have a lead; hundreds of entries without a hypothesis go nowhere.
+> [!TIP]
+> Start these after you have a lead; hundreds of entries without a hypothesis go nowhere.
 
 ---
 
@@ -307,15 +382,18 @@ MsWinZonesCacheCounterMutexA
 
 windows.filescan
 
-**Explanation:** The process tree linked the decryptor to `tasksche.exe`, dlllist showed networking, and handles exposed the mutex.
+> [!NOTE]
+> **Explanation:** The process tree linked the decryptor to `tasksche.exe`, dlllist showed networking, and handles exposed the mutex.
 
 ### Insight
 
-A random-named folder under `C:\Intel` is a good example of a directory chosen to look vendor-owned.
+> [!TIP]
+> A random-named folder under `C:\Intel` is a good example of a directory chosen to look vendor-owned.
 
 ### Common Struggles
 
-- Special characters in names; copy rather than retype
+> [!WARNING]
+> - Special characters in names; copy rather than retype
 
 ---
 
@@ -357,5 +435,6 @@ The cases showed a repeatable order: identify the image, view the process tree, 
 
 ### From a SOC / DFIR POV
 
-- Capture memory before isolation steps that reboot the host
-- Turn confirmed mutexes and paths into hunts across the estate
+> [!IMPORTANT]
+> - Capture memory before isolation steps that reboot the host
+> - Turn confirmed mutexes and paths into hunts across the estate

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-12-threat-analysis-tools-02-file-and-hash-threat-intel.svg" alt="File and Hash Threat Intel banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: File and Hash Threat Intel
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (File Enrichment)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/fileandhashthreatintel"><img src="https://cdn-images.tryhackme.com/room-icons/5fc2847e1bbebc03aa89fbf2-1754051466692" width="110" alt="File and Hash Threat Intel room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/fileandhashthreatintel"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,65 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("File found")
+        n1("Hash")
+        n2("Reputation lookup")
+        n0 --> n1
+        n1 --> n2
+    end
+    subgraph r1[" "]
+        direction LR
+        n3("Sandbox behaviour")
+        n4("ATT&CK mapping")
+        n5("Verdict")
+        n3 --> n4
+        n4 --> n5
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((File and Hash Threat Intel))
+    Introduction
+      Scenario and lab
+    Filenames and Paths
+      Heuristics
+    File Hash Lookup
+      Reputation
+    Sandbox Analysis
+      Behaviour
+    Threat Intelligence Challenge
+      Practice
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 The lab provides an offline tool, **TryDetectThis**, so answers do not change as live intelligence does.
@@ -85,20 +160,23 @@ A system file name in the wrong folder is more telling than an odd name. These c
 
 `payroll.pdf, Double extensions`
 
-**Explanation:**  
-Its real extension is hidden behind `.pdf`.
+> [!NOTE]
+> **Explanation:**  
+> Its real extension is hidden behind `.pdf`.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Location is part of a file's identity
 
 ---
 
 ### Common Struggles
 
-- Concluding from the name alone
+> [!WARNING]
+> - Concluding from the name alone
 
 ---
 
@@ -138,8 +216,9 @@ First submission time helps judge age. A very new file with few detections is no
 
 `2672b6688d7b32a90f9153d2ff607d6801e6cbde61f509ed36d0450745998d58`
 
-**Explanation:**  
-Generated from the file.
+> [!NOTE]
+> **Explanation:**  
+> Generated from the file.
 
 ---
 
@@ -147,8 +226,9 @@ Generated from the file.
 
 `trojan.graftor/flystudio`
 
-**Explanation:**  
-The popular threat label in the lookup.
+> [!NOTE]
+> **Explanation:**  
+> The popular threat label in the lookup.
 
 ---
 
@@ -156,8 +236,9 @@ The popular threat label in the lookup.
 
 `2025-05-15 12:03:49`
 
-**Explanation:**  
-From the submission history.
+> [!NOTE]
+> **Explanation:**  
+> From the submission history.
 
 ---
 
@@ -165,8 +246,9 @@ From the submission history.
 
 `CyberFortress`
 
-**Explanation:**  
-Found in the vendor verdict list.
+> [!NOTE]
+> **Explanation:**  
+> Found in the vendor verdict list.
 
 ---
 
@@ -174,20 +256,23 @@ Found in the vendor verdict list.
 
 `DLL Side-Loading`
 
-**Explanation:**  
-A legitimate program is made to load a malicious DLL.
+> [!NOTE]
+> **Explanation:**  
+> A legitimate program is made to load a malicious DLL.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Few detections can mean new, not safe
 
 ---
 
 ### Common Struggles
 
-- Reading only the detection ratio
+> [!WARNING]
+> - Reading only the detection ratio
 
 ---
 
@@ -218,8 +303,9 @@ Command lines such as a silent `regsvr32` registration are behaviour that static
 
 `BlackMoon, Discovery, windows-server-utility`
 
-**Explanation:**  
-Listed in the report header.
+> [!NOTE]
+> **Explanation:**  
+> Listed in the report header.
 
 ---
 
@@ -227,7 +313,8 @@ Listed in the report header.
 
 `regsvr32 %WINDIR%\Media\ActiveX.ocx /s`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `/s` registers the component silently.
 
 ---
@@ -236,8 +323,9 @@ Listed in the report header.
 
 `werfault.exe`
 
-**Explanation:**  
-The Windows error reporting process.
+> [!NOTE]
+> **Explanation:**  
+> The Windows error reporting process.
 
 ---
 
@@ -245,8 +333,9 @@ The Windows error reporting process.
 
 `svchost.dll`
 
-**Explanation:**  
-Seen in its sandbox details.
+> [!NOTE]
+> **Explanation:**  
+> Seen in its sandbox details.
 
 ---
 
@@ -254,8 +343,9 @@ Seen in its sandbox details.
 
 `hxxp://121[.]182[.]174[.]27:3000/server[.]exe`
 
-**Explanation:**  
-A direct download from a raw IP (defanged here).
+> [!NOTE]
+> **Explanation:**  
+> A direct download from a raw IP (defanged here).
 
 ---
 
@@ -263,20 +353,23 @@ A direct download from a raw IP (defanged here).
 
 `454`
 
-**Explanation:**  
-Count shown in the report.
+> [!NOTE]
+> **Explanation:**  
+> Count shown in the report.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Runtime behaviour is where intent shows
 
 ---
 
 ### Common Struggles
 
-- Ignoring child processes
+> [!WARNING]
+> - Ignoring child processes
 
 ---
 
@@ -303,8 +396,9 @@ Hash it first, then work through labels, history, dropped files and observed com
 
 `43b0ac119ff957bb209d86ec206ea1ec3c51dd87bebf7b4a649c7e6c7f3756e7`
 
-**Explanation:**  
-Used for every later lookup.
+> [!NOTE]
+> **Explanation:**  
+> Used for every later lookup.
 
 ---
 
@@ -312,8 +406,9 @@ Used for every later lookup.
 
 `akira, filecryptor`
 
-**Explanation:**  
-Akira ransomware, which encrypts files.
+> [!NOTE]
+> **Explanation:**  
+> Akira ransomware, which encrypts files.
 
 ---
 
@@ -321,8 +416,9 @@ Akira ransomware, which encrypts files.
 
 `2023-07-10 08:22:15`
 
-**Explanation:**  
-From the file history.
+> [!NOTE]
+> **Explanation:**  
+> From the file history.
 
 ---
 
@@ -330,8 +426,9 @@ From the file history.
 
 `akira_readme.txt`
 
-**Explanation:**  
-The ransom note.
+> [!NOTE]
+> **Explanation:**  
+> The ransom note.
 
 ---
 
@@ -339,8 +436,9 @@ The ransom note.
 
 `Get-WmiObject Win32_Shadowcopy | Remove-WmiObject`
 
-**Explanation:**  
-Deletes shadow copies so files cannot be restored from them.
+> [!NOTE]
+> **Explanation:**  
+> Deletes shadow copies so files cannot be restored from them.
 
 ---
 
@@ -348,22 +446,25 @@ Deletes shadow copies so files cannot be restored from them.
 
 `T1490`
 
-**Explanation:**  
-Inhibit System Recovery.
+> [!NOTE]
+> **Explanation:**  
+> Inhibit System Recovery.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Shadow copy deletion is a late and loud sign that encryption is happening or about to
 
 ---
 
 ### Common Struggles
 
-- Treating a low detection count as clean
-- Using live results that differ from the lab data
-- Trusting a quiet sandbox run
+> [!WARNING]
+> - Treating a low detection count as clean
+> - Using live results that differ from the lab data
+> - Trusting a quiet sandbox run
 
 ---
 
@@ -395,6 +496,7 @@ The challenge showed how quickly a hash leads to a family, a note and a recovery
 
 ### From a SOC / DFIR POV
 
-- Escalate immediately on ransomware family tags
-- Search all hosts for the hash and the dropped note
-- Check backups are intact and offline
+> [!IMPORTANT]
+> - Escalate immediately on ransomware family tags
+> - Search all hosts for the hash and the dropped note
+> - Check backups are intact and offline

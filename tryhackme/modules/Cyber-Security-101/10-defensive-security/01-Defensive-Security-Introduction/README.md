@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-10-defensive-security-01-defensive-security-introduction.svg" alt="Defensive Security — Introduction banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Defensive Security — Introduction
 
 **Path:** Start Your Cyber Security Journey  
 **Module Type:** Conceptual (Blue Team Fundamentals)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/dsicyber1013n3"><img src="https://cdn-images.tryhackme.com/room-icons/c701983f3abc14e64ebd0c45a3677556ffc4c36ee4ca830987a14330b9c9f5ad.5de96d9ca744773ea7ef8c00-1777535212777" width="110" alt="Defensive Security Intro room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/dsicyber1013n3"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Monitor")
+    n1("Detect")
+    n2("Triage")
+    n3("Contain")
+    n4("Recover")
+    n5("Improve")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+    n5 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Defensive Security — Introduction))
+    Introduction
+      Blue Team fundamentals
+    SOC
+      Monitoring & detection
+    Digital Forensics
+      Evidence analysis
+    Incident Response
+      Handling attacks
+    Practical
+      SIEM workflow
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -60,8 +126,9 @@ Understand the purpose of defensive security.
 
 `Blue Team`
 
-**Explanation:**  
-Blue Team is responsible for protecting systems and responding to threats.
+> [!NOTE]
+> **Explanation:**  
+> Blue Team is responsible for protecting systems and responding to threats.
 
 ---
 
@@ -85,14 +152,16 @@ Blue Team is responsible for protecting systems and responding to threats.
 
 ### Insight
 
+> [!TIP]
 > You cannot defend what you don’t know exists (asset visibility)
 
 ---
 
 ### Common Struggles
 
-- Ignoring logging importance  
-- Over-focusing on tools instead of processes  
+> [!WARNING]
+> - Ignoring logging importance  
+> - Over-focusing on tools instead of processes  
 
 ---
 
@@ -107,8 +176,9 @@ Understand SOC responsibilities.
 
 `Security Operations Centre`
 
-**Explanation:**  
-SOC continuously monitors systems for suspicious activity.
+> [!NOTE]
+> **Explanation:**  
+> SOC continuously monitors systems for suspicious activity.
 
 ---
 
@@ -125,14 +195,16 @@ SOC responsibilities include:
 
 ### Insight
 
+> [!TIP]
 > SOC = real-time defense layer
 
 ---
 
 ### Common Struggles
 
-- Not understanding baseline behavior  
-- Treating alerts without context  
+> [!WARNING]
+> - Not understanding baseline behavior  
+> - Treating alerts without context  
 
 ---
 
@@ -147,8 +219,9 @@ Understand how evidence is analyzed.
 
 `System Memory`
 
-**Explanation:**  
-Memory forensics reveals in-memory malware.
+> [!NOTE]
+> **Explanation:**  
+> Memory forensics reveals in-memory malware.
 
 ---
 
@@ -167,14 +240,16 @@ Evidence sources:
 
 ### Insight
 
+> [!TIP]
 > Logs + memory = truth of what happened
 
 ---
 
 ### Common Struggles
 
-- Ignoring volatile data (memory)  
-- Over-relying on disk artifacts  
+> [!WARNING]
+> - Ignoring volatile data (memory)  
+> - Over-relying on disk artifacts  
 
 ---
 
@@ -189,8 +264,9 @@ Understand incident handling lifecycle.
 
 `Preparation`
 
-**Explanation:**  
-Preparation includes training, planning, and readiness.
+> [!NOTE]
+> **Explanation:**  
+> Preparation includes training, planning, and readiness.
 
 ---
 
@@ -207,14 +283,16 @@ Preparation includes training, planning, and readiness.
 
 ### Insight
 
+> [!TIP]
 > Detection without response = useless
 
 ---
 
 ### Common Struggles
 
-- Skipping post-incident analysis  
-- Weak preparation phase  
+> [!WARNING]
+> - Skipping post-incident analysis  
+> - Weak preparation phase  
 
 ---
 
@@ -237,8 +315,9 @@ Apply SOC workflow using SIEM.
 
 `THREAT-BLOCKED`
 
-**Explanation:**  
-Detected and responded to malicious activity via SIEM.
+> [!NOTE]
+> **Explanation:**  
+> Detected and responded to malicious activity via SIEM.
 
 ---
 
@@ -252,14 +331,16 @@ Detected and responded to malicious activity via SIEM.
 
 ### Insight
 
+> [!TIP]
 > SIEM = central nervous system of SOC
 
 ---
 
 ### Common Struggles
 
-- Alert fatigue  
-- Not correlating events properly  
+> [!WARNING]
+> - Alert fatigue  
+> - Not correlating events properly  
 
 ---
 

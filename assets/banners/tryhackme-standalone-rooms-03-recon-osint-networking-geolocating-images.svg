@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Geolocating Images">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03222b"/><stop offset="1" stop-color="#155e75"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<text class="p" style="animation-delay:0.0s" x="790" y="55" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">36 99 12 82 86 E8 12 8B 4E 03 4B</text>
+<text class="p" style="animation-delay:0.3s" x="790" y="77" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">72 78 10 98 88 74 4F FE 97 0D EF</text>
+<text class="p" style="animation-delay:0.6s" x="790" y="99" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">1E BE 1A 96 CD 48 B8 29 95 C2 62</text>
+<text class="p" style="animation-delay:0.9s" x="790" y="121" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">67 48 2C 07 B0 AC 27 99 9C C9 AC</text>
+<text class="p" style="animation-delay:1.2s" x="790" y="143" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">76 D5 2A 35 D2 55 85 A7 50 83 F8</text>
+<text class="p" style="animation-delay:1.5s" x="790" y="165" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">16 22 48 53 E5 05 CE BE 4A 3B 7B</text>
+<text class="p" style="animation-delay:1.8s" x="790" y="187" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">22 F6 5C 40 05 D3 31 78 2C 29 56</text>
+<text class="p" style="animation-delay:2.1s" x="790" y="209" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">BE 38 DB 1E A9 DE 1E 4F A8 7F 3E</text>
+<text class="p" style="animation-delay:2.4s" x="790" y="231" font-family="Consolas,monospace" font-size="15" fill="#22d3ee" fill-opacity=".65">E5 A6 F3 AB 92 34 99 22 8B 6E 9E</text>
+<rect class="scan" x="782" y="38" width="370" height="20" fill="#a78bfa" fill-opacity=".28" rx="4"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#22d3ee">RECON, OSINT, NETWORKING</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Geolocating Images</text>
+<rect x="56" y="186" width="62" height="30" rx="15" fill="#22d3ee" fill-opacity=".18" stroke="#22d3ee"/><text x="87.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Easy</text><rect x="130" y="186" width="96" height="30" rx="15" fill="#a78bfa" fill-opacity=".18" stroke="#a78bfa"/><text x="178.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Hands-on</text><rect x="238" y="186" width="105" height="30" rx="15" fill="#22d3ee" fill-opacity=".18" stroke="#22d3ee"/><text x="290.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

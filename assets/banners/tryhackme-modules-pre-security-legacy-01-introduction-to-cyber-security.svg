@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Introduction to Cyber Security">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0a1e"/><stop offset="1" stop-color="#831843"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#fda4af"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#f472b6" stop-opacity=".35"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<line x1="818" y1="64" x2="798" y2="132" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="2.1s" repeatCount="indefinite" path="M818,64 L798,132"/></circle>
+<line x1="818" y1="64" x2="886" y2="44" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="818" y1="64" x2="803" y2="130" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="901" y1="161" x2="905" y2="229" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="2.3s" repeatCount="indefinite" path="M901,161 L905,229"/></circle>
+<line x1="901" y1="161" x2="879" y2="203" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1125" y1="235" x2="1146" y2="137" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1125" y1="235" x2="1072" y2="76" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="3.4s" repeatCount="indefinite" path="M1125,235 L1072,76"/></circle>
+<line x1="951" y1="216" x2="905" y2="229" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="951" y1="216" x2="879" y2="203" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="798" y1="132" x2="803" y2="130" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="3.7s" repeatCount="indefinite" path="M798,132 L803,130"/></circle>
+<line x1="995" y1="102" x2="959" y2="42" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="995" y1="102" x2="1072" y2="76" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="886" y1="44" x2="959" y2="42" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="2.8s" repeatCount="indefinite" path="M886,44 L959,42"/></circle>
+<line x1="1146" y1="137" x2="1072" y2="76" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="905" y1="229" x2="879" y2="203" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle class="p" style="animation-delay:0.00s" cx="818" cy="64" r="5" fill="#fda4af"/>
+<circle class="p" style="animation-delay:0.23s" cx="901" cy="161" r="5" fill="#f472b6"/>
+<circle class="p" style="animation-delay:0.46s" cx="1125" cy="235" r="9" fill="#f472b6"/>
+<circle class="p" style="animation-delay:0.69s" cx="951" cy="216" r="9" fill="#fda4af"/>
+<circle class="p" style="animation-delay:0.92s" cx="798" cy="132" r="9" fill="#f472b6"/>
+<circle class="p" style="animation-delay:1.15s" cx="995" cy="102" r="6" fill="#f472b6"/>
+<circle class="p" style="animation-delay:1.38s" cx="886" cy="44" r="7" fill="#fda4af"/>
+<circle class="p" style="animation-delay:1.61s" cx="803" cy="130" r="8" fill="#f472b6"/>
+<circle class="p" style="animation-delay:1.84s" cx="1146" cy="137" r="6" fill="#f472b6"/>
+<circle class="p" style="animation-delay:2.07s" cx="959" cy="42" r="9" fill="#fda4af"/>
+<circle class="p" style="animation-delay:2.30s" cx="905" cy="229" r="5" fill="#f472b6"/>
+<circle class="p" style="animation-delay:2.53s" cx="1072" cy="76" r="5" fill="#f472b6"/>
+<circle class="p" style="animation-delay:2.76s" cx="879" cy="203" r="8" fill="#fda4af"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#f472b6">PRE SECURITY (LEGACY)</text>
+<text x="56" y="118" font-size="56" font-weight="800" fill="#ffffff">Introduction to Cyber</text><text x="56" y="182" font-size="56" font-weight="800" fill="#ffffff">Security</text>
+<rect x="56" y="220" width="96" height="30" rx="15" fill="#f472b6" fill-opacity=".18" stroke="#f472b6"/><text x="104.0" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Beginner</text><rect x="164" y="220" width="79" height="30" rx="15" fill="#fda4af" fill-opacity=".18" stroke="#fda4af"/><text x="203.5" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Theory</text><rect x="255" y="220" width="105" height="30" rx="15" fill="#f472b6" fill-opacity=".18" stroke="#f472b6"/><text x="307.5" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

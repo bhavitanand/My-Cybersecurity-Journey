@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../assets/banners/writeups-byte-recruitment-ctf-2026.svg" alt="BYTE Recruitment CTF 2026 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # [BYTE Cybersecurity Recruitment Task 2026](https://bytesoc.dev/tasks/cybersecurity)
 
 **Date Completed:** 4/10/2026
@@ -18,7 +24,7 @@ Each task forced a different kind of thinking:
 - **Steganography** required understanding the raw PNG file format well enough to manually patch a corrupted file byte-by-byte
 - **Binary Exploitation** required reading x86 disassembly, understanding stack layout, and writing/running a real exploit against a live remote service
 
-I used Claude for parts of this, mainly to help write the exploit script for Task 3, since scripting isn't my strong suit yet, and as a guide for tools/workflow on stego, which I have ~zero prior experience with. I made sure to understand the reasoning behind every step rather than blind copy-pasting; the crypto key derivation in Task 1 specifically was something I worked out myself from the pattern in the output, though as the Task 1 write-up below shows, my first attempt at it (Vigenère) actually produced the wrong flag, and the real one turned out to be Beaufort instead.
+I used an AI assistant for parts of this, mainly to help write the exploit script for Task 3, since scripting isn't my strong suit yet, and as a guide for tools/workflow on stego, which I have ~zero prior experience with. I made sure to understand the reasoning behind every step rather than blind copy-pasting; the crypto key derivation in Task 1 specifically was something I worked out myself from the pattern in the output, though as the Task 1 write-up below shows, my first attempt at it (Vigenère) actually produced the wrong flag, and the real one turned out to be Beaufort instead.
 
 ---
 
@@ -192,7 +198,7 @@ A dummy 32-bit Linux binary was provided locally, with the real challenge runnin
 
 3. Worked out the stack layout: 68 bytes of buffer + 4 bytes saved `ebx` + 4 bytes saved `ebp` = **76 bytes** before hitting the saved return address. Since there's no PIE/ASLR to defeat, `win()` sits at a fixed, known address.
 
-4. I'm not strong at scripting yet, so I used Claude to help write the exploit in Python (pwntools), the logic (pad to the return address, overwrite it with `win()`'s address) is something I understood and directed; I'm just not confident enough yet to have written the pwntools boilerplate from scratch myself.
+4. I'm not strong at scripting yet, so I used an AI assistant to help write the exploit in Python (pwntools), the logic (pad to the return address, overwrite it with `win()`'s address) is something I understood and directed; I'm just not confident enough yet to have written the pwntools boilerplate from scratch myself.
 
 ```python
 from pwn import *
@@ -245,7 +251,7 @@ This was my first time going from "read the disassembly" to "write and run a wor
 - Python (short patch/CRC scripts for Task 2; pwntools for Task 3)
 - Ghidra / objdump (disassembly for Task 3)
 - Netcat / pwntools `remote()` for the live service
-- Claude, specifically for help writing the Task 3 exploit script and as a guide for stego tooling/workflow, since I have limited prior experience in both areas
+- An AI assistant, specifically for help writing the Task 3 exploit script and as a guide for stego tooling/workflow, since I have limited prior experience in both areas
 
 ---
 

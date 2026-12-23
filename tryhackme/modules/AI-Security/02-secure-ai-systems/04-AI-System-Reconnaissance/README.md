@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-02-secure-ai-systems-04-ai-system-reconnaissance.svg" alt="AI System Reconnaissance banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: AI System Reconnaissance
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Discovery and Enumeration)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/aisystemreconnaissance"><img src="https://cdn-images.tryhackme.com/room-icons/69650d18bb3fe8c456972924-1775820771840" width="110" alt="AI System Reconnaissance room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/aisystemreconnaissance"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,56 @@ It covers:
 - SIEM signatures of enumeration
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Find model server")
+    n1("Enumerate endpoints")
+    n2("Harvest credentials")
+    n3("Pivot to registry and tracking")
+    n4("Map supply chain")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((AI System Reconnaissance))
+    Introduction
+      Scenario
+    AI Infrastructure Stack
+      Components and ports
+    Fingerprinting
+      Identifying services
+    Enumeration
+      Extracting information
+    Mapping the Attack Surface
+      Connections and ATLAS
+    Methodology and Detection
+      Five phases
+    Conclusion
+      Framework mapping
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -93,8 +159,9 @@ AI deployments are many services on unfamiliar ports: model servers, orchestrati
 
 `10.10.45.20`
 
-**Explanation:**  
-From the scan. Port 8888 is the usual Jupyter port.
+> [!NOTE]
+> **Explanation:**  
+> From the scan. Port 8888 is the usual Jupyter port.
 
 ---
 
@@ -102,20 +169,23 @@ From the scan. Port 8888 is the usual Jupyter port.
 
 `5000`
 
-**Explanation:**  
-An open port 5000 is worth checking for MLflow.
+> [!NOTE]
+> **Explanation:**  
+> An open port 5000 is worth checking for MLflow.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Many of these ship without authentication
 
 ---
 
 ### Common Struggles
 
-- Scanning only web ports
+> [!WARNING]
+> - Scanning only web ports
 
 ---
 
@@ -164,8 +234,9 @@ Default service detection often mislabels these, so read **headers**, JSON struc
 
 `NV-Status`
 
-**Explanation:**  
-It identifies Triton.
+> [!NOTE]
+> **Explanation:**  
+> It identifies Triton.
 
 ---
 
@@ -173,20 +244,23 @@ It identifies Triton.
 
 `inference.GRPCInferenceService`
 
-**Explanation:**  
-Reflection lets any client list the services.
+> [!NOTE]
+> **Explanation:**  
+> Reflection lets any client list the services.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A default port is a strong hint, a header confirms it
 
 ---
 
 ### Common Struggles
 
-- Concluding from the port alone
+> [!WARNING]
+> - Concluding from the port alone
 
 ---
 
@@ -233,8 +307,9 @@ Fingerprinting says what a service is; **enumeration** says what it holds. For a
 
 `/api/2.0/mlflow/model-versions/search`
 
-**Explanation:**  
-Its `source` field holds the artifact URI.
+> [!NOTE]
+> **Explanation:**  
+> Its `source` field holds the artifact URI.
 
 ---
 
@@ -242,20 +317,23 @@ Its `source` field holds the artifact URI.
 
 `Cyphira-MLfl0w-2024!`
 
-**Explanation:**  
-Left in a notebook cell. This is a lab credential from the scenario.
+> [!NOTE]
+> **Explanation:**  
+> Left in a notebook cell. This is a lab credential from the scenario.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Notebooks often hold credentials
 
 ---
 
 ### Common Struggles
 
-- Leaving secrets in notebook cells
+> [!WARNING]
+> - Leaving secrets in notebook cells
 
 ---
 
@@ -291,8 +369,9 @@ The map is the **connections** between findings. Inference, vector store, regist
 
 `AML.T0010`
 
-**Explanation:**  
-The room maps this to ML Supply Chain Compromise.
+> [!NOTE]
+> **Explanation:**  
+> The room maps this to ML Supply Chain Compromise.
 
 ---
 
@@ -300,20 +379,23 @@ The room maps this to ML Supply Chain Compromise.
 
 `AML.TA0002`
 
-**Explanation:**  
-The Reconnaissance tactic. `TA` marks a tactic rather than a technique.
+> [!NOTE]
+> **Explanation:**  
+> The Reconnaissance tactic. `TA` marks a tactic rather than a technique.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Mapping shows what an attacker could do next
 
 ---
 
 ### Common Struggles
 
-- Listing findings with no impact
+> [!WARNING]
+> - Listing findings with no impact
 
 ---
 
@@ -354,8 +436,9 @@ The method starts **passively** (internet search engines for banners, leaked cre
 
 `MLOKit`
 
-**Explanation:**  
-Scripted API enumeration without the browser traffic around it.
+> [!NOTE]
+> **Explanation:**  
+> Scripted API enumeration without the browser traffic around it.
 
 ---
 
@@ -363,23 +446,26 @@ Scripted API enumeration without the browser traffic around it.
 
 `Enable MLflow authentication`
 
-**Explanation:**  
-It closes anonymous access directly.
+> [!NOTE]
+> **Explanation:**  
+> It closes anonymous access directly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Standard scans and wordlists can miss an AI estate completely
 
 ---
 
 ### Common Struggles
 
-- Trusting `nmap -sV` labels such as `http-alt`
-- Forgetting gRPC and metrics ports
-- Stopping at identification without enumerating
-- The room's own framework tables disagree on some ATLAS IDs and OWASP names between Task 5 and Task 7, so check them at atlas.mitre.org and OWASP before quoting
+> [!WARNING]
+> - Trusting `nmap -sV` labels such as `http-alt`
+> - Forgetting gRPC and metrics ports
+> - Stopping at identification without enumerating
+> - The room's own framework tables disagree on some ATLAS IDs and OWASP names between Task 5 and Task 7, so check them at atlas.mitre.org and OWASP before quoting
 
 ---
 
@@ -412,7 +498,8 @@ No exploit was needed. Default settings and a password in a notebook did all the
 
 ### From a SOC / DFIR POV
 
-- Keep an inventory of AI services and owners to find shadow deployments
-- Alert on registry API use without a matching session
-- Search notebooks and repositories for secrets
-- If a notebook was exposed, rotate every credential it contained
+> [!IMPORTANT]
+> - Keep an inventory of AI services and owners to find shadow deployments
+> - Alert on registry API use without a matching session
+> - Search notebooks and repositories for secrets
+> - If a notebook was exposed, rotate every credential it contained

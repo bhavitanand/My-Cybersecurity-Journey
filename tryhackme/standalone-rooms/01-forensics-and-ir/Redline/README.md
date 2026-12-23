@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-redline.svg" alt="Redline banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Redline
 
 **Path:** Stand-alone room (Endpoint Forensics)  
 **Module Type:** Hands-on  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/btredlinejoxr3d"><img src="https://cdn-images.tryhackme.com/room-icons/235b72310de986c8c5185959c47f38dc.jpeg" width="110" alt="Redline room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/btredlinejoxr3d"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -41,6 +57,58 @@ Its place next to Volatility:
 - Masquerading files
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Collector script")
+    n1("Run on suspect host")
+    n2("mans session")
+    n3("Timeline and IOCs")
+    n4("Findings")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Redline))
+    Introduction
+      What Redline collects
+    Data Collection
+      Collector types
+    Interface
+      Analysis views
+    Standard Collector Analysis
+      Persistence hunt
+    IOC Search Collector
+      Building IOCs
+    IOC Search Analysis
+      Lateral movement tool
+    Endpoint Investigation
+      Ransomware
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -122,12 +190,14 @@ AnalysisSession1.mans
 
 ### Insight
 
-The script settings decide what questions you can answer later. Data not collected cannot be analysed.
+> [!TIP]
+> The script settings decide what questions you can answer later. Data not collected cannot be analysed.
 
 ### Common Struggles
 
-- Saving the collector to a non-empty folder
-- Running the batch file without elevation
+> [!WARNING]
+> - Saving the collector to a non-empty folder
+> - Running the batch file without elevation
 
 ---
 
@@ -165,7 +235,8 @@ System Information
 
 ### Insight
 
-Process name plus network behaviour is more telling than either alone.
+> [!TIP]
+> Process name plus network behaviour is more telling than either alone.
 
 ---
 
@@ -218,11 +289,13 @@ C:\Program Files (x86)\Windows Mail\SomeMailFolder\flag.txt
 
 THM{600D-C@7cH-My-FR1EnD}
 
-**Explanation:** The scheduled task posed as an Office updater; event logs and file download history supplied the rest.
+> [!NOTE]
+> **Explanation:** The scheduled task posed as an Office updater; event logs and file download history supplied the rest.
 
 ### Insight
 
-A task name imitating a trusted vendor is a cheap and common disguise. Check its action and creator, not its name.
+> [!TIP]
+> A task name imitating a trusted vendor is a cheap and common disguise. Check its action and creator, not its name.
 
 ---
 
@@ -265,7 +338,8 @@ C:\Users\charles\Desktop\Keylogger-IOCSearch\IOCs\keylogger.ioc
 
 ### Insight
 
-The file with the most distinct hits is the strongest candidate; one generic hit means little.
+> [!TIP]
+> The file with the most distinct hits is the strongest candidate; one generic hit means little.
 
 ---
 
@@ -310,11 +384,13 @@ Windows_CUI
 
 PsExec.exe
 
-**Explanation:** The random name in Temp hid a renamed PsExec; the hash identified it.
+> [!NOTE]
+> **Explanation:** The random name in Temp hid a renamed PsExec; the hash identified it.
 
 ### Insight
 
-Hashes survive renaming. A legitimate admin tool in Temp under a random name is a strong signal.
+> [!TIP]
+> Hashes survive renaming. A legitimate admin tool in Temp under a random name is a strong signal.
 
 ---
 
@@ -359,11 +435,13 @@ fe1bc60a95b2c2d77cd5d232296a7fa4
 
 Cerber
 
-**Explanation:** Download history gave the entry file, the timeline showed the drop, and the hash and note identified the family.
+> [!NOTE]
+> **Explanation:** Download history gave the entry file, the timeline showed the drop, and the hash and note identified the family.
 
 ### Common Struggles
 
-- Long import times; wait before concluding data is missing
+> [!WARNING]
+> - Long import times; wait before concluding data is missing
 
 ---
 
@@ -406,5 +484,6 @@ Two ideas carried through: collect with the question in mind, and trust hashes o
 
 ### From a SOC / DFIR POV
 
-- Keep a standard collector ready on removable media
-- Review IOC specificity before sweeping many hosts
+> [!IMPORTANT]
+> - Keep a standard collector ready on removable media
+> - Review IOC specificity before sweeping many hosts

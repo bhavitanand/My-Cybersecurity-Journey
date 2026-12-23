@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-06-network-traffic-analysis-02-wireshark-the-basics.svg" alt="Wireshark: The Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Wireshark: The Basics
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Packet Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/wiresharkthebasics"><img src="https://cdn-images.tryhackme.com/room-icons/wiresharkthebasics-1785241455534.png" width="110" alt="Wireshark: The Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/wiresharkthebasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Open capture")
+    n1("Packet list")
+    n2("Details pane")
+    n3("Follow stream")
+    n4("Export objects")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Wireshark The Basics))
+    Introduction
+      Setup
+    Tool Overview
+      Interface
+    Packet Dissection
+      Layers
+    Packet Navigation
+      Finding things
+    Packet Filtering
+      Display filters
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -70,8 +134,9 @@ It shows packets and does not decide whether they are bad; that judgement is min
 
 `http1.pcapng`
 
-**Explanation:**  
-Used to follow along.
+> [!NOTE]
+> **Explanation:**  
+> Used to follow along.
 
 ---
 
@@ -79,20 +144,23 @@ Used to follow along.
 
 `Exercise.pcapng`
 
-**Explanation:**  
-The task capture.
+> [!NOTE]
+> **Explanation:**  
+> The task capture.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The tool shows, the analyst decides
 
 ---
 
 ### Common Struggles
 
-- Answering from the screenshot file and not the exercise file
+> [!WARNING]
+> - Answering from the screenshot file and not the exercise file
 
 ---
 
@@ -130,8 +198,9 @@ The list gives one line per packet, the details break the selected packet into l
 
 `TryHackMe_Wireshark_Demo`
 
-**Explanation:**  
-Read from the capture properties.
+> [!NOTE]
+> **Explanation:**  
+> Read from the capture properties.
 
 ---
 
@@ -139,8 +208,9 @@ Read from the capture properties.
 
 `58620`
 
-**Explanation:**  
-Shown in the properties and status bar.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the properties and status bar.
 
 ---
 
@@ -148,20 +218,23 @@ Shown in the properties and status bar.
 
 `f446de335565fb0b0ee5e5a3266703c778b2f3dfad7efeaeccb2da5641a6d6eb`
 
-**Explanation:**  
-Listed in the file properties.
+> [!NOTE]
+> **Explanation:**  
+> Listed in the file properties.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Note the file hash before anything else, it is evidence
 
 ---
 
 ### Common Struggles
 
-- Missing the comments stored inside the capture
+> [!WARNING]
+> - Missing the comments stored inside the capture
 
 ---
 
@@ -203,8 +276,9 @@ Break packet 38 down layer by layer.
 
 `eXtensible Markup Language`
 
-**Explanation:**  
-Shown as the application data.
+> [!NOTE]
+> **Explanation:**  
+> Shown as the application data.
 
 ---
 
@@ -212,8 +286,9 @@ Shown as the application data.
 
 `05/13/2004`
 
-**Explanation:**  
-From the Frame section.
+> [!NOTE]
+> **Explanation:**  
+> From the Frame section.
 
 ---
 
@@ -221,8 +296,9 @@ From the Frame section.
 
 `47`
 
-**Explanation:**  
-From the IP header.
+> [!NOTE]
+> **Explanation:**  
+> From the IP header.
 
 ---
 
@@ -230,8 +306,9 @@ From the IP header.
 
 `424`
 
-**Explanation:**  
-From the TCP section.
+> [!NOTE]
+> **Explanation:**  
+> From the TCP section.
 
 ---
 
@@ -239,20 +316,23 @@ From the TCP section.
 
 `9a01a-4696-7e354b00`
 
-**Explanation:**  
-From the HTTP headers.
+> [!NOTE]
+> **Explanation:**  
+> From the HTTP headers.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Every layer answers a different question about the same packet
 
 ---
 
 ### Common Struggles
 
-- Looking for a field in the wrong layer
+> [!WARNING]
+> - Looking for a field in the wrong layer
 
 ---
 
@@ -289,8 +369,9 @@ Search needs both the right input type (string, hex, regex) and the right pane, 
 
 `r4w8173`
 
-**Explanation:**  
-Found with a string search.
+> [!NOTE]
+> **Explanation:**  
+> Found with a string search.
 
 ---
 
@@ -298,8 +379,9 @@ Found with a string search.
 
 `911cd574a42865a956ccde2d04495ebf`
 
-**Explanation:**  
-The comment leads to exporting data and taking its `md5sum`.
+> [!NOTE]
+> **Explanation:**  
+> The comment leads to exporting data and taking its `md5sum`.
 
 ---
 
@@ -307,8 +389,9 @@ The comment leads to exporting data and taking its `md5sum`.
 
 `PACKETMASTER`
 
-**Explanation:**  
-Exported from the capture and read.
+> [!NOTE]
+> **Explanation:**  
+> Exported from the capture and read.
 
 ---
 
@@ -316,20 +399,23 @@ Exported from the capture and read.
 
 `1636`
 
-**Explanation:**  
-From the Warn category.
+> [!NOTE]
+> **Explanation:**  
+> From the Warn category.
 
 ---
 
 ### Common Struggles
 
-- Searching the wrong pane and finding nothing
-- Treating Expert Info as proof
+> [!WARNING]
+> - Searching the wrong pane and finding nothing
+> - Treating Expert Info as proof
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A packet comment is a good place to leave my reasoning
 
 ---
@@ -375,8 +461,9 @@ Right clicking a field builds the filter for me, which avoids syntax mistakes. F
 
 `http`
 
-**Explanation:**  
-Wireshark writes the protocol name.
+> [!NOTE]
+> **Explanation:**  
+> Wireshark writes the protocol name.
 
 ---
 
@@ -384,8 +471,9 @@ Wireshark writes the protocol name.
 
 `1089`
 
-**Explanation:**  
-Read from the status bar.
+> [!NOTE]
+> **Explanation:**  
+> Read from the status bar.
 
 ---
 
@@ -393,8 +481,9 @@ Read from the status bar.
 
 `3`
 
-**Explanation:**  
-Counted in the server response.
+> [!NOTE]
+> **Explanation:**  
+> Counted in the server response.
 
 ---
 
@@ -402,20 +491,23 @@ Counted in the server response.
 
 `Blad3`
 
-**Explanation:**  
-From the same response.
+> [!NOTE]
+> **Explanation:**  
+> From the same response.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Follow Stream turns packets back into a conversation
 
 ---
 
 ### Common Struggles
 
-- Forgetting to clear a filter after following a stream
+> [!WARNING]
+> - Forgetting to clear a filter after following a stream
 
 ---
 
@@ -439,13 +531,15 @@ These basics are what the next two Wireshark rooms build on.
 
 ### Insight
 
+> [!TIP]
 > Being quick at filtering matters more than knowing every menu
 
 ---
 
 ### Common Struggles
 
-- Forgetting a filter is still applied
+> [!WARNING]
+> - Forgetting a filter is still applied
 
 ---
 
@@ -475,5 +569,6 @@ Knowing where each feature lives saves time under pressure.
 
 ### From a SOC / DFIR POV
 
-- Record the capture hash for evidence integrity
-- Exported objects should be handled as potentially malicious
+> [!IMPORTANT]
+> - Record the capture hash for evidence integrity
+> - Exported objects should be handled as potentially malicious

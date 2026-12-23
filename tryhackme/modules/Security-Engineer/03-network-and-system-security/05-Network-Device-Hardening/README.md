@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-03-network-and-system-security-05-network-device-hardening.svg" alt="Network Device Hardening banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Network Device Hardening
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (OpenVPN, OpenWrt)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/networkdevicehardening"><img src="https://cdn-images.tryhackme.com/room-icons/5c89b6e357a2d77e2327ba5d1a0175af.png" width="110" alt="Network Device Hardening room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/networkdevicehardening"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,55 @@ It covers:
 - Watching rules, port forwards and scheduled jobs
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Remove unused services")
+    n1("Encrypted management")
+    n2("Strong VPN")
+    n3("Watch rules and jobs")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Network Device Hardening))
+    Introduction
+      Scope
+    Common Threats and Attack Vectors
+      What attackers do
+    Common Hardening Techniques
+      Baseline measures
+    Hardening VPNs
+      OpenVPN
+    Hardening Routers, Switches and Firewalls
+      OpenWrt
+    More Techniques
+      Rules and enterprise controls
+    Network Monitoring Tools
+      Visibility
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -93,8 +158,9 @@ Know what the devices face.
 
 `Network device`
 
-**Explanation:**  
-As opposed to an endpoint that uses them.
+> [!NOTE]
+> **Explanation:**  
+> As opposed to an endpoint that uses them.
 
 ---
 
@@ -102,20 +168,23 @@ As opposed to an endpoint that uses them.
 
 `Denial of Service`
 
-**Explanation:**  
-It targets availability.
+> [!NOTE]
+> **Explanation:**  
+> It targets availability.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A compromised device sees all the traffic through it
 
 ---
 
 ### Common Struggles
 
-- Forgetting devices in patching
+> [!WARNING]
+> - Forgetting devices in patching
 
 ---
 
@@ -159,8 +228,9 @@ Patch, disable unused services and ports, apply least privilege, change default 
 
 `B`
 
-**Explanation:**  
-FTP sends credentials and data in cleartext.
+> [!NOTE]
+> **Explanation:**  
+> FTP sends credentials and data in cleartext.
 
 ---
 
@@ -168,20 +238,23 @@ FTP sends credentials and data in cleartext.
 
 `Syslog`
 
-**Explanation:**  
-The standard for shipping device logs.
+> [!NOTE]
+> **Explanation:**  
+> The standard for shipping device logs.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Default credentials are the first thing tried
 
 ---
 
 ### Common Struggles
 
-- Keeping management open to the whole network
+> [!WARNING]
+> - Keeping management open to the whole network
 
 ---
 
@@ -231,8 +304,9 @@ The `cipher` directive picks the encryption, for example `AES-256-CBC` (AES, 256
 
 `THM{CIPHER_UPDATED_1101}`
 
-**Explanation:**  
-Shown after the lab detects the change.
+> [!NOTE]
+> **Explanation:**  
+> Shown after the lab detects the change.
 
 ---
 
@@ -240,8 +314,9 @@ Shown after the lab detects the change.
 
 `THM{AUTH_UPDATED_123}`
 
-**Explanation:**  
-Shown after the lab detects the change.
+> [!NOTE]
+> **Explanation:**  
+> Shown after the lab detects the change.
 
 ---
 
@@ -249,20 +324,23 @@ Shown after the lab detects the change.
 
 `1194`
 
-**Explanation:**  
-The `port` directive; it is OpenVPN's default.
+> [!NOTE]
+> **Explanation:**  
+> The `port` directive; it is OpenVPN's default.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A VPN with weak settings gives false confidence
 
 ---
 
 ### Common Struggles
 
-- Leaving old cipher options enabled
+> [!WARNING]
+> - Leaving old cipher options enabled
 
 ---
 
@@ -306,8 +384,9 @@ Correct time is what lets router logs be compared with other sources.
 
 `22`
 
-**Explanation:**  
-Shown under SSH Access.
+> [!NOTE]
+> **Explanation:**  
+> Shown under SSH Access.
 
 ---
 
@@ -315,8 +394,9 @@ Shown under SSH Access.
 
 `THM{SYSTEM101}`
 
-**Explanation:**  
-Read from the Notes field.
+> [!NOTE]
+> **Explanation:**  
+> Read from the Notes field.
 
 ---
 
@@ -324,8 +404,9 @@ Read from the Notes field.
 
 `64`
 
-**Explanation:**  
-Shown in the logging settings.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the logging settings.
 
 ---
 
@@ -333,20 +414,23 @@ Shown in the logging settings.
 
 `50`
 
-**Explanation:**  
-Listed on the Startup page.
+> [!NOTE]
+> **Explanation:**  
+> Listed on the Startup page.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Management access should come from known addresses only
 
 ---
 
 ### Common Struggles
 
-- Locking myself out by applying rules in the wrong order
+> [!WARNING]
+> - Locking myself out by applying rules in the wrong order
 
 ---
 
@@ -388,8 +472,9 @@ Review rules and add enterprise controls.
 
 `Allow-Ping`
 
-**Explanation:**  
-Listed under traffic rules.
+> [!NOTE]
+> **Explanation:**  
+> Listed under traffic rules.
 
 ---
 
@@ -397,8 +482,9 @@ Listed under traffic rules.
 
 `THM_PORT`
 
-**Explanation:**  
-Listed under port forwards.
+> [!NOTE]
+> **Explanation:**  
+> Listed under port forwards.
 
 ---
 
@@ -406,20 +492,23 @@ Listed under port forwards.
 
 `2.12.2-1`
 
-**Explanation:**  
-Shown in the Software page's package list.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the Software page's package list.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Every allowed path should have a reason
 
 ---
 
 ### Common Struggles
 
-- Never removing old rules
+> [!WARNING]
+> - Never removing old rules
 
 ---
 
@@ -455,22 +544,25 @@ Nagios, SolarWinds Network Performance Monitor, PRTG and Zabbix give real-time p
 
 `yea`
 
-**Explanation:**  
-Traffic and performance monitoring is their purpose.
+> [!NOTE]
+> **Explanation:**  
+> Traffic and performance monitoring is their purpose.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An unexplained port forward or cron job on a router is persistence until proven otherwise
 
 ---
 
 ### Common Struggles
 
-- Leaving default credentials on management interfaces
-- Choosing weaker ciphers or hashes for compatibility and forgetting
-- Not synchronising time
+> [!WARNING]
+> - Leaving default credentials on management interfaces
+> - Choosing weaker ciphers or hashes for compatibility and forgetting
+> - Not synchronising time
 
 ---
 
@@ -502,6 +594,7 @@ Hardening was mostly reading the configuration carefully and questioning each en
 
 ### From a SOC / DFIR POV
 
-- Include network device logs in the SIEM, not only endpoints
-- Compare running configuration against a backup to spot changes
-- VPN logins from unusual places deserve review
+> [!IMPORTANT]
+> - Include network device logs in the SIEM, not only endpoints
+> - Compare running configuration against a backup to spot changes
+> - VPN logins from unusual places deserve review

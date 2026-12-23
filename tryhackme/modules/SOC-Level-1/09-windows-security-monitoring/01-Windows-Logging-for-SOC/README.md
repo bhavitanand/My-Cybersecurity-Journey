@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-09-windows-security-monitoring-01-windows-logging-for-soc.svg" alt="Windows Logging for SOC banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Windows Logging for SOC
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Windows Log Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsloggingforsoc"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1748608724312" width="110" alt="Windows Logging for SOC room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsloggingforsoc"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Logon event")
+    n1("Logon ID")
+    n2("Process creation")
+    n3("Process ID")
+    n4("Child actions")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Windows Logging for SOC))
+    Introduction
+      Room goals
+    What Is Logged
+      EVTX and Event Viewer
+    Security Log Authentication
+      4624 and 4625
+    Security Log User Management
+      Accounts and groups
+    Sysmon Process Monitoring
+      Event ID 1
+    Sysmon Files and Network
+      IDs 3, 11, 13, 22
+    PowerShell Logging Commands
+      History file
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -77,20 +145,23 @@ Each row in Event Viewer has a time, a source and an **Event ID**; the details p
 
 `Security / 4624`
 
-**Explanation:**  
-4624 in the Security log records a successful logon.
+> [!NOTE]
+> **Explanation:**  
+> 4624 in the Security log records a successful logon.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Check what is being logged before concluding nothing happened
 
 ---
 
 ### Common Struggles
 
-- Looking in the wrong log channel
+> [!WARNING]
+> - Looking in the wrong log channel
 
 ---
 
@@ -123,8 +194,9 @@ Red flags: many different usernames (password spraying), many failures on one ac
 
 `10.10.53.248`
 
-**Explanation:**  
-The source of the repeated 4625 events.
+> [!NOTE]
+> **Explanation:**  
+> The source of the repeated 4625 events.
 
 ---
 
@@ -132,8 +204,9 @@ The source of the repeated 4625 events.
 
 `Administrator`
 
-**Explanation:**  
-A 4624 follows the failures on this account.
+> [!NOTE]
+> **Explanation:**  
+> A 4624 follows the failures on this account.
 
 ---
 
@@ -141,20 +214,23 @@ A 4624 follows the failures on this account.
 
 `0x183C36D`
 
-**Explanation:**  
-Taken from the 4624 with Logon Type 10.
+> [!NOTE]
+> **Explanation:**  
+> Taken from the 4624 with Logon Type 10.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Failures followed by one success is the pattern to find
 
 ---
 
 ### Common Struggles
 
-- Reading the workstation name from the type 10 event only
+> [!WARNING]
+> - Reading the workstation name from the type 10 event only
 
 ---
 
@@ -187,8 +263,9 @@ Each event has a **subject** (who did it), an **object** (who it was done to) an
 
 `svc_sysrestore`
 
-**Explanation:**  
-From the 4720 event. The name is chosen to look like a system account.
+> [!NOTE]
+> **Explanation:**  
+> From the 4720 event. The name is chosen to look like a system account.
 
 ---
 
@@ -196,8 +273,9 @@ From the 4720 event. The name is chosen to look like a system account.
 
 `Backup Operators, Remote Desktop Users`
 
-**Explanation:**  
-From the 4732 events.
+> [!NOTE]
+> **Explanation:**  
+> From the 4732 events.
 
 ---
 
@@ -205,20 +283,23 @@ From the 4732 events.
 
 `Yea`
 
-**Explanation:**  
-The account was created inside the attacker's RDP session.
+> [!NOTE]
+> **Explanation:**  
+> The account was created inside the attacker's RDP session.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The Logon ID ties a new account to the session that made it
 
 ---
 
 ### Common Struggles
 
-- Confusing the subject with the new account
+> [!WARNING]
+> - Confusing the subject with the new account
 
 ---
 
@@ -251,8 +332,9 @@ Check the image path (`C:\Temp`, `C:\Users\Public`), odd names, the hash, and wh
 
 `Google Chrome`
 
-**Explanation:**  
-Seen in the process creation events.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the process creation events.
 
 ---
 
@@ -260,8 +342,9 @@ Seen in the process creation events.
 
 `C:\Users\sarah.miller\Downloads\ckjg.exe`
 
-**Explanation:**  
-A randomly named executable in Downloads.
+> [!NOTE]
+> **Explanation:**  
+> A randomly named executable in Downloads.
 
 ---
 
@@ -269,20 +352,23 @@ A randomly named executable in Downloads.
 
 `http://gettsveriff.com/bgj3/ckjg.exe`
 
-**Explanation:**  
-Recorded by another Sysmon event tied to the downloaded file.
+> [!NOTE]
+> **Explanation:**  
+> Recorded by another Sysmon event tied to the downloaded file.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The parent often decides the verdict
 
 ---
 
 ### Common Struggles
 
-- Expecting 4688 to be enabled everywhere
+> [!WARNING]
+> - Expecting 4688 to be enabled everywhere
 
 ---
 
@@ -315,8 +401,9 @@ These do not carry the Logon ID or parent details, so take the `ProcessId` back 
 
 `C:\Users\sarah.miller\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\DeleteApp.url`
 
-**Explanation:**  
-A file in the Startup folder runs at login.
+> [!NOTE]
+> **Explanation:**  
+> A file in the Startup folder runs at login.
 
 ---
 
@@ -324,8 +411,9 @@ A file in the Startup folder runs at login.
 
 `193.46.217.4:7777`
 
-**Explanation:**  
-From the network connection event of the same process.
+> [!NOTE]
+> **Explanation:**  
+> From the network connection event of the same process.
 
 ---
 
@@ -333,20 +421,23 @@ From the network connection event of the same process.
 
 `hkfasfsafg.click`
 
-**Explanation:**  
-From the DNS query event.
+> [!NOTE]
+> **Explanation:**  
+> From the DNS query event.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > One process ID links the file, the registry change and the connection
 
 ---
 
 ### Common Struggles
 
-- Looking for a Logon ID in events that do not carry it
+> [!WARNING]
+> - Looking for a Logon ID in events that do not carry it
 
 ---
 
@@ -378,8 +469,9 @@ It is one file per user and survives reboots. It does not record output or the c
 
 `Get-ComputerInfo`
 
-**Explanation:**  
-The first line of the Administrator's history.
+> [!NOTE]
+> **Explanation:**  
+> The first line of the Administrator's history.
 
 ---
 
@@ -387,8 +479,9 @@ The first line of the Administrator's history.
 
 `May 18, 2025`
 
-**Explanation:**  
-Taken from the history file's properties.
+> [!NOTE]
+> **Explanation:**  
+> Taken from the history file's properties.
 
 ---
 
@@ -396,22 +489,25 @@ Taken from the history file's properties.
 
 `THM{it_was_me!}`
 
-**Explanation:**  
-It was in another local user's history file.
+> [!NOTE]
+> **Explanation:**  
+> It was in another local user's history file.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The account name `svc_sysrestore` shows why "it looks like a Windows thing" is not a safe verdict
 
 ---
 
 ### Common Struggles
 
-- Reading the workstation name from the type 10 event and not the type 3 before it
-- Forgetting that Event Viewer shows local time
-- Checking only one user's PowerShell history
+> [!WARNING]
+> - Reading the workstation name from the type 10 event and not the type 3 before it
+> - Forgetting that Event Viewer shows local time
+> - Checking only one user's PowerShell history
 
 ---
 
@@ -443,6 +539,7 @@ The room made sense once I followed one Logon ID and one Process ID through the 
 
 ### From a SOC / DFIR POV
 
-- Collect these logs centrally, since an attacker can clear them locally
-- Note the time zone before building a timeline
-- Treat every account the attacker touched as compromised
+> [!IMPORTANT]
+> - Collect these logs centrally, since an attacker can clear them locally
+> - Note the time zone before building a timeline
+> - Treat every account the attacker touched as compromised

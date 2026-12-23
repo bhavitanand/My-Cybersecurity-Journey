@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-introduction-to-windows-ir.svg" alt="Introduction to Windows IR banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Introduction to Windows IR
 
 **Path:** Stand-alone room (opening room of a Windows IR path)  
 **Module Type:** Theory with simulated customer calls and lab setup  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/introtowindowsir"><img src="https://cdn-images.tryhackme.com/room-icons/674d9727a22822c1eb46cb31-1787143758739" width="110" alt="Introduction to Windows IR room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/introtowindowsir"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -37,6 +53,54 @@ This room is about the organisational start of a Windows incident response engag
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("First call")
+    n1("Scope questions")
+    n2("Secure comms")
+    n3("Verify claims")
+    n4("Investigate Active Directory")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Introduction to Windows IR))
+    Welcome to Windows IR
+      Path overview
+    Room Introduction
+      Objectives
+    Meet OpenDoor LTD
+      Intro call
+    Organize DFIR Chat
+      War room, OPSEC, verification
+    Prepare DFIR Lab
+      Workstation and evidence storage
+    What's Next
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -64,11 +128,13 @@ No answer needed.
 
 ### Insight
 
-Learning the attacker's technique and its artefacts together is what makes detection possible.
+> [!TIP]
+> Learning the attacker's technique and its artefacts together is what makes detection possible.
 
 ### Common Struggles
 
-- Starting AD forensics without Windows and IR fundamentals
+> [!WARNING]
+> - Starting AD forensics without Windows and IR fundamentals
 
 ---
 
@@ -87,11 +153,13 @@ No answer needed.
 
 ### Insight
 
-External responders arrive with no network knowledge, so gathering context is the first technical step.
+> [!TIP]
+> External responders arrive with no network knowledge, so gathering context is the first technical step.
 
 ### Common Struggles
 
-- Wanting to open event logs before knowing what happened
+> [!WARNING]
+> - Wanting to open event logs before knowing what happened
 
 ---
 
@@ -142,15 +210,18 @@ hello.exe, DC-04
 
 BitDefender
 
-**Explanation:** This is what was claimed on the call; the next task shows it was wrong.
+> [!NOTE]
+> **Explanation:** This is what was claimed on the call; the next task shows it was wrong.
 
 ### Insight
 
-A call produces leads and claims, not facts.
+> [!TIP]
+> A call produces leads and claims, not facts.
 
 ### Common Struggles
 
-- Not everyone is on the call, so some answers have to be chased later
+> [!WARNING]
+> - Not everyone is on the call, so some answers have to be chased later
 
 ---
 
@@ -208,16 +279,19 @@ TrendMicro
 
 56-08-32
 
-**Explanation:** Only 15 protected hosts in a 2,500-user estate explains the silence from the EDR.
+> [!NOTE]
+> **Explanation:** Only 15 protected hosts in a 2,500-user estate explains the silence from the EDR.
 
 ### Insight
 
-Ask for evidence of a control (console export, host count), not confirmation that it exists.
+> [!TIP]
+> Ask for evidence of a control (console export, host count), not confirmation that it exists.
 
 ### Common Struggles
 
-- Using the same word with different meanings
-- Planning the response inside the compromised tenant
+> [!WARNING]
+> - Using the same word with different meanings
+> - Planning the response inside the compromised tenant
 
 ---
 
@@ -252,15 +326,18 @@ THM{happy_investigation!}
 
 DumpIt
 
-**Explanation:** DumpIt captures memory, which fits the order of volatility.
+> [!NOTE]
+> **Explanation:** DumpIt captures memory, which fits the order of volatility.
 
 ### Insight
 
-Evidence storage that silently quarantines samples can destroy the exhibit you were sent.
+> [!TIP]
+> Evidence storage that silently quarantines samples can destroy the exhibit you were sent.
 
 ### Common Struggles
 
-- Building the lab only after artefacts start arriving
+> [!WARNING]
+> - Building the lab only after artefacts start arriving
 
 ---
 
@@ -305,6 +382,7 @@ The EDR twist was the most useful part: a confident answer was wrong about both 
 
 ### From a SOC / DFIR POV
 
-- Know your real sensor coverage as a number
-- Agree an out-of-band channel before an incident
-- Log customer statements as unverified until checked
+> [!IMPORTANT]
+> - Know your real sensor coverage as a number
+> - Agree an out-of-band channel before an incident
+> - Log customer statements as unverified until checked

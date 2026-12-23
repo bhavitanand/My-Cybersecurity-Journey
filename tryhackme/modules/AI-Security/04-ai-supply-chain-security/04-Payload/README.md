@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-04-ai-supply-chain-security-04-payload.svg" alt="Payload banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Payload
 
 **Path:** AI Security  
 **Module Type:** Challenge (Incident Investigation)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/payload"><img src="https://cdn-images.tryhackme.com/room-icons/69650d18bb3fe8c456972924-1775819535086" width="110" alt="Payload room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/payload"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -38,6 +54,40 @@ It covers:
 - Evidence split across artefacts
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Incident timeline")
+    n1("Malicious pickle")
+    n2("Code on load")
+    n3("Lambda layer backdoor")
+    n4("Code at inference")
+    n5("Combined evidence")
+    n0 --> n1
+    n1 --> n2
+    n0 --> n3
+    n3 --> n4
+    n2 --> n5
+    n4 --> n5
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c2
+    class n4 c3
+    class n5 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -74,8 +124,9 @@ The model paths above are placeholders, and the script path is the one used in t
 
 `trustworthy-ai-lab`
 
-**Explanation:**  
-Recorded in `deployment.log`. The same fake publisher as in the attack vectors room.
+> [!NOTE]
+> **Explanation:**  
+> Recorded in `deployment.log`. The same fake publisher as in the attack vectors room.
 
 ---
 
@@ -83,8 +134,9 @@ Recorded in `deployment.log`. The same fake publisher as in the attack vectors r
 
 `21`
 
-**Explanation:**  
-Three weeks of dwell time.
+> [!NOTE]
+> **Explanation:**  
+> Three weeks of dwell time.
 
 ---
 
@@ -92,7 +144,8 @@ Three weeks of dwell time.
 
 `system`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `os.system` in the decompiled code.
 
 ---
@@ -101,8 +154,9 @@ Three weeks of dwell time.
 
 `hostname`
 
-**Explanation:**  
-Its output identifies the victim to the attacker.
+> [!NOTE]
+> **Explanation:**  
+> Its output identifies the victim to the attacker.
 
 ---
 
@@ -110,8 +164,9 @@ Its output identifies the victim to the attacker.
 
 `POST`
 
-**Explanation:**  
-Data was being sent out, not only fetched.
+> [!NOTE]
+> **Explanation:**  
+> Data was being sent out, not only fetched.
 
 ---
 
@@ -119,8 +174,9 @@ Data was being sent out, not only fetched.
 
 `manipulate_output`
 
-**Explanation:**  
-A Lambda backdoor waiting in the planned fix.
+> [!NOTE]
+> **Explanation:**  
+> A Lambda backdoor waiting in the planned fix.
 
 ---
 
@@ -128,22 +184,25 @@ A Lambda backdoor waiting in the planned fix.
 
 `THM{b4ckd00r_1n_pl41n_s1ght}`
 
-**Explanation:**  
-Assembled from both pieces of evidence.
+> [!NOTE]
+> **Explanation:**  
+> Assembled from both pieces of evidence.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Two artefacts that look separate can belong to one campaign
 
 ---
 
 ### Common Struggles
 
-- Analysing the model before establishing the timeline
-- Stopping once the production payload is found
-- Reading only one half of the split indicator
+> [!WARNING]
+> - Analysing the model before establishing the timeline
+> - Stopping once the production payload is found
+> - Reading only one half of the split indicator
 
 ---
 
@@ -172,7 +231,8 @@ The blocked connections raised the alarm, but the compromise had started three w
 
 ### From a SOC / DFIR POV
 
-- Block the domain and isolate the inference host
-- Treat data reachable from the host as exposed for the whole dwell time
-- Reject the candidate and block the publisher
-- Alert on outbound traffic from inference servers
+> [!IMPORTANT]
+> - Block the domain and isolate the inference host
+> - Treat data reachable from the host as exposed for the whole dwell time
+> - Reject the candidate and block the publisher
+> - Alert on outbound traffic from inference servers

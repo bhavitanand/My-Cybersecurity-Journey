@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../assets/banners/writeups.svg" alt="Writeups banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # Writeups
 
 This directory contains polished writeups documenting hands-on cybersecurity investigations, labs, and CTF-style exercises.

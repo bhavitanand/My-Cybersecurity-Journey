@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-13-siem-triage-for-soc-03-alert-triage-with-elastic.svg" alt="Alert Triage With Elastic banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Alert Triage With Elastic
 
 **Path:** SOC Level 1  
 **Module Type:** Practical (Alert Triage in Kibana)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/alerttriagewithelastic"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1760377023732" width="110" alt="Alert Triage With Elastic room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/alerttriagewithelastic"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Alert")
+    n1("Elastic search")
+    n2("Table of fields")
+    n3("Correlate Sysmon and Security")
+    n4("Timeline")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Alert Triage With Elastic))
+    Introduction
+      Lab setup
+    Scenario Briefing
+      Data view
+    Investigating Web Attacks
+      IIS logs
+    Uncovering Account Activity
+      4624, 4720
+    Exposing Command Execution
+      Sysmon and PowerShell
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -75,8 +139,9 @@ Starting wide shows how much data there is and which fields exist before any fil
 
 `1467`
 
-**Explanation:**  
-Total hits with no filter.
+> [!NOTE]
+> **Explanation:**  
+> Total hits with no filter.
 
 ---
 
@@ -84,20 +149,23 @@ Total hits with no filter.
 
 `203.0.113.55`
 
-**Explanation:**  
-The address behind the web alerts.
+> [!NOTE]
+> **Explanation:**  
+> The address behind the web alerts.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An empty result is often a time range problem
 
 ---
 
 ### Common Struggles
 
-- Filtering before looking at the fields
+> [!WARNING]
+> - Filtering before looking at the fields
 
 ---
 
@@ -133,8 +201,9 @@ Two alerts from one client minutes apart should be read together: the first expl
 
 `3`
 
-**Explanation:**  
-Count after filtering on method and page.
+> [!NOTE]
+> **Explanation:**  
+> Count after filtering on method and page.
 
 ---
 
@@ -142,8 +211,9 @@ Count after filtering on method and page.
 
 `python-requests/2.25.1`
 
-**Explanation:**  
-A script, not a browser.
+> [!NOTE]
+> **Explanation:**  
+> A script, not a browser.
 
 ---
 
@@ -151,8 +221,9 @@ A script, not a browser.
 
 `20`
 
-**Explanation:**  
-Each is a command sent to the shell.
+> [!NOTE]
+> **Explanation:**  
+> Each is a command sent to the shell.
 
 ---
 
@@ -160,20 +231,23 @@ Each is a command sent to the shell.
 
 `hostname`
 
-**Explanation:**  
-Read from the URL at that timestamp.
+> [!NOTE]
+> **Explanation:**  
+> Read from the URL at that timestamp.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Link alerts by source and time
 
 ---
 
 ### Common Struggles
 
-- Triaging each alert in isolation
+> [!WARNING]
+> - Triaging each alert in isolation
 
 ---
 
@@ -210,8 +284,9 @@ The same external address in a Windows logon event turns a web incident into hos
 
 `17166`
 
-**Explanation:**  
-Taken from the expanded event.
+> [!NOTE]
+> **Explanation:**  
+> Taken from the expanded event.
 
 ---
 
@@ -219,8 +294,9 @@ Taken from the expanded event.
 
 `964`
 
-**Explanation:**  
-From the event at that time.
+> [!NOTE]
+> **Explanation:**  
+> From the event at that time.
 
 ---
 
@@ -228,8 +304,9 @@ From the event at that time.
 
 `4720`
 
-**Explanation:**  
-User account creation.
+> [!NOTE]
+> **Explanation:**  
+> User account creation.
 
 ---
 
@@ -237,20 +314,23 @@ User account creation.
 
 `svc_backup`
 
-**Explanation:**  
-Named like a service account.
+> [!NOTE]
+> **Explanation:**  
+> Named like a service account.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Out of hours plus a known bad source settles it
 
 ---
 
 ### Common Struggles
 
-- Accepting "maybe the admin started early" without checking the source
+> [!WARNING]
+> - Accepting "maybe the admin started early" without checking the source
 
 ---
 
@@ -284,8 +364,9 @@ The account was added to three groups, then discovery ran in PowerShell. `Rar.ex
 
 `net localgroup "Remote Desktop Users" svc_backup /add`
 
-**Explanation:**  
-From the command line of the child process.
+> [!NOTE]
+> **Explanation:**  
+> From the command line of the child process.
 
 ---
 
@@ -293,8 +374,9 @@ From the command line of the child process.
 
 `17254`
 
-**Explanation:**  
-The matching security group event.
+> [!NOTE]
+> **Explanation:**  
+> The matching security group event.
 
 ---
 
@@ -302,8 +384,9 @@ The matching security group event.
 
 `net group "Domain Admins" /domain`
 
-**Explanation:**  
-Looking for the most privileged domain accounts.
+> [!NOTE]
+> **Explanation:**  
+> Looking for the most privileged domain accounts.
 
 ---
 
@@ -311,22 +394,25 @@ Looking for the most privileged domain accounts.
 
 `finance_it_archive.rar`
 
-**Explanation:**  
-Data staged for removal.
+> [!NOTE]
+> **Explanation:**  
+> Data staged for removal.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The most worrying step, archiving finance data, was the one without an alert
 
 ---
 
 ### Common Struggles
 
-- Querying with the wrong time range
-- Confusing `winlog.record_id` with the event ID
-- Sorting newest first and reading the story backwards
+> [!WARNING]
+> - Querying with the wrong time range
+> - Confusing `winlog.record_id` with the event ID
+> - Sorting newest first and reading the story backwards
 
 ---
 
@@ -358,6 +444,7 @@ Each alert alone could be argued with. Together they were one intrusion.
 
 ### From a SOC / DFIR POV
 
-- Escalate as one incident rather than separate alerts
-- Patch Exchange, remove the shell and the account
-- Check whether the archive left the network
+> [!IMPORTANT]
+> - Escalate as one incident rather than separate alerts
+> - Patch Exchange, remove the shell and the account
+> - Check whether the archive left the network

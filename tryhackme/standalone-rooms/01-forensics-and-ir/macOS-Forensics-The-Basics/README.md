@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-macos-forensics-the-basics.svg" alt="macOS Forensics: The Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: macOS Forensics: The Basics
 
 **Path:** Stand-alone room (Digital Forensics)  
 **Module Type:** Mixed (theory plus mounting a disk image)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/macosforensicsbasics"><img src="https://cdn-images.tryhackme.com/room-icons/61306d87a330ed00419e22e7-1738081530805" width="110" alt="macOS Forensics: The Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/macosforensicsbasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -39,6 +55,60 @@ The room explains what makes a Mac different to investigate: its history from HF
 - Read-only analysis on Linux
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("APFS container")
+    n1("Volumes share space")
+    n2("Domains")
+    n3("plist settings")
+    n4("Protected by FileVault and SIP")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((macOS Forensics The Basics))
+    Introduction
+      Objectives
+    History of macOS
+      Lineage
+    HFS+
+      Structure and limits
+    APFS
+      Features and containers
+    Directories and Domains
+      Layout
+    File Formats
+      plist, app, dmg, kext, dylib, xar
+    Acquisition Challenges
+      Encryption, SIP, FDA
+    Mounting APFS
+      apfs-fuse
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -88,7 +158,8 @@ APFS
 
 ### Insight
 
-The Unix lineage means Linux habits carry over to paths, permissions and shells.
+> [!TIP]
+> The Unix lineage means Linux habits carry over to paths, permissions and shells.
 
 ---
 
@@ -128,7 +199,8 @@ Catalog file
 
 ### Insight
 
-One-second resolution limits how precisely HFS+ events can be ordered.
+> [!TIP]
+> One-second resolution limits how precisely HFS+ events can be ordered.
 
 ---
 
@@ -159,11 +231,13 @@ diskutil apfs list
 
 ### Insight
 
-Snapshots can preserve files as they were before deletion, so list them early.
+> [!TIP]
+> Snapshots can preserve files as they were before deletion, so list them early.
 
 ### Common Struggles
 
-- Reading per-volume capacity as partition size
+> [!WARNING]
+> - Reading per-volume capacity as partition size
 
 ---
 
@@ -201,7 +275,8 @@ User
 
 ### Insight
 
-`~/Library` is hidden by default and holds much of what an examiner wants.
+> [!TIP]
+> `~/Library` is hidden by default and holds much of what an examiner wants.
 
 ---
 
@@ -235,7 +310,8 @@ Property lists record settings and history for the OS and apps, so they answer m
 
 ### Insight
 
-A user approving a third-party kext is a significant, deliberate action worth explaining in a timeline.
+> [!TIP]
+> A user approving a third-party kext is a significant, deliberate action worth explaining in a timeline.
 
 ---
 
@@ -270,11 +346,13 @@ csrutil disable
 
 ### Insight
 
-Powering a Mac off can turn an accessible volume into a locked one. Establish password and key availability first.
+> [!TIP]
+> Powering a Mac off can turn an accessible volume into a locked one. Establish password and key availability first.
 
 ### Common Struggles
 
-- Planning a classic dead-box acquisition
+> [!WARNING]
+> - Planning a classic dead-box acquisition
 
 ---
 
@@ -313,11 +391,13 @@ creds.txt
 
 ### Insight
 
-An empty `Users` folder usually means the wrong volume, not wiped data.
+> [!TIP]
+> An empty `Users` folder usually means the wrong volume, not wiped data.
 
 ### Common Struggles
 
-- Mounting the system volume and concluding the image is empty
+> [!WARNING]
+> - Mounting the system volume and concluding the image is empty
 
 ---
 
@@ -351,6 +431,7 @@ Acquisition, not analysis, is the main difficulty with Macs.
 
 ### From a SOC / DFIR POV
 
-- Ensure managed Macs escrow FileVault recovery keys before any incident
-- Do not shut down a seized unlocked Mac without a decision on keys
-- Plaintext credential files remain a finding on any platform
+> [!IMPORTANT]
+> - Ensure managed Macs escrow FileVault recovery keys before any incident
+> - Do not shut down a seized unlocked Mac without a decision on keys
+> - Plaintext credential files remain a finding on any platform

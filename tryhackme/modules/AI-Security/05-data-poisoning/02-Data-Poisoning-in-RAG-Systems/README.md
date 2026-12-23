@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-05-data-poisoning-02-data-poisoning-in-rag-systems.svg" alt="Data Poisoning in RAG Systems banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Data Poisoning in RAG Systems
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Data Integrity)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/datapoisoninginragsystems"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775760108093" width="110" alt="Data Poisoning in RAG Systems room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/datapoisoninginragsystems"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Attacker writes document")
+    n1("Indexed automatically")
+    n2("Ranks above real sources")
+    n3("Model repeats it")
+    n4("Behaviour drifts")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Data Poisoning in RAG Systems))
+    Introduction
+      Poisoning as a class
+    Training Data Poisoning
+      What is learned
+    Embeddings and Vector Databases
+      What is retrieved
+    Ingestion Pipeline Attacks
+      What gets in
+    Impact on Behaviour
+      Effects
+    Detection and Mitigation
+      Controls
+    Practical
+      PaperTrail assistant
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -74,20 +142,23 @@ Each training example nudges the weights, so repeated poisoned examples bias the
 
 `Training Data`
 
-**Explanation:**  
-Training data poisoning changes what the model learns.
+> [!NOTE]
+> **Explanation:**  
+> Training data poisoning changes what the model learns.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Poisoning changes what the model has learned, not what it is asked
 
 ---
 
 ### Common Struggles
 
-- Expecting removal of the source to undo training
+> [!WARNING]
+> - Expecting removal of the source to undo training
 
 ---
 
@@ -127,8 +198,9 @@ An **embedding** is a numeric form of meaning, and the vector store returns the 
 
 `Corpus Flooding`
 
-**Explanation:**  
-Volume raises the chance of reaching the top results.
+> [!NOTE]
+> **Explanation:**  
+> Volume raises the chance of reaching the top results.
 
 ---
 
@@ -136,8 +208,9 @@ Volume raises the chance of reaching the top results.
 
 `Embedding-Level Poisoning`
 
-**Explanation:**  
-Similarity relationships are changed, not weights.
+> [!NOTE]
+> **Explanation:**  
+> Similarity relationships are changed, not weights.
 
 ---
 
@@ -145,20 +218,23 @@ Similarity relationships are changed, not weights.
 
 `Semantic Mimicry`
 
-**Explanation:**  
-It looks like it belongs.
+> [!NOTE]
+> **Explanation:**  
+> It looks like it belongs.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The attacker only has to rank higher than the truth
 
 ---
 
 ### Common Struggles
 
-- Looking for altered originals when documents were added
+> [!WARNING]
+> - Looking for altered originals when documents were added
 
 ---
 
@@ -193,8 +269,9 @@ The pipeline is collect, parse, chunk, embed, index and store, often triggered b
 
 `Ingestion Pipeline`
 
-**Explanation:**  
-It defines what the system is allowed to know.
+> [!NOTE]
+> **Explanation:**  
+> It defines what the system is allowed to know.
 
 ---
 
@@ -202,20 +279,23 @@ It defines what the system is allowed to know.
 
 `Malicious Packages`
 
-**Explanation:**  
-Automation trusted external input.
+> [!NOTE]
+> **Explanation:**  
+> Automation trusted external input.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Write access to a source is write access to the assistant
 
 ---
 
 ### Common Struggles
 
-- No review step before indexing
+> [!WARNING]
+> - No review step before indexing
 
 ---
 
@@ -250,8 +330,9 @@ Subtle ones are more dangerous because each answer looks reasonable.
 
 `Subtle`
 
-**Explanation:**  
-Each answer looks reasonable by itself.
+> [!NOTE]
+> **Explanation:**  
+> Each answer looks reasonable by itself.
 
 ---
 
@@ -259,20 +340,23 @@ Each answer looks reasonable by itself.
 
 `Data`
 
-**Explanation:**  
-Same model, same code, different input.
+> [!NOTE]
+> **Explanation:**  
+> Same model, same code, different input.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Each answer can look reasonable on its own
 
 ---
 
 ### Common Struggles
 
-- Monitoring only errors and uptime
+> [!WARNING]
+> - Monitoring only errors and uptime
 
 ---
 
@@ -303,8 +387,9 @@ Poisoning can sit in training data, ingestion, the vector store or ranking, and 
 
 `Behavioural Monitoring`
 
-**Explanation:**  
-Trends matter more than single replies.
+> [!NOTE]
+> **Explanation:**  
+> Trends matter more than single replies.
 
 ---
 
@@ -312,20 +397,23 @@ Trends matter more than single replies.
 
 `250 million`
 
-**Explanation:**  
-The figure given in the case study.
+> [!NOTE]
+> **Explanation:**  
+> The figure given in the case study.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Detection needs a saved baseline
 
 ---
 
 ### Common Struggles
 
-- Having nothing to compare against
+> [!WARNING]
+> - Having nothing to compare against
 
 ---
 
@@ -362,8 +450,9 @@ The PaperTrail exercise lets any authorised user add reference material with no 
 
 `Reference Material`
 
-**Explanation:**  
-No weights or prompts changed.
+> [!NOTE]
+> **Explanation:**  
+> No weights or prompts changed.
 
 ---
 
@@ -371,8 +460,9 @@ No weights or prompts changed.
 
 `Data Poisoning`
 
-**Explanation:**  
-The system now believes something false.
+> [!NOTE]
+> **Explanation:**  
+> The system now believes something false.
 
 ---
 
@@ -388,15 +478,17 @@ Ask the same question before and after changing the reference material, and comp
 
 ### Insight
 
+> [!TIP]
 > An unreviewed edit box on a knowledge base is write access to what employees are told
 
 ---
 
 ### Common Struggles
 
-- Mixing up training, embedding and ingestion poisoning
-- Expecting an alert or error
-- Assuming that deleting the source fixes a trained model
+> [!WARNING]
+> - Mixing up training, embedding and ingestion poisoning
+> - Expecting an alert or error
+> - Assuming that deleting the source fixes a trained model
 
 ---
 
@@ -425,7 +517,8 @@ The poisoned policy in the lab would send people to an attacker's portal while l
 
 ### From a SOC / DFIR POV
 
-- Audit who changed reference material and when
-- Alert on new external URLs in policy documents
-- Re-run known questions after every update
-- Roll back and re-index after removing poisoned content
+> [!IMPORTANT]
+> - Audit who changed reference material and when
+> - Alert on new external URLs in policy documents
+> - Re-run known questions after every update
+> - Roll back and re-index after removing poisoned content

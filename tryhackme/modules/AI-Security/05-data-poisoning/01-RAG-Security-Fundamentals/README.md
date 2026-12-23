@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-05-data-poisoning-01-rag-security-fundamentals.svg" alt="RAG Security Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: RAG Security Fundamentals
 
 **Path:** AI Security  
 **Module Type:** Theory (Retrieval-Augmented Generation)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/ragsecurityfundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775760083206" width="110" alt="RAG Security Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/ragsecurityfundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,59 @@ It covers:
 - Output drift
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Question")
+    n1("Embedding")
+    n2("Vector search")
+    n3("Retrieved chunks")
+    n4("LLM answer")
+    n5("Poisoned document")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n5 --> n2
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+    class n5 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((RAG Security Fundamentals))
+    Introduction
+      Room goals
+    RAG Architecture
+      Components
+    Attack Surface
+      Four stages
+    Retrieval Abuse
+      Context manipulation
+    Failure Scenarios
+      Cases
+    Defensive Considerations
+      Controls
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -96,8 +165,9 @@ The application hands retrieved text to the model alongside the user's input, an
 
 `Embeddings`
 
-**Explanation:**  
-Similar meanings sit close together.
+> [!NOTE]
+> **Explanation:**  
+> Similar meanings sit close together.
 
 ---
 
@@ -105,20 +175,23 @@ Similar meanings sit close together.
 
 `Retriever`
 
-**Explanation:**  
-It decides what the model gets to see.
+> [!NOTE]
+> **Explanation:**  
+> It decides what the model gets to see.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Whoever controls the documents influences the answers
 
 ---
 
 ### Common Struggles
 
-- Thinking RAG retrains the model
+> [!WARNING]
+> - Thinking RAG retrains the model
 
 ---
 
@@ -159,8 +232,9 @@ Identify the weakness at each stage.
 
 `Retrieval`
 
-**Explanation:**  
-It happens automatically and out of the user's sight.
+> [!NOTE]
+> **Explanation:**  
+> It happens automatically and out of the user's sight.
 
 ---
 
@@ -168,20 +242,23 @@ It happens automatically and out of the user's sight.
 
 `Context`
 
-**Explanation:**  
-A vector does not record who wrote or approved the text.
+> [!NOTE]
+> **Explanation:**  
+> A vector does not record who wrote or approved the text.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Context loses information about who may see it
 
 ---
 
 ### Common Struggles
 
-- Assuming permissions survive embedding
+> [!WARNING]
+> - Assuming permissions survive embedding
 
 ---
 
@@ -215,8 +292,9 @@ Detection is hard because answers read well and logs only show that relevant doc
 
 `Active Manipulation`
 
-**Explanation:**  
-The content is designed around the queries.
+> [!NOTE]
+> **Explanation:**  
+> The content is designed around the queries.
 
 ---
 
@@ -224,20 +302,23 @@ The content is designed around the queries.
 
 `Semantic Relevance`
 
-**Explanation:**  
-Intent and trust are not part of the score.
+> [!NOTE]
+> **Explanation:**  
+> Intent and trust are not part of the score.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Ranking well is not the same as being true
 
 ---
 
 ### Common Struggles
 
-- Trusting the top result
+> [!WARNING]
+> - Trusting the top result
 
 ---
 
@@ -268,20 +349,23 @@ Learn from failures, including ones with no attacker.
 
 `Retrieval Pipeline`
 
-**Explanation:**  
-No lifecycle or freshness control over what was retrieved.
+> [!NOTE]
+> **Explanation:**  
+> No lifecycle or freshness control over what was retrieved.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > These are governance failures as much as technical ones
 
 ---
 
 ### Common Struggles
 
-- Blaming the model for bad sources
+> [!WARNING]
+> - Blaming the model for bad sources
 
 ---
 
@@ -314,8 +398,9 @@ Detection is hard because poisoned content looks legitimate, so watch behaviour 
 
 `Behavioural`
 
-**Explanation:**  
-The system's behaviour over time is what gives it away.
+> [!NOTE]
+> **Explanation:**  
+> The system's behaviour over time is what gives it away.
 
 ---
 
@@ -323,23 +408,26 @@ The system's behaviour over time is what gives it away.
 
 `Gradual Influence`
 
-**Explanation:**  
-Misleading data shifts answers slowly.
+> [!NOTE]
+> **Explanation:**  
+> Misleading data shifts answers slowly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A RAG system can cause harm while working exactly as designed
 
 ---
 
 ### Common Struggles
 
-- Assuming internal documents are safe
-- Confusing retrieval abuse with direct prompt injection
-- Forgetting to remove outdated documents from the index
-- The OWASP names in this room's conclusion do not all match the 2025 list used in [Securing AI Systems](../../02-secure-ai-systems/01-Securing-AI-Systems), so check them before quoting
+> [!WARNING]
+> - Assuming internal documents are safe
+> - Confusing retrieval abuse with direct prompt injection
+> - Forgetting to remove outdated documents from the index
+> - The OWASP names in this room's conclusion do not all match the 2025 list used in [Securing AI Systems](../../02-secure-ai-systems/01-Securing-AI-Systems), so check them before quoting
 
 ---
 
@@ -369,7 +457,8 @@ The model is the last part of this chain, and most of the control sits before it
 
 ### From a SOC / DFIR POV
 
-- Log which document IDs fed each answer
-- Check recent changes to documents behind a bad answer
-- Alert on one document dominating retrieval
-- Keep document history for reconstruction
+> [!IMPORTANT]
+> - Log which document IDs fed each answer
+> - Check recent changes to documents behind a bad answer
+> - Alert on one document dominating retrieval
+> - Keep document history for reconstruction

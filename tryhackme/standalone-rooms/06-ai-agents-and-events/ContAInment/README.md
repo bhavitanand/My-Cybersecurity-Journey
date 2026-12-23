@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-06-ai-agents-and-events-containment.svg" alt="ContAInment banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: ContAInment
 
 **Path:** Stand-alone room (AI-assisted incident response challenge)  
 **Module Type:** Challenge  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/containment"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775756760371" width="110" alt="ContAInment room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/containment"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -32,6 +48,33 @@ An incident at a defence contractor, West Tech: unusual traffic from a senior re
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Initial access")
+    n1("Exfiltration")
+    n2("Encryption")
+    n3("Recovery")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -58,12 +101,14 @@ thm{23,82,20,17,53}
 
 ### Insight
 
-An assistant with access to the host reads attacker-written files too, so its conclusions need checking against the raw evidence.
+> [!TIP]
+> An assistant with access to the host reads attacker-written files too, so its conclusions need checking against the raw evidence.
 
 ### Common Struggles
 
-- Asking the assistant broad questions instead of giving it specific file paths
-- Accepting its summary without verification
+> [!WARNING]
+> - Asking the assistant broad questions instead of giving it specific file paths
+> - Accepting its summary without verification
 
 ---
 
@@ -89,5 +134,6 @@ Connects the AI security rooms with ordinary incident response.
 
 ### From a SOC / DFIR POV
 
-- Preserve evidence before running recovery steps
-- Decide what data an AI assistant is allowed to see in a sensitive environment
+> [!IMPORTANT]
+> - Preserve evidence before running recovery steps
+> - Decide what data an AI assistant is allowed to see in a sensitive environment

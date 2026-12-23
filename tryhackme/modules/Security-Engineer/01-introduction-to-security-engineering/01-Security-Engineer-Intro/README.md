@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-01-introduction-to-security-engineering-01-security-engineer-intro.svg" alt="Security Engineer Intro banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Security Engineer Intro
 
 **Path:** Security Engineer  
 **Module Type:** Concept (Role Overview)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/securityengineerintro"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735574726440" width="110" alt="Security Engineer Intro room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/securityengineerintro"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,56 @@ It covers:
 - Business objectives against security
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Asset inventory")
+    n1("Policies")
+    n2("Secure by design")
+    n3("Risk decision")
+    n4("Business goals")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Security Engineer Intro))
+    Introduction
+      Learning objectives
+    What is a Security Engineer?
+      Need, role and qualifications
+    Core Responsibilities
+      Assets, policies, design, assurance
+    Continuous Improvement
+      Awareness, risk, change, compliance
+    Additional Roles
+      Tooling, exercises, crisis planning
+    Walking in Their Shoes
+      Decision exercise
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -98,20 +164,23 @@ The job is loosely defined and differs between companies. What stays the same is
 
 `Security engineer`
 
-**Explanation:**  
-Keeping risk to a minimum is listed as a core duty of the role.
+> [!NOTE]
+> **Explanation:**  
+> Keeping risk to a minimum is listed as a core duty of the role.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The role reduces risk, it cannot remove it
 
 ---
 
 ### Common Struggles
 
-- Confusing engineering work with day to day alert triage
+> [!WARNING]
+> - Confusing engineering work with day to day alert triage
 
 ---
 
@@ -158,8 +227,9 @@ A secure design is the start. An attacker needs only one gap, so assessments, au
 
 `Asset inventory`
 
-**Explanation:**  
-The inventory is the record of what exists and who is responsible for it.
+> [!NOTE]
+> **Explanation:**  
+> The inventory is the record of what exists and who is responsible for it.
 
 ---
 
@@ -167,8 +237,9 @@ The inventory is the record of what exists and who is responsible for it.
 
 `Exceptions`
 
-**Explanation:**  
-An exception is a deliberate, reviewed departure from policy, ideally paired with steps that reduce the added risk.
+> [!NOTE]
+> **Explanation:**  
+> An exception is a deliberate, reviewed departure from policy, ideally paired with steps that reduce the added risk.
 
 ---
 
@@ -176,20 +247,23 @@ An exception is a deliberate, reviewed departure from policy, ideally paired wit
 
 `Secure by design`
 
-**Explanation:**  
-Building security in from the start is cheaper than retrofitting it after problems appear.
+> [!NOTE]
+> **Explanation:**  
+> Building security in from the start is cheaper than retrofitting it after problems appear.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An exception is a recorded decision, not a quiet workaround
 
 ---
 
 ### Common Struggles
 
-- Securing systems that are not in any inventory
+> [!WARNING]
+> - Securing systems that are not in any inventory
 
 ---
 
@@ -236,8 +310,9 @@ Depending on industry, clients and location an organisation may fall under PCI D
 
 `humans`
 
-**Explanation:**  
-People can be tricked or make mistakes, which is why awareness work is ongoing.
+> [!NOTE]
+> **Explanation:**  
+> People can be tricked or make mistakes, which is why awareness work is ongoing.
 
 ---
 
@@ -245,20 +320,23 @@ People can be tricked or make mistakes, which is why awareness work is ongoing.
 
 `Change management`
 
-**Explanation:**  
-Reviewing changes before release, such as a new e-commerce module, keeps new weaknesses out.
+> [!NOTE]
+> **Explanation:**  
+> Reviewing changes before release, such as a new e-commerce module, keeps new weaknesses out.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Security decays unless changes are controlled
 
 ---
 
 ### Common Struggles
 
-- Treating hardening as a one time task
+> [!WARNING]
+> - Treating hardening as a one time task
 
 ---
 
@@ -297,8 +375,9 @@ A tabletop exercise changes nothing on any system. Its value is finding the step
 
 `Tabletop exercise`
 
-**Explanation:**  
-It is a discussion-based rehearsal, so gaps in roles and playbooks show up without touching live systems.
+> [!NOTE]
+> **Explanation:**  
+> It is a discussion-based rehearsal, so gaps in roles and playbooks show up without touching live systems.
 
 ---
 
@@ -306,20 +385,23 @@ It is a discussion-based rehearsal, so gaps in roles and playbooks show up witho
 
 `Business Continuity`
 
-**Explanation:**  
-Management's first concern is keeping the business operating.
+> [!NOTE]
+> **Explanation:**  
+> Management's first concern is keeping the business operating.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A plan that was never rehearsed is a guess
 
 ---
 
 ### Common Struggles
 
-- Mixing up business continuity with incident response
+> [!WARNING]
+> - Mixing up business continuity with incident response
 
 ---
 
@@ -350,22 +432,25 @@ The room's point is that the most secure computer is one that is switched off an
 
 `THM{S3CUR1TY_3NG1N33R5_R0CK}`
 
-**Explanation:**  
-Shown after completing the decision exercise.
+> [!NOTE]
+> **Explanation:**  
+> Shown after completing the decision exercise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Security that stops the business working is not a successful design
 
 ---
 
 ### Common Struggles
 
-- Treating the role as only managing tools
-- Expecting every risk to be removed rather than mitigated or accepted
-- Writing policy exceptions with no compensating controls
+> [!WARNING]
+> - Treating the role as only managing tools
+> - Expecting every risk to be removed rather than mitigated or accepted
+> - Writing policy exceptions with no compensating controls
 
 ---
 
@@ -396,6 +481,7 @@ This room framed the rest of the path: the job is deciding which risks matter an
 
 ### From a SOC / DFIR POV
 
-- An accurate asset inventory is what turns an unknown IP in an alert into an owner and a priority
-- Approved exceptions should be visible to analysts, or they look like violations
-- Tabletop exercises expose missing playbooks before a real incident does
+> [!IMPORTANT]
+> - An accurate asset inventory is what turns an unknown IP in an alert into an owner and a priority
+> - Approved exceptions should be visible to analysts, or they look like violations
+> - Tabletop exercises expose missing playbooks before a real incident does

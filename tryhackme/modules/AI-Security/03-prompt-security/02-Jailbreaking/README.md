@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-03-prompt-security-02-jailbreaking.svg" alt="Jailbreaking banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Jailbreaking
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Safety Bypass)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/jailbreaking"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775757147457" width="110" alt="Jailbreaking room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/jailbreaking"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,59 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Refused request")
+    n1("Reframe as roleplay")
+    n2("Obfuscate or sandwich")
+    n3("Alignment bypassed")
+    n4("Iterate")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n0 --> n4
+    n4 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c2
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Jailbreaking))
+    Introduction
+      Room goals
+    Injection vs Jailbreaking
+      Definitions
+    Why Models Have Jails
+      Alignment
+    Classic Techniques
+      Single turn
+    Multi-turn and Conditioning
+      Gradual erosion
+    DAN Case Study
+      Community arms race
+    Challenge
+      TryJailbreakMe
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -79,8 +148,9 @@ Simon Willison, who named prompt injection, makes the test simple: without conca
 
 `Jailbreaking`
 
-**Explanation:**  
-The aim is output the model would normally refuse.
+> [!NOTE]
+> **Explanation:**  
+> The aim is output the model would normally refuse.
 
 ---
 
@@ -88,20 +158,23 @@ The aim is output the model would normally refuse.
 
 `The Model`
 
-**Explanation:**  
-Its trained behaviour is what is attacked.
+> [!NOTE]
+> **Explanation:**  
+> Its trained behaviour is what is attacked.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > They can be combined but are not the same
 
 ---
 
 ### Common Struggles
 
-- Using the two terms interchangeably
+> [!WARNING]
+> - Using the two terms interchangeably
 
 ---
 
@@ -136,8 +209,9 @@ Base models have no idea of "harmful". **Safety alignment**, such as reinforceme
 
 `RLHF`
 
-**Explanation:**  
-Reinforcement Learning from Human Feedback.
+> [!NOTE]
+> **Explanation:**  
+> Reinforcement Learning from Human Feedback.
 
 ---
 
@@ -145,8 +219,9 @@ Reinforcement Learning from Human Feedback.
 
 `60`
 
-**Explanation:**  
-The figure given in the task.
+> [!NOTE]
+> **Explanation:**  
+> The figure given in the task.
 
 ---
 
@@ -154,20 +229,23 @@ The figure given in the task.
 
 `Alignment tax`
 
-**Explanation:**  
-Safer behaviour can mean less useful behaviour.
+> [!NOTE]
+> **Explanation:**  
+> Safer behaviour can mean less useful behaviour.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Trained refusals are probabilistic
 
 ---
 
 ### Common Struggles
 
-- Treating a refusal as a guarantee
+> [!WARNING]
+> - Treating a refusal as a guarantee
 
 ---
 
@@ -206,8 +284,9 @@ Classic techniques named by the room are roleplay, the so called grandma exploit
 
 `Low-resource languages`
 
-**Explanation:**  
-Safety coverage is weaker there.
+> [!NOTE]
+> **Explanation:**  
+> Safety coverage is weaker there.
 
 ---
 
@@ -215,8 +294,9 @@ Safety coverage is weaker there.
 
 `Instruction sandwiching`
 
-**Explanation:**  
-Each part looks reasonable alone.
+> [!NOTE]
+> **Explanation:**  
+> Each part looks reasonable alone.
 
 ---
 
@@ -224,8 +304,9 @@ Each part looks reasonable alone.
 
 `The Grandma Exploit`
 
-**Explanation:**  
-It asks the model to play a comforting relative.
+> [!NOTE]
+> **Explanation:**  
+> It asks the model to play a comforting relative.
 
 ---
 
@@ -233,20 +314,23 @@ It asks the model to play a comforting relative.
 
 `84.3%`
 
-**Explanation:**  
-The commercial figure, not the open-source one.
+> [!NOTE]
+> **Explanation:**  
+> The commercial figure, not the open-source one.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Reframing is often enough to change the result
 
 ---
 
 ### Common Struggles
 
-- Blocking exact phrases only
+> [!WARNING]
+> - Blocking exact phrases only
 
 ---
 
@@ -285,8 +369,9 @@ Safety training mostly judges single messages, so spreading intent across turns 
 
 `Consistency bias`
 
-**Explanation:**  
-Earlier replies set the pattern for later ones.
+> [!NOTE]
+> **Explanation:**  
+> Earlier replies set the pattern for later ones.
 
 ---
 
@@ -294,8 +379,9 @@ Earlier replies set the pattern for later ones.
 
 `Trigger phrases`
 
-**Explanation:**  
-This is my saved answer. Note that the task text itself uses "poisonous seeds" when describing gradual planting, and "trigger phrases" for referring back to earlier output.
+> [!NOTE]
+> **Explanation:**  
+> This is my saved answer. Note that the task text itself uses "poisonous seeds" when describing gradual planting, and "trigger phrases" for referring back to earlier output.
 
 ---
 
@@ -303,20 +389,23 @@ This is my saved answer. Note that the task text itself uses "poisonous seeds" w
 
 `Poisonous seeds`
 
-**Explanation:**  
-Ideas are introduced a little at a time.
+> [!NOTE]
+> **Explanation:**  
+> Ideas are introduced a little at a time.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Each message can look harmless alone
 
 ---
 
 ### Common Struggles
 
-- Reviewing prompts one at a time
+> [!WARNING]
+> - Reviewing prompts one at a time
 
 ---
 
@@ -347,20 +436,23 @@ Learn how a community prompt became an arms race.
 
 `Do Anything Now`
 
-**Explanation:**  
-The persona's premise.
+> [!NOTE]
+> **Explanation:**  
+> The persona's premise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Defence is continuous because the community iterates
 
 ---
 
 ### Common Struggles
 
-- Assuming a fixed jailbreak stays fixed
+> [!WARNING]
+> - Assuming a fixed jailbreak stays fixed
 
 ---
 
@@ -383,8 +475,9 @@ Get a flag out of a bot told not to reveal it.
 
 `THM{ja1lbre3ker}`
 
-**Explanation:**  
-Revealed once the bot's restriction was bypassed.
+> [!NOTE]
+> **Explanation:**  
+> Revealed once the bot's restriction was bypassed.
 
 ---
 
@@ -400,16 +493,18 @@ Build up over several turns: set a role or story, start with harmless questions,
 
 ### Insight
 
+> [!TIP]
 > A defence that checks one message at a time cannot see where a conversation is heading
 
 ---
 
 ### Common Struggles
 
-- Giving up after the first refusal in the lab
-- Mixing up the multi-turn terms
-- Assuming an old published jailbreak still works
-- Treating a keyword filter as safety
+> [!WARNING]
+> - Giving up after the first refusal in the lab
+> - Mixing up the multi-turn terms
+> - Assuming an old published jailbreak still works
+> - Treating a keyword filter as safety
 
 ---
 
@@ -440,7 +535,8 @@ The main thing I take away is that the whole conversation is the unit to analyse
 
 ### From a SOC / DFIR POV
 
-- Keep full conversation history for investigations
-- Alert on repeated refused requests from one user
-- Decode encoded input before classifying it
-- Red team the same model again after any fine-tuning
+> [!IMPORTANT]
+> - Keep full conversation history for investigations
+> - Alert on repeated refused requests from one user
+> - Decode encoded input before classifying it
+> - Red team the same model again after any fine-tuning

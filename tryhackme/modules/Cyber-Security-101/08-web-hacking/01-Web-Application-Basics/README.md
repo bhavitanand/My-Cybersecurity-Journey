@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-08-web-hacking-01-web-application-basics.svg" alt="Web Application Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Web Application Basics
 
 **Path:** Web Hacking  
 **Module Type:** Theory + Practical (Fundamentals)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/webapplicationbasics"><img src="https://cdn-images.tryhackme.com/room-icons/webapplicationbasics-1785241454064.png" width="110" alt="Web Application Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/webapplicationbasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -55,6 +71,68 @@ It forms the **base layer for web security**, required before learning:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Browser")
+    n1("HTTP request")
+    n2("Web server")
+    n3("Application")
+    n4("Database")
+    n5("HTTP response")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n3 --> n5
+    n5 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Web Application Basics))
+    Introduction
+      Overview of web apps
+    Web Application Overview
+      Frontend vs Backend
+    URL
+      Structure & components
+    HTTP Messages
+      Request/Response basics
+    Request Line & Methods
+      HTTP methods & usage
+    Request Headers & Body
+      Data transmission
+    Response Codes
+      Status handling
+    Response Headers
+      Server responses
+    Security Headers
+      Defensive controls
+    Practical
+      HTTP interaction
+    Conclusion
+      Wrap-up
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -85,8 +163,9 @@ Understand how web applications are structured.
 
 web server
 
-**Explanation:**  
-The web server processes incoming HTTP requests and serves content.
+> [!NOTE]
+> **Explanation:**  
+> The web server processes incoming HTTP requests and serves content.
 
 ---
 
@@ -94,8 +173,9 @@ The web server processes incoming HTTP requests and serves content.
 
 web browser
 
-**Explanation:**  
-Acts as the client that sends requests and renders responses.
+> [!NOTE]
+> **Explanation:**  
+> Acts as the client that sends requests and renders responses.
 
 ---
 
@@ -103,16 +183,18 @@ Acts as the client that sends requests and renders responses.
 
 web application firewall
 
-**Explanation:**  
-WAF blocks malicious traffic like SQLi/XSS before reaching server.
+> [!NOTE]
+> **Explanation:**  
+> WAF blocks malicious traffic like SQLi/XSS before reaching server.
 
 ---
 
 ### Common Struggles
 
-- Mixing frontend vs backend roles  
-- Ignoring backend attack surface  
-- Not understanding WAF importance  
+> [!WARNING]
+> - Mixing frontend vs backend roles  
+> - Ignoring backend attack surface  
+> - Not understanding WAF importance  
 
 ---
 
@@ -139,8 +221,9 @@ URL Components:
 
 HTTPS
 
-**Explanation:**  
-Encrypts communication using TLS → prevents interception.
+> [!NOTE]
+> **Explanation:**  
+> Encrypts communication using TLS → prevents interception.
 
 ---
 
@@ -148,8 +231,9 @@ Encrypts communication using TLS → prevents interception.
 
 Typosquatting
 
-**Explanation:**  
-Attackers exploit similar-looking domains for phishing.
+> [!NOTE]
+> **Explanation:**  
+> Attackers exploit similar-looking domains for phishing.
 
 ---
 
@@ -157,16 +241,18 @@ Attackers exploit similar-looking domains for phishing.
 
 Query String
 
-**Explanation:**  
-User-controlled input → major injection point.
+> [!NOTE]
+> **Explanation:**  
+> User-controlled input → major injection point.
 
 ---
 
 ### Common Struggles
 
-- Ignoring URL as attack surface  
-- Not recognizing query manipulation risks  
-- Missing phishing indicators  
+> [!WARNING]
+> - Ignoring URL as attack surface  
+> - Not recognizing query manipulation risks  
+> - Missing phishing indicators  
 
 ---
 
@@ -195,8 +281,9 @@ Types:
 
 HTTP response
 
-**Explanation:**  
-Response contains requested data or error status.
+> [!NOTE]
+> **Explanation:**  
+> Response contains requested data or error status.
 
 ---
 
@@ -204,16 +291,18 @@ Response contains requested data or error status.
 
 Empty Line
 
-**Explanation:**  
-Critical delimiter in HTTP parsing.
+> [!NOTE]
+> **Explanation:**  
+> Critical delimiter in HTTP parsing.
 
 ---
 
 ### Common Struggles
 
-- Confusing request vs response  
-- Ignoring structure importance  
-- Not visualizing packet flow  
+> [!WARNING]
+> - Confusing request vs response  
+> - Ignoring structure importance  
+> - Not visualizing packet flow  
 
 ---
 
@@ -247,8 +336,9 @@ METHOD /path HTTP/version
 
 HTTP/1.1
 
-**Explanation:**  
-Introduced persistent connections → widely adopted.
+> [!NOTE]
+> **Explanation:**  
+> Introduced persistent connections → widely adopted.
 
 ---
 
@@ -256,8 +346,9 @@ Introduced persistent connections → widely adopted.
 
 OPTIONS
 
-**Explanation:**  
-Used for enumeration of allowed methods.
+> [!NOTE]
+> **Explanation:**  
+> Used for enumeration of allowed methods.
 
 ---
 
@@ -265,16 +356,18 @@ Used for enumeration of allowed methods.
 
 URL Path
 
-**Explanation:**  
-Specifies exact endpoint on server.
+> [!NOTE]
+> **Explanation:**  
+> Specifies exact endpoint on server.
 
 ---
 
 ### Common Struggles
 
-- Treating methods as harmless  
-- Ignoring method-based vulnerabilities  
-- Not understanding enumeration via OPTIONS  
+> [!WARNING]
+> - Treating methods as harmless  
+> - Ignoring method-based vulnerabilities  
+> - Not understanding enumeration via OPTIONS  
 
 ---
 
@@ -305,8 +398,9 @@ Body Formats:
 
 Host
 
-**Explanation:**  
-Defines target server for request.
+> [!NOTE]
+> **Explanation:**  
+> Defines target server for request.
 
 ---
 
@@ -314,8 +408,9 @@ Defines target server for request.
 
 application/x-www-form-urlencoded
 
-**Explanation:**  
-Encodes data as key=value pairs.
+> [!NOTE]
+> **Explanation:**  
+> Encodes data as key=value pairs.
 
 ---
 
@@ -323,16 +418,18 @@ Encodes data as key=value pairs.
 
 Request Headers
 
-**Explanation:**  
-Headers guide how request is processed.
+> [!NOTE]
+> **Explanation:**  
+> Headers guide how request is processed.
 
 ---
 
 ### Common Struggles
 
-- Ignoring headers during analysis  
-- Not understanding encoding formats  
-- Missing cookie importance  
+> [!WARNING]
+> - Ignoring headers during analysis  
+> - Not understanding encoding formats  
+> - Missing cookie importance  
 
 ---
 
@@ -361,8 +458,9 @@ Status Code Categories:
 
 Status Line
 
-**Explanation:**  
-First line defines outcome of request.
+> [!NOTE]
+> **Explanation:**  
+> First line defines outcome of request.
 
 ---
 
@@ -370,8 +468,9 @@ First line defines outcome of request.
 
 Server Error Responses
 
-**Explanation:**  
-5xx → server-side issues.
+> [!NOTE]
+> **Explanation:**  
+> 5xx → server-side issues.
 
 ---
 
@@ -379,16 +478,18 @@ Server Error Responses
 
 404
 
-**Explanation:**  
-Resource does not exist.
+> [!NOTE]
+> **Explanation:**  
+> Resource does not exist.
 
 ---
 
 ### Common Struggles
 
-- Memorizing without understanding  
-- Ignoring status codes in debugging  
-- Not linking codes to attack detection  
+> [!WARNING]
+> - Memorizing without understanding  
+> - Ignoring status codes in debugging  
+> - Not linking codes to attack detection  
 
 ---
 
@@ -413,8 +514,9 @@ Important Headers:
 
 Server
 
-**Explanation:**  
-Reveals backend tech → useful for attackers.
+> [!NOTE]
+> **Explanation:**  
+> Reveals backend tech → useful for attackers.
 
 ---
 
@@ -422,8 +524,9 @@ Reveals backend tech → useful for attackers.
 
 Secure
 
-**Explanation:**  
-Prevents transmission over HTTP.
+> [!NOTE]
+> **Explanation:**  
+> Prevents transmission over HTTP.
 
 ---
 
@@ -431,16 +534,18 @@ Prevents transmission over HTTP.
 
 HttpOnly
 
-**Explanation:**  
-Prevents access via JavaScript → XSS mitigation.
+> [!NOTE]
+> **Explanation:**  
+> Prevents access via JavaScript → XSS mitigation.
 
 ---
 
 ### Common Struggles
 
-- Ignoring response headers  
-- Not recognizing info leakage  
-- Missing cookie security flags  
+> [!WARNING]
+> - Ignoring response headers  
+> - Not recognizing info leakage  
+> - Missing cookie security flags  
 
 ---
 
@@ -465,8 +570,9 @@ Important Headers:
 
 script-src
 
-**Explanation:**  
-Defines allowed script sources.
+> [!NOTE]
+> **Explanation:**  
+> Defines allowed script sources.
 
 ---
 
@@ -474,8 +580,9 @@ Defines allowed script sources.
 
 includeSubDomains
 
-**Explanation:**  
-Applies HTTPS enforcement across subdomains.
+> [!NOTE]
+> **Explanation:**  
+> Applies HTTPS enforcement across subdomains.
 
 ---
 
@@ -483,16 +590,18 @@ Applies HTTPS enforcement across subdomains.
 
 nosniff
 
-**Explanation:**  
-Forces browser to respect declared content type.
+> [!NOTE]
+> **Explanation:**  
+> Forces browser to respect declared content type.
 
 ---
 
 ### Common Struggles
 
-- Not understanding header impact  
-- Ignoring misconfigurations  
-- Treating headers as optional  
+> [!WARNING]
+> - Not understanding header impact  
+> - Ignoring misconfigurations  
+> - Treating headers as optional  
 
 ---
 
@@ -507,8 +616,9 @@ Apply HTTP methods in practice.
 
 THM{YOU_HAVE_JUST_FOUND_THE_USER_LIST}
 
-**Explanation:**  
-GET request retrieves data from server.
+> [!NOTE]
+> **Explanation:**  
+> GET request retrieves data from server.
 
 ---
 
@@ -516,8 +626,9 @@ GET request retrieves data from server.
 
 THM{YOU_HAVE_MODIFIED_THE_USER_DATA}
 
-**Explanation:**  
-POST modifies server-side data.
+> [!NOTE]
+> **Explanation:**  
+> POST modifies server-side data.
 
 ---
 
@@ -525,16 +636,18 @@ POST modifies server-side data.
 
 THM{YOU_HAVE_JUST_DELETED_A_USER}
 
-**Explanation:**  
-DELETE removes resource.
+> [!NOTE]
+> **Explanation:**  
+> DELETE removes resource.
 
 ---
 
 ### Common Struggles
 
-- Not mapping methods to actions  
-- Confusion between POST vs PUT  
-- Not understanding API interaction  
+> [!WARNING]
+> - Not mapping methods to actions  
+> - Confusion between POST vs PUT  
+> - Not understanding API interaction  
 
 ---
 

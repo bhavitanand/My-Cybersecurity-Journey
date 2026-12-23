@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-05-phishing-analysis-05-the-greenholt-phish.svg" alt="The Greenholt Phish banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: The Greenholt Phish
 
 **Path:** SOC Level 1  
 **Module Type:** Practical (Email Investigation Challenge)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails5fgjlzxc"><img src="https://cdn-images.tryhackme.com/room-icons/808fb6095e5b1b6ead138077732c725d.png" width="110" alt="The Greenholt Phish room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails5fgjlzxc"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -37,6 +53,47 @@ It covers:
 - Disguised attachments
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Suspicious email")
+        n1("Reply-To mismatch")
+        n2("Originating IP")
+        n0 --> n1
+        n1 --> n2
+    end
+    subgraph r1[" "]
+        direction LR
+        n3("SPF and DMARC records")
+        n4("Attachment type")
+        n5("Verdict: phishing")
+        n3 --> n4
+        n4 --> n5
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -81,8 +138,9 @@ The Reply-To pointing at a free mail service means that even if the From address
 
 `09674321`
 
-**Explanation:**  
-Read from the Subject line.
+> [!NOTE]
+> **Explanation:**  
+> Read from the Subject line.
 
 ---
 
@@ -90,8 +148,9 @@ Read from the Subject line.
 
 `Mr. James Jackson`
 
-**Explanation:**  
-From the From header.
+> [!NOTE]
+> **Explanation:**  
+> From the From header.
 
 ---
 
@@ -99,8 +158,9 @@ From the From header.
 
 `info@mutawamarine[.]com`
 
-**Explanation:**  
-The address behind the name.
+> [!NOTE]
+> **Explanation:**  
+> The address behind the name.
 
 ---
 
@@ -108,8 +168,9 @@ The address behind the name.
 
 `info.mutawamarine@mail[.]com`
 
-**Explanation:**  
-A free mail look-alike, so replies leave the claimed domain.
+> [!NOTE]
+> **Explanation:**  
+> A free mail look-alike, so replies leave the claimed domain.
 
 ---
 
@@ -117,8 +178,9 @@ A free mail look-alike, so replies leave the claimed domain.
 
 `192.119.71.157`
 
-**Explanation:**  
-From the message source.
+> [!NOTE]
+> **Explanation:**  
+> From the message source.
 
 ---
 
@@ -126,8 +188,9 @@ From the message source.
 
 `HostPapa`
 
-**Explanation:**  
-WHOIS lookup.
+> [!NOTE]
+> **Explanation:**  
+> WHOIS lookup.
 
 ---
 
@@ -135,8 +198,9 @@ WHOIS lookup.
 
 `v=spf1 include:spf.protection.outlook.com -all`
 
-**Explanation:**  
-Only Microsoft's servers are authorised.
+> [!NOTE]
+> **Explanation:**  
+> Only Microsoft's servers are authorised.
 
 ---
 
@@ -144,8 +208,9 @@ Only Microsoft's servers are authorised.
 
 `v=DMARC1; p=quarantine; fo=1`
 
-**Explanation:**  
-Failing mail should be quarantined.
+> [!NOTE]
+> **Explanation:**  
+> Failing mail should be quarantined.
 
 ---
 
@@ -153,8 +218,9 @@ Failing mail should be quarantined.
 
 `SWT_#09674321____PDF__.CAB`
 
-**Explanation:**  
-It uses "PDF" in the name to mislead.
+> [!NOTE]
+> **Explanation:**  
+> It uses "PDF" in the name to mislead.
 
 ---
 
@@ -162,8 +228,9 @@ It uses "PDF" in the name to mislead.
 
 `2e91c533615a9bb8929ac4bb76707b2444597ce063d84a4b33525e25074fff3f`
 
-**Explanation:**  
-Generated with `sha256sum`.
+> [!NOTE]
+> **Explanation:**  
+> Generated with `sha256sum`.
 
 ---
 
@@ -171,8 +238,9 @@ Generated with `sha256sum`.
 
 `400.26 KB`
 
-**Explanation:**  
-From VirusTotal.
+> [!NOTE]
+> **Explanation:**  
+> From VirusTotal.
 
 ---
 
@@ -180,22 +248,25 @@ From VirusTotal.
 
 `RAR`
 
-**Explanation:**  
-The extension and name do not match the content.
+> [!NOTE]
+> **Explanation:**  
+> The extension and name do not match the content.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Compare the sending IP with what the SPF record allows
 
 ---
 
 ### Common Struggles
 
-- Missing the different Reply-To address
-- Believing the extension
-- Looking up the From domain when the question is about the Return-Path domain
+> [!WARNING]
+> - Missing the different Reply-To address
+> - Believing the extension
+> - Looking up the From domain when the question is about the Return-Path domain
 
 ---
 
@@ -226,5 +297,6 @@ Several small mismatches together make the case.
 
 ### From a SOC / DFIR POV
 
-- Warn the recipient not to reply or pay
-- Block the sender, IP and hash
+> [!IMPORTANT]
+> - Warn the recipient not to reply or pay
+> - Block the sender, IP and hash

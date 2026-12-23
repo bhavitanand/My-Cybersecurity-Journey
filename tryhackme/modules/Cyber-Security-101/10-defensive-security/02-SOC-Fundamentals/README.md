@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-10-defensive-security-02-soc-fundamentals.svg" alt="SOC Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: SOC Fundamentals
 
 **Path:** Defensive Security  
 **Module Type:** Concept + Practical (SOC Operations)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/socfundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/socfundamentals-1785241452900.png" width="110" alt="SOC Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/socfundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,53 @@ It focuses on:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Logs and alerts")
+    n1("L1 triage")
+    n2("L2 investigation")
+    n3("L3 hunting and response")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((SOC Fundamentals))
+    Introduction
+      SOC fundamentals
+    Purpose & Components
+      Detection & response
+    People
+      SOC roles
+    Process
+      Alert triage & workflow
+    Technology
+      Security tools
+    Practical
+      SOC investigation
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -63,8 +126,9 @@ Understand what a SOC is and why it exists.
 
 `Security Operations Center`
 
-**Explanation:**  
-A dedicated team that monitors and protects organizational systems 24/7.
+> [!NOTE]
+> **Explanation:**  
+> A dedicated team that monitors and protects organizational systems 24/7.
 
 ---
 
@@ -79,14 +143,16 @@ A dedicated team that monitors and protects organizational systems 24/7.
 
 ### Insight
 
+> [!TIP]
 > SOC = continuous monitoring + rapid response
 
 ---
 
 ### Common Struggles
 
-- Thinking SOC = tool (it’s a team + system)  
-- Ignoring 24/7 operational nature  
+> [!WARNING]
+> - Thinking SOC = tool (it’s a team + system)  
+> - Ignoring 24/7 operational nature  
 
 ---
 
@@ -101,8 +167,9 @@ Understand SOC’s core function.
 
 `Detection`
 
-**Explanation:**  
-Identifying suspicious or unauthorized activity.
+> [!NOTE]
+> **Explanation:**  
+> Identifying suspicious or unauthorized activity.
 
 ---
 
@@ -110,8 +177,9 @@ Identifying suspicious or unauthorized activity.
 
 `People, Process, Technology`
 
-**Explanation:**  
-All three are required for a mature SOC.
+> [!NOTE]
+> **Explanation:**  
+> All three are required for a mature SOC.
 
 ---
 
@@ -129,14 +197,16 @@ SOC focuses on:
 
 ### Insight
 
+> [!TIP]
 > Detection without response = failure
 
 ---
 
 ### Common Struggles
 
-- Mixing vulnerability management with SOC  
-- Not understanding detection vs response  
+> [!WARNING]
+> - Mixing vulnerability management with SOC  
+> - Not understanding detection vs response  
 
 ---
 
@@ -151,8 +221,9 @@ Understand SOC team structure.
 
 `SOC Analyst (Level 1)`
 
-**Explanation:**  
-First responders to alerts.
+> [!NOTE]
+> **Explanation:**  
+> First responders to alerts.
 
 ---
 
@@ -160,8 +231,9 @@ First responders to alerts.
 
 `Detection Engineer`
 
-**Explanation:**  
-Creates logic for identifying threats.
+> [!NOTE]
+> **Explanation:**  
+> Creates logic for identifying threats.
 
 ---
 
@@ -180,14 +252,16 @@ Creates logic for identifying threats.
 
 ### Insight
 
+> [!TIP]
 > L1 = filter noise, L2 = analyze, L3 = hunt/respond
 
 ---
 
 ### Common Struggles
 
-- Underestimating L1 role  
-- Not understanding escalation flow  
+> [!WARNING]
+> - Underestimating L1 role  
+> - Not understanding escalation flow  
 
 ---
 
@@ -202,8 +276,9 @@ Understand how alerts are handled.
 
 `Who`
 
-**Explanation:**  
-Identifies the actor.
+> [!NOTE]
+> **Explanation:**  
+> Identifies the actor.
 
 ---
 
@@ -211,8 +286,9 @@ Identifies the actor.
 
 `What`
 
-**Explanation:**  
-Describes the activity.
+> [!NOTE]
+> **Explanation:**  
+> Describes the activity.
 
 ---
 
@@ -242,14 +318,16 @@ Malware detected on host:
 
 ### Insight
 
+> [!TIP]
 > 5 Ws = structured investigation mindset
 
 ---
 
 ### Common Struggles
 
-- Skipping structured analysis  
-- Jumping to conclusions  
+> [!WARNING]
+> - Skipping structured analysis  
+> - Jumping to conclusions  
 
 ---
 
@@ -264,8 +342,9 @@ Understand tools used in SOC.
 
 `Firewall`
 
-**Explanation:**  
-Controls incoming/outgoing traffic.
+> [!NOTE]
+> **Explanation:**  
+> Controls incoming/outgoing traffic.
 
 ---
 
@@ -273,8 +352,9 @@ Controls incoming/outgoing traffic.
 
 `yea`
 
-**Explanation:**  
-SIEM primarily detects and alerts.
+> [!NOTE]
+> **Explanation:**  
+> SIEM primarily detects and alerts.
 
 ---
 
@@ -291,14 +371,16 @@ SIEM primarily detects and alerts.
 
 ### Insight
 
+> [!TIP]
 > SIEM = detection, EDR = response
 
 ---
 
 ### Common Struggles
 
-- Thinking SIEM does response  
-- Ignoring correlation logic  
+> [!WARNING]
+> - Thinking SIEM does response  
+> - Ignoring correlation logic  
 
 ---
 
@@ -323,8 +405,9 @@ Alert: Port scanning activity detected
 
 `Port Scan`
 
-**Explanation:**  
-Detected suspicious network scanning.
+> [!NOTE]
+> **Explanation:**  
+> Detected suspicious network scanning.
 
 ---
 
@@ -332,8 +415,9 @@ Detected suspicious network scanning.
 
 `June 12, 2024 17:24`
 
-**Explanation:**  
-Timestamp from logs.
+> [!NOTE]
+> **Explanation:**  
+> Timestamp from logs.
 
 ---
 
@@ -341,8 +425,9 @@ Timestamp from logs.
 
 `10.0.0.3`
 
-**Explanation:**  
-Target host.
+> [!NOTE]
+> **Explanation:**  
+> Target host.
 
 ---
 
@@ -350,8 +435,9 @@ Target host.
 
 `Nessus`
 
-**Explanation:**  
-Source host (scanner tool).
+> [!NOTE]
+> **Explanation:**  
+> Source host (scanner tool).
 
 ---
 
@@ -359,8 +445,9 @@ Source host (scanner tool).
 
 `Intended`
 
-**Explanation:**  
-Legitimate vulnerability scan.
+> [!NOTE]
+> **Explanation:**  
+> Legitimate vulnerability scan.
 
 ---
 
@@ -368,8 +455,9 @@ Legitimate vulnerability scan.
 
 `yea`
 
-**Explanation:**  
-System responded to scan.
+> [!NOTE]
+> **Explanation:**  
+> System responded to scan.
 
 ---
 
@@ -377,22 +465,25 @@ System responded to scan.
 
 `THM{000_INTRO_TO_SOC}`
 
-**Explanation:**  
-Final validation after investigation.
+> [!NOTE]
+> **Explanation:**  
+> Final validation after investigation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Not all alerts = malicious (context matters)
 
 ---
 
 ### Common Struggles
 
-- Treating all alerts as attacks  
-- Ignoring context (e.g., Nessus scan)  
-- Not correlating logs  
+> [!WARNING]
+> - Treating all alerts as attacks  
+> - Ignoring context (e.g., Nessus scan)  
+> - Not correlating logs  
 
 ---
 

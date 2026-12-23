@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-forensic-imaging.svg" alt="Forensic Imaging banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Forensic Imaging
 
 **Path:** Stand-alone room (Digital Forensics, disk image analysis)  
 **Module Type:** Hands-on  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/forensicimaging"><img src="https://cdn-images.tryhackme.com/room-icons/66264cef7bba67a6bbbe7179-1720673500788" width="110" alt="Forensic Imaging room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/forensicimaging"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -37,6 +53,56 @@ A practical walk through imaging a drive on Linux: prepare an auditable session,
 - Loop mounting
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Source drive")
+    n1("Write blocker")
+    n2("Bit-for-bit image")
+    n3("Hash both")
+    n4("Match")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Forensic Imaging))
+    Introduction
+      Purpose of imaging
+    Preparation
+      Write blockers, audit trail, device ID
+    Creating an Image
+      dc3dd
+    Integrity Checking
+      Hash comparison
+    Other Types of Imaging
+      Remote, USB, container mounting
+    Practical Exercise
+      End to end
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -132,12 +198,14 @@ history
 
 ### Insight
 
-Loop device names can differ between boots, so identify the target by size and record it each time.
+> [!TIP]
+> Loop device names can differ between boots, so identify the target by size and record it each time.
 
 ### Common Struggles
 
-- Relying on `df`, which hides the unmounted evidence device
-- Swapping source and destination
+> [!WARNING]
+> - Relying on `df`, which hides the unmounted evidence device
+> - Swapping source and destination
 
 ---
 
@@ -176,7 +244,8 @@ No answer needed.
 
 ### Insight
 
-The log file is part of the evidence package; keep it with the image.
+> [!TIP]
+> The log file is part of the evidence package; keep it with the image.
 
 ---
 
@@ -210,7 +279,8 @@ A mismatch means stop: find out whether the source changed (for example because 
 
 ### Insight
 
-One changed bit gives a completely different hash, which is what makes the comparison meaningful.
+> [!TIP]
+> One changed bit gives a completely different hash, which is what makes the comparison meaningful.
 
 ---
 
@@ -246,11 +316,13 @@ THM{mounttt-mounttt-me}
 
 ### Insight
 
-For evidential work add `ro` (for example `-o loop,ro`) so mounting cannot change the image; for ext file systems also avoid journal replay.
+> [!TIP]
+> For evidential work add `ro` (for example `-o loop,ro`) so mounting cannot change the image; for ext file systems also avoid journal replay.
 
 ### Common Struggles
 
-- Mounting read-write and changing the hash
+> [!WARNING]
+> - Mounting read-write and changing the hash
 
 ---
 
@@ -267,7 +339,8 @@ Image a 1GB loop device and verify it.
 
 THM{well-done-imaginggggggg}
 
-**Explanation:** Identified the device with lsblk, imaged it, hashed it and mounted the image.
+> [!NOTE]
+> **Explanation:** Identified the device with lsblk, imaged it, hashed it and mounted the image.
 
 ---
 
@@ -302,5 +375,6 @@ The procedure is short; the care is in identifying the right device and recordin
 
 ### From a SOC / DFIR POV
 
-- Prefer SHA-256 and record both hashes with time and examiner
-- Rehearse imaging before it is needed
+> [!IMPORTANT]
+> - Prefer SHA-256 and record both hashes with time and examiner
+> - Rehearse imaging before it is needed

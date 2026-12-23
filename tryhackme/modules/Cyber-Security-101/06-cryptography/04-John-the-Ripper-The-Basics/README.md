@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-06-cryptography-04-john-the-ripper-the-basics.svg" alt="John the Ripper — The Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: John the Ripper — The Basics
 
 **Path:** Cyber Security 101  
 **Module Type:** Practical (Hands-on)  
 **Tool Focus:** John the Ripper (Jumbo)  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/johntheripperbasics"><img src="https://cdn-images.tryhackme.com/room-icons/johntheripperbasics-1785241446684.png" width="110" alt="John the Ripper: The Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/johntheripperbasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,36 @@ This room is highly relevant for **SOC/DFIR**, especially in:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Captured hash")
+    n1("Identify format")
+    n2("Wordlist or rules")
+    n3("Hash each guess")
+    n4("Match found")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
+
 # Task Breakdown & Notes
 
 ---
@@ -80,8 +126,9 @@ What is the most popular extended version of John the Ripper?
 
 Jumbo John
 
-**Explanation:**  
-Jumbo version includes extended formats and tools like zip2john.
+> [!NOTE]
+> **Explanation:**  
+> Jumbo version includes extended formats and tools like zip2john.
 
 ---
 
@@ -143,8 +190,9 @@ john --format=raw-md5 --wordlist=/usr/share/wordlists/rockyou.txt hash1.txt
 
 Loaded 1 password hash Cracked 1 password hash (stored in john.pot)
 
-**Explanation:**  
-Cracked passwords are stored in `john.pot`.
+> [!NOTE]
+> **Explanation:**  
+> Cracked passwords are stored in `john.pot`.
 
 ---
 

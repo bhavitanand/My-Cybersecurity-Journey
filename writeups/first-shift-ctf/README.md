@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../assets/banners/writeups-first-shift-ctf.svg" alt="First Shift CTF banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 **Date Completed:** February 1st, 2026  
 **Difficulty:** Medium  
 **Platform:** [TryHackMe](https://tryhackme.com/)  

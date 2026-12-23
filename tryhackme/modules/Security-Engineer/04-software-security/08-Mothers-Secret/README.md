@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-04-software-security-08-mothers-secret.svg" alt="Mother&#x27;s Secret banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Mother's Secret
 
 **Path:** Security Engineer  
 **Module Type:** Challenge (Code Analysis)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/codeanalysis"><img src="https://cdn-images.tryhackme.com/room-icons/2e9eabce2b052b3da2df535ff2636225.png" width="110" alt="Mother&#x27;s Secret room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/codeanalysis"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -36,6 +52,36 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Provided source code")
+    n1("Find endpoints")
+    n2("Collect values")
+    n3("Chain them")
+    n4("Unlock data")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -63,8 +109,9 @@ Starting with only read access, the challenge works by reviewing the provided so
 
 `100375`
 
-**Explanation:**  
-Found in the provided code and responses.
+> [!NOTE]
+> **Explanation:**  
+> Found in the provided code and responses.
 
 ---
 
@@ -72,8 +119,9 @@ Found in the provided code and responses.
 
 `937`
 
-**Explanation:**  
-Found while exploring the unlocked routes.
+> [!NOTE]
+> **Explanation:**  
+> Found while exploring the unlocked routes.
 
 ---
 
@@ -81,8 +129,9 @@ Found while exploring the unlocked routes.
 
 `Flag{X3n0M0Rph}`
 
-**Explanation:**  
-Returned once the route was reached in the right sequence.
+> [!NOTE]
+> **Explanation:**  
+> Returned once the route was reached in the right sequence.
 
 ---
 
@@ -90,8 +139,9 @@ Returned once the route was reached in the right sequence.
 
 `Ash`
 
-**Explanation:**  
-Revealed by one of the unlocked responses.
+> [!NOTE]
+> **Explanation:**  
+> Revealed by one of the unlocked responses.
 
 ---
 
@@ -99,8 +149,9 @@ Revealed by one of the unlocked responses.
 
 `THM_FLAG{0RD3R_937}`
 
-**Explanation:**  
-Returned once the special order was used correctly.
+> [!NOTE]
+> **Explanation:**  
+> Returned once the special order was used correctly.
 
 ---
 
@@ -108,8 +159,9 @@ Returned once the special order was used correctly.
 
 `/opt/m0th3r`
 
-**Explanation:**  
-The path revealed by the unlocked responses.
+> [!NOTE]
+> **Explanation:**  
+> The path revealed by the unlocked responses.
 
 ---
 
@@ -117,21 +169,24 @@ The path revealed by the unlocked responses.
 
 `Flag{Ensure_return_of_organism_meow_meow!}`
 
-**Explanation:**  
-Read directly from the file once that path was reached.
+> [!NOTE]
+> **Explanation:**  
+> Read directly from the file once that path was reached.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The source code handed to you is the map; the application's own responses are the directions
 
 ---
 
 ### Common Struggles
 
-- Missing that two separate hints had to be combined
-- Stopping after the first unlocked route instead of continuing to the file
+> [!WARNING]
+> - Missing that two separate hints had to be combined
+> - Stopping after the first unlocked route instead of continuing to the file
 
 ---
 
@@ -159,4 +214,5 @@ A low-privilege role plus a careful read of the code was enough; nothing here ne
 
 ### From a SOC / DFIR POV
 
-- Static hints embedded in client-accessible code or files are a common real-world mistake worth checking for in any review
+> [!IMPORTANT]
+> - Static hints embedded in client-accessible code or files are a common real-world mistake worth checking for in any review

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-03-network-and-system-security-07-virtualization-and-containers.svg" alt="Virtualization and Containers banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Virtualization and Containers
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (Docker, Kubernetes)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/virtualizationandcontainers"><img src="https://cdn-images.tryhackme.com/room-icons/ad84791e77907798bf92424b643d0023.png" width="110" alt="Virtualization and Containers room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/virtualizationandcontainers"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,62 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Hardware")
+    n1("Hypervisor")
+    n2("Virtual machines")
+    n3("Host OS")
+    n4("Container engine")
+    n5("Containers")
+    n6("Orchestrator")
+    n0 --> n1
+    n1 --> n2
+    n0 --> n3
+    n3 --> n4
+    n4 --> n5
+    n5 --> n6
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c1
+    class n4 c2
+    class n5 c4
+    class n6 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Virtualization and Containers))
+    Introduction
+      Objectives
+    What is Virtualization
+      Abstraction and benefits
+    Hypervisors
+      Type 1 and type 2
+    Containers
+      Shared kernel isolation
+    Docker
+      Images and containers
+    Kubernetes
+      Orchestration
+    Conclusion
+      Uses
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -76,8 +148,9 @@ Virtualisation puts an **abstraction layer** over hardware so one machine can ac
 
 `Y`
 
-**Explanation:**  
-Resources can be added or machines created quickly.
+> [!NOTE]
+> **Explanation:**  
+> Resources can be added or machines created quickly.
 
 ---
 
@@ -85,20 +158,23 @@ Resources can be added or machines created quickly.
 
 `guest OS`
 
-**Explanation:**  
-It runs on top of the host.
+> [!NOTE]
+> **Explanation:**  
+> It runs on top of the host.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Isolation between guests is the security property to protect
 
 ---
 
 ### Common Struggles
 
-- Mixing up host and guest
+> [!WARNING]
+> - Mixing up host and guest
 
 ---
 
@@ -139,8 +215,9 @@ Type 1 is for servers at scale, often headless with web management. Type 2 suits
 
 `type 2`
 
-**Explanation:**  
-It is installed on an existing operating system.
+> [!NOTE]
+> **Explanation:**  
+> It is installed on an existing operating system.
 
 ---
 
@@ -148,20 +225,23 @@ It is installed on an existing operating system.
 
 `bare metal hypervisors`
 
-**Explanation:**  
-Nothing sits between them and the hardware.
+> [!NOTE]
+> **Explanation:**  
+> Nothing sits between them and the hardware.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The hypervisor is the most valuable target
 
 ---
 
 ### Common Struggles
 
-- Swapping the two types
+> [!WARNING]
+> - Swapping the two types
 
 ---
 
@@ -192,20 +272,23 @@ Running a full VM per microservice wastes resources. A **container** has its own
 
 `N`
 
-**Explanation:**  
-They share the host kernel.
+> [!NOTE]
+> **Explanation:**  
+> They share the host kernel.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Lighter than VMs, with weaker isolation
 
 ---
 
 ### Common Struggles
 
-- Treating a container as a full VM
+> [!WARNING]
+> - Treating a container as a full VM
 
 ---
 
@@ -252,20 +335,23 @@ docker ps
 
 `THM{this_is_running_in_docker}`
 
-**Explanation:**  
-Served by the Flask application in the container.
+> [!NOTE]
+> **Explanation:**  
+> Served by the Flask application in the container.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An image carries whatever vulnerabilities were built into it
 
 ---
 
 ### Common Struggles
 
-- Running containers as root
+> [!WARNING]
+> - Running containers as root
 
 ---
 
@@ -313,8 +399,9 @@ Virtual machines are also valued for snapshots and golden images, which make tes
 
 `1`
 
-**Explanation:**  
-One application pod is listed.
+> [!NOTE]
+> **Explanation:**  
+> One application pod is listed.
 
 ---
 
@@ -322,8 +409,9 @@ One application pod is listed.
 
 `7`
 
-**Explanation:**  
-Counted in the `kube-system` namespace.
+> [!NOTE]
+> **Explanation:**  
+> Counted in the `kube-system` namespace.
 
 ---
 
@@ -331,8 +419,9 @@ Counted in the `kube-system` namespace.
 
 `hello-tryhackme-66c4d4d69d-gb9nz`
 
-**Explanation:**  
-Deployment name, replica set hash and pod suffix.
+> [!NOTE]
+> **Explanation:**  
+> Deployment name, replica set hash and pod suffix.
 
 ---
 
@@ -340,8 +429,9 @@ Deployment name, replica set hash and pod suffix.
 
 `hello-tryhackme`
 
-**Explanation:**  
-Listed under deployments.
+> [!NOTE]
+> **Explanation:**  
+> Listed under deployments.
 
 ---
 
@@ -349,8 +439,9 @@ Listed under deployments.
 
 `443`
 
-**Explanation:**  
-Shown in the service listing.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the service listing.
 
 ---
 
@@ -358,8 +449,9 @@ Shown in the service listing.
 
 `1`
 
-**Explanation:**  
-One belongs to the deployment.
+> [!NOTE]
+> **Explanation:**  
+> One belongs to the deployment.
 
 ---
 
@@ -367,8 +459,9 @@ One belongs to the deployment.
 
 `hello-tryhackme-66c4d4d69d`
 
-**Explanation:**  
-The pod name without its final suffix.
+> [!NOTE]
+> **Explanation:**  
+> The pod name without its final suffix.
 
 ---
 
@@ -376,22 +469,25 @@ The pod name without its final suffix.
 
 `kubectl delete deployment hello-tryhackme`
 
-**Explanation:**  
-Deleting the deployment also removes its pods.
+> [!NOTE]
+> **Explanation:**  
+> Deleting the deployment also removes its pods.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Deleting a pod in a deployment does not remove it for long; the controller makes a new one
 
 ---
 
 ### Common Struggles
 
-- Treating containers as small VMs
-- Mixing up pod, replica set and deployment
-- Forgetting to publish the port
+> [!WARNING]
+> - Treating containers as small VMs
+> - Mixing up pod, replica set and deployment
+> - Forgetting to publish the port
 
 ---
 
@@ -421,6 +517,7 @@ The naming of the pod made the ownership chain from deployment to pod easy to se
 
 ### From a SOC / DFIR POV
 
-- Containers are short-lived, so their logs must be shipped out before they disappear
-- Snapshots are useful for preserving a compromised VM
-- Exposed Docker or Kubernetes management interfaces are high-priority findings
+> [!IMPORTANT]
+> - Containers are short-lived, so their logs must be shipped out before they disappear
+> - Snapshots are useful for preserving a compromised VM
+> - Exposed Docker or Kubernetes management interfaces are high-priority findings

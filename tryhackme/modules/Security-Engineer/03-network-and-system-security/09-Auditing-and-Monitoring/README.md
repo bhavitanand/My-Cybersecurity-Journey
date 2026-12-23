@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-03-network-and-system-security-09-auditing-and-monitoring.svg" alt="Auditing and Monitoring banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Auditing and Monitoring
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (auditd, Event Viewer)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/auditingandmonitoringse"><img src="https://cdn-images.tryhackme.com/room-icons/ca550911acf37ebb20e32c68b39d00da.svg" width="110" alt="Auditing and Monitoring room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/auditingandmonitoringse"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,62 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Events")
+    n1("Logs")
+    n2("SIEM correlation")
+    n3("Alert")
+    n4("Audit review")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Auditing and Monitoring))
+    Introduction
+      Definitions
+    Audit Objectives and Types
+      Internal, external, third party
+    Audit Frameworks
+      Common frameworks
+    Auditing IT Infrastructure
+      Stages
+    Logs
+      Purposes
+    Log Management on Linux
+      auditd
+    Log Management on MS Windows
+      Event IDs
+    Monitoring
+      Real-time observation
+    SIEM Basics
+      Central analysis
+    Conclusion
+      Comparison
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -80,8 +152,9 @@ The room's example is a hospital that has trained its staff on the Data Protecti
 
 `Auditing`
 
-**Explanation:**  
-A periodic, evidence-based examination.
+> [!NOTE]
+> **Explanation:**  
+> A periodic, evidence-based examination.
 
 ---
 
@@ -89,20 +162,23 @@ A periodic, evidence-based examination.
 
 `Monitoring`
 
-**Explanation:**  
-It is ongoing.
+> [!NOTE]
+> **Explanation:**  
+> It is ongoing.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > One is a snapshot, the other a stream
 
 ---
 
 ### Common Struggles
 
-- Using the two words as synonyms
+> [!WARNING]
+> - Using the two words as synonyms
 
 ---
 
@@ -141,8 +217,9 @@ An information systems audit is a systematic, independent and objective examinat
 
 `External Audit`
 
-**Explanation:**  
-They are not employed by the organisation.
+> [!NOTE]
+> **Explanation:**  
+> They are not employed by the organisation.
 
 ---
 
@@ -150,20 +227,23 @@ They are not employed by the organisation.
 
 `Internal Audit`
 
-**Explanation:**  
-Done by staff in the audit function.
+> [!NOTE]
+> **Explanation:**  
+> Done by staff in the audit function.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Independence gives an external audit its weight
 
 ---
 
 ### Common Struggles
 
-- Preparing only when an audit is due
+> [!WARNING]
+> - Preparing only when an audit is due
 
 ---
 
@@ -208,8 +288,9 @@ Recognise the main frameworks.
 
 `PCI DSS`
 
-**Explanation:**  
-It protects cardholder data.
+> [!NOTE]
+> **Explanation:**  
+> It protects cardholder data.
 
 ---
 
@@ -217,8 +298,9 @@ It protects cardholder data.
 
 `CCTA`
 
-**Explanation:**  
-The UK government agency that created it.
+> [!NOTE]
+> **Explanation:**  
+> The UK government agency that created it.
 
 ---
 
@@ -226,20 +308,23 @@ The UK government agency that created it.
 
 `ISACA`
 
-**Explanation:**  
-The professional association behind it.
+> [!NOTE]
+> **Explanation:**  
+> The professional association behind it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Choose by industry and obligation
 
 ---
 
 ### Common Struggles
 
-- Auditing with no agreed criteria
+> [!WARNING]
+> - Auditing with no agreed criteria
 
 ---
 
@@ -284,8 +369,9 @@ The general work is planning, information gathering, risk and control evaluation
 
 `4`
 
-**Explanation:**  
-Reporting.
+> [!NOTE]
+> **Explanation:**  
+> Reporting.
 
 ---
 
@@ -293,8 +379,9 @@ Reporting.
 
 `5`
 
-**Explanation:**  
-Follow-up.
+> [!NOTE]
+> **Explanation:**  
+> Follow-up.
 
 ---
 
@@ -302,20 +389,23 @@ Follow-up.
 
 `1`
 
-**Explanation:**  
-Planning.
+> [!NOTE]
+> **Explanation:**  
+> Planning.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Evidence matters more than assurances
 
 ---
 
 ### Common Struggles
 
-- Accepting a policy as proof it is followed
+> [!WARNING]
+> - Accepting a policy as proof it is followed
 
 ---
 
@@ -344,13 +434,15 @@ Know why systems record events.
 
 ### Insight
 
+> [!TIP]
 > The same record serves the engineer fixing a fault and the auditor asking who did what
 
 ---
 
 ### Common Struggles
 
-- Turning logging on only after something has gone wrong
+> [!WARNING]
+> - Turning logging on only after something has gone wrong
 
 ---
 
@@ -388,8 +480,9 @@ Most distributions keep logs in `/var/log` and manage them with **rsyslog, syslo
 
 `263`
 
-**Explanation:**  
-Read from the summary.
+> [!NOTE]
+> **Explanation:**  
+> Read from the summary.
 
 ---
 
@@ -397,8 +490,9 @@ Read from the summary.
 
 `4`
 
-**Explanation:**  
-Failed login events filtered to that account.
+> [!NOTE]
+> **Explanation:**  
+> Failed login events filtered to that account.
 
 ---
 
@@ -406,20 +500,23 @@ Failed login events filtered to that account.
 
 `227`
 
-**Explanation:**  
-Most of the failures target root, which suggests guessing.
+> [!NOTE]
+> **Explanation:**  
+> Most of the failures target root, which suggests guessing.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Counting events often answers the question
 
 ---
 
 ### Common Struggles
 
-- Searching only the current log file
+> [!WARNING]
+> - Searching only the current log file
 
 ---
 
@@ -471,8 +568,9 @@ Audit policy decides what is recorded, for example account logon, account manage
 
 `4625`
 
-**Explanation:**  
-The Security log's failed logon event.
+> [!NOTE]
+> **Explanation:**  
+> The Security log's failed logon event.
 
 ---
 
@@ -480,8 +578,9 @@ The Security log's failed logon event.
 
 `2`
 
-**Explanation:**  
-Count after filtering the Security log.
+> [!NOTE]
+> **Explanation:**  
+> Count after filtering the Security log.
 
 ---
 
@@ -489,22 +588,25 @@ Count after filtering the Security log.
 
 `1`
 
-**Explanation:**  
-Narrowed by date.
+> [!NOTE]
+> **Explanation:**  
+> Narrowed by date.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Logs nobody reviews only help after the damage
 
 ---
 
 ### Common Struggles
 
-- Confusing logging with monitoring
-- Counting `aureport` failed authentications as failed logins
-- Forgetting audit policy controls what Windows records
+> [!WARNING]
+> - Confusing logging with monitoring
+> - Counting `aureport` failed authentications as failed logins
+> - Forgetting audit policy controls what Windows records
 
 ---
 
@@ -534,13 +636,15 @@ Monitoring helps with troubleshooting, performance, preventing failures such as 
 
 ### Insight
 
+> [!TIP]
 > A log nobody watches only helps after the damage
 
 ---
 
 ### Common Struggles
 
-- Calling log collection "monitoring" when nothing is watched
+> [!WARNING]
+> - Calling log collection "monitoring" when nothing is watched
 
 ---
 
@@ -571,13 +675,15 @@ See what brings the logs together.
 
 ### Insight
 
+> [!TIP]
 > The SIEM is where logging, monitoring and auditing meet
 
 ---
 
 ### Common Struggles
 
-- Expecting a SIEM to help with sources that were never connected
+> [!WARNING]
+> - Expecting a SIEM to help with sources that were never connected
 
 ---
 
@@ -608,6 +714,7 @@ Counting failures per account turned a large log into one clear observation abou
 
 ### From a SOC / DFIR POV
 
-- Many 4625 events followed by a 4624 from one source should be escalated
-- Disable direct root login where it is the main target
-- Confirm audit policy and retention before relying on the logs
+> [!IMPORTANT]
+> - Many 4625 events followed by a 4624 from one source should be escalated
+> - Disable direct root login where it is the main target
+> - Confirm audit policy and retention before relying on the logs

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-04-cyber-defence-frameworks-02-cyber-kill-chain.svg" alt="Cyber Kill Chain banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Cyber Kill Chain
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Attack Frameworks)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/cyberkillchainzmt"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735573085552" width="110" alt="Cyber Kill Chain room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/cyberkillchainzmt"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,74 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Recon")
+        n1("Weaponise")
+        n2("Deliver")
+        n3("Exploit")
+        n0 --> n1
+        n1 --> n2
+        n2 --> n3
+    end
+    subgraph r1[" "]
+        direction LR
+        n4("Install")
+        n5("C2")
+        n6("Actions on objectives")
+        n4 --> n5
+        n5 --> n6
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c2
+    class n4 c3
+    class n5 c4
+    class n6 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Cyber Kill Chain))
+    Introduction
+      Seven stages
+    Reconnaissance
+      Information gathering
+    Weaponisation
+      Building the payload
+    Delivery
+      Getting it to the target
+    Exploitation
+      Triggering the weakness
+    Installation
+      Persistence
+    Command & Control
+      Remote control
+    Actions on Objectives
+      The goal
+    Conclusion
+      Sorting exercise
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -84,20 +168,23 @@ The term comes from military use. Applied to cyber security it turns an incident
 
 `7`
 
-**Explanation:**  
-From Reconnaissance through Actions on Objectives.
+> [!NOTE]
+> **Explanation:**  
+> From Reconnaissance through Actions on Objectives.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An alert late in the chain means earlier stages already succeeded
 
 ---
 
 ### Common Struggles
 
-- Treating the stages as a list to memorise and not as a story
+> [!WARNING]
+> - Treating the stages as a list to memorise and not as a story
 
 ---
 
@@ -133,8 +220,9 @@ Names, roles, email formats and technologies gathered here make a later phishing
 
 `Google Dorking`
 
-**Explanation:**  
-Advanced search operators expose files not meant to be found.
+> [!NOTE]
+> **Explanation:**  
+> Advanced search operators expose files not meant to be found.
 
 ---
 
@@ -142,20 +230,23 @@ Advanced search operators expose files not meant to be found.
 
 `passive reconnaissance`
 
-**Explanation:**  
-The target's systems are never touched.
+> [!NOTE]
+> **Explanation:**  
+> The target's systems are never touched.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > What the company publishes is part of its attack surface
 
 ---
 
 ### Common Struggles
 
-- Expecting to detect passive reconnaissance
+> [!WARNING]
+> - Expecting to detect passive reconnaissance
 
 ---
 
@@ -190,8 +281,9 @@ This stage turns research into something deliverable. Defence here is mostly pre
 
 `Obfuscation`
 
-**Explanation:**  
-It hides what the code does.
+> [!NOTE]
+> **Explanation:**  
+> It hides what the code does.
 
 ---
 
@@ -199,20 +291,23 @@ It hides what the code does.
 
 `Macro`
 
-**Explanation:**  
-Macros run instructions when the document is opened.
+> [!NOTE]
+> **Explanation:**  
+> Macros run instructions when the document is opened.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > I cannot watch the weapon being built, but I can remove what it relies on
 
 ---
 
 ### Common Struggles
 
-- Confusing weaponisation with delivery
+> [!WARNING]
+> - Confusing weaponisation with delivery
 
 ---
 
@@ -254,8 +349,9 @@ It is the first stage where the attacker has to touch something I control, so ma
 
 `Malvertising`
 
-**Explanation:**  
-Malicious advertising.
+> [!NOTE]
+> **Explanation:**  
+> Malicious advertising.
 
 ---
 
@@ -263,20 +359,23 @@ Malicious advertising.
 
 `Smishing`
 
-**Explanation:**  
-SMS plus phishing.
+> [!NOTE]
+> **Explanation:**  
+> SMS plus phishing.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Stopping delivery is cheaper than cleaning up installation
 
 ---
 
 ### Common Struggles
 
-- Only thinking about email and forgetting USB and SMS
+> [!WARNING]
+> - Only thinking about email and forgetting USB and SMS
 
 ---
 
@@ -312,8 +411,9 @@ Not every exploitation needs a software flaw. A reused password with no second f
 
 `Zero-day exploit`
 
-**Explanation:**  
-There has been no time to fix it.
+> [!NOTE]
+> **Explanation:**  
+> There has been no time to fix it.
 
 ---
 
@@ -321,20 +421,23 @@ There has been no time to fix it.
 
 `MFA`
 
-**Explanation:**  
-A second factor is still required.
+> [!NOTE]
+> **Explanation:**  
+> A second factor is still required.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Logging in with a stolen password is still exploitation
 
 ---
 
 ### Common Struggles
 
-- Thinking only of zero-days
+> [!WARNING]
+> - Thinking only of zero-days
 
 ---
 
@@ -370,8 +473,9 @@ Without persistence a reboot or a closed session can end the attack, so the atta
 
 `web shell`
 
-**Explanation:**  
-A small script on the compromised server.
+> [!NOTE]
+> **Explanation:**  
+> A small script on the compromised server.
 
 ---
 
@@ -379,20 +483,23 @@ A small script on the compromised server.
 
 `allowlisting`
 
-**Explanation:**  
-Anything not on the list does not run.
+> [!NOTE]
+> **Explanation:**  
+> Anything not on the list does not run.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > New autostart entries deserve an explanation
 
 ---
 
 ### Common Struggles
 
-- Removing the malware but leaving the persistence
+> [!WARNING]
+> - Removing the malware but leaving the persistence
 
 ---
 
@@ -431,8 +538,9 @@ The infected host usually connects outwards, since inbound connections are norma
 
 `DNS tunnelling`
 
-**Explanation:**  
-DNS is usually allowed out of a network.
+> [!NOTE]
+> **Explanation:**  
+> DNS is usually allowed out of a network.
 
 ---
 
@@ -440,20 +548,23 @@ DNS is usually allowed out of a network.
 
 `HTTPS`
 
-**Explanation:**  
-It looks like normal browsing.
+> [!NOTE]
+> **Explanation:**  
+> It looks like normal browsing.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Long or very frequent DNS queries deserve a second look
 
 ---
 
 ### Common Struggles
 
-- Only watching inbound traffic
+> [!WARNING]
+> - Only watching inbound traffic
 
 ---
 
@@ -486,8 +597,9 @@ By now several defences have failed, so the aim changes from prevention to conta
 
 `Data Exfiltration`
 
-**Explanation:**  
-Data leaving without permission.
+> [!NOTE]
+> **Explanation:**  
+> Data leaving without permission.
 
 ---
 
@@ -495,8 +607,9 @@ Data leaving without permission.
 
 `principle of least privilege`
 
-**Explanation:**  
-Less access means less damage.
+> [!NOTE]
+> **Explanation:**  
+> Less access means less damage.
 
 ---
 
@@ -504,20 +617,23 @@ Less access means less damage.
 
 `Ransomware`
 
-**Explanation:**  
-Payment is asked for the decryption key.
+> [!NOTE]
+> **Explanation:**  
+> Payment is asked for the decryption key.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Least privilege decides how bad the last stage can be
 
 ---
 
 ### Common Struggles
 
-- Assuming ransomware is the first thing that happened
+> [!WARNING]
+> - Assuming ransomware is the first thing that happened
 
 ---
 
@@ -542,20 +658,23 @@ The model is simple and good for explaining incidents, but it centres on getting
 
 `THM{CKC_NJHERDX327}`
 
-**Explanation:**  
-Awarded when every action sat in the right stage.
+> [!NOTE]
+> **Explanation:**  
+> Awarded when every action sat in the right stage.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Same tool, different stage, depending on the intent
 
 ---
 
 ### Common Struggles
 
-- Placing actions by tool name
+> [!WARNING]
+> - Placing actions by tool name
 
 ---
 
@@ -589,5 +708,6 @@ The most damage happens at the end, so every earlier stage is a chance to stop i
 
 ### From a SOC / DFIR POV
 
-- Tag each alert with a stage to judge urgency
-- Seeing a late stage means looking back for the earlier ones
+> [!IMPORTANT]
+> - Tag each alert with a stage to judge urgency
+> - Seeing a late stage means looking back for the earlier ones

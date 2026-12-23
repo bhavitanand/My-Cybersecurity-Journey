@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-04-software-security-02-owasp-api-security-top-10-2.svg" alt="OWASP API Security Top 10 - 2 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: OWASP API Security Top 10 - 2
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (API Testing)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/owaspapisecuritytop10d0"><img src="https://cdn-images.tryhackme.com/room-icons/7a45f6ff36f59b4874143d01faa98e41.png" width="110" alt="OWASP API Security Top 10 - 2 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/owaspapisecuritytop10d0"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Client fields")
+    n1("Allow list")
+    n2("Parameterised query")
+    n3("Safe errors")
+    n4("Inventoried API")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((OWASP API Security Top 10 - 2))
+    Quick Recap
+      Lab setup
+    Mass Assignment
+      Unexpected fields
+    Security Misconfiguration
+      Verbose errors
+    Injection
+      Unfiltered input
+    Improper Assets Management
+      Forgotten versions
+    Insufficient Logging and Monitoring
+      Evidence
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -79,8 +145,9 @@ If a request body is copied straight into a record, a user can set properties su
 
 `nay`
 
-**Explanation:**  
-Users could set fields such as credit or role.
+> [!NOTE]
+> **Explanation:**  
+> Users could set fields such as credit or role.
 
 ---
 
@@ -88,20 +155,23 @@ Users could set fields such as credit or role.
 
 `50`
 
-**Explanation:**  
-The secure endpoint discards the supplied value and applies the default.
+> [!NOTE]
+> **Explanation:**  
+> The secure endpoint discards the supplied value and applies the default.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Name what may be written
 
 ---
 
 ### Common Struggles
 
-- Binding the whole request body
+> [!WARNING]
+> - Binding the whole request body
 
 ---
 
@@ -136,8 +206,9 @@ Misconfiguration covers incomplete default settings, public cloud storage, permi
 
 `nay`
 
-**Explanation:**  
-It helps an attacker map the application.
+> [!NOTE]
+> **Explanation:**  
+> It helps an attacker map the application.
 
 ---
 
@@ -145,8 +216,9 @@ It helps an attacker map the application.
 
 `500`
 
-**Explanation:**  
-A server error, returned without internal detail.
+> [!NOTE]
+> **Explanation:**  
+> A server error, returned without internal detail.
 
 ---
 
@@ -154,20 +226,23 @@ A server error, returned without internal detail.
 
 `1401`
 
-**Explanation:**  
-A reference the developers can look up, instead of a stack trace.
+> [!NOTE]
+> **Explanation:**  
+> A reference the developers can look up, instead of a stack trace.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Errors should help developers in logs, not attackers in responses
 
 ---
 
 ### Common Struggles
 
-- Leaving debug on in production
+> [!WARNING]
+> - Leaving debug on in production
 
 ---
 
@@ -208,8 +283,9 @@ Unfiltered input is processed as part of a query or command (SQL, OS, XML). In t
 
 `yea`
 
-**Explanation:**  
-Crafted input can change what the query returns.
+> [!NOTE]
+> **Explanation:**  
+> Crafted input can change what the query returns.
 
 ---
 
@@ -217,8 +293,9 @@ Crafted input can change what the query returns.
 
 `yea`
 
-**Explanation:**  
-Command injection, and some database features, run code.
+> [!NOTE]
+> **Explanation:**  
+> Command injection, and some database features, run code.
 
 ---
 
@@ -226,20 +303,23 @@ Command injection, and some database features, run code.
 
 `403`
 
-**Explanation:**  
-The secure endpoint refuses the request.
+> [!NOTE]
+> **Explanation:**  
+> The secure endpoint refuses the request.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Treat all input as hostile
 
 ---
 
 ### Common Struggles
 
-- Filtering a few characters and calling it done
+> [!WARNING]
+> - Filtering a few characters and calling it done
 
 ---
 
@@ -274,8 +354,9 @@ Old API versions left running often lack newer protections while sharing the sam
 
 `nay`
 
-**Explanation:**  
-Environments and versions should be separated.
+> [!NOTE]
+> **Explanation:**  
+> Environments and versions should be separated.
 
 ---
 
@@ -283,8 +364,9 @@ Environments and versions should be separated.
 
 `100`
 
-**Explanation:**  
-Returned only by the old endpoint.
+> [!NOTE]
+> **Explanation:**  
+> Returned only by the old endpoint.
 
 ---
 
@@ -292,20 +374,23 @@ Returned only by the old endpoint.
 
 `USA`
 
-**Explanation:**  
-Returned by the same old endpoint.
+> [!NOTE]
+> **Explanation:**  
+> Returned by the same old endpoint.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > You cannot protect an API you forgot
 
 ---
 
 ### Common Struggles
 
-- No inventory of endpoints
+> [!WARNING]
+> - No inventory of endpoints
 
 ---
 
@@ -336,8 +421,9 @@ Without API level logging there is nothing to investigate after an attack, even 
 
 `nay`
 
-**Explanation:**  
-Logs contain sensitive data.
+> [!NOTE]
+> **Explanation:**  
+> Logs contain sensitive data.
 
 ---
 
@@ -345,22 +431,25 @@ Logs contain sensitive data.
 
 `200`
 
-**Explanation:**  
-The request succeeded.
+> [!NOTE]
+> **Explanation:**  
+> The request succeeded.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > You cannot secure or monitor an endpoint you have forgotten exists
 
 ---
 
 ### Common Struggles
 
-- Confusing mass assignment with injection
-- Relying on a WAF instead of fixing queries
-- Logging infrastructure but not API calls
+> [!WARNING]
+> - Confusing mass assignment with injection
+> - Relying on a WAF instead of fixing queries
+> - Logging infrastructure but not API calls
 
 ---
 
@@ -392,6 +481,7 @@ The v1 endpoint was the clearest lesson: the fixed version did not matter while 
 
 ### From a SOC / DFIR POV
 
-- Traffic to deprecated API paths should be reviewed
-- A rise in 500 errors can mean probing
-- SQL syntax in parameters is a strong detection
+> [!IMPORTANT]
+> - Traffic to deprecated API paths should be reviewed
+> - A rise in 500 errors can mean probing
+> - SQL syntax in parameters is a strong detection

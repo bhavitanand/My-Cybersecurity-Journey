@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-ir-preparation.svg" alt="Preparation (Incident Response) banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Preparation (Incident Response)
 
 **Path:** Stand-alone room (first room of the Nexus Financial IR chain)  
 **Module Type:** Theory with a document review lab  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/irpreparation"><img src="https://cdn-images.tryhackme.com/room-icons/6645aa8c024f7893371eb7ac-1781000889976" width="110" alt="Preparation room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/irpreparation"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -38,6 +54,54 @@ The first of four rooms that follow one incident at Nexus Financial (Preparation
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Preparation")
+    n1("Detection and analysis")
+    n2("Containment, eradication, recovery")
+    n3("Post-incident review")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Preparation Incident Response))
+    Introduction
+      The four-room storyline
+    What Is Incident Response
+      Events, alerts, incidents, triggers
+    IR Frameworks
+      NIST SP 800-61
+    People, Processes, Technology
+      CSIRT, documents, tooling
+    Visibility, Logging, Detection
+      Log types, sources, detection gaps
+    Practical
+      Reviewing preparation documents
+    Conclusion
+      Consequences of the gaps
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -57,11 +121,13 @@ No answer needed.
 
 ### Insight
 
-The storyline makes preparation concrete: each gap found here has a consequence later.
+> [!TIP]
+> The storyline makes preparation concrete: each gap found here has a consequence later.
 
 ### Common Struggles
 
-- Treating preparation as paperwork with no operational effect
+> [!WARNING]
+> - Treating preparation as paperwork with no operational effect
 
 ---
 
@@ -90,15 +156,18 @@ Incident
 
 Alert triage
 
-**Explanation:** Triage is what turns suspicion into confirmation.
+> [!NOTE]
+> **Explanation:** Triage is what turns suspicion into confirmation.
 
 ### Insight
 
-If only automated alerts are watched, incidents first reported by a user or an outside party are missed.
+> [!TIP]
+> If only automated alerts are watched, incidents first reported by a user or an outside party are missed.
 
 ### Common Struggles
 
-- Using "alert" and "incident" interchangeably in tickets
+> [!WARNING]
+> - Using "alert" and "incident" interchangeably in tickets
 
 ---
 
@@ -132,11 +201,13 @@ Post-Incident Activity
 
 ### Insight
 
-Having a framework on paper is different from being able to execute it.
+> [!TIP]
+> Having a framework on paper is different from being able to execute it.
 
 ### Common Struggles
 
-- Treating the lifecycle as a straight line
+> [!WARNING]
+> - Treating the lifecycle as a straight line
 
 ---
 
@@ -177,12 +248,14 @@ Chain of custody
 
 ### Insight
 
-Tools matter only when configured, monitored and used by trained people.
+> [!TIP]
+> Tools matter only when configured, monitored and used by trained people.
 
 ### Common Struggles
 
-- Stale asset inventories
-- Responders discovering during an incident that they lack access
+> [!WARNING]
+> - Stale asset inventories
+> - Responders discovering during an incident that they lack access
 
 ---
 
@@ -225,11 +298,13 @@ Detection gap
 
 ### Insight
 
-"We have the logs" is a statement about investigation, not about detection.
+> [!TIP]
+> "We have the logs" is a statement about investigation, not about detection.
 
 ### Common Struggles
 
-- Assuming SIEM ingestion equals coverage
+> [!WARNING]
+> - Assuming SIEM ingestion equals coverage
 
 ---
 
@@ -266,15 +341,18 @@ Phishing campaign
 
 No auditing
 
-**Explanation:** No logon auditing means credential attacks leave no local record.
+> [!NOTE]
+> **Explanation:** No logon auditing means credential attacks leave no local record.
 
 ### Insight
 
-A prior phishing incident, no MFA and no logon auditing together describe the likely next incident.
+> [!TIP]
+> A prior phishing incident, no MFA and no logon auditing together describe the likely next incident.
 
 ### Common Struggles
 
-- Reading the policy document and not checking what is actually enforced
+> [!WARNING]
+> - Reading the policy document and not checking what is actually enforced
 
 ---
 
@@ -319,6 +397,7 @@ Reading the documents as an attacker would made the point: the pentest report an
 
 ### From a SOC / DFIR POV
 
-- Test detections against past incidents
-- Treat open pentest findings as hunting leads
-- Close incidents only when the root cause has an owner
+> [!IMPORTANT]
+> - Test detections against past incidents
+> - Treat open pentest findings as hunting leads
+> - Close incidents only when the root cause has an owner

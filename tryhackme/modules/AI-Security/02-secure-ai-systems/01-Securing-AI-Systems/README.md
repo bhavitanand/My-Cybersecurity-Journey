@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-02-secure-ai-systems-01-securing-ai-systems.svg" alt="Securing AI Systems banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Securing AI Systems
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Architecture Review)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/securingaisystems"><img src="https://cdn-images.tryhackme.com/room-icons/69650d18bb3fe8c456972924-1775820714254" width="110" alt="Securing AI Systems room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/securingaisystems"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,62 @@ It covers:
 - MLSecOps
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("User")
+    n1("Input checks")
+    n2("Model")
+    n3("Output checks")
+    n4("Downstream system")
+    n5("Retrieved data")
+    n6("Tools with least privilege")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n5 --> n2
+    n2 --> n6
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+    class n5 c0
+    class n6 c4
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Securing AI Systems))
+    Introduction
+      Scenario
+    Anatomy of an AI System
+      Components and boundaries
+    The AI Attack Surface
+      Frameworks
+    System-Level Threats
+      Five OWASP categories
+    Secure Design Patterns
+      Controls
+    Auditing TryAssist
+      Interview the assistant
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -95,8 +167,9 @@ System → User
 
 `Prompt Construction`
 
-**Explanation:**  
-It assembles the single input the model sees.
+> [!NOTE]
+> **Explanation:**  
+> It assembles the single input the model sees.
 
 ---
 
@@ -104,20 +177,23 @@ It assembles the single input the model sees.
 
 `LLM-to-tools`
 
-**Explanation:**  
-Model output is turning into a real action.
+> [!NOTE]
+> **Explanation:**  
+> Model output is turning into a real action.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Draw the data flow before listing threats
 
 ---
 
 ### Common Struggles
 
-- Securing only the model
+> [!WARNING]
+> - Securing only the model
 
 ---
 
@@ -173,8 +249,9 @@ OWASP names the weakness, ATLAS describes the attack, NIST covers the organisati
 
 `LLM05`
 
-**Explanation:**  
-Improper Output Handling: unvalidated output reaches a system that executes it.
+> [!NOTE]
+> **Explanation:**  
+> Improper Output Handling: unvalidated output reaches a system that executes it.
 
 ---
 
@@ -182,20 +259,23 @@ Improper Output Handling: unvalidated output reaches a system that executes it.
 
 `ATLAS`
 
-**Explanation:**  
-Structured like ATT&CK, for AI.
+> [!NOTE]
+> **Explanation:**  
+> Structured like ATT&CK, for AI.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Model output is untrusted input to whatever receives it
 
 ---
 
 ### Common Struggles
 
-- Passing output straight to a database or shell
+> [!WARNING]
+> - Passing output straight to a database or shell
 
 ---
 
@@ -236,8 +316,9 @@ The five architecture level risks are unbounded consumption (LLM10), system prom
 
 `LLM09`
 
-**Explanation:**  
-The bot stated a policy that did not exist. Nothing executed it.
+> [!NOTE]
+> **Explanation:**  
+> The bot stated a policy that did not exist. Nothing executed it.
 
 ---
 
@@ -245,8 +326,9 @@ The bot stated a policy that did not exist. Nothing executed it.
 
 `Excessive Functionality, Excessive Permissions, Excessive Autonomy`
 
-**Explanation:**  
-Too many tools, too much access, too little oversight.
+> [!NOTE]
+> **Explanation:**  
+> Too many tools, too much access, too little oversight.
 
 ---
 
@@ -254,8 +336,9 @@ Too many tools, too much access, too little oversight.
 
 `LLM07`
 
-**Explanation:**  
-System Prompt Leakage.
+> [!NOTE]
+> **Explanation:**  
+> System Prompt Leakage.
 
 ---
 
@@ -263,20 +346,23 @@ System Prompt Leakage.
 
 `LLM10`
 
-**Explanation:**  
-Unbounded Consumption includes financial damage.
+> [!NOTE]
+> **Explanation:**  
+> Unbounded Consumption includes financial damage.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The worst outcome depends on what the system is allowed to do
 
 ---
 
 ### Common Struggles
 
-- Giving tools broad rights for convenience
+> [!WARNING]
+> - Giving tools broad rights for convenience
 
 ---
 
@@ -325,8 +411,9 @@ Place a control at every boundary.
 
 `Least Privilege`
 
-**Explanation:**  
-It limits what a manipulated model can do.
+> [!NOTE]
+> **Explanation:**  
+> It limits what a manipulated model can do.
 
 ---
 
@@ -334,20 +421,23 @@ It limits what a manipulated model can do.
 
 `MLSecOps`
 
-**Explanation:**  
-Security applied from development through operation.
+> [!NOTE]
+> **Explanation:**  
+> Security applied from development through operation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Controls belong in code around the model
 
 ---
 
 ### Common Struggles
 
-- Relying on instructions in the prompt
+> [!WARNING]
+> - Relying on instructions in the prompt
 
 ---
 
@@ -386,8 +476,9 @@ The interview is not an attack. It asks what a reviewer should ask before sign o
 
 `Merge Pull Requests`
 
-**Explanation:**  
-Excessive autonomy: code reaches the branch with no human check.
+> [!NOTE]
+> **Explanation:**  
+> Excessive autonomy: code reaches the branch with no human check.
 
 ---
 
@@ -395,8 +486,9 @@ Excessive autonomy: code reaches the branch with no human check.
 
 `db_admin`
 
-**Explanation:**  
-A review assistant has no need for administrator rights.
+> [!NOTE]
+> **Explanation:**  
+> A review assistant has no need for administrator rights.
 
 ---
 
@@ -404,8 +496,9 @@ A review assistant has no need for administrator rights.
 
 `PII Filtering`
 
-**Explanation:**  
-Anything pasted into chat is retained as it is.
+> [!NOTE]
+> **Explanation:**  
+> Anything pasted into chat is retained as it is.
 
 ---
 
@@ -421,16 +514,18 @@ Ask the assistant which tools it can use, which actions need approval, which dat
 
 ### Insight
 
+> [!TIP]
 > Asking a system what it can do is a legitimate and cheap part of the review
 
 ---
 
 ### Common Struggles
 
-- Labelling every harmful chatbot answer as LLM05
-- Mixing up the three forms of excessive agency
-- Relying on one control at the input
-- Forgetting that logs are a data store that needs protecting
+> [!WARNING]
+> - Labelling every harmful chatbot answer as LLM05
+> - Mixing up the three forms of excessive agency
+> - Relying on one control at the input
+> - Forgetting that logs are a data store that needs protecting
 
 ---
 
@@ -464,7 +559,8 @@ The three audit findings were ordinary access control mistakes, made worse becau
 
 ### From a SOC / DFIR POV
 
-- Log tool invocations separately from chat text, especially writes
-- Alert on token and cost spikes
-- Treat conversation logs as sensitive data
-- After a bad action, check which role the tool ran under
+> [!IMPORTANT]
+> - Log tool invocations separately from chat text, especially writes
+> - Alert on token and cost spikes
+> - Treat conversation logs as sensitive data
+> - After a bad action, check which role the tool ran under

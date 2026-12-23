@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="John the Ripper — The Basics">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1203"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fb923c" stop-opacity=".35"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<text class="p" style="animation-delay:0.00s" x="790" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.11s" x="790" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.22s" x="790" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.33s" x="790" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.44s" x="790" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.55s" x="790" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.66s" x="790" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.77s" x="790" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.88s" x="790" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.99s" x="790" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.10s" x="790" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.21s" x="790" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.37s" x="828" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.48s" x="828" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.59s" x="828" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.70s" x="828" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.81s" x="828" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.92s" x="828" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.03s" x="828" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.14s" x="828" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.25s" x="828" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.36s" x="828" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.47s" x="828" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.58s" x="828" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.74s" x="866" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.85s" x="866" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.96s" x="866" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.07s" x="866" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.18s" x="866" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.29s" x="866" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.40s" x="866" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.51s" x="866" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.62s" x="866" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.73s" x="866" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.84s" x="866" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.95s" x="866" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.11s" x="904" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.22s" x="904" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.33s" x="904" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.44s" x="904" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.55s" x="904" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.66s" x="904" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.77s" x="904" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.88s" x="904" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.99s" x="904" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.10s" x="904" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.21s" x="904" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.32s" x="904" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.48s" x="942" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.59s" x="942" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.70s" x="942" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.81s" x="942" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.92s" x="942" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.03s" x="942" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.14s" x="942" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.25s" x="942" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.36s" x="942" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.47s" x="942" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.58s" x="942" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.69s" x="942" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.85s" x="980" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.96s" x="980" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.07s" x="980" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.18s" x="980" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.29s" x="980" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.40s" x="980" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.51s" x="980" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.62s" x="980" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.73s" x="980" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.84s" x="980" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.95s" x="980" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.06s" x="980" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.22s" x="1018" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.33s" x="1018" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.44s" x="1018" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.55s" x="1018" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.66s" x="1018" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.77s" x="1018" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.88s" x="1018" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.99s" x="1018" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.10s" x="1018" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.21s" x="1018" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.32s" x="1018" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.43s" x="1018" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.59s" x="1056" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.70s" x="1056" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.81s" x="1056" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.92s" x="1056" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.03s" x="1056" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.14s" x="1056" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.25s" x="1056" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.36s" x="1056" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.47s" x="1056" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.58s" x="1056" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.69s" x="1056" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.80s" x="1056" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.96s" x="1094" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.07s" x="1094" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.18s" x="1094" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.29s" x="1094" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.40s" x="1094" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.51s" x="1094" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.62s" x="1094" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.73s" x="1094" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.84s" x="1094" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.95s" x="1094" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.06s" x="1094" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.17s" x="1094" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.33s" x="1132" y="45" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.44s" x="1132" y="63" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.55s" x="1132" y="81" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.66s" x="1132" y="99" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:1.77s" x="1132" y="117" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.88s" x="1132" y="135" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:1.99s" x="1132" y="153" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.10s" x="1132" y="171" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.21s" x="1132" y="189" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.32s" x="1132" y="207" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<text class="p" style="animation-delay:0.43s" x="1132" y="225" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">1</text>
+<text class="p" style="animation-delay:0.54s" x="1132" y="243" font-family="Consolas,monospace" font-size="14" fill="#fb923c" fill-opacity=".3">0</text>
+<g class="float"><path d="M935 130v-28a40 40 0 0 1 80 0v28" fill="none" stroke="#facc15" stroke-width="13" stroke-linecap="round"/><rect x="915" y="125" width="120" height="92" rx="14" fill="#fb923c"/><circle cx="975" cy="162" r="13" fill="#0b1020"/><rect x="970" y="166" width="10" height="28" rx="4" fill="#0b1020"/></g>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#fb923c">CYBER SECURITY 101</text>
+<text x="56" y="118" font-size="56" font-weight="800" fill="#ffffff">John the Ripper — The</text><text x="56" y="182" font-size="56" font-weight="800" fill="#ffffff">Basics</text>
+<rect x="56" y="220" width="105" height="30" rx="15" fill="#fb923c" fill-opacity=".18" stroke="#fb923c"/><text x="108.5" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Practical</text><rect x="173" y="220" width="105" height="30" rx="15" fill="#facc15" fill-opacity=".18" stroke="#facc15"/><text x="225.5" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

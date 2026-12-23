@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-04-software-security-09-traverse.svg" alt="Traverse banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Traverse
 
 **Path:** Security Engineer  
 **Module Type:** Challenge (Investigate and Restore)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/traverse"><img src="https://cdn-images.tryhackme.com/room-icons/d2c1e819d8409b3bee8e15c688a3f088.png" width="110" alt="Traverse room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/traverse"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -38,6 +54,36 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Obfuscated script")
+    n1("Deobfuscate")
+    n2("Read logs")
+    n3("Find renamed file")
+    n4("Recover access")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -65,8 +111,9 @@ A JavaScript file on the site was obfuscated; decoding it (the encoding used is 
 
 `HEX`
 
-**Explanation:**  
-The script's content was hex-encoded.
+> [!NOTE]
+> **Explanation:**  
+> The script's content was hex-encoded.
 
 ---
 
@@ -74,8 +121,9 @@ The script's content was hex-encoded.
 
 `DIRECTORY LISTING IS THE ONLY WAY`
 
-**Explanation:**  
-Revealed once the hex is decoded.
+> [!NOTE]
+> **Explanation:**  
+> Revealed once the hex is decoded.
 
 ---
 
@@ -83,8 +131,9 @@ Revealed once the hex is decoded.
 
 `email_dump.txt`
 
-**Explanation:**  
-Found in an exposed logs directory.
+> [!NOTE]
+> **Explanation:**  
+> Found in an exposed logs directory.
 
 ---
 
@@ -92,8 +141,9 @@ Found in an exposed logs directory.
 
 `planning`
 
-**Explanation:**  
-Referenced in the email dump logs.
+> [!NOTE]
+> **Explanation:**  
+> Referenced in the email dump logs.
 
 ---
 
@@ -101,8 +151,9 @@ Referenced in the email dump logs.
 
 `THM{100100111}`
 
-**Explanation:**  
-Found while exploring that directory's contents.
+> [!NOTE]
+> **Explanation:**  
+> Found while exploring that directory's contents.
 
 ---
 
@@ -110,8 +161,9 @@ Found while exploring that directory's contents.
 
 `john@traverse.com`
 
-**Explanation:**  
-Returned by the exposed API.
+> [!NOTE]
+> **Explanation:**  
+> Returned by the exposed API.
 
 ---
 
@@ -119,8 +171,9 @@ Returned by the exposed API.
 
 `3`
 
-**Explanation:**  
-Identified from the same API data.
+> [!NOTE]
+> **Explanation:**  
+> Identified from the same API data.
 
 ---
 
@@ -128,8 +181,9 @@ Identified from the same API data.
 
 `/realadmin`
 
-**Explanation:**  
-A non-default admin login path found during enumeration.
+> [!NOTE]
+> **Explanation:**  
+> A non-default admin login path found during enumeration.
 
 ---
 
@@ -137,8 +191,9 @@ A non-default admin login path found during enumeration.
 
 `thm_shell.php`
 
-**Explanation:**  
-Found among the server's files.
+> [!NOTE]
+> **Explanation:**  
+> Found among the server's files.
 
 ---
 
@@ -146,8 +201,9 @@ Found among the server's files.
 
 `renamed_file_manager.php`
 
-**Explanation:**  
-The legitimate file manager, renamed to avoid notice.
+> [!NOTE]
+> **Explanation:**  
+> The legitimate file manager, renamed to avoid notice.
 
 ---
 
@@ -155,21 +211,24 @@ The legitimate file manager, renamed to avoid notice.
 
 `THM{WEBSITE_RESTORED}`
 
-**Explanation:**  
-Shown once the defacement message is removed using the recovered file manager.
+> [!NOTE]
+> **Explanation:**  
+> Shown once the defacement message is removed using the recovered file manager.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The attacker's own renamed tool was the easiest way back into the site, once it was found
 
 ---
 
 ### Common Struggles
 
-- Not recognising hex encoding right away
-- Overlooking that a renamed file was the original file manager rather than something new
+> [!WARNING]
+> - Not recognising hex encoding right away
+> - Overlooking that a renamed file was the original file manager rather than something new
 
 ---
 
@@ -199,6 +258,7 @@ Each clue only mattered once combined with the next; the challenge rewarded read
 
 ### From a SOC / DFIR POV
 
-- Directory listing left enabled on production is a simple, serious finding
-- A renamed but otherwise unchanged admin tool is a strong persistence indicator
-- Exposed API endpoints returning full user records belong on every review checklist
+> [!IMPORTANT]
+> - Directory listing left enabled on production is a simple, serious finding
+> - A renamed but otherwise unchanged admin tool is a strong persistence indicator
+> - Exposed API endpoints returning full user records belong on every review checklist

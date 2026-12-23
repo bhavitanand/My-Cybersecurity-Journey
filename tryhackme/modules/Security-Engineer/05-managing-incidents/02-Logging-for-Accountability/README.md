@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-05-managing-incidents-02-logging-for-accountability.svg" alt="Logging for Accountability banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Logging for Accountability
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (Splunk)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/loggingforaccountability"><img src="https://cdn-images.tryhackme.com/room-icons/1e07bbed004efd8d5c601ebf74f989fa.png" width="110" alt="Logging for Accountability room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/loggingforaccountability"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Sources")
+    n1("Forwarders")
+    n2("Indexer")
+    n3("Search head")
+    n4("Correlated story")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Logging for Accountability))
+    Introduction
+      Objectives
+    Importance of Logging and Data Aggregation
+      Non-repudiation, SIEM
+    Log Ingestion and Storage
+      Hot, warm, cold
+    Types of Logs and Data Sources
+      Manual and automated
+    Using Logs Effectively
+      Correlation
+    Improving Incident Response with
+      Splunk exercise
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -71,20 +135,23 @@ When a log source is proven authentic, a user's actions can be proven against th
 
 `non-repudiation`
 
-**Explanation:**  
-The log evidence stops them denying the action.
+> [!NOTE]
+> **Explanation:**  
+> The log evidence stops them denying the action.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An action that leaves no record cannot be proved
 
 ---
 
 ### Common Struggles
 
-- Shared accounts breaking attribution
+> [!WARNING]
+> - Shared accounts breaking attribution
 
 ---
 
@@ -130,8 +197,9 @@ Ingestion is the main point of failure for accountability, and storage fails mor
 
 `search head`
 
-**Explanation:**  
-It is the piece analysts query against.
+> [!NOTE]
+> **Explanation:**  
+> It is the piece analysts query against.
 
 ---
 
@@ -139,20 +207,23 @@ It is the piece analysts query against.
 
 `1`
 
-**Explanation:**  
-The standard's minimum retention period.
+> [!NOTE]
+> **Explanation:**  
+> The standard's minimum retention period.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Retention must cover how late incidents are found
 
 ---
 
 ### Common Struggles
 
-- Keeping logs only on the host
+> [!WARNING]
+> - Keeping logs only on the host
 
 ---
 
@@ -195,8 +266,9 @@ A good source gives the detail an investigation needs. Two kinds can validate ea
 
 `Manual`
 
-**Explanation:**  
-A person writes it.
+> [!NOTE]
+> **Explanation:**  
+> A person writes it.
 
 ---
 
@@ -204,20 +276,23 @@ A person writes it.
 
 `Automated`
 
-**Explanation:**  
-The application generates it by default.
+> [!NOTE]
+> **Explanation:**  
+> The application generates it by default.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Know which source would show a given action
 
 ---
 
 ### Common Struggles
 
-- Collecting everything with no purpose
+> [!WARNING]
+> - Collecting everything with no purpose
 
 ---
 
@@ -248,20 +323,23 @@ Correlate sources into one story.
 
 `correlation`
 
-**Explanation:**  
-It builds relationships between separate pieces of evidence.
+> [!NOTE]
+> **Explanation:**  
+> It builds relationships between separate pieces of evidence.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Time sync makes correlation possible
 
 ---
 
 ### Common Struggles
 
-- Ignoring clock differences
+> [!WARNING]
+> - Ignoring clock differences
 
 ---
 
@@ -292,8 +370,9 @@ The exercise uses a preloaded Splunk dataset. The purpose is to correlate severa
 
 `12,256`
 
-**Explanation:**  
-Shown by a search across the full index.
+> [!NOTE]
+> **Explanation:**  
+> Shown by a search across the full index.
 
 ---
 
@@ -301,8 +380,9 @@ Shown by a search across the full index.
 
 `12,250`
 
-**Explanation:**  
-Narrowed with a time filter.
+> [!NOTE]
+> **Explanation:**  
+> Narrowed with a time filter.
 
 ---
 
@@ -310,8 +390,9 @@ Narrowed with a time filter.
 
 `4`
 
-**Explanation:**  
-Counted from the user field's distinct values.
+> [!NOTE]
+> **Explanation:**  
+> Counted from the user field's distinct values.
 
 ---
 
@@ -319,8 +400,9 @@ Counted from the user field's distinct values.
 
 `5`
 
-**Explanation:**  
-Filtered to that username.
+> [!NOTE]
+> **Explanation:**  
+> Filtered to that username.
 
 ---
 
@@ -328,8 +410,9 @@ Filtered to that username.
 
 `wmic`
 
-**Explanation:**  
-Shown in that earliest event.
+> [!NOTE]
+> **Explanation:**  
+> Shown in that earliest event.
 
 ---
 
@@ -337,22 +420,25 @@ Shown in that earliest event.
 
 `3`
 
-**Explanation:**  
-A Sysmon network connection event following process creation.
+> [!NOTE]
+> **Explanation:**  
+> A Sysmon network connection event following process creation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A log you cannot prove is unaltered is evidence of nothing
 
 ---
 
 ### Common Struggles
 
-- Trusting a single log source instead of correlating several
-- Underestimating retention costs until an audit demands older data
-- Missing that non-repudiation depends on log integrity, not just existence
+> [!WARNING]
+> - Trusting a single log source instead of correlating several
+> - Underestimating retention costs until an audit demands older data
+> - Missing that non-repudiation depends on log integrity, not just existence
 
 ---
 
@@ -382,6 +468,7 @@ Tracing one user's five events showed how a short chain of logs can tell a full 
 
 ### From a SOC / DFIR POV
 
-- `wmic` usage is a common discovery or execution technique worth alerting on
-- Retention policy should be checked before it is needed, not during an incident
-- Cross-referencing logs defeats an attacker who tampers with only one source
+> [!IMPORTANT]
+> - `wmic` usage is a common discovery or execution technique worth alerting on
+> - Retention policy should be checked before it is needed, not during an incident
+> - Cross-referencing logs defeats an attacker who tampers with only one source

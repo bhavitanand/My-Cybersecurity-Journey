@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-01-ai-fundamentals-03-ai-models-and-data.svg" alt="AI Models &amp; Data banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: AI Models & Data
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Model and Data Supply Chain)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/aimodelsdata"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775756838514" width="110" alt="AI Models &amp; Data room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/aimodelsdata"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,62 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Training data")
+    n1("Model weights")
+    n2("Predictions")
+    n3("Poisoned data")
+    n4("Sensitive data")
+    n5("Memorised leaks")
+    n6("Provenance and ML-BOM")
+    n0 --> n1
+    n1 --> n2
+    n3 --> n1
+    n4 --> n1
+    n1 --> n5
+    n6 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c2
+    class n1 c3
+    class n2 c5
+    class n3 c0
+    class n4 c0
+    class n5 c5
+    class n6 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((AI Models & Data))
+    Introduction
+      Room goals
+    Training Data
+      Sources and provenance
+    Building the Model
+      Training choices
+    The Inheritance Problem
+      Fine-tuning risk
+    The Black Box Problem
+      Model cards
+    Practical
+      Model audit
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -86,8 +158,9 @@ The software world answers this with an SBOM. The AI version is the **ML-BOM**: 
 
 `Data Provenance`
 
-**Explanation:**  
-It is the audit trail for training data.
+> [!NOTE]
+> **Explanation:**  
+> It is the audit trail for training data.
 
 ---
 
@@ -95,8 +168,9 @@ It is the audit trail for training data.
 
 `Common Crawl`
 
-**Explanation:**  
-GPT-3, DeepSeek and LLaMA pipelines all draw on it.
+> [!NOTE]
+> **Explanation:**  
+> GPT-3, DeepSeek and LLaMA pipelines all draw on it.
 
 ---
 
@@ -104,20 +178,23 @@ GPT-3, DeepSeek and LLaMA pipelines all draw on it.
 
 `ML-BOM`
 
-**Explanation:**  
-A Machine Learning Bill of Materials.
+> [!NOTE]
+> **Explanation:**  
+> A Machine Learning Bill of Materials.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Unknown data means unknown behaviour
 
 ---
 
 ### Common Struggles
 
-- Assuming public data is clean
+> [!WARNING]
+> - Assuming public data is clean
 
 ---
 
@@ -153,8 +230,9 @@ An **epoch** is one full pass over the dataset. Too many and the model **overfit
 
 `Epoch`
 
-**Explanation:**  
-Models are normally trained over many of them.
+> [!NOTE]
+> **Explanation:**  
+> Models are normally trained over many of them.
 
 ---
 
@@ -162,8 +240,9 @@ Models are normally trained over many of them.
 
 `Overfitting`
 
-**Explanation:**  
-Strong on training data, weak elsewhere.
+> [!NOTE]
+> **Explanation:**  
+> Strong on training data, weak elsewhere.
 
 ---
 
@@ -171,8 +250,9 @@ Strong on training data, weak elsewhere.
 
 `Quantisation`
 
-**Explanation:**  
-Smaller and cheaper to run, but behaviour can shift.
+> [!NOTE]
+> **Explanation:**  
+> Smaller and cheaper to run, but behaviour can shift.
 
 ---
 
@@ -180,20 +260,23 @@ Smaller and cheaper to run, but behaviour can shift.
 
 `Federated Learning`
 
-**Explanation:**  
-It helps privacy while making training integrity harder to verify.
+> [!NOTE]
+> **Explanation:**  
+> It helps privacy while making training integrity harder to verify.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Making a model smaller can change how it behaves
 
 ---
 
 ### Common Struggles
 
-- Testing only the model before quantisation
+> [!WARNING]
+> - Testing only the model before quantisation
 
 ---
 
@@ -237,8 +320,9 @@ Biases and other hidden properties are inherited. The room adds that safety alig
 
 `Fine-tuning`
 
-**Explanation:**  
-It specialises an existing model rather than building a new one.
+> [!NOTE]
+> **Explanation:**  
+> It specialises an existing model rather than building a new one.
 
 ---
 
@@ -246,20 +330,23 @@ It specialises an existing model rather than building a new one.
 
 `Pre-trained Model`
 
-**Explanation:**  
-The base that others build on.
+> [!NOTE]
+> **Explanation:**  
+> The base that others build on.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A flaw in a base model travels downstream
 
 ---
 
 ### Common Struggles
 
-- Reviewing only my own fine-tuning
+> [!WARNING]
+> - Reviewing only my own fine-tuning
 
 ---
 
@@ -303,8 +390,9 @@ Weights are billions of numbers with no readable record of why the model behaves
 
 `Model Card`
 
-**Explanation:**  
-It is the nearest thing to a label on the model.
+> [!NOTE]
+> **Explanation:**  
+> It is the nearest thing to a label on the model.
 
 ---
 
@@ -312,20 +400,23 @@ It is the nearest thing to a label on the model.
 
 `Weights`
 
-**Explanation:**  
-They hold the learned behaviour but cannot be read as logic.
+> [!NOTE]
+> **Explanation:**  
+> They hold the learned behaviour but cannot be read as logic.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Testing samples behaviour, it cannot prove it
 
 ---
 
 ### Common Struggles
 
-- Treating a model card as verification
+> [!WARNING]
+> - Treating a model card as verification
 
 ---
 
@@ -352,23 +443,26 @@ A simulated model repository, similar to Hugging Face, has red flags spread acro
 
 `THM{A_m0del_Stud3nt}`
 
-**Explanation:**  
-Awarded for completing the model audit.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for completing the model audit.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Trusting a model means trusting a process you usually did not see
 
 ---
 
 ### Common Struggles
 
-- Thinking fine-tuning replaces the base model's knowledge
-- Assuming a compressed model behaves like the original
-- Treating a model card as proof rather than a claim
-- Believing federated learning solves integrity as well as privacy
+> [!WARNING]
+> - Thinking fine-tuning replaces the base model's knowledge
+> - Assuming a compressed model behaves like the original
+> - Treating a model card as proof rather than a claim
+> - Believing federated learning solves integrity as well as privacy
 
 ---
 
@@ -402,7 +496,8 @@ This room made model choice look like a supply chain decision rather than a down
 
 ### From a SOC / DFIR POV
 
-- Keep an inventory of models with their versions and base checkpoints
-- Assume secrets found in training data are compromised and rotate them
-- Re-test security behaviour after fine-tuning or quantising
-- Without provenance, investigating odd model behaviour has no starting point
+> [!IMPORTANT]
+> - Keep an inventory of models with their versions and base checkpoints
+> - Assume secrets found in training data are compromised and rotate them
+> - Re-test security behaviour after fine-tuning or quantising
+> - Without provenance, investigating odd model behaviour has no starting point

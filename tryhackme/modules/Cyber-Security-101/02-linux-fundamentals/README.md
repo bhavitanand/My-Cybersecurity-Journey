@@ -1,9 +1,23 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-modules-cyber-security-101-02-linux-fundamentals.svg" alt="Linux Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Module: Linux Fundamentals
 
 **Path:** Cyber Security 101  
 **Module Type:** Mixed (Theory + Hands-on)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxfundamentalspart1"><img src="https://cdn-images.tryhackme.com/room-icons/linuxfundamentalspart1-1785241447142.png" width="56" alt="Linux Fundamentals Part 1" title="Linux Fundamentals Part 1"></a>
+  <a href="https://tryhackme.com/room/linuxfundamentalspart3"><img src="https://cdn-images.tryhackme.com/room-icons/linuxfundamentalspart3-1785241447458.png" width="56" alt="Linux Fundamentals Part 3" title="Linux Fundamentals Part 3"></a>
+  <a href="https://tryhackme.com/room/linuxfundamentalspart2vm"><img src="https://cdn-images.tryhackme.com/room-icons/772d6bdc9c2c2a557c4ab417eb8cf1a0230209edbc08238811392c94afea4534.png" width="56" alt="Linux Fundamentals Part 2" title="Linux Fundamentals Part 2"></a>
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +62,48 @@ The module consists of three rooms that progressively build Linux skills:
 - Running temporary web servers
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Navigate filesystem")
+    n1("Read and search files")
+    n2("Chain with operators")
+    n3("Check permissions")
+    n4("Act as the right user")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Linux Fundamentals))
+    Linux Fundamentals Part 1
+      Terminal basics & filesystem navigation
+    Linux Fundamentals Part 2
+      SSH, permissions, directories
+    Linux Fundamentals Part 3
+      Processes, automation, logs, utilities
+```
+
+---
+<!-- /viz:diagram -->
 
 ## Room Notes & Task Breakdown
 

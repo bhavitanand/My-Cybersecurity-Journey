@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../assets/banners/writeups-rakshna-recruitment-ctf-2026.svg" alt="Rakshna Recruitment CTF 2026 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # [Rakshna Recruitment CTF 2026](https://www.rakshnamait.com/events)
 
 **Date Completed:** February 10, 2026  

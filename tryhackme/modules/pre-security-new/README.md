@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../assets/banners/tryhackme-modules-pre-security-new.svg" alt="Pre Security (New) — TryHackMe Journey banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # Pre Security (New) — TryHackMe Journey
 
 This section documents my progression through the new **TryHackMe Pre Security** path, which replaced the [Legacy path](../pre-security-legacy). Sections 1–3 are carried over unchanged from Legacy, so their notes are linked rather than duplicated. Sections 4–7 are new or restructured and are documented here.
@@ -23,6 +29,50 @@ While the Legacy version focused on understanding systems (networking, Linux, Wi
 This path marks the shift from “how systems work” to “how systems are attacked and protected.”
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Introduction to Cyber Security")
+        n1("Network Fundamentals")
+        n2("How The Web Works")
+        n3("Computer Fundamentals")
+        n0 --> n1
+        n1 --> n2
+        n2 --> n3
+    end
+    subgraph r1[" "]
+        direction LR
+        n4("Operating Systems Basics")
+        n5("Software Basics")
+        n6("Attacks and Defenses")
+        n4 --> n5
+        n5 --> n6
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c2
+    class n4 c3
+    class n5 c4
+    class n6 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Modules Covered
 

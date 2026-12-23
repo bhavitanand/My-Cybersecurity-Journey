@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-04-software-security-04-sast.svg" alt="SAST banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: SAST
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (Code Review, Psalm, Semgrep)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/sast"><img src="https://cdn-images.tryhackme.com/room-icons/9b89e67fb13cc41756d0e82146dc557c.png" width="110" alt="SAST room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/sast"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Source code")
+    n1("Taint from source")
+    n2("Passes sanitiser?")
+    n3("Reaches sink")
+    n4("Finding to triage")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((SAST))
+    Introduction
+      Objectives
+    Code Review
+      Manual and automated
+    Manual Code Review
+      grep and tracing
+    Automated Code Review
+      Analysis types
+    Rechecking with SAST Tools
+      Psalm
+    SAST in the Development Cycle
+      IDE and CI/CD
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -72,8 +138,9 @@ Manual review is precise but slow and tiring; automated review is fast and consi
 
 `nay`
 
-**Explanation:**  
-Tools miss what they have no rules or context for.
+> [!NOTE]
+> **Explanation:**  
+> Tools miss what they have no rules or context for.
 
 ---
 
@@ -81,8 +148,9 @@ Tools miss what they have no rules or context for.
 
 `Automated`
 
-**Explanation:**  
-Tools analyse almost instantly.
+> [!NOTE]
+> **Explanation:**  
+> Tools analyse almost instantly.
 
 ---
 
@@ -90,20 +158,23 @@ Tools analyse almost instantly.
 
 `Manual`
 
-**Explanation:**  
-A human understands intent and context.
+> [!NOTE]
+> **Explanation:**  
+> A human understands intent and context.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Tools find patterns, people find intent
 
 ---
 
 ### Common Struggles
 
-- Expecting automation to understand business logic
+> [!WARNING]
+> - Expecting automation to understand business logic
 
 ---
 
@@ -148,8 +219,9 @@ grep -r -n 'mysqli_query('
 
 `include()`
 
-**Explanation:**  
-The one the search returns.
+> [!NOTE]
+> **Explanation:**  
+> The one the search returns.
 
 ---
 
@@ -157,8 +229,9 @@ The one the search returns.
 
 `9`
 
-**Explanation:**  
-Counted from the grep output.
+> [!NOTE]
+> **Explanation:**  
+> Counted from the grep output.
 
 ---
 
@@ -166,8 +239,9 @@ Counted from the grep output.
 
 `view.php`
 
-**Explanation:**  
-It is the one whose argument includes a request parameter.
+> [!NOTE]
+> **Explanation:**  
+> It is the one whose argument includes a request parameter.
 
 ---
 
@@ -175,20 +249,23 @@ It is the one whose argument includes a request parameter.
 
 `22`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `include('./gallery-files/'.$_GET['img']);`
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Follow data from source to sink
 
 ---
 
 ### Common Struggles
 
-- Flagging a function without checking where its input comes from
+> [!WARNING]
+> - Flagging a function without checking where its input comes from
 
 ---
 
@@ -234,8 +311,9 @@ Tools usually do two things: turn the source into an abstract model, commonly an
 
 `nay`
 
-**Explanation:**  
-It reads the code.
+> [!NOTE]
+> **Explanation:**  
+> It reads the code.
 
 ---
 
@@ -243,8 +321,9 @@ It reads the code.
 
 `structural analysis`
 
-**Explanation:**  
-It examines code structure.
+> [!NOTE]
+> **Explanation:**  
+> It examines code structure.
 
 ---
 
@@ -252,8 +331,9 @@ It examines code structure.
 
 `configuration analysis`
 
-**Explanation:**  
-It reads settings rather than code.
+> [!NOTE]
+> **Explanation:**  
+> It reads settings rather than code.
 
 ---
 
@@ -261,20 +341,23 @@ It reads settings rather than code.
 
 `semantic analysis`
 
-**Explanation:**  
-It inspects potentially unsafe calls where they appear.
+> [!NOTE]
+> **Explanation:**  
+> It inspects potentially unsafe calls where they appear.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Different analyses catch different flaws
 
 ---
 
 ### Common Struggles
 
-- Trusting one tool's result as complete
+> [!WARNING]
+> - Trusting one tool's result as complete
 
 ---
 
@@ -325,8 +408,9 @@ A default run reports structural errors, such as an `if` that assigns with `=` w
 
 `false positive`
 
-**Explanation:**  
-An alarm with no real flaw.
+> [!NOTE]
+> **Explanation:**  
+> An alarm with no real flaw.
 
 ---
 
@@ -334,20 +418,23 @@ An alarm with no real flaw.
 
 `9`
 
-**Explanation:**  
-The total in the new output.
+> [!NOTE]
+> **Explanation:**  
+> The total in the new output.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > False positives and false negatives both happen
 
 ---
 
 ### Common Struggles
 
-- Reporting unverified output
+> [!WARNING]
+> - Reporting unverified output
 
 ---
 
@@ -383,8 +470,9 @@ Scanning only at merges avoids making every developer wait. Using both is reason
 
 `27`
 
-**Explanation:**  
-Shown in the Problems panel.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the Problems panel.
 
 ---
 
@@ -392,8 +480,9 @@ Shown in the Problems panel.
 
 `8`
 
-**Explanation:**  
-Count for that file.
+> [!NOTE]
+> **Explanation:**  
+> Count for that file.
 
 ---
 
@@ -401,8 +490,9 @@ Count for that file.
 
 `echoed-request`
 
-**Explanation:**  
-The rule id shown inline.
+> [!NOTE]
+> **Explanation:**  
+> The rule id shown inline.
 
 ---
 
@@ -410,22 +500,25 @@ The rule id shown inline.
 
 `cross-site scripting`
 
-**Explanation:**  
-Request data is printed into the page unescaped.
+> [!NOTE]
+> **Explanation:**  
+> Request data is printed into the page unescaped.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The filter that looked safe at a glance failed on its fourth argument
 
 ---
 
 ### Common Struggles
 
-- Trusting any `preg_replace` as sanitisation
-- Missing sinks hidden behind wrappers
-- Accepting a tool's results without checking
+> [!WARNING]
+> - Trusting any `preg_replace` as sanitisation
+> - Missing sinks hidden behind wrappers
+> - Accepting a tool's results without checking
 
 ---
 
@@ -456,6 +549,7 @@ Doing the review by hand first made it possible to judge where the tools were wr
 
 ### From a SOC / DFIR POV
 
-- Knowing the vulnerable file and parameter turns directly into a log search
-- `../` in a parameter feeding an include is a clear detection
-- Findings accepted as risks should be monitored
+> [!IMPORTANT]
+> - Knowing the vulnerable file and parameter turns directly into a log search
+> - `../` in a parameter feeding an include is a clear detection
+> - Findings accepted as risks should be monitored

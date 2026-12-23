@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-core-windows-processes.svg" alt="Core Windows Processes banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Core Windows Processes
 
 **Path:** Stand-alone room (Endpoint Analysis)  
 **Module Type:** Theory with live inspection  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/btwindowsinternals"><img src="https://cdn-images.tryhackme.com/room-icons/d2060288325a3952a066dd12cff3899b.png" width="110" alt="Core Windows Processes room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/btwindowsinternals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -41,6 +57,69 @@ To spot a malicious process you have to know what normal looks like. This room g
 - svchost service groups and ServiceDLL
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("System")
+    n1("smss.exe")
+    n2("csrss.exe and wininit.exe")
+    n3("services.exe")
+    n4("svchost.exe")
+    n5("lsass.exe")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n2 --> n5
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+    class n5 c4
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Core Windows Processes))
+    Introduction
+      Why baselines
+    Task Manager
+      Native view and limits
+    System
+      PID 4
+    smss.exe
+      Session manager
+    csrss.exe
+      Windows subsystem
+    wininit.exe
+      Session 0 start
+    services.exe
+      Service Control Manager
+    svchost.exe
+      Service host
+    lsass.exe
+      Authentication
+    winlogon.exe
+      Interactive logon
+    explorer.exe
+      User shell
+    Conclusion
+      Others to learn
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -147,7 +226,8 @@ User-mode side of the Windows subsystem: console windows, thread creation and de
 
 smss.exe
 
-**Explanation:** Those are the exited session copies shown as the parents.
+> [!NOTE]
+> **Explanation:** Those are the exited session copies shown as the parents.
 
 ---
 
@@ -197,7 +277,8 @@ k
 
 ### Insight
 
-A perfectly legitimate svchost can run a malicious DLL, so check ServiceDll as well as the process.
+> [!TIP]
+> A perfectly legitimate svchost can run a malicious DLL, so check ServiceDll as well as the process.
 
 ---
 
@@ -221,7 +302,8 @@ wininit.exe
 
 ### Insight
 
-Besides fake copies, watch for processes opening a handle to the real lsass.
+> [!TIP]
+> Besides fake copies, watch for processes opening a handle to the real lsass.
 
 ---
 
@@ -305,5 +387,6 @@ This table is what makes Volatility and EDR process trees readable.
 
 ### From a SOC / DFIR POV
 
-- Check path, parent, command line, user and count together
-- Alert on near-miss names and system names outside System32
+> [!IMPORTANT]
+> - Check path, parent, command line, user and count together
+> - Alert on near-miss names and system names outside System32

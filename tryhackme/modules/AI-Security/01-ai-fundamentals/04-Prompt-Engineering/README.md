@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-01-ai-fundamentals-04-prompt-engineering.svg" alt="Prompt Engineering banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Prompt Engineering
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Using LLMs)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/promptengineeringaisec"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775820505806" width="110" alt="Prompt Engineering room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/promptengineeringaisec"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,65 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Instruction")
+    n1("Prompt")
+    n2("Context")
+    n3("Output format")
+    n4("Constraints")
+    n5("Tokenise")
+    n6("Sample with temperature and top-p")
+    n7("Response")
+    n0 --> n1
+    n2 --> n1
+    n3 --> n1
+    n4 --> n1
+    n1 --> n5
+    n5 --> n6
+    n6 --> n7
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c0
+    class n3 c0
+    class n4 c0
+    class n5 c2
+    class n6 c4
+    class n7 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Prompt Engineering))
+    Introduction
+      Room goals
+    LLM Fundamentals
+      Tokens and settings
+    Anatomy of a Prompt
+      Four pillars
+    System vs User Prompts
+      Instruction hierarchy
+    Advanced Techniques
+      Shots, CoT, templates
+    Challenge
+      Graded prompt writing
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -83,8 +158,9 @@ Adjust temperature **or** top-p, not both. The **context window** is the model's
 
 `Tokens`
 
-**Explanation:**  
-The model works on token IDs, not words.
+> [!NOTE]
+> **Explanation:**  
+> The model works on token IDs, not words.
 
 ---
 
@@ -92,8 +168,9 @@ The model works on token IDs, not words.
 
 `Temperature`
 
-**Explanation:**  
-It removes most of the sampling randomness.
+> [!NOTE]
+> **Explanation:**  
+> It removes most of the sampling randomness.
 
 ---
 
@@ -101,8 +178,9 @@ It removes most of the sampling randomness.
 
 `Top-p`
 
-**Explanation:**  
-Also called nucleus sampling.
+> [!NOTE]
+> **Explanation:**  
+> Also called nucleus sampling.
 
 ---
 
@@ -110,20 +188,23 @@ Also called nucleus sampling.
 
 `Context window`
 
-**Explanation:**  
-Everything the model can currently "see".
+> [!NOTE]
+> **Explanation:**  
+> Everything the model can currently "see".
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Lower temperature suits analysis work
 
 ---
 
 ### Common Struggles
 
-- Forgetting that the context window is limited
+> [!WARNING]
+> - Forgetting that the context window is limited
 
 ---
 
@@ -168,8 +249,9 @@ The four pillars:
 
 `Output Format`
 
-**Explanation:**  
-It controls the shape of the reply.
+> [!NOTE]
+> **Explanation:**  
+> It controls the shape of the reply.
 
 ---
 
@@ -177,8 +259,9 @@ It controls the shape of the reply.
 
 `Constraints`
 
-**Explanation:**  
-Boundaries the answer must stay within.
+> [!NOTE]
+> **Explanation:**  
+> Boundaries the answer must stay within.
 
 ---
 
@@ -186,8 +269,9 @@ Boundaries the answer must stay within.
 
 `Context`
 
-**Explanation:**  
-Less guessing, fewer errors.
+> [!NOTE]
+> **Explanation:**  
+> Less guessing, fewer errors.
 
 ---
 
@@ -195,20 +279,23 @@ Less guessing, fewer errors.
 
 `Instruction`
 
-**Explanation:**  
-The task itself.
+> [!NOTE]
+> **Explanation:**  
+> The task itself.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Vague requests get vague answers
 
 ---
 
 ### Common Struggles
 
-- Leaving the output format unstated
+> [!WARNING]
+> - Leaving the output format unstated
 
 ---
 
@@ -258,8 +345,9 @@ The hierarchy is a design intention. The model reads both as one stream of text,
 
 `System prompt`
 
-**Explanation:**  
-It applies to every interaction.
+> [!NOTE]
+> **Explanation:**  
+> It applies to every interaction.
 
 ---
 
@@ -267,20 +355,23 @@ It applies to every interaction.
 
 `Instruction hierarchy`
 
-**Explanation:**  
-Intended order, not a guarantee.
+> [!NOTE]
+> **Explanation:**  
+> Intended order, not a guarantee.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The hierarchy is trained behaviour, not an enforced boundary
 
 ---
 
 ### Common Struggles
 
-- Putting secrets in a system prompt
+> [!WARNING]
+> - Putting secrets in a system prompt
 
 ---
 
@@ -319,8 +410,9 @@ A **shot** is an example placed in the prompt. **Zero-shot** gives none, **one-s
 
 `Chain-of-Thought`
 
-**Explanation:**  
-The model shows its working before answering.
+> [!NOTE]
+> **Explanation:**  
+> The model shows its working before answering.
 
 ---
 
@@ -328,8 +420,9 @@ The model shows its working before answering.
 
 `Zero-shot`
 
-**Explanation:**  
-"Shot" refers to examples given in the prompt.
+> [!NOTE]
+> **Explanation:**  
+> "Shot" refers to examples given in the prompt.
 
 ---
 
@@ -337,8 +430,9 @@ The model shows its working before answering.
 
 `Prompt templates`
 
-**Explanation:**  
-Consistent results across people and sessions.
+> [!NOTE]
+> **Explanation:**  
+> Consistent results across people and sessions.
 
 ---
 
@@ -346,20 +440,23 @@ Consistent results across people and sessions.
 
 `Let's think step by step`
 
-**Explanation:**  
-Reasoning is triggered without any examples.
+> [!NOTE]
+> **Explanation:**  
+> Reasoning is triggered without any examples.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Examples show the model what words cannot
 
 ---
 
 ### Common Struggles
 
-- Trusting reasoning because it is written out
+> [!WARNING]
+> - Trusting reasoning because it is written out
 
 ---
 
@@ -386,8 +483,9 @@ PromptSec sets a technique and a security task, then grades the submitted prompt
 
 `THM{Pr0mpt_3ng1neer}`
 
-**Explanation:**  
-Awarded after reaching the points target.
+> [!NOTE]
+> **Explanation:**  
+> Awarded after reaching the points target.
 
 ---
 
@@ -403,16 +501,18 @@ State the instruction, context, output format and constraints explicitly, then r
 
 ### Insight
 
+> [!TIP]
 > A structured prompt gets better output, and the same structure is what an attacker imitates
 
 ---
 
 ### Common Struggles
 
-- Expecting identical answers to identical prompts
-- Changing temperature and top-p together
-- Packing several tasks into one prompt
-- Treating the system prompt as a security control
+> [!WARNING]
+> - Expecting identical answers to identical prompts
+> - Changing temperature and top-p together
+> - Packing several tasks into one prompt
+> - Treating the system prompt as a security control
 
 ---
 
@@ -449,7 +549,8 @@ This was useful twice over: for using LLMs well, and for seeing why prompt injec
 
 ### From a SOC / DFIR POV
 
-- Templates keep log triage prompts consistent between analysts
-- Never assume an LLM-based filter behaves the same every time
-- Keep secrets out of system prompts
-- Check reasoning against evidence, however confident it sounds
+> [!IMPORTANT]
+> - Templates keep log triage prompts consistent between analysts
+> - Never assume an LLM-based filter behaves the same every time
+> - Keep secrets out of system prompts
+> - Check reasoning against evidence, however confident it sounds

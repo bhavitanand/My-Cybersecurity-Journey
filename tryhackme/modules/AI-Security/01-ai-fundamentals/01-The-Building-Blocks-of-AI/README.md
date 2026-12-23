@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-01-ai-fundamentals-01-the-building-blocks-of-ai.svg" alt="The Building Blocks of AI banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: The Building Blocks of AI
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (AI / ML Foundations)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/aimlsecuritythreats"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1784893485639" width="110" alt="The Building Blocks of AI room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/aimlsecuritythreats"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,55 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Artificial intelligence")
+    n1("Machine learning")
+    n2("Deep learning")
+    n3("Large language models")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((The Building Blocks of AI))
+    Introduction
+      Room goals
+    AI Agent Platform
+      The chat agent used in the exercises
+    What is AI and ML
+      Definitions, lifecycle
+    ML Algorithms
+      Four learning types
+    Neural Networks and Deep Learning
+      Layers and weights
+    Large Language Models
+      Transformers, RLHF
+    Practical
+      Operating a network
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -72,13 +137,15 @@ Each agent is configured with its own role and behaviour, and sometimes with inf
 
 ### Insight
 
+> [!TIP]
 > The tool I practise with is also the kind of system I am learning to secure
 
 ---
 
 ### Common Struggles
 
-- Treating an agent's answer as checked fact
+> [!WARNING]
+> - Treating an agent's answer as checked fact
 
 ---
 
@@ -119,8 +186,9 @@ The loop does not end at deployment, because the world the model describes keeps
 
 `Overfitting`
 
-**Explanation:**  
-The model has learned the examples rather than the underlying pattern.
+> [!NOTE]
+> **Explanation:**  
+> The model has learned the examples rather than the underlying pattern.
 
 ---
 
@@ -128,20 +196,23 @@ The model has learned the examples rather than the underlying pattern.
 
 `Machine Learning`
 
-**Explanation:**  
-Behaviour comes from patterns in data, not from hand-written rules.
+> [!NOTE]
+> **Explanation:**  
+> Behaviour comes from patterns in data, not from hand-written rules.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A model reflects the data it was given
 
 ---
 
 ### Common Struggles
 
-- Using AI and ML as the same word
+> [!WARNING]
+> - Using AI and ML as the same word
 
 ---
 
@@ -188,8 +259,9 @@ Every algorithm loops through a decision process, an error function and an optim
 
 `Reinforcement learning`
 
-**Explanation:**  
-There is no fixed dataset. The agent improves from the outcomes of its own actions.
+> [!NOTE]
+> **Explanation:**  
+> There is no fixed dataset. The agent improves from the outcomes of its own actions.
 
 ---
 
@@ -197,8 +269,9 @@ There is no fixed dataset. The agent improves from the outcomes of its own actio
 
 `Semi-supervised learning`
 
-**Explanation:**  
-It sits between supervised and unsupervised learning.
+> [!NOTE]
+> **Explanation:**  
+> It sits between supervised and unsupervised learning.
 
 ---
 
@@ -206,20 +279,23 @@ It sits between supervised and unsupervised learning.
 
 `THM{4lg0r1thm_4g3nt}`
 
-**Explanation:**  
-Returned by the agent after all four scenarios were classified correctly.
+> [!NOTE]
+> **Explanation:**  
+> Returned by the agent after all four scenarios were classified correctly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The type of learning decides where the data can be attacked
 
 ---
 
 ### Common Struggles
 
-- Mixing up supervised and unsupervised
+> [!WARNING]
+> - Mixing up supervised and unsupervised
 
 ---
 
@@ -259,8 +335,9 @@ A network has an **input** layer, **hidden** layers and an **output** layer, wit
 
 `Input layer`
 
-**Explanation:**  
-Data enters here before any processing.
+> [!NOTE]
+> **Explanation:**  
+> Data enters here before any processing.
 
 ---
 
@@ -268,8 +345,9 @@ Data enters here before any processing.
 
 `Synapses`
 
-**Explanation:**  
-The room borrows the biological name. Their weights are what training adjusts.
+> [!NOTE]
+> **Explanation:**  
+> The room borrows the biological name. Their weights are what training adjusts.
 
 ---
 
@@ -277,20 +355,23 @@ The room borrows the biological name. Their weights are what training adjusts.
 
 `THM{n3ur0n_1_0nl1n3}`
 
-**Explanation:**  
-Given once the three layer stages were described correctly.
+> [!NOTE]
+> **Explanation:**  
+> Given once the three layer stages were described correctly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The knowledge sits in weights, which cannot simply be read
 
 ---
 
 ### Common Struggles
 
-- Taking the brain comparison too literally
+> [!WARNING]
+> - Taking the brain comparison too literally
 
 ---
 
@@ -327,8 +408,9 @@ An LLM predicts the next word repeatedly. In **pre-training** it guesses a hidde
 
 `Transformer neural networks`
 
-**Explanation:**  
-Parallel processing is what made training on web-scale text possible.
+> [!NOTE]
+> **Explanation:**  
+> Parallel processing is what made training on web-scale text possible.
 
 ---
 
@@ -336,8 +418,9 @@ Parallel processing is what made training on web-scale text possible.
 
 `RLHF`
 
-**Explanation:**  
-Reinforcement Learning from Human Feedback.
+> [!NOTE]
+> **Explanation:**  
+> Reinforcement Learning from Human Feedback.
 
 ---
 
@@ -345,8 +428,9 @@ Reinforcement Learning from Human Feedback.
 
 `Attention`
 
-**Explanation:**  
-It lets the model resolve meaning from the context of the whole sentence.
+> [!NOTE]
+> **Explanation:**  
+> It lets the model resolve meaning from the context of the whole sentence.
 
 ---
 
@@ -358,13 +442,15 @@ It lets the model resolve meaning from the context of the whole sentence.
 
 ### Insight
 
+> [!TIP]
 > Fluent output is prediction, not verification
 
 ---
 
 ### Common Struggles
 
-- Assuming the model looks facts up
+> [!WARNING]
+> - Assuming the model looks facts up
 
 ---
 
@@ -391,23 +477,26 @@ A static site presents NEURON-1: feed the input, work through the hidden layer a
 
 `THM{y0u_tr41n3d_th3_n3tw0rk}`
 
-**Explanation:**  
-Awarded for completing the classification on the practical site.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for completing the classification on the practical site.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A model is the product of its data, its training loop and the humans who rated it, and each of those is something an attacker can aim at
 
 ---
 
 ### Common Struggles
 
-- Using AI, ML and LLM as if they mean the same thing
-- Mixing up unsupervised and semi-supervised learning
-- Assuming more training always gives a better model
-- Thinking an LLM looks up answers, when it predicts them
+> [!WARNING]
+> - Using AI, ML and LLM as if they mean the same thing
+> - Mixing up unsupervised and semi-supervised learning
+> - Assuming more training always gives a better model
+> - Thinking an LLM looks up answers, when it predicts them
 
 ---
 
@@ -440,6 +529,7 @@ The useful shift for me is that nobody writes the rules inside a model. They are
 
 ### From a SOC / DFIR POV
 
-- Anomaly detection tools rest on unsupervised learning, so their idea of "normal" depends on what they were shown
-- A model needs monitoring after deployment, like any other production service
-- Overfitting is worth remembering when sensitive data goes into training
+> [!IMPORTANT]
+> - Anomaly detection tools rest on unsupervised learning, so their idea of "normal" depends on what they were shown
+> - A model needs monitoring after deployment, like any other production service
+> - Overfitting is worth remembering when sensitive data goes into training

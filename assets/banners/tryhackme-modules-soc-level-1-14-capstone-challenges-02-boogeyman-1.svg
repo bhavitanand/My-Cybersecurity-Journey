@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Boogeyman 1">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04152d"/><stop offset="1" stop-color="#0b3a75"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<text class="p" style="animation-delay:0.0s" x="790" y="55" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">02 B7 20 BF B1 CF EB 13 0A 09 C3</text>
+<text class="p" style="animation-delay:0.3s" x="790" y="77" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">42 6A 8E 3E 11 9A DB E4 1A 8E C8</text>
+<text class="p" style="animation-delay:0.6s" x="790" y="99" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">A2 26 9B B8 CC 77 95 8B 0D A2 F8</text>
+<text class="p" style="animation-delay:0.9s" x="790" y="121" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">09 67 BD 78 48 4D 5E A6 2E 93 E6</text>
+<text class="p" style="animation-delay:1.2s" x="790" y="143" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">22 01 2A 7C AD 54 62 99 68 E4 D4</text>
+<text class="p" style="animation-delay:1.5s" x="790" y="165" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">44 F1 CF AC 96 45 31 C2 D2 FD 2B</text>
+<text class="p" style="animation-delay:1.8s" x="790" y="187" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">28 DD 20 35 35 1B 3D 3E E9 1C EA</text>
+<text class="p" style="animation-delay:2.1s" x="790" y="209" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">91 5A 13 F7 AF D0 39 2C 63 CF 65</text>
+<text class="p" style="animation-delay:2.4s" x="790" y="231" font-family="Consolas,monospace" font-size="15" fill="#38bdf8" fill-opacity=".65">4B 7F 3F E9 C1 C7 37 18 13 96 D1</text>
+<rect class="scan" x="782" y="38" width="370" height="20" fill="#22d3ee" fill-opacity=".28" rx="4"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#38bdf8">SOC LEVEL 1</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Boogeyman 1</text>
+<rect x="56" y="186" width="131" height="30" rx="15" fill="#38bdf8" fill-opacity=".18" stroke="#38bdf8"/><text x="121.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Intermediate</text><rect x="199" y="186" width="208" height="30" rx="15" fill="#22d3ee" fill-opacity=".18" stroke="#22d3ee"/><text x="303.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Challenge + Practical</text><rect x="419" y="186" width="105" height="30" rx="15" fill="#38bdf8" fill-opacity=".18" stroke="#38bdf8"/><text x="471.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

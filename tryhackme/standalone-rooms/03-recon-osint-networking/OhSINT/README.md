@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-03-recon-osint-networking-ohsint.svg" alt="OhSINT banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: OhSINT
 
 **Path:** Stand-alone room (OSINT challenge)  
 **Module Type:** Challenge  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/ohsint"><img src="https://cdn-images.tryhackme.com/room-icons/9c6bc7e6db746ea68ecaa99e328923f1.png" width="110" alt="OhSINT room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/ohsint"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -30,6 +46,36 @@ A challenge with one starting item, an image file, and one question: how much ca
 - Information that was never meant to be linked
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("One photo")
+    n1("Metadata")
+    n2("Username")
+    n3("Accounts and repos")
+    n4("Location and details")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -85,11 +131,13 @@ Not reproduced here. It was found in the persona's public content.
 
 ### Insight
 
-No single item was very sensitive. Linked together they gave identity, location, travel and a credential.
+> [!TIP]
+> No single item was very sensitive. Linked together they gave identity, location, travel and a credential.
 
 ### Common Struggles
 
-- Searching for answers directly instead of listing what each new fact can be pivoted on
+> [!WARNING]
+> - Searching for answers directly instead of listing what each new fact can be pivoted on
 
 ---
 
@@ -116,6 +164,7 @@ This is what a targeted phishing preparation looks like from the attacker's side
 
 ### From a SOC / DFIR POV
 
-- Strip metadata before publishing files
-- Record each pivot and its source so findings can be verified
-- Only investigate real people with a lawful purpose
+> [!IMPORTANT]
+> - Strip metadata before publishing files
+> - Record each pivot and its source so findings can be verified
+> - Only investigate real people with a lawful purpose

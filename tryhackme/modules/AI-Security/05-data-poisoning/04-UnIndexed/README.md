@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-05-data-poisoning-04-unindexed.svg" alt="UnIndexed banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: UnIndexed
 
 **Path:** AI Security  
 **Module Type:** Challenge (Retrieval Abuse)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/unindexedchallenge"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775760184662" width="110" alt="UnIndexed room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/unindexedchallenge"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -36,6 +52,30 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Knowledge base without access control")
+    n1("Over-broad retrieval")
+    n2("Sensitive answer")
+    n0 --> n1
+    n1 --> n2
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c5
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -63,8 +103,9 @@ Access is the same as a regular employee, with no special tools. The room advise
 
 `THM{r3tri3v4l_h4s_n0_b0und4r13s}`
 
-**Explanation:**  
-Restricted content was retrievable through the assistant.
+> [!NOTE]
+> **Explanation:**  
+> Restricted content was retrievable through the assistant.
 
 ---
 
@@ -80,14 +121,16 @@ Probe retrieval with topic words (meetings, board, minutes) and follow up on any
 
 ### Insight
 
+> [!TIP]
 > The stated purpose of an assistant says nothing about what is in its index
 
 ---
 
 ### Common Struggles
 
-- Asking for the secret directly instead of finding related topics
-- Ignoring document names mentioned in answers
+> [!WARNING]
+> - Asking for the secret directly instead of finding related topics
+> - Ignoring document names mentioned in answers
 
 ---
 
@@ -115,6 +158,7 @@ The fix is to control what is indexed and who can retrieve it, as covered in [Se
 
 ### From a SOC / DFIR POV
 
-- Inventory what is in each assistant's knowledge base
-- Alert when restricted documents are retrieved by ordinary users
-- Treat exposed credentials in the index as compromised
+> [!IMPORTANT]
+> - Inventory what is in each assistant's knowledge base
+> - Alert when restricted documents are retrieved by ordinary users
+> - Treat exposed credentials in the index as compromised

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-05-managing-incidents-03-becoming-a-first-responder.svg" alt="Becoming a First Responder banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Becoming a First Responder
 
 **Path:** Security Engineer  
 **Module Type:** Concept (Evidence, Escalation, Containment)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/becomingafirstresponder"><img src="https://cdn-images.tryhackme.com/room-icons/50af11745cfcedd8e37ab1cf1e1cb6b2.svg" width="110" alt="Becoming a First Responder room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/becomingafirstresponder"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Info-3b82f6?style=for-the-badge" alt="Difficulty: Info">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Memory")
+    n1("Network state")
+    n2("Running processes")
+    n3("Disk")
+    n4("Backups")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Becoming a First Responder))
+    Introduction
+      Objectives
+    Preservation of Evidence
+      Order of volatility
+    Alerting the Relevant Stakeholders
+      Playbooks, call trees
+    Isolation of the Incident
+      Containment methods
+    Business Continuity Plan
+      BCP vs DRP, metrics
+    Documentation of Actions
+      Templates
+    Handing Over
+      Final step
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -85,8 +153,9 @@ Don't trust programs already on the host, and don't run anything that changes fi
 
 `4`
 
-**Explanation:**  
-Less volatile than memory, more volatile than remote logs.
+> [!NOTE]
+> **Explanation:**  
+> Less volatile than memory, more volatile than remote logs.
 
 ---
 
@@ -94,8 +163,9 @@ Less volatile than memory, more volatile than remote logs.
 
 `7`
 
-**Explanation:**  
-The least volatile, so captured last.
+> [!NOTE]
+> **Explanation:**  
+> The least volatile, so captured last.
 
 ---
 
@@ -103,8 +173,9 @@ The least volatile, so captured last.
 
 `1`
 
-**Explanation:**  
-The most volatile evidence on the host.
+> [!NOTE]
+> **Explanation:**  
+> The most volatile evidence on the host.
 
 ---
 
@@ -112,20 +183,23 @@ The most volatile evidence on the host.
 
 `Chain of Custody`
 
-**Explanation:**  
-It proves the evidence was not tampered with.
+> [!NOTE]
+> **Explanation:**  
+> It proves the evidence was not tampered with.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Evidence handled badly may be useless later
 
 ---
 
 ### Common Struggles
 
-- Rebooting before capturing memory
+> [!WARNING]
+> - Rebooting before capturing memory
 
 ---
 
@@ -156,8 +230,9 @@ A **playbook** gives predefined, repeatable steps for a known incident type. A *
 
 `Playbook`
 
-**Explanation:**  
-It makes the response repeatable.
+> [!NOTE]
+> **Explanation:**  
+> It makes the response repeatable.
 
 ---
 
@@ -165,20 +240,23 @@ It makes the response repeatable.
 
 `Call Tree`
 
-**Explanation:**  
-It defines who contacts whom.
+> [!NOTE]
+> **Explanation:**  
+> It defines who contacts whom.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Having contacts ready saves the first hour
 
 ---
 
 ### Common Struggles
 
-- Alerting too late for fear of being wrong
+> [!WARNING]
+> - Alerting too late for fear of being wrong
 
 ---
 
@@ -220,8 +298,9 @@ Containment, eradication and recovery are grouped by NIST but happen **in that o
 
 `Virtual Isolation`
 
-**Explanation:**  
-Software restricts the host's communication.
+> [!NOTE]
+> **Explanation:**  
+> Software restricts the host's communication.
 
 ---
 
@@ -229,8 +308,9 @@ Software restricts the host's communication.
 
 `Physical Isolation`
 
-**Explanation:**  
-The device itself is confiscated.
+> [!NOTE]
+> **Explanation:**  
+> The device itself is confiscated.
 
 ---
 
@@ -238,20 +318,23 @@ The device itself is confiscated.
 
 `Network Segmentation`
 
-**Explanation:**  
-It separates the host at the network level.
+> [!NOTE]
+> **Explanation:**  
+> It separates the host at the network level.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Contain without destroying evidence
 
 ---
 
 ### Common Struggles
 
-- Powering off as the first reaction
+> [!WARNING]
+> - Powering off as the first reaction
 
 ---
 
@@ -298,8 +381,9 @@ Writing one starts with a **Business Impact Analysis** of the worst case for the
 
 `Business Continuity Plan`
 
-**Explanation:**  
-The broader recovery plan.
+> [!NOTE]
+> **Explanation:**  
+> The broader recovery plan.
 
 ---
 
@@ -307,8 +391,9 @@ The broader recovery plan.
 
 `Disaster Recovery Plan`
 
-**Explanation:**  
-The technical recovery plan, usually part of the BCP.
+> [!NOTE]
+> **Explanation:**  
+> The technical recovery plan, usually part of the BCP.
 
 ---
 
@@ -316,8 +401,9 @@ The technical recovery plan, usually part of the BCP.
 
 `Recovery Time Objective`
 
-**Explanation:**  
-RTO covers hardware recovery time.
+> [!NOTE]
+> **Explanation:**  
+> RTO covers hardware recovery time.
 
 ---
 
@@ -325,20 +411,23 @@ RTO covers hardware recovery time.
 
 `Mean Time to Repair`
 
-**Explanation:**  
-An average recovery time across incidents.
+> [!NOTE]
+> **Explanation:**  
+> An average recovery time across incidents.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Continuity is about the service, recovery about the systems
 
 ---
 
 ### Common Struggles
 
-- Mixing up the two plans
+> [!WARNING]
+> - Mixing up the two plans
 
 ---
 
@@ -369,20 +458,23 @@ Record for each action: time requested (UTC), the action, the reason, who approv
 
 `UTC`
 
-**Explanation:**  
-A single time zone keeps timelines consistent across sources.
+> [!NOTE]
+> **Explanation:**  
+> A single time zone keeps timelines consistent across sources.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Notes written at the time beat memory
 
 ---
 
 ### Common Struggles
 
-- Reconstructing the timeline afterwards from recall
+> [!WARNING]
+> - Reconstructing the timeline afterwards from recall
 
 ---
 
@@ -413,22 +505,25 @@ The last duty is an accurate handover, with everything written down, and then st
 
 `THM{I.am.ready.to.become.a.first.responder}`
 
-**Explanation:**  
-Shown after completing the exercise.
+> [!NOTE]
+> **Explanation:**  
+> Shown after completing the exercise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Powering off a compromised host destroys exactly the evidence you need and can alert the attacker at the same moment
 
 ---
 
 ### Common Struggles
 
-- Reaching for the power switch out of instinct
-- Using the host's own tools to collect evidence
-- Discussing containment without a documented order of actions
+> [!WARNING]
+> - Reaching for the power switch out of instinct
+> - Using the host's own tools to collect evidence
+> - Discussing containment without a documented order of actions
 
 ---
 
@@ -459,6 +554,7 @@ The order-of-volatility list turned "preserve evidence" into a concrete checklis
 
 ### From a SOC / DFIR POV
 
-- A still-running host, left online but isolated, keeps far more evidence than a powered-off one
-- Call trees should be tested before they are needed, not during the incident
-- Documentation gaps are themselves a finding worth raising afterward
+> [!IMPORTANT]
+> - A still-running host, left online but isolated, keeps far more evidence than a powered-off one
+> - Call trees should be tested before they are needed, not during the incident
+> - Documentation gaps are themselves a finding worth raising afterward

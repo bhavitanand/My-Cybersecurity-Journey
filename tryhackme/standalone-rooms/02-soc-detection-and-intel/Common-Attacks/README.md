@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-02-soc-detection-and-intel-common-attacks.svg" alt="Common Attacks banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Common Attacks
 
 **Path:** Stand-alone room (Security awareness)  
 **Module Type:** Theory with interactive exercises  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/commonattacks"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735573649376" width="110" alt="Common Attacks room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/commonattacks"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -40,6 +56,62 @@ The attacks ordinary users meet (social engineering, phishing, malware, password
 - Backup and patch discipline
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Lure")
+    n1("Credential theft")
+    n2("Ransomware")
+    n3("Stuffing and reuse")
+    n4("MFA stops it")
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c2
+    class n3 c3
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Common Attacks))
+    Introduction
+      Scope
+    Social Engineering
+      Attacking people
+    Phishing
+      Types and tells
+    Malware and Ransomware
+      Delivery and response
+    Passwords
+      Strength, hashing, attacks
+    MFA and Managers
+      Stronger authentication
+    Public Networks
+      MITM, VPN, TLS
+    Backups
+      3-2-1
+    Updates and Patches
+      EternalBlue
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -187,7 +259,8 @@ No answer needed.
 
 ### Insight
 
-That password meets typical complexity rules and still fell instantly because it was guessable.
+> [!TIP]
+> That password meets typical complexity rules and still fell instantly because it was guessable.
 
 ---
 
@@ -261,7 +334,8 @@ Frequency should follow how much work you can afford to lose: a business handlin
 
 ### Insight
 
-For ransomware, at least one copy also needs to be offline or immutable, and restores need testing.
+> [!TIP]
+> For ransomware, at least one copy also needs to be offline or immutable, and restores need testing.
 
 ---
 
@@ -316,6 +390,7 @@ Most defences here are cheap; consistency is the hard part.
 
 ### From a SOC / DFIR POV
 
-- Watch for one source trying many accounts
-- Treat macro and script attachments as high risk
-- Isolate, keep powered, collect memory
+> [!IMPORTANT]
+> - Watch for one source trying many accounts
+> - Treat macro and script attachments as high risk
+> - Isolate, keep powered, collect memory

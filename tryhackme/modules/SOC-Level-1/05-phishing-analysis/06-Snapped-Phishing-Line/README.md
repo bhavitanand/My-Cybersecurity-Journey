@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-05-phishing-analysis-06-snapped-phishing-line.svg" alt="Snapped Phish-ing Line banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Snapped Phish-ing Line
 
 **Path:** SOC Level 1  
 **Module Type:** Practical (Incident Investigation Challenge)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/snappedphishingline"><img src="https://cdn-images.tryhackme.com/room-icons/2744ff6e0642617d15b7e866a189531a.png" width="110" alt="Snapped Phish-ing Line room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/snappedphishingline"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -40,6 +56,36 @@ Indicators below are defanged.
 - Exfiltration address in kit source
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Phishing email")
+    n1("Fake login page")
+    n2("Kit on server")
+    n3("Stolen credentials")
+    n4("Attacker mailbox")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -78,8 +124,9 @@ A phishing kit is the packaged fake site. Its server side script shows where sto
 
 `William McClean`
 
-**Explanation:**  
-Found in the phish-emails folder.
+> [!NOTE]
+> **Explanation:**  
+> Found in the phish-emails folder.
 
 ---
 
@@ -87,8 +134,9 @@ Found in the phish-emails folder.
 
 `Accounts.Payable@groupmarketingonline[.]icu`
 
-**Explanation:**  
-From the sender header.
+> [!NOTE]
+> **Explanation:**  
+> From the sender header.
 
 ---
 
@@ -96,8 +144,9 @@ From the sender header.
 
 `kennaroads[.]buzz`
 
-**Explanation:**  
-Found inside the attached file.
+> [!NOTE]
+> **Explanation:**  
+> Found inside the attached file.
 
 ---
 
@@ -105,8 +154,9 @@ Found inside the attached file.
 
 `Microsoft`
 
-**Explanation:**  
-Seen when opened in the VM browser.
+> [!NOTE]
+> **Explanation:**  
+> Seen when opened in the VM browser.
 
 ---
 
@@ -114,8 +164,9 @@ Seen when opened in the VM browser.
 
 `Update365.zip`
 
-**Explanation:**  
-The attacker left the kit downloadable.
+> [!NOTE]
+> **Explanation:**  
+> The attacker left the kit downloadable.
 
 ---
 
@@ -123,8 +174,9 @@ The attacker left the kit downloadable.
 
 `ba3c15267393419eb08c7b2652b8b6b39b406ef300ae8a18fee4d16b19ac9686`
 
-**Explanation:**  
-Generated with `sha256sum`.
+> [!NOTE]
+> **Explanation:**  
+> Generated with `sha256sum`.
 
 ---
 
@@ -132,8 +184,9 @@ Generated with `sha256sum`.
 
 `Trojan`
 
-**Explanation:**  
-From VirusTotal.
+> [!NOTE]
+> **Explanation:**  
+> From VirusTotal.
 
 ---
 
@@ -141,8 +194,9 @@ From VirusTotal.
 
 `49`
 
-**Explanation:**  
-From the VirusTotal details page.
+> [!NOTE]
+> **Explanation:**  
+> From the VirusTotal details page.
 
 ---
 
@@ -150,8 +204,9 @@ From the VirusTotal details page.
 
 `michael.ascot@swiftspend[.]finance`
 
-**Explanation:**  
-Read from the log under `/data/Update365/`.
+> [!NOTE]
+> **Explanation:**  
+> Read from the log under `/data/Update365/`.
 
 ---
 
@@ -159,8 +214,9 @@ Read from the log under `/data/Update365/`.
 
 `m3npat@yandex[.]com`
 
-**Explanation:**  
-Found in `submit.php`.
+> [!NOTE]
+> **Explanation:**  
+> Found in `submit.php`.
 
 ---
 
@@ -168,22 +224,25 @@ Found in `submit.php`.
 
 `THM{pL4y_w1Th_tH3_URL}`
 
-**Explanation:**  
-Decoded with CyberChef.
+> [!NOTE]
+> **Explanation:**  
+> Decoded with CyberChef.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Attackers make configuration mistakes too
 
 ---
 
 ### Common Struggles
 
-- Stopping at the first email
-- Forgetting to check which users submitted data
-- Recording only the email indicators and not the collection address
+> [!WARNING]
+> - Stopping at the first email
+> - Forgetting to check which users submitted data
+> - Recording only the email indicators and not the collection address
 
 ---
 
@@ -214,5 +273,6 @@ This felt closest to a full incident: scope, evidence and impact.
 
 ### From a SOC / DFIR POV
 
-- The credential log defines who needs a reset first
-- Kit contents give indicators to hunt for
+> [!IMPORTANT]
+> - The credential log defines who needs a reset first
+> - Kit contents give indicators to hunt for

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-03-recon-osint-networking-passive-reconnaissance.svg" alt="Passive Reconnaissance banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Passive Reconnaissance
 
 **Path:** Stand-alone room (Network Security)  
 **Module Type:** Hands-on (public data only)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/passiverecon"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735574284071" width="110" alt="Passive Reconnaissance room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/passiverecon"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -39,6 +55,67 @@ Passive reconnaissance gathers intelligence from public sources without sending 
 - Monitoring your own footprint
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Domain")
+        n1("WHOIS")
+        n2("DNS records")
+        n0 --> n1
+        n1 --> n2
+    end
+    subgraph r1[" "]
+        direction LR
+        n3("Certificate logs")
+        n4("Device search engines")
+        n5("Attack surface map")
+        n3 --> n4
+        n4 --> n5
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Passive Reconnaissance))
+    Introduction
+      Scope
+    Passive vs Active
+      Definitions
+    WHOIS
+      Registration data
+    nslookup and dig
+      DNS records
+    DNSDumpster
+      Subdomains and CT logs
+    Shodan
+      Exposed services
+    Summary
+      Reference
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -93,7 +170,8 @@ A
 
 ### Insight
 
-The line is engagement with the target, not use of technology.
+> [!TIP]
+> The line is engagement with the target, not use of technology.
 
 ---
 
@@ -134,7 +212,8 @@ cloudflare.com
 
 ### Insight
 
-Expiry dates help attackers time renewal-themed phishing.
+> [!TIP]
+> Expiry dates help attackers time renewal-themed phishing.
 
 ---
 
@@ -182,7 +261,8 @@ THM{a5b83929888ed36acb0272971e438d78}
 
 ### Common Struggles
 
-- Querying only A records and missing information in TXT
+> [!WARNING]
+> - Querying only A records and missing information in TXT
 
 ---
 
@@ -215,7 +295,8 @@ nginx/1.29.1
 
 ### Insight
 
-Every public certificate announces the hostname. Internal naming leaks this way.
+> [!TIP]
+> Every public certificate announces the hostname. Internal naming leaks this way.
 
 ---
 
@@ -254,7 +335,8 @@ United States
 
 80
 
-**Explanation:** Read from the facet panels at the time; such figures drift.
+> [!NOTE]
+> **Explanation:** Read from the facet panels at the time; such figures drift.
 
 ---
 
@@ -297,6 +379,7 @@ The same searches tell a defender what an attacker already knows.
 
 ### From a SOC / DFIR POV
 
-- Watch CT logs for unexpected certificates and look-alike names
-- Set exposure alerts on your own address ranges
-- Remove dangling DNS records
+> [!IMPORTANT]
+> - Watch CT logs for unexpected certificates and look-alike names
+> - Set exposure alerts on your own address ranges
+> - Remove dangling DNS records

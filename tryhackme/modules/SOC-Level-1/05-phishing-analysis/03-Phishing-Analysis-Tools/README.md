@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-05-phishing-analysis-03-phishing-analysis-tools.svg" alt="Phishing Analysis Tools banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Phishing Analysis Tools
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Analysis Tooling)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails3tryoe"><img src="https://cdn-images.tryhackme.com/room-icons/61adfe21eb3761975c4bc2e5090688cb.png" width="110" alt="Phishing Analysis Tools room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails3tryoe"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -51,6 +67,62 @@ Malicious indicators below are defanged. They hosted real malicious content.
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Email")
+    n1("Header analysis")
+    n2("Reputation checks")
+    n3("Sandbox detonation")
+    n4("Case notes")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Phishing Analysis Tools))
+    Introduction
+      Room goals
+    Identifying Artifacts
+      What to collect
+    Email Header Analysis
+      Header tools
+    Email Body Analysis
+      Links and hashes
+    Malware Sandboxes
+      Safe execution
+    Using PhishTool
+      One platform
+    Your Account Is on Hold
+      Case 1
+    Update Payment Details
+      Case 2
+    Excel Executable
+      Case 3
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -75,13 +147,15 @@ Manual analysis from the earlier rooms still sits underneath. The tools mainly s
 
 ### Insight
 
+> [!TIP]
 > A tool answers faster, but I still have to know what to ask it
 
 ---
 
 ### Common Struggles
 
-- Jumping to tools before collecting the artefacts
+> [!WARNING]
+> - Jumping to tools before collecting the artefacts
 
 ---
 
@@ -116,13 +190,15 @@ Writing these down first gives the same starting point for every case, and the l
 
 ### Insight
 
+> [!TIP]
 > What I collect now is what the detection rule will be built from later
 
 ---
 
 ### Common Struggles
 
-- Forgetting Reply-To, date or recipients
+> [!WARNING]
+> - Forgetting Reply-To, date or recipients
 
 ---
 
@@ -159,21 +235,24 @@ Pasting a full header into Messageheader shows the hops and delays, plus SPF and
 
 `pass`
 
-**Explanation:**  
-Read from the tool output. A pass alone does not prove the mail is safe.
+> [!NOTE]
+> **Explanation:**  
+> Read from the tool output. A pass alone does not prove the mail is safe.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Not listed is different from safe
 
 ---
 
 ### Common Struggles
 
-- Stopping at the SPF result
-- Pasting sensitive data into public tools
+> [!WARNING]
+> - Stopping at the SPF result
+> - Pasting sensitive data into public tools
 
 ---
 
@@ -212,20 +291,23 @@ The visible text of a mail may show one link while the HTML holds several. Extra
 
 `sha256sum`
 
-**Explanation:**  
-It prints the hash used for lookups.
+> [!NOTE]
+> **Explanation:**  
+> It prints the hash used for lookups.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The hash is the safest thing about an attachment to share
 
 ---
 
 ### Common Struggles
 
-- Saving attachments from the mail client onto my own machine
+> [!WARNING]
+> - Saving attachments from the mail client onto my own machine
 
 ---
 
@@ -258,13 +340,15 @@ From a report I want the process tree, files written, domains and IPs contacted,
 
 ### Insight
 
+> [!TIP]
 > Behaviour is harder to disguise than a file name
 
 ---
 
 ### Common Struggles
 
-- Reading only the verdict badge and not the processes
+> [!WARNING]
+> - Reading only the verdict badge and not the processes
 
 ---
 
@@ -294,20 +378,23 @@ The panel shows the rendered mail beside the raw HTML and source, with tabs for 
 
 `SafeToOpen`
 
-**Explanation:**  
-Shown in the example analysis.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the example analysis.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A resolved case without notes helps nobody later
 
 ---
 
 ### Common Struggles
 
-- Treating the tool's classification as my conclusion
+> [!WARNING]
+> - Treating the tool's classification as my conclusion
 
 ---
 
@@ -334,8 +421,9 @@ The lab file is `Phish3Case1.eml`. I viewed the source for the sender, recipient
 
 `Netflix`
 
-**Explanation:**  
-The design copies its billing mail.
+> [!NOTE]
+> **Explanation:**  
+> The design copies its billing mail.
 
 ---
 
@@ -343,8 +431,9 @@ The design copies its billing mail.
 
 `redacted@yahoo.com`
 
-**Explanation:**  
-From the headers.
+> [!NOTE]
+> **Explanation:**  
+> From the headers.
 
 ---
 
@@ -352,8 +441,9 @@ From the headers.
 
 `10.197.37.234`
 
-**Explanation:**  
-From the message source.
+> [!NOTE]
+> **Explanation:**  
+> From the message source.
 
 ---
 
@@ -361,8 +451,9 @@ From the message source.
 
 `etekno[.]xyz`
 
-**Explanation:**  
-Unrelated to the claimed brand.
+> [!NOTE]
+> **Explanation:**  
+> Unrelated to the claimed brand.
 
 ---
 
@@ -370,20 +461,23 @@ Unrelated to the claimed brand.
 
 `hxxps://t[.]co/yuxfZm8KPg?amp=1`
 
-**Explanation:**  
-Copied from the button, not visited.
+> [!NOTE]
+> **Explanation:**  
+> Copied from the button, not visited.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Return-Path and the displayed brand rarely agree in a lazy campaign
 
 ---
 
 ### Common Struggles
 
-- Reading only the first `Received` line without understanding the order of hops
+> [!WARNING]
+> - Reading only the first `Received` line without understanding the order of hops
 
 ---
 
@@ -409,8 +503,9 @@ I worked through the report's verdict, the file details for the name and hash, t
 
 `Suspicious activity`
 
-**Explanation:**  
-Shown as the report verdict.
+> [!NOTE]
+> **Explanation:**  
+> Shown as the report verdict.
 
 ---
 
@@ -418,8 +513,9 @@ Shown as the report verdict.
 
 `Payment-updateid.pdf`
 
-**Explanation:**  
-The analysed object.
+> [!NOTE]
+> **Explanation:**  
+> The analysed object.
 
 ---
 
@@ -427,8 +523,9 @@ The analysed object.
 
 `4a2775eae2ebef41901a3f08d3b857c8`
 
-**Explanation:**  
-From the report's file details.
+> [!NOTE]
+> **Explanation:**  
+> From the report's file details.
 
 ---
 
@@ -436,8 +533,9 @@ From the report's file details.
 
 `hxxps://lihi1[.]com/JqdmJ`
 
-**Explanation:**  
-Opened from within the PDF.
+> [!NOTE]
+> **Explanation:**  
+> Opened from within the PDF.
 
 ---
 
@@ -445,20 +543,23 @@ Opened from within the PDF.
 
 `35.244.149.249`
 
-**Explanation:**  
-From the DNS and connection data.
+> [!NOTE]
+> **Explanation:**  
+> From the DNS and connection data.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The attachment is often only the first hop
 
 ---
 
 ### Common Struggles
 
-- Recording the PDF hash and missing the URL it leads to
+> [!WARNING]
+> - Recording the PDF hash and missing the URL it leads to
 
 ---
 
@@ -485,8 +586,9 @@ Trace an exploit from a spreadsheet.
 
 `CBJ200620039539.xlsx`
 
-**Explanation:**  
-The analysed file.
+> [!NOTE]
+> **Explanation:**  
+> The analysed file.
 
 ---
 
@@ -494,8 +596,9 @@ The analysed file.
 
 `EQNEDT32.EXE`
 
-**Explanation:**  
-Office's old Equation Editor should rarely run.
+> [!NOTE]
+> **Explanation:**  
+> Office's old Equation Editor should rarely run.
 
 ---
 
@@ -503,8 +606,9 @@ Office's old Equation Editor should rarely run.
 
 `C:\Program Files\Common Files\Microsoft Shared\EQUATION\EQNEDT32.EXE`
 
-**Explanation:**  
-From the process details.
+> [!NOTE]
+> **Explanation:**  
+> From the process details.
 
 ---
 
@@ -512,8 +616,9 @@ From the process details.
 
 `CVE-2017-11882`
 
-**Explanation:**  
-A memory corruption flaw in Equation Editor.
+> [!NOTE]
+> **Explanation:**  
+> A memory corruption flaw in Equation Editor.
 
 ---
 
@@ -521,8 +626,9 @@ A memory corruption flaw in Equation Editor.
 
 `biz9holdings[.]com`
 
-**Explanation:**  
-Seen in the network activity.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the network activity.
 
 ---
 
@@ -530,21 +636,24 @@ Seen in the network activity.
 
 `ET INFO Suspicious GET Request with Possible COVID-19 URI M1`
 
-**Explanation:**  
-The IDS signature that matched.
+> [!NOTE]
+> **Explanation:**  
+> The IDS signature that matched.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A document that starts Equation Editor is not just a document
 
 ---
 
 ### Common Struggles
 
-- Treating one clean result as proof of safety
-- Uploading sensitive files to public sandboxes
+> [!WARNING]
+> - Treating one clean result as proof of safety
+> - Uploading sensitive files to public sandboxes
 
 ---
 
@@ -568,13 +677,15 @@ The order matters: gather artefacts, check reputation, observe behaviour if need
 
 ### Insight
 
+> [!TIP]
 > A repeatable process matters more than any single tool
 
 ---
 
 ### Common Struggles
 
-- Using a different order for every email and missing steps
+> [!WARNING]
+> - Using a different order for every email and missing steps
 
 ---
 
@@ -604,5 +715,6 @@ Tools speed up the work but the verdict is still the analyst's.
 
 ### From a SOC / DFIR POV
 
-- Sandbox IOCs can be hunted across the estate
-- Old exploits still show up in new campaigns
+> [!IMPORTANT]
+> - Sandbox IOCs can be hunted across the estate
+> - Old exploits still show up in new campaigns

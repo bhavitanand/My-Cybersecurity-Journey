@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="TryHackMe Stand-alone Rooms">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1f2a55"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#818cf8" stop-opacity=".35"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<line x1="1091" y1="209" x2="1063" y2="215" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#34d399"><animateMotion dur="2.3s" repeatCount="indefinite" path="M1091,209 L1063,215"/></circle>
+<line x1="1091" y1="209" x2="1110" y2="166" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="861" y1="129" x2="840" y2="189" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="861" y1="129" x2="817" y2="190" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#34d399"><animateMotion dur="3.3s" repeatCount="indefinite" path="M861,129 L817,190"/></circle>
+<line x1="861" y1="129" x2="862" y2="91" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="977" y1="89" x2="1007" y2="146" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="977" y1="89" x2="962" y2="97" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite" path="M977,89 L962,97"/></circle>
+<line x1="1007" y1="146" x2="1147" y2="41" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1007" y1="146" x2="966" y2="163" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="840" y1="189" x2="902" y2="191" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#34d399"><animateMotion dur="4.0s" repeatCount="indefinite" path="M840,189 L902,191"/></circle>
+<line x1="840" y1="189" x2="817" y2="190" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1147" y1="41" x2="1110" y2="166" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="902" y1="191" x2="966" y2="163" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#34d399"><animateMotion dur="2.6s" repeatCount="indefinite" path="M902,191 L966,163"/></circle>
+<line x1="966" y1="163" x2="962" y2="97" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1063" y1="215" x2="1110" y2="166" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="962" y1="97" x2="862" y2="91" stroke="#818cf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#34d399"><animateMotion dur="3.9s" repeatCount="indefinite" path="M962,97 L862,91"/></circle>
+<circle class="p" style="animation-delay:0.00s" cx="1091" cy="209" r="7" fill="#34d399"/>
+<circle class="p" style="animation-delay:0.23s" cx="861" cy="129" r="5" fill="#818cf8"/>
+<circle class="p" style="animation-delay:0.46s" cx="977" cy="89" r="6" fill="#818cf8"/>
+<circle class="p" style="animation-delay:0.69s" cx="1007" cy="146" r="5" fill="#34d399"/>
+<circle class="p" style="animation-delay:0.92s" cx="840" cy="189" r="5" fill="#818cf8"/>
+<circle class="p" style="animation-delay:1.15s" cx="1147" cy="41" r="8" fill="#818cf8"/>
+<circle class="p" style="animation-delay:1.38s" cx="902" cy="191" r="9" fill="#34d399"/>
+<circle class="p" style="animation-delay:1.61s" cx="966" cy="163" r="9" fill="#818cf8"/>
+<circle class="p" style="animation-delay:1.84s" cx="1063" cy="215" r="7" fill="#818cf8"/>
+<circle class="p" style="animation-delay:2.07s" cx="962" cy="97" r="9" fill="#34d399"/>
+<circle class="p" style="animation-delay:2.30s" cx="817" cy="190" r="8" fill="#818cf8"/>
+<circle class="p" style="animation-delay:2.53s" cx="1110" cy="166" r="9" fill="#818cf8"/>
+<circle class="p" style="animation-delay:2.76s" cx="862" cy="91" r="8" fill="#34d399"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#818cf8">CYBERSECURITY</text>
+<text x="56" y="118" font-size="56" font-weight="800" fill="#ffffff">TryHackMe Stand-alone</text><text x="56" y="182" font-size="56" font-weight="800" fill="#ffffff">Rooms</text>
+
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

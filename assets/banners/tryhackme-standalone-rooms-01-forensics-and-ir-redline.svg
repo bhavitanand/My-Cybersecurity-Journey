@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Redline">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1402"/><stop offset="1" stop-color="#78350f"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<text class="p" style="animation-delay:0.0s" x="790" y="55" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">69 53 56 B7 87 FF AF 1E B9 E2 B9</text>
+<text class="p" style="animation-delay:0.3s" x="790" y="77" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">2D 9A 6D 23 77 9F 30 08 B3 71 26</text>
+<text class="p" style="animation-delay:0.6s" x="790" y="99" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">64 F8 81 04 B4 19 4F 7F 5D 07 C4</text>
+<text class="p" style="animation-delay:0.9s" x="790" y="121" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">F3 70 AC 17 66 22 8A C4 E4 58 8D</text>
+<text class="p" style="animation-delay:1.2s" x="790" y="143" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">11 68 E2 00 63 7E 6C 41 B3 E4 06</text>
+<text class="p" style="animation-delay:1.5s" x="790" y="165" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">4F DE F4 63 B6 02 B5 29 2B 25 AF</text>
+<text class="p" style="animation-delay:1.8s" x="790" y="187" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">66 58 4B 61 5A 14 73 CB B6 4D 39</text>
+<text class="p" style="animation-delay:2.1s" x="790" y="209" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">86 43 D4 CC 3F D6 A4 45 2B 7D E1</text>
+<text class="p" style="animation-delay:2.4s" x="790" y="231" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">94 B6 8A 25 C9 77 8E CC 1E D0 5D</text>
+<rect class="scan" x="782" y="38" width="370" height="20" fill="#f87171" fill-opacity=".28" rx="4"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#fbbf24">FORENSICS AND IR</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Redline</text>
+<rect x="56" y="186" width="79" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="95.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Medium</text><rect x="147" y="186" width="96" height="30" rx="15" fill="#f87171" fill-opacity=".18" stroke="#f87171"/><text x="195.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Hands-on</text><rect x="255" y="186" width="105" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="307.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

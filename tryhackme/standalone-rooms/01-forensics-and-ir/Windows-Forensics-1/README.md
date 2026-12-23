@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-windows-forensics-1.svg" alt="Windows Forensics 1 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Windows Forensics 1
 
 **Path:** Stand-alone room (Digital Forensics)  
 **Module Type:** Mixed, ending in a triage-data challenge  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsforensics1"><img src="https://cdn-images.tryhackme.com/room-icons/4f3a37633c01bc4453668af0f2d3e7ef.png" width="110" alt="Windows Forensics 1 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsforensics1"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,64 @@ The underlying idea:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Registry hives")
+    n1("Replay transaction logs")
+    n2("Control set")
+    n3("System artefacts")
+    n4("User artefacts")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n0 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c2
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Windows Forensics 1))
+    Introduction
+      Computer forensics and artefacts
+    Windows Registry
+      Keys, values, hives
+    Offline hives
+      File locations, logs, backups
+    Data Acquisition
+      KAPE, Autopsy, FTK Imager
+    Exploring the Registry
+      Viewers and parsers
+    System and Accounts
+      System facts, autoruns, SAM
+    Files and Folders
+      RecentDocs, ShellBags, MRUs
+    Evidence of Execution
+      UserAssist, ShimCache, AmCache, BAM
+    External Devices
+      USB history
+    Hands-on Challenge
+      Unauthorised access scenario
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -69,11 +143,13 @@ Microsoft Windows
 
 ### Insight
 
-An artefact's original purpose explains its limits: it records what the feature needed, not what an investigator would like.
+> [!TIP]
+> An artefact's original purpose explains its limits: it records what the feature needed, not what an investigator would like.
 
 ### Common Struggles
 
-- Assuming every action leaves a record
+> [!WARNING]
+> - Assuming every action leaves a record
 
 ---
 
@@ -100,11 +176,13 @@ HKLM
 
 ### Insight
 
-Per-user overrides of machine file associations are a persistence opportunity that needs no administrator rights.
+> [!TIP]
+> Per-user overrides of machine file associations are a persistence opportunity that needs no administrator rights.
 
 ### Common Struggles
 
-- Confusing the live logical view with the files on disk
+> [!WARNING]
+> - Confusing the live logical view with the files on disk
 
 ---
 
@@ -134,12 +212,14 @@ C:\Windows\AppCompat\Programs\Amcache.hve
 
 ### Insight
 
-Collect the logs with the hives. Without them the newest, often most relevant, changes can be missing.
+> [!TIP]
+> Collect the logs with the hives. Without them the newest, often most relevant, changes can be missing.
 
 ### Common Struggles
 
-- Not showing hidden files, so NTUSER.DAT appears absent
-- Newer Windows builds may leave RegBack empty, so do not rely on it
+> [!WARNING]
+> - Not showing hidden files, so NTUSER.DAT appears absent
+> - Newer Windows builds may leave RegBack empty, so do not rely on it
 
 ---
 
@@ -164,11 +244,13 @@ No answer needed.
 
 ### Insight
 
-Know what a collection option leaves out. A "protected files" grab that skips AmCache removes an execution artefact.
+> [!TIP]
+> Know what a collection option leaves out. A "protected files" grab that skips AmCache removes an execution artefact.
 
 ### Common Struggles
 
-- Analysing the live registry and calling it acquired evidence
+> [!WARNING]
+> - Analysing the live registry and calling it acquired evidence
 
 ---
 
@@ -193,11 +275,13 @@ No answer needed.
 
 ### Insight
 
-The bookmarks in Registry Explorer are a practical checklist of where to look first.
+> [!TIP]
+> The bookmarks in Registry Explorer are a practical checklist of where to look first.
 
 ### Common Struggles
 
-- Running RegRipper on a dirty hive and missing recent entries
+> [!WARNING]
+> - Running RegRipper on a dirty hive and missing recent entries
 
 ---
 
@@ -246,16 +330,19 @@ Pakistan Standard Time
 
 501
 
-**Explanation:** RID 500 is the built-in Administrator and 501 is Guest.
+> [!NOTE]
+> **Explanation:** RID 500 is the built-in Administrator and 501 is Guest.
 
 ### Insight
 
-Establish the time zone before building any timeline: some artefacts are in UTC and others local.
+> [!TIP]
+> Establish the time zone before building any timeline: some artefacts are in UTC and others local.
 
 ### Common Struggles
 
-- Looking for CurrentControlSet in an offline hive
-- Merging timestamps from different zones
+> [!WARNING]
+> - Looking for CurrentControlSet in an offline hive
+> - Merging timestamps from different zones
 
 ---
 
@@ -294,11 +381,13 @@ C:\Program Files\Amazon\Ec2ConfigService\Settings
 
 ### Insight
 
-ShellBags can show that a folder was browsed even after the folder, or the removable drive holding it, is gone.
+> [!TIP]
+> ShellBags can show that a folder was browsed even after the folder, or the removable drive holding it, is gone.
 
 ### Common Struggles
 
-- Reading a key's last write time as the open time of every entry in it; it only dates the most recent change
+> [!WARNING]
+> - Reading a key's last write time as the open time of every entry in it; it only dates the most recent change
 
 ---
 
@@ -334,15 +423,18 @@ AmCache
 
 BAM/DAM
 
-**Explanation:** This is the room's framing; AmCache also records paths, but BAM is the one tied to last execution per user.
+> [!NOTE]
+> **Explanation:** This is the room's framing; AmCache also records paths, but BAM is the one tied to last execution per user.
 
 ### Insight
 
-The SHA1 in AmCache lets you search threat intelligence even after the binary has been deleted.
+> [!TIP]
+> The SHA1 in AmCache lets you search threat intelligence even after the binary has been deleted.
 
 ### Common Struggles
 
-- Treating a ShimCache entry or its modified time as proof of execution. On modern Windows it shows the file was seen, not necessarily run
+> [!WARNING]
+> - Treating a ShimCache entry or its modified time as proof of execution. On modern Windows it shows the file was seen, not necessarily run
 
 ---
 
@@ -371,11 +463,13 @@ USB
 
 ### Insight
 
-Linking the serial number to a volume name connects drive-letter paths seen elsewhere to one physical stick.
+> [!TIP]
+> Linking the serial number to a volume name connects drive-letter paths seen elsewhere to one physical stick.
 
 ### Common Struggles
 
-- Confusing the three timestamp subkeys
+> [!WARNING]
+> - Confusing the three timestamp subkeys
 
 ---
 
@@ -412,15 +506,18 @@ Z:\setups\python-3.8.2.exe
 
 2021-11-24 18:40:06
 
-**Explanation:** Accounts came from the SAM, file access from NTUSER MRU data, the `Z:` path from execution artefacts and the connection time from USBSTOR properties.
+> [!NOTE]
+> **Explanation:** Accounts came from the SAM, file access from NTUSER MRU data, the `Z:` path from execution artefacts and the connection time from USBSTOR properties.
 
 ### Insight
 
-The `Z:` drive letter is the network drive the scenario suspected, surfacing in an execution record.
+> [!TIP]
+> The `Z:` drive letter is the network drive the scenario suspected, surfacing in an execution record.
 
 ### Common Struggles
 
-- Looking in the wrong user's NTUSER.DAT
+> [!WARNING]
+> - Looking in the wrong user's NTUSER.DAT
 
 ---
 
@@ -460,6 +557,7 @@ The value is in combining artefacts. No single key proved the scenario; accounts
 
 ### From a SOC / DFIR POV
 
-- Collect hives together with their transaction logs
-- State what each artefact proves and what it does not
-- Normalise to UTC before correlating
+> [!IMPORTANT]
+> - Collect hives together with their transaction logs
+> - State what each artefact proves and what it does not
+> - Normalise to UTC before correlating

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-06-network-traffic-analysis-01-network-traffic-basics.svg" alt="Network Traffic Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Network Traffic Basics
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Network Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/networktrafficbasics"><img src="https://cdn-images.tryhackme.com/room-icons/66c44fd9733427ea1181ad58-1759484406222" width="110" alt="Network Traffic Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/networktrafficbasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Tap or mirror port")
+    n1("Full packet capture")
+    n2("Routers")
+    n3("NetFlow and IPFIX")
+    n4("Analyst")
+    n0 --> n1
+    n2 --> n3
+    n1 --> n4
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c2
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Network Traffic Basics))
+    Introduction
+      What NTA is
+    Purpose of NTA
+      Why
+    What Can We Observe?
+      TCP/IP layers
+    Sources and Flows
+      Where traffic comes from
+    How Can We Observe It?
+      Collection methods
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -69,13 +133,15 @@ Wireshark is one tool used for NTA, not the definition of it. An analyst moves b
 
 ### Insight
 
+> [!TIP]
 > Logs tell me something happened, traffic can show what was in it
 
 ---
 
 ### Common Struggles
 
-- Treating NTA and Wireshark as the same thing
+> [!WARNING]
+> - Treating NTA and Wireshark as the same thing
 
 ---
 
@@ -113,20 +179,23 @@ A DNS server log might show a long, odd query name. The traffic around it shows 
 
 `DNS tunneling`
 
-**Explanation:**  
-Data hides inside queries and replies that are normally trusted.
+> [!NOTE]
+> **Explanation:**  
+> Data hides inside queries and replies that are normally trusted.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Allowed protocols are where attackers hide
 
 ---
 
 ### Common Struggles
 
-- Ignoring DNS because it is normal everywhere
+> [!WARNING]
+> - Ignoring DNS because it is normal everywhere
 
 ---
 
@@ -168,8 +237,9 @@ Fragmentation splits data so that a sensor which does not reassemble it may miss
 
 `10485760`
 
-**Explanation:**  
-The `Content-Length` header.
+> [!NOTE]
+> **Explanation:**  
+> The `Content-Length` header.
 
 ---
 
@@ -177,8 +247,9 @@ The `Content-Length` header.
 
 `fragmentation`
 
-**Explanation:**  
-Tiny or overlapping fragments confuse reassembly.
+> [!NOTE]
+> **Explanation:**  
+> Tiny or overlapping fragments confuse reassembly.
 
 ---
 
@@ -186,20 +257,23 @@ Tiny or overlapping fragments confuse reassembly.
 
 `sequence number`
 
-**Explanation:**  
-A large unexplained jump suggests injected packets.
+> [!NOTE]
+> **Explanation:**  
+> A large unexplained jump suggests injected packets.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The fields nobody logs are often the ones that prove the attack
 
 ---
 
 ### Common Struggles
 
-- Looking only at the application layer
+> [!WARNING]
+> - Looking only at the application layer
 
 ---
 
@@ -240,8 +314,9 @@ North-South traffic passes the perimeter and is usually watched. East-West traff
 
 `endpoint`
 
-**Explanation:**  
-Traffic mostly starts and ends there.
+> [!NOTE]
+> **Explanation:**  
+> Traffic mostly starts and ends there.
 
 ---
 
@@ -249,8 +324,9 @@ Traffic mostly starts and ends there.
 
 `kerberos`
 
-**Explanation:**  
-It issues the service ticket.
+> [!NOTE]
+> **Explanation:**  
+> It issues the service ticket.
 
 ---
 
@@ -258,20 +334,23 @@ It issues the service ticket.
 
 `Transport Layer Security`
 
-**Explanation:**  
-The protocol securing HTTPS.
+> [!NOTE]
+> **Explanation:**  
+> The protocol securing HTTPS.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > If I only watch the perimeter, lateral movement is invisible
 
 ---
 
 ### Common Struggles
 
-- Mixing up which direction is East-West
+> [!WARNING]
+> - Mixing up which direction is East-West
 
 ---
 
@@ -317,8 +396,9 @@ Plan for placement, storage (about 10.8 TB a day at 1 Gbps) and the performance 
 
 `THM{FoundTheMalware}`
 
-**Explanation:**  
-Found after placing the tap correctly.
+> [!NOTE]
+> **Explanation:**  
+> Found after placing the tap correctly.
 
 ---
 
@@ -326,20 +406,23 @@ Found after placing the tap correctly.
 
 `THM{C2CommandFound}`
 
-**Explanation:**  
-Hidden in the captured DNS data.
+> [!NOTE]
+> **Explanation:**  
+> Hidden in the captured DNS data.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Flow data finds the strange conversation, packets explain it
 
 ---
 
 ### Common Struggles
 
-- Expecting to read file contents from flow records
+> [!WARNING]
+> - Expecting to read file contents from flow records
 
 ---
 
@@ -363,13 +446,15 @@ Start broad with logs and flows, then go to packets for the time window and host
 
 ### Insight
 
+> [!TIP]
 > Narrow first, then dig
 
 ---
 
 ### Common Struggles
 
-- Opening a huge capture with no question in mind
+> [!WARNING]
+> - Opening a huge capture with no question in mind
 
 ---
 
@@ -399,5 +484,6 @@ NTA is how an alert gets proven or dismissed.
 
 ### From a SOC / DFIR POV
 
-- Know where capture exists before an incident
-- DNS deserves attention precisely because it is trusted
+> [!IMPORTANT]
+> - Know where capture exists before an incident
+> - DNS deserves attention precisely because it is trusted

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-08-web-security-monitoring-04-detecting-web-ddos.svg" alt="Detecting Web DDoS banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Detecting Web DDoS
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Availability Attacks)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/detectingwebddos"><img src="https://cdn-images.tryhackme.com/room-icons/616945d482ef350052080da1-1756793504842" width="110" alt="Detecting Web DDoS room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/detectingwebddos"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Botnet")
+    n1("HTTP flood")
+    n2("Slow connections")
+    n3("Rate limits and challenges")
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c2
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Detecting Web DDoS))
+    Introduction
+      Room goals
+    DoS and DDoS Attacks
+      Techniques
+    Attack Motives
+      Why
+    Log Analysis
+      Indicators
+    Leveraging SIEMs
+      Splunk
+    Defense
+      Mitigation
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -81,8 +145,9 @@ A **DoS** attack comes from one machine and is limited by its resources. A **DDo
 
 `Denial-of-Service`
 
-**Explanation:**  
-It targets the availability part of the CIA triad.
+> [!NOTE]
+> **Explanation:**  
+> It targets the availability part of the CIA triad.
 
 ---
 
@@ -90,20 +155,23 @@ It targets the availability part of the CIA triad.
 
 `Botnet`
 
-**Explanation:**  
-The machines act on the attacker's instructions.
+> [!NOTE]
+> **Explanation:**  
+> The machines act on the attacker's instructions.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Availability is part of security too
 
 ---
 
 ### Common Struggles
 
-- Assuming DoS always needs huge traffic
+> [!WARNING]
+> - Assuming DoS always needs huge traffic
 
 ---
 
@@ -140,8 +208,9 @@ Real cases: the BBC in 2015, and Microsoft services in 2023, claimed by Anonymou
 
 `Reputational Damage`
 
-**Explanation:**  
-The harm is to trust more than to systems.
+> [!NOTE]
+> **Explanation:**  
+> The harm is to trust more than to systems.
 
 ---
 
@@ -149,20 +218,23 @@ The harm is to trust more than to systems.
 
 `Hacktivism`
 
-**Explanation:**  
-The group that claimed it presents itself as activist.
+> [!NOTE]
+> **Explanation:**  
+> The group that claimed it presents itself as activist.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Motive hints at what else to watch for
 
 ---
 
 ### Common Struggles
 
-- Ignoring that a flood can cover another attack
+> [!WARNING]
+> - Ignoring that a flood can cover another attack
 
 ---
 
@@ -198,8 +270,9 @@ Expensive endpoints are the usual targets: `/login`, `/search`, `/register`, `/c
 
 `203.12.23.195`
 
-**Explanation:**  
-It sends far more requests than any normal user.
+> [!NOTE]
+> **Explanation:**  
+> It sends far more requests than any normal user.
 
 ---
 
@@ -207,8 +280,9 @@ It sends far more requests than any normal user.
 
 `/login`
 
-**Explanation:**  
-Authentication is costly to process.
+> [!NOTE]
+> **Explanation:**  
+> Authentication is costly to process.
 
 ---
 
@@ -216,20 +290,23 @@ Authentication is costly to process.
 
 `503`
 
-**Explanation:**  
-The service is unavailable.
+> [!NOTE]
+> **Explanation:**  
+> The service is unavailable.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Several weak signals together make the case
 
 ---
 
 ### Common Struggles
 
-- Counting requests without looking at which page
+> [!WARNING]
+> - Counting requests without looking at which page
 
 ---
 
@@ -267,8 +344,9 @@ A SIEM turns millions of lines into a few ranked lists. The target shows up as t
 
 `/search`
 
-**Explanation:**  
-Search forces a database query each time.
+> [!NOTE]
+> **Explanation:**  
+> Search forces a database query each time.
 
 ---
 
@@ -276,8 +354,9 @@ Search forces a database query each time.
 
 `203.0.113.7`
 
-**Explanation:**  
-Top value when filtered on `/search`.
+> [!NOTE]
+> **Explanation:**  
+> Top value when filtered on `/search`.
 
 ---
 
@@ -285,8 +364,9 @@ Top value when filtered on `/search`.
 
 `60`
 
-**Explanation:**  
-Distinct sources showing the attack pattern.
+> [!NOTE]
+> **Explanation:**  
+> Distinct sources showing the attack pattern.
 
 ---
 
@@ -294,8 +374,9 @@ Distinct sources showing the attack pattern.
 
 `Java/1.8.0_181`
 
-**Explanation:**  
-A script runtime rather than a browser.
+> [!NOTE]
+> **Explanation:**  
+> A script runtime rather than a browser.
 
 ---
 
@@ -303,8 +384,9 @@ A script runtime rather than a browser.
 
 `207`
 
-**Explanation:**  
-The highest point with a one second span.
+> [!NOTE]
+> **Explanation:**  
+> The highest point with a one second span.
 
 ---
 
@@ -312,20 +394,23 @@ The highest point with a one second span.
 
 `10.10.0.27`
 
-**Explanation:**  
-The earliest 503 once attacker sources are excluded.
+> [!NOTE]
+> **Explanation:**  
+> The earliest 503 once attacker sources are excluded.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > One shared attribute can unite dozens of sources
 
 ---
 
 ### Common Struggles
 
-- Leaving the time range wider than the attack
+> [!WARNING]
+> - Leaving the time range wider than the attack
 
 ---
 
@@ -360,8 +445,9 @@ Attackers try to get round these. Adding random parameters such as `/products?a=
 
 `CAPTCHA`
 
-**Explanation:**  
-Easy for people, difficult for simple bots.
+> [!NOTE]
+> **Explanation:**  
+> Easy for people, difficult for simple bots.
 
 ---
 
@@ -369,22 +455,25 @@ Easy for people, difficult for simple bots.
 
 `Load-balancing`
 
-**Explanation:**  
-No single server takes the whole load.
+> [!NOTE]
+> **Explanation:**  
+> No single server takes the whole load.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > With 60 sources, blocking one IP does very little, so the pattern is what needs blocking
 
 ---
 
 ### Common Struggles
 
-- Counting legitimate users as part of the botnet
-- Mistaking a real traffic peak for an attack
-- Using a timechart span too wide to show the true peak
+> [!WARNING]
+> - Counting legitimate users as part of the botnet
+> - Mistaking a real traffic peak for an attack
+> - Using a timechart span too wide to show the true peak
 
 ---
 
@@ -415,6 +504,7 @@ The shared user agent and target page tied many IPs into one attack.
 
 ### From a SOC / DFIR POV
 
-- Note when users first saw errors, for the impact timeline
-- Check for other activity at the same time, since a flood can be a distraction
-- Agree CDN and WAF response steps before an attack
+> [!IMPORTANT]
+> - Note when users first saw errors, for the impact timeline
+> - Check for other activity at the same time, since a flood can be a distraction
+> - Agree CDN and WAF response steps before an attack

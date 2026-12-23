@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-06-network-traffic-analysis-04-wireshark-traffic-analysis.svg" alt="Wireshark: Traffic Analysis banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Wireshark: Traffic Analysis
 
 **Path:** SOC Level 1  
 **Module Type:** Practical (Threat Detection in Packets)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/wiresharktrafficanalysis"><img src="https://cdn-images.tryhackme.com/room-icons/ec22eb00622388bc863f9c19e8606f0e.png" width="110" alt="Wireshark: Traffic Analysis room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/wiresharktrafficanalysis"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -51,6 +67,62 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Scans by TCP flags")
+    n1("Spoofing by ARP")
+    n2("Hosts and users")
+    n3("Cleartext credentials")
+    n4("Decrypt with TLS keys")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Wireshark Traffic Analysis))
+    Introduction
+      Setup
+    Nmap Scans
+      Reconnaissance
+    ARP Poisoning
+      MITM
+    Identifying Hosts
+      DHCP, NBNS, Kerberos
+    Tunneling
+      ICMP, DNS
+    FTP
+      Cleartext
+    HTTP
+      User-Agents, Log4j
+    HTTPS
+      Decryption
+    Bonus Credentials
+      Hunting
+    Bonus Actionable Results
+      Firewall rules
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -71,13 +143,15 @@ Correlate packet details into a picture of malicious activity.
 
 ### Insight
 
+> [!TIP]
 > One odd packet is a clue, a pattern is a finding
 
 ---
 
 ### Common Struggles
 
-- Concluding from a single packet
+> [!WARNING]
+> - Concluding from a single packet
 
 ---
 
@@ -115,8 +189,9 @@ icmp.type == 3 and icmp.code == 3                                       # closed
 
 `1000`
 
-**Explanation:**  
-Count with the connect scan filter.
+> [!NOTE]
+> **Explanation:**  
+> Count with the connect scan filter.
 
 ---
 
@@ -124,8 +199,9 @@ Count with the connect scan filter.
 
 `TCP Connect`
 
-**Explanation:**  
-The full handshake is visible.
+> [!NOTE]
+> **Explanation:**  
+> The full handshake is visible.
 
 ---
 
@@ -133,8 +209,9 @@ The full handshake is visible.
 
 `1083`
 
-**Explanation:**  
-ICMP port unreachable count.
+> [!NOTE]
+> **Explanation:**  
+> ICMP port unreachable count.
 
 ---
 
@@ -142,20 +219,23 @@ ICMP port unreachable count.
 
 `68`
 
-**Explanation:**  
-No unreachable reply for it.
+> [!NOTE]
+> **Explanation:**  
+> No unreachable reply for it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The handshake shows which kind of scan it was
 
 ---
 
 ### Common Struggles
 
-- Mixing up connect and SYN scans
+> [!WARNING]
+> - Mixing up connect and SYN scans
 
 ---
 
@@ -197,8 +277,9 @@ Once the attacker's MAC is known, filtering HTTP on it shows what passed through
 
 `284`
 
-**Explanation:**  
-ARP requests filtered by the attacker's MAC.
+> [!NOTE]
+> **Explanation:**  
+> ARP requests filtered by the attacker's MAC.
 
 ---
 
@@ -206,8 +287,9 @@ ARP requests filtered by the attacker's MAC.
 
 `90`
 
-**Explanation:**  
-HTTP packets destined to that MAC.
+> [!NOTE]
+> **Explanation:**  
+> HTTP packets destined to that MAC.
 
 ---
 
@@ -215,8 +297,9 @@ HTTP packets destined to that MAC.
 
 `6`
 
-**Explanation:**  
-Counted in the submitted forms.
+> [!NOTE]
+> **Explanation:**  
+> Counted in the submitted forms.
 
 ---
 
@@ -224,8 +307,9 @@ Counted in the submitted forms.
 
 `clientnothere!`
 
-**Explanation:**  
-Visible in cleartext.
+> [!NOTE]
+> **Explanation:**  
+> Visible in cleartext.
 
 ---
 
@@ -233,20 +317,23 @@ Visible in cleartext.
 
 `Nice work!`
 
-**Explanation:**  
-Visible in cleartext.
+> [!NOTE]
+> **Explanation:**  
+> Visible in cleartext.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The gateway's address answering from a new MAC is a serious sign
 
 ---
 
 ### Common Struggles
 
-- Finding the spoofing and not checking what was captured
+> [!WARNING]
+> - Finding the spoofing and not checking what was captured
 
 ---
 
@@ -288,8 +375,9 @@ In Kerberos, names ending in `$` are hosts, others are users.
 
 `9a:81:41:cb:96:6c`
 
-**Explanation:**  
-From its DHCP request.
+> [!NOTE]
+> **Explanation:**  
+> From its DHCP request.
 
 ---
 
@@ -297,8 +385,9 @@ From its DHCP request.
 
 `16`
 
-**Explanation:**  
-Filtered NBNS.
+> [!NOTE]
+> **Explanation:**  
+> Filtered NBNS.
 
 ---
 
@@ -306,8 +395,9 @@ Filtered NBNS.
 
 `Galaxy-A12`
 
-**Explanation:**  
-DHCP requested IP option.
+> [!NOTE]
+> **Explanation:**  
+> DHCP requested IP option.
 
 ---
 
@@ -315,8 +405,9 @@ DHCP requested IP option.
 
 `10[.]1[.]12[.]2`
 
-**Explanation:**  
-Kerberos CNameString.
+> [!NOTE]
+> **Explanation:**  
+> Kerberos CNameString.
 
 ---
 
@@ -324,20 +415,23 @@ Kerberos CNameString.
 
 `xp1$`
 
-**Explanation:**  
-The `$` marks a machine account.
+> [!NOTE]
+> **Explanation:**  
+> The `$` marks a machine account.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An IP means little until it has a hostname and user
 
 ---
 
 ### Common Struggles
 
-- Treating computer accounts as human users
+> [!WARNING]
+> - Treating computer accounts as human users
 
 ---
 
@@ -376,8 +470,9 @@ dns.qry.name.len > 15 and !mdns
 
 `SSH`
 
-**Explanation:**  
-Visible in the ICMP payload.
+> [!NOTE]
+> **Explanation:**  
+> Visible in the ICMP payload.
 
 ---
 
@@ -385,20 +480,23 @@ Visible in the ICMP payload.
 
 `dataexfil[.]com`
 
-**Explanation:**  
-Long encoded subdomains point to it.
+> [!NOTE]
+> **Explanation:**  
+> Long encoded subdomains point to it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A ping carrying SSH is not a ping
 
 ---
 
 ### Common Struggles
 
-- Allowing ICMP and never inspecting it
+> [!WARNING]
+> - Allowing ICMP and never inspecting it
 
 ---
 
@@ -437,8 +535,9 @@ ftp.request.arg
 
 `737`
 
-**Explanation:**  
-Code 530 count.
+> [!NOTE]
+> **Explanation:**  
+> Code 530 count.
 
 ---
 
@@ -446,8 +545,9 @@ Code 530 count.
 
 `39424`
 
-**Explanation:**  
-From the 213 response.
+> [!NOTE]
+> **Explanation:**  
+> From the 213 response.
 
 ---
 
@@ -455,8 +555,9 @@ From the 213 response.
 
 `resume.doc`
 
-**Explanation:**  
-Seen in the transfer commands.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the transfer commands.
 
 ---
 
@@ -464,20 +565,23 @@ Seen in the transfer commands.
 
 `CHMOD 777`
 
-**Explanation:**  
-Makes it readable, writable and executable by all.
+> [!NOTE]
+> **Explanation:**  
+> Makes it readable, writable and executable by all.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Many failures followed by success deserves escalation
 
 ---
 
 ### Common Struggles
 
-- Counting server prompts as failed logins
+> [!WARNING]
+> - Counting server prompts as failed logins
 
 ---
 
@@ -521,8 +625,9 @@ Look for tool names, tiny spelling changes in browser strings, and encoded conte
 
 `6`
 
-**Explanation:**  
-Reviewed the User-Agent column.
+> [!NOTE]
+> **Explanation:**  
+> Reviewed the User-Agent column.
 
 ---
 
@@ -530,8 +635,9 @@ Reviewed the User-Agent column.
 
 `52`
 
-**Explanation:**  
-Found by comparing values.
+> [!NOTE]
+> **Explanation:**  
+> Found by comparing values.
 
 ---
 
@@ -539,8 +645,9 @@ Found by comparing values.
 
 `444`
 
-**Explanation:**  
-The POST carrying the payload.
+> [!NOTE]
+> **Explanation:**  
+> The POST carrying the payload.
 
 ---
 
@@ -548,20 +655,23 @@ The POST carrying the payload.
 
 `62[.]210[.]130[.]250`
 
-**Explanation:**  
-Decoded from base64.
+> [!NOTE]
+> **Explanation:**  
+> Decoded from base64.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > `Mozlila` is easy to read straight past
 
 ---
 
 ### Common Struggles
 
-- Skimming User-Agent strings
+> [!WARNING]
+> - Skimming User-Agent strings
 
 ---
 
@@ -601,8 +711,9 @@ http2
 
 `16`
 
-**Explanation:**  
-Handshake filter.
+> [!NOTE]
+> **Explanation:**  
+> Handshake filter.
 
 ---
 
@@ -610,8 +721,9 @@ Handshake filter.
 
 `115`
 
-**Explanation:**  
-Filter `http2`.
+> [!NOTE]
+> **Explanation:**  
+> Filter `http2`.
 
 ---
 
@@ -619,8 +731,9 @@ Filter `http2`.
 
 `safebrowsing[.]googleapis[.]com`
 
-**Explanation:**  
-In the decompressed headers.
+> [!NOTE]
+> **Explanation:**  
+> In the decompressed headers.
 
 ---
 
@@ -628,20 +741,23 @@ In the decompressed headers.
 
 `FLAG{THM-PACKETMASTER}`
 
-**Explanation:**  
-Found in the decrypted data.
+> [!NOTE]
+> **Explanation:**  
+> Found in the decrypted data.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Encrypted does not mean invisible
 
 ---
 
 ### Common Struggles
 
-- Expecting to decrypt without keys
+> [!WARNING]
+> - Expecting to decrypt without keys
 
 ---
 
@@ -667,8 +783,9 @@ It supports a limited set of protocols, so an empty list does not prove no crede
 
 `237`
 
-**Explanation:**  
-Listed in the Credentials window.
+> [!NOTE]
+> **Explanation:**  
+> Listed in the Credentials window.
 
 ---
 
@@ -676,20 +793,23 @@ Listed in the Credentials window.
 
 `170`
 
-**Explanation:**  
-Found in the same list.
+> [!NOTE]
+> **Explanation:**  
+> Found in the same list.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A tool's list is a starting point
 
 ---
 
 ### Common Struggles
 
-- Not opening the packet the tool points to
+> [!WARNING]
+> - Not opening the packet the tool points to
 
 ---
 
@@ -715,8 +835,9 @@ The generated rule turns a finding into containment, in the syntax of products s
 
 `add deny ip from 10.121.70.151 to any in`
 
-**Explanation:**  
-Generated by Wireshark.
+> [!NOTE]
+> **Explanation:**  
+> Generated by Wireshark.
 
 ---
 
@@ -724,20 +845,23 @@ Generated by Wireshark.
 
 `add allow MAC 00:d0:59:aa:af:80 any in`
 
-**Explanation:**  
-Generated by Wireshark.
+> [!NOTE]
+> **Explanation:**  
+> Generated by Wireshark.
 
 ---
 
 ### Common Struggles
 
-- Following the first filter result without checking context
-- Applying generated rules without reviewing them
+> [!WARNING]
+> - Following the first filter result without checking context
+> - Applying generated rules without reviewing them
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Investigation should end in something that blocks or detects
 
 ---
@@ -771,5 +895,6 @@ This is the room that felt most like real hunting.
 
 ### From a SOC / DFIR POV
 
-- Host and user identification anchors an incident
-- Cleartext protocols are a finding in themselves
+> [!IMPORTANT]
+> - Host and user identification anchors an incident
+> - Cleartext protocols are a finding in themselves

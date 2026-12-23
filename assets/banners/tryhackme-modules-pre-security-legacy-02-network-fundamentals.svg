@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Network Fundamentals">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0a1e"/><stop offset="1" stop-color="#831843"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#fda4af"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#f472b6" stop-opacity=".35"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<line x1="1097" y1="116" x2="1135" y2="43" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="2.1s" repeatCount="indefinite" path="M1097,116 L1135,43"/></circle>
+<line x1="1097" y1="116" x2="1096" y2="145" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1097" y1="116" x2="1066" y2="166" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="965" y1="200" x2="983" y2="115" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="2.5s" repeatCount="indefinite" path="M965,200 L983,115"/></circle>
+<line x1="965" y1="200" x2="914" y2="171" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1098" y1="214" x2="1046" y2="240" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1098" y1="214" x2="1066" y2="166" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="3.2s" repeatCount="indefinite" path="M1098,214 L1066,166"/></circle>
+<line x1="880" y1="136" x2="914" y2="171" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="880" y1="136" x2="791" y2="130" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="880" y1="136" x2="864" y2="181" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="2.2s" repeatCount="indefinite" path="M880,136 L864,181"/></circle>
+<line x1="983" y1="115" x2="914" y2="171" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="914" y1="171" x2="864" y2="181" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="914" y1="171" x2="830" y2="223" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="3.0s" repeatCount="indefinite" path="M914,171 L830,223"/></circle>
+<line x1="1046" y1="240" x2="1066" y2="166" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1135" y1="43" x2="1096" y2="145" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1096" y1="145" x2="1066" y2="166" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fda4af"><animateMotion dur="2.6s" repeatCount="indefinite" path="M1096,145 L1066,166"/></circle>
+<line x1="791" y1="130" x2="864" y2="181" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="864" y1="181" x2="830" y2="223" stroke="#f472b6" stroke-opacity=".35" stroke-width="1.5"/>
+<circle class="p" style="animation-delay:0.00s" cx="1097" cy="116" r="8" fill="#fda4af"/>
+<circle class="p" style="animation-delay:0.23s" cx="965" cy="200" r="9" fill="#f472b6"/>
+<circle class="p" style="animation-delay:0.46s" cx="1098" cy="214" r="7" fill="#f472b6"/>
+<circle class="p" style="animation-delay:0.69s" cx="880" cy="136" r="5" fill="#fda4af"/>
+<circle class="p" style="animation-delay:0.92s" cx="983" cy="115" r="6" fill="#f472b6"/>
+<circle class="p" style="animation-delay:1.15s" cx="914" cy="171" r="8" fill="#f472b6"/>
+<circle class="p" style="animation-delay:1.38s" cx="1046" cy="240" r="8" fill="#fda4af"/>
+<circle class="p" style="animation-delay:1.61s" cx="1135" cy="43" r="9" fill="#f472b6"/>
+<circle class="p" style="animation-delay:1.84s" cx="1096" cy="145" r="7" fill="#f472b6"/>
+<circle class="p" style="animation-delay:2.07s" cx="1066" cy="166" r="8" fill="#fda4af"/>
+<circle class="p" style="animation-delay:2.30s" cx="791" cy="130" r="6" fill="#f472b6"/>
+<circle class="p" style="animation-delay:2.53s" cx="864" cy="181" r="8" fill="#f472b6"/>
+<circle class="p" style="animation-delay:2.76s" cx="830" cy="223" r="5" fill="#fda4af"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#f472b6">PRE SECURITY (LEGACY)</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Network Fundamentals</text>
+<rect x="56" y="186" width="96" height="30" rx="15" fill="#f472b6" fill-opacity=".18" stroke="#f472b6"/><text x="104.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Beginner</text><rect x="164" y="186" width="225" height="30" rx="15" fill="#fda4af" fill-opacity=".18" stroke="#fda4af"/><text x="276.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Theory + Light Hands-on</text><rect x="401" y="186" width="105" height="30" rx="15" fill="#f472b6" fill-opacity=".18" stroke="#f472b6"/><text x="453.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

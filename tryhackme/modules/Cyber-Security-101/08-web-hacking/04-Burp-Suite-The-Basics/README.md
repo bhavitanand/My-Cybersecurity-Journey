@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-08-web-hacking-04-burp-suite-the-basics.svg" alt="Burp Suite — The Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Burp Suite — The Basics
 
 **Path:** Web Hacking  
 **Module Type:** Theory + Hands-on (Web Application Testing)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/burpsuitebasics"><img src="https://cdn-images.tryhackme.com/room-icons/burpsuitebasics-1785241443798.png" width="110" alt="Burp Suite: The Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/burpsuitebasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Info-3b82f6?style=for-the-badge" alt="Difficulty: Info">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -56,6 +72,57 @@ Burp Suite enables:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Browser")
+    n1("Burp proxy")
+    n2("Intercept and modify")
+    n3("Server")
+    n4("Response back through proxy")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Burp Suite — The Basics))
+    Introduction
+    What is Burp Suite
+    Features
+    Installation
+    Dashboard
+    Navigation
+    Options
+    Proxy
+    FoxyProxy
+    Target Tab
+    Burp Browser
+    Scoping
+    HTTPS Proxying
+    Example Attack
+    Conclusion
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -93,8 +160,9 @@ Understand Burp Suite and its editions.
 
 Burp Suite Enterprise  
 
-**Explanation:**  
-Enterprise performs **continuous automated scanning**.
+> [!NOTE]
+> **Explanation:**  
+> Enterprise performs **continuous automated scanning**.
 
 ---
 
@@ -102,15 +170,17 @@ Enterprise performs **continuous automated scanning**.
 
 Mobile  
 
-**Explanation:**  
-Supports mobile + API testing as well.
+> [!NOTE]
+> **Explanation:**  
+> Supports mobile + API testing as well.
 
 ---
 
 ### Common Struggles
 
-- Thinking Burp = scanner (it’s primarily manual)  
-- Confusing Community vs Pro capabilities  
+> [!WARNING]
+> - Thinking Burp = scanner (it’s primarily manual)  
+> - Confusing Community vs Pro capabilities  
 
 ---
 
@@ -140,8 +210,9 @@ Core tools:
 
 Proxy  
 
-**Explanation:**  
-Core component — everything flows through it.
+> [!NOTE]
+> **Explanation:**  
+> Core component — everything flows through it.
 
 ---
 
@@ -149,15 +220,17 @@ Core component — everything flows through it.
 
 Intruder  
 
-**Explanation:**  
-Used for fuzzing & credential attacks.
+> [!NOTE]
+> **Explanation:**  
+> Used for fuzzing & credential attacks.
 
 ---
 
 ### Common Struggles
 
-- Not knowing when to use Repeater vs Intruder  
-- Ignoring Proxy logs (huge mistake)  
+> [!WARNING]
+> - Not knowing when to use Repeater vs Intruder  
+> - Ignoring Proxy logs (huge mistake)  
 
 ---
 
@@ -185,15 +258,17 @@ Dashboard sections:
 
 Event Log  
 
-**Explanation:**  
-Tracks proxy start, connections, etc.
+> [!NOTE]
+> **Explanation:**  
+> Tracks proxy start, connections, etc.
 
 ---
 
 ### Common Struggles
 
-- Ignoring logs (critical for debugging)  
-- Overwhelmed by UI initially  
+> [!WARNING]
+> - Ignoring logs (critical for debugging)  
+> - Overwhelmed by UI initially  
 
 ---
 
@@ -226,15 +301,17 @@ Understand movement inside Burp.
 
 Proxy tab  
 
-**Explanation:**  
-Quick access to interception.
+> [!NOTE]
+> **Explanation:**  
+> Quick access to interception.
 
 ---
 
 ### Common Struggles
 
-- Slow navigation without shortcuts  
-- Not exploring sub-tabs  
+> [!WARNING]
+> - Slow navigation without shortcuts  
+> - Not exploring sub-tabs  
 
 ---
 
@@ -257,8 +334,9 @@ Understand configuration settings.
 
 Sessions  
 
-**Explanation:**  
-Session handling settings.
+> [!NOTE]
+> **Explanation:**  
+> Session handling settings.
 
 ---
 
@@ -266,8 +344,9 @@ Session handling settings.
 
 User settings  
 
-**Explanation:**  
-Global configuration.
+> [!NOTE]
+> **Explanation:**  
+> Global configuration.
 
 ---
 
@@ -275,8 +354,9 @@ Global configuration.
 
 Misc  
 
-**Explanation:**  
-Keyboard bindings section.
+> [!NOTE]
+> **Explanation:**  
+> Keyboard bindings section.
 
 ---
 
@@ -284,15 +364,17 @@ Keyboard bindings section.
 
 yea  
 
-**Explanation:**  
-Project settings can override.
+> [!NOTE]
+> **Explanation:**  
+> Project settings can override.
 
 ---
 
 ### Common Struggles
 
-- Ignoring settings (limits control)  
-- Not using search feature  
+> [!WARNING]
+> - Ignoring settings (limits control)  
+> - Not using search feature  
 
 ---
 
@@ -330,8 +412,9 @@ Understand traffic interception.
 
 ### Common Struggles
 
-- Forgetting to turn intercept off  
-- Not checking HTTP history  
+> [!WARNING]
+> - Forgetting to turn intercept off  
+> - Not checking HTTP history  
 
 ---
 
@@ -358,15 +441,17 @@ Port
 
 ### Insight
 
-- Browser traffic → Burp → Server  
-- If intercept ON → browser hangs  
+> [!TIP]
+> - Browser traffic → Burp → Server  
+> - If intercept ON → browser hangs  
 
 ---
 
 ### Common Struggles
 
-- Forgetting proxy is active  
-- Browser not loading (intercept issue)  
+> [!WARNING]
+> - Forgetting proxy is active  
+> - Browser not loading (intercept issue)  
 
 ---
 
@@ -391,15 +476,17 @@ Understand application mapping.
 
 (Found via site exploration)
 
-**Explanation:**  
-Enumerated through sitemap.
+> [!NOTE]
+> **Explanation:**  
+> Enumerated through sitemap.
 
 ---
 
 ### Common Struggles
 
-- Not exploring all endpoints  
-- Ignoring API calls  
+> [!WARNING]
+> - Not exploring all endpoints  
+> - Ignoring API calls  
 
 ---
 
@@ -419,15 +506,17 @@ Use built-in browser.
 
 ### Insight
 
-- Faster setup  
-- Useful in labs  
+> [!TIP]
+> - Faster setup  
+> - Useful in labs  
 
 ---
 
 ### Common Struggles
 
-- Sandbox errors (Linux root)  
-- Not using built-in browser  
+> [!WARNING]
+> - Sandbox errors (Linux root)  
+> - Not using built-in browser  
 
 ---
 
@@ -459,8 +548,9 @@ Intercept only in-scope traffic
 
 ### Common Struggles
 
-- Too much noise in proxy  
-- Forgetting to set scope  
+> [!WARNING]
+> - Too much noise in proxy  
+> - Forgetting to set scope  
 
 ---
 
@@ -488,8 +578,9 @@ Handle TLS interception.
 
 ### Common Struggles
 
-- HTTPS not working  
-- Certificate not trusted  
+> [!WARNING]
+> - HTTPS not working  
+> - Certificate not trusted  
 
 ---
 
@@ -531,14 +622,16 @@ Alert popup → successful XSS
 
 ### Insight
 
+> [!TIP]
 > Burp bypasses frontend validation completely
 
 ---
 
 ### Common Struggles
 
-- Forgetting to encode payload  
-- Testing only in browser (wrong approach)  
+> [!WARNING]
+> - Forgetting to encode payload  
+> - Testing only in browser (wrong approach)  
 
 ---
 

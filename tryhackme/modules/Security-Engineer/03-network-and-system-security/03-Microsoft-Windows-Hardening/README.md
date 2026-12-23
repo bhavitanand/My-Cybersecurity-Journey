@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-03-network-and-system-security-03-microsoft-windows-hardening.svg" alt="Microsoft Windows Hardening banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Microsoft Windows Hardening
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (Windows 10)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/microsoftwindowshardening"><img src="https://cdn-images.tryhackme.com/room-icons/efef926dddd6aa1e30d6558cfa5968e6.png" width="110" alt="Microsoft Windows Hardening room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/microsoftwindowshardening"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,58 @@ It covers:
 - Encryption, backups and updates
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Standard accounts")
+    n1("Default deny firewall")
+    n2("Fewer features")
+    n3("Encryption and backups")
+    n4("Updates")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Microsoft Windows Hardening))
+    Introduction
+      Lab setup
+    General Concepts
+      Services, registry, logs
+    Identity and Access Management
+      Accounts and UAC
+    Network Management
+      Firewall and protocols
+    Application Management
+      Defender and Office
+    Storage Management
+      BitLocker and backups
+    Updating Windows
+      Patching
+    Cheatsheet
+      Summary
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -90,8 +158,9 @@ Attackers read Event Viewer too, to profile a system.
 
 `Manual`
 
-**Explanation:**  
-Shown in the Services console.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the Services console.
 
 ---
 
@@ -99,8 +168,9 @@ Shown in the Services console.
 
 `{THM_REG_FLAG}`
 
-**Explanation:**  
-Found by searching the registry.
+> [!NOTE]
+> **Explanation:**  
+> Found by searching the registry.
 
 ---
 
@@ -108,20 +178,23 @@ Found by searching the registry.
 
 `{THM_1000710}`
 
-**Explanation:**  
-Found among the telemetry log files.
+> [!NOTE]
+> **Explanation:**  
+> Found among the telemetry log files.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Know what runs automatically before changing it
 
 ---
 
 ### Common Struggles
 
-- Editing the registry without a backup
+> [!WARNING]
+> - Editing the registry without a backup
 
 ---
 
@@ -159,8 +232,9 @@ UAC makes programs run without administrator rights until elevation is approved,
 
 `Harden`
 
-**Explanation:**  
-Shown in User Accounts.
+> [!NOTE]
+> **Explanation:**  
+> Shown in User Accounts.
 
 ---
 
@@ -168,8 +242,9 @@ Shown in User Accounts.
 
 `Always Notify`
 
-**Explanation:**  
-The slider position on the lab VM.
+> [!NOTE]
+> **Explanation:**  
+> The slider position on the lab VM.
 
 ---
 
@@ -177,20 +252,23 @@ The slider position on the lab VM.
 
 `0`
 
-**Explanation:**  
-No standard account is listed, only administrator access.
+> [!NOTE]
+> **Explanation:**  
+> No standard account is listed, only administrator access.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > UAC makes elevation visible
 
 ---
 
 ### Common Struggles
 
-- Turning prompts off for convenience
+> [!WARNING]
+> - Turning prompts off for convenience
 
 ---
 
@@ -238,8 +316,9 @@ DNS replies are neither authenticated nor encrypted, and the hosts file acts as 
 
 `Public`
 
-**Explanation:**  
-Shown as the active profile.
+> [!NOTE]
+> **Explanation:**  
+> Shown as the active profile.
 
 ---
 
@@ -247,8 +326,9 @@ Shown as the active profile.
 
 `192.168.1.140`
 
-**Explanation:**  
-A hosts file entry overrides DNS.
+> [!NOTE]
+> **Explanation:**  
+> A hosts file entry overrides DNS.
 
 ---
 
@@ -256,20 +336,23 @@ A hosts file entry overrides DNS.
 
 `ff-ff-ff-ff-ff-ff`
 
-**Explanation:**  
-Shown by `arp -a`; it is the broadcast address.
+> [!NOTE]
+> **Explanation:**  
+> Shown by `arp -a`; it is the broadcast address.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A changed hosts file silently redirects names
 
 ---
 
 ### Common Struggles
 
-- Setting an untrusted network to a trusted profile
+> [!WARNING]
+> - Setting an untrusted network to a trusted profile
 
 ---
 
@@ -307,8 +390,9 @@ Restrict what can run.
 
 `.ps`
 
-**Explanation:**  
-Listed in Defender's exclusions, which is exactly where an attacker would hide.
+> [!NOTE]
+> **Explanation:**  
+> Listed in Defender's exclusions, which is exactly where an attacker would hide.
 
 ---
 
@@ -316,8 +400,9 @@ Listed in Defender's exclusions, which is exactly where an attacker would hide.
 
 `nay`
 
-**Explanation:**  
-It could carry malicious macros or exploits.
+> [!NOTE]
+> **Explanation:**  
+> It could carry malicious macros or exploits.
 
 ---
 
@@ -325,20 +410,23 @@ It could carry malicious macros or exploits.
 
 `{THM_1101110}`
 
-**Explanation:**  
-Shown after running `office.bat` as administrator.
+> [!NOTE]
+> **Explanation:**  
+> Shown after running `office.bat` as administrator.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Application control stops unknown scripts as well as programs
 
 ---
 
 ### Common Struggles
 
-- Forgetting script file types such as `.ps1`
+> [!WARNING]
+> - Forgetting script file types such as `.ps1`
 
 ---
 
@@ -377,8 +465,9 @@ Protect data at rest and keep it recoverable.
 
 `377564`
 
-**Explanation:**  
-Read from the key file, which shows why it should not be stored there.
+> [!NOTE]
+> **Explanation:**  
+> Read from the key file, which shows why it should not be stored there.
 
 ---
 
@@ -386,8 +475,9 @@ Read from the key file, which shows why it should not be stored there.
 
 `48`
 
-**Explanation:**  
-The recovery password is 48 digits.
+> [!NOTE]
+> **Explanation:**  
+> The recovery password is 48 digits.
 
 ---
 
@@ -395,20 +485,23 @@ The recovery password is 48 digits.
 
 `.bkf`
 
-**Explanation:**  
-Shown on the file.
+> [!NOTE]
+> **Explanation:**  
+> Shown on the file.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A backup only counts if it can be restored
 
 ---
 
 ### Common Struggles
 
-- Storing the recovery key on the same disk
+> [!WARNING]
+> - Storing the recovery key on the same disk
 
 ---
 
@@ -439,22 +532,25 @@ Enable automatic updates under Settings → Update & Security → Windows Update
 
 `7.8`
 
-**Explanation:**  
-Taken from the vulnerability's published score.
+> [!NOTE]
+> **Explanation:**  
+> Taken from the vulnerability's published score.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An antivirus exclusion is a place where nothing is being watched
 
 ---
 
 ### Common Struggles
 
-- Using an administrator account for daily work
-- Breaking business workflows by disabling macros without checking
-- Keeping recovery keys on the encrypted machine
+> [!WARNING]
+> - Using an administrator account for daily work
+> - Breaking business workflows by disabling macros without checking
+> - Keeping recovery keys on the encrypted machine
 
 ---
 
@@ -486,6 +582,7 @@ Several flags were found simply by looking, which is a reminder to review what i
 
 ### From a SOC / DFIR POV
 
-- Check Defender exclusions, the hosts file and Run keys during triage
-- Administrator accounts used for browsing widen the impact of any infection
-- Lockout events can indicate password guessing
+> [!IMPORTANT]
+> - Check Defender exclusions, the hosts file and Run keys during triage
+> - Administrator accounts used for browsing widen the impact of any infection
+> - Lockout events can indicate password guessing
