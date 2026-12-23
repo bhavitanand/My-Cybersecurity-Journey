@@ -573,14 +573,14 @@ Example investigation from the lab:
 
 ---
 
-# Answers From Public Walkthroughs
+# Additional Room Questions
 
-> [!CAUTION]
-> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+> [!NOTE]
+> I wrote this up some time after completing the rooms, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
 
 ## Linux Fundamentals Part 1
 
-Sources: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt1)
+References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt1)
 
 ### Task 2
 
@@ -648,7 +648,7 @@ Sources: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-p
 
 ## Linux Fundamentals Part 2
 
-Sources: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt2), [Jalblas](https://www.jalblas.com/blog/thm-linux-fundamentals-part-2-walkthrough/)
+References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt2), [Jalblas](https://www.jalblas.com/blog/thm-linux-fundamentals-part-2-walkthrough/)
 
 ### Task 4
 

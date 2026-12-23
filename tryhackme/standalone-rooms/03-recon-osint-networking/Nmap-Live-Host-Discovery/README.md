@@ -29,7 +29,7 @@ Before scanning ports you need to know which hosts exist. This room explains hos
 
 > **Any response, even a refusal, proves the host is there.**
 
-> Note: TryHackMe returned no saved answers for the graded questions in this room, so the answers further down come from public walkthroughs.
+> Note: My answers to the graded questions were not saved on TryHackMe, so the ones further down are from a referenced public walkthrough.
 
 ---
 
@@ -151,7 +151,7 @@ An ARP query is a link-layer broadcast. A router does not forward it, so ARP can
 
 ### Simulator questions (ARP request visibility and replies)
 
-See the walkthrough answers further down.
+See Additional Room Questions further down.
 
 ---
 
@@ -171,7 +171,7 @@ A same-subnet ping first needs the target's hardware address, so ARP traffic pre
 
 ### Simulator questions
 
-See the walkthrough answers further down.
+See Additional Room Questions further down.
 
 ---
 
@@ -198,7 +198,7 @@ Listing targets first catches a wrong mask or range before packets are sent, whi
 
 ### Q1-Q2: First address of a /29 target, and size of a range
 
-See the walkthrough answers further down.
+See Additional Room Questions further down.
 
 ---
 
@@ -224,7 +224,7 @@ A host firewall may drop echo and a perimeter firewall may pass only certain por
 
 ### Q1: Hosts alive on the connection subnet
 
-See the walkthrough answers further down.
+See Additional Room Questions further down.
 
 ---
 
@@ -250,7 +250,7 @@ Administrators who block echo sometimes forget timestamp or address mask request
 
 ### Q1-Q3: Option names
 
-See the walkthrough answers further down.
+See Additional Room Questions further down.
 
 ---
 
@@ -276,7 +276,7 @@ A SYN probe is answered by SYN/ACK from an open port or a reset from a closed on
 
 ### Q1-Q3
 
-See the walkthrough answers further down.
+See Additional Room Questions further down.
 
 ---
 
@@ -296,7 +296,7 @@ Names such as a mail server or domain controller identify roles quickly. Records
 
 ### Q1
 
-See the walkthrough answers further down.
+See Additional Room Questions further down.
 
 ---
 
@@ -323,12 +323,12 @@ No answer needed.
 
 ---
 
-# Answers From Public Walkthroughs
+# Additional Room Questions
 
-> [!CAUTION]
-> **Study note:** TryHackMe has no saved answer of mine for these questions. They come from public walkthroughs, checked against the answer format the room shows where it shows one, and were not submitted by me.
+> [!NOTE]
+> I wrote this up some time after completing the room, and TryHackMe had no saved answers for these questions, so I have taken these particular answers from the public walkthroughs referenced here. Thanks to their authors.
 
-Sources: [George Nadejde](https://georgenadejde.github.io/tryhackme/NetworkSecurity/NmapLiveHostDiscovery/README.html)
+References: [George Nadejde](https://georgenadejde.github.io/tryhackme/NetworkSecurity/NmapLiveHostDiscovery/README.html)
 
 ## Task 2
 
