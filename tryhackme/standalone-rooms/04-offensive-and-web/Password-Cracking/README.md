@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-04-offensive-and-web-password-cracking.svg" alt="Password Cracking banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Password Cracking
 
 **Path:** Stand-alone room (Offensive security)  
 **Module Type:** Hands-on  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/passwordcracking"><img src="https://cdn-images.tryhackme.com/room-icons/6808d44047ac5684351c94da-1779195328261" width="110" alt="Password Cracking room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/passwordcracking"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -37,6 +53,53 @@ Offline password recovery from start to finish: how passwords are stored, identi
 - Attack selection
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Get hash")
+    n1("Identify type")
+    n2("Pick wordlist, rules or mask")
+    n3("Crack offline")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Password Cracking))
+    Introduction
+      Objectives
+    Storage
+      Hashing and salting
+    Identification
+      Formats and modes
+    Strategies
+      Dictionary, rules, mask
+    Tools
+      John and Hashcat
+    Practical
+      Four hashes
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -240,7 +303,8 @@ password
 
 hayden07
 
-**Explanation:** All came from dictionary attacks; the bcrypt hash was noticeably slower.
+> [!NOTE]
+> **Explanation:** All came from dictionary attacks; the bcrypt hash was noticeably slower.
 
 ---
 
@@ -270,5 +334,6 @@ Every cracked value here was weak; a slow hash only buys time for a poor passwor
 
 ### From a SOC / DFIR POV
 
-- After any hash exposure, assume weak passwords are known and force resets
-- Treat credential database or SAM access as a critical alert
+> [!IMPORTANT]
+> - After any hash exposure, assume weak passwords are known and force resets
+> - Treat credential database or SAM access as a critical alert

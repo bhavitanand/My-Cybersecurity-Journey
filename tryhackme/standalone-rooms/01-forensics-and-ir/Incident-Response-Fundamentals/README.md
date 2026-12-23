@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-incident-response-fundamentals.svg" alt="Incident Response Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Incident Response Fundamentals
 
 **Path:** Stand-alone room (Incident Response)  
 **Module Type:** Theory with a simulated response lab  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/incidentresponsefundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/incidentresponsefundamentals-1785241445975.png" width="110" alt="Incident Response Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/incidentresponsefundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -42,6 +58,67 @@ The chain to remember:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Event")
+        n1("Alert")
+        n2("True positive")
+        n0 --> n1
+        n1 --> n2
+    end
+    subgraph r1[" "]
+        direction LR
+        n3("Incident")
+        n4("Severity")
+        n5("Response")
+        n3 --> n4
+        n4 --> n5
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Incident Response Fundamentals))
+    Introduction
+      Why response needs planning
+    What are Incidents?
+      Events, alerts, verdicts, severity
+    Types of Incidents
+      Five common categories
+    Incident Response Process
+      SANS, NIST, IR plan
+    Incident Response Techniques
+      SIEM, AV, EDR, playbooks
+    Lab Work
+      Phishing incident simulation
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -67,13 +144,15 @@ No answer needed.
 
 ### Insight
 
-Response capability is built before it is needed; it cannot be bought during the incident.
+> [!TIP]
+> Response capability is built before it is needed; it cannot be bought during the incident.
 
 ---
 
 ### Common Struggles
 
-- Equating incident response with only the firefighting part
+> [!WARNING]
+> - Equating incident response with only the firefighting part
 
 ---
 
@@ -111,20 +190,23 @@ True positive
 
 False positive
 
-**Explanation:** The detector fired, but there was no fire.
+> [!NOTE]
+> **Explanation:** The detector fired, but there was no fire.
 
 ---
 
 ### Insight
 
-The tool does the noticing; the verdict is still a human judgement that needs context, as the backup example shows.
+> [!TIP]
+> The tool does the noticing; the verdict is still a human judgement that needs context, as the backup example shows.
 
 ---
 
 ### Common Struggles
 
-- Closing an alert as false positive without recording why
-- Ranking incidents by arrival order rather than impact
+> [!WARNING]
+> - Closing an alert as false positive without recording why
+> - Ranking incidents by arrival order rather than impact
 
 ---
 
@@ -157,19 +239,22 @@ Malware infection
 
 Denial of Service
 
-**Explanation:** Availability is the pillar a DoS targets.
+> [!NOTE]
+> **Explanation:** Availability is the pillar a DoS targets.
 
 ---
 
 ### Insight
 
-Severity is a business judgement as much as a technical one.
+> [!TIP]
+> Severity is a business judgement as much as a technical one.
 
 ---
 
 ### Common Struggles
 
-- Treating "breach" and "leak" as synonyms; a leak need not involve an attacker at all
+> [!WARNING]
+> - Treating "breach" and "leak" as synonyms; a leak need not involve an attacker at all
 
 ---
 
@@ -210,19 +295,22 @@ Containment
 
 Post-Incident Activity
 
-**Explanation:** Cutting the connection limits damage without yet removing anything.
+> [!NOTE]
+> **Explanation:** Cutting the connection limits damage without yet removing anything.
 
 ---
 
 ### Insight
 
-Management approval matters: during an incident the plan is what authorises disruptive actions.
+> [!TIP]
+> Management approval matters: during an incident the plan is what authorises disruptive actions.
 
 ---
 
 ### Common Struggles
 
-- Having no agreed escalation path until one is urgently needed
+> [!WARNING]
+> - Having no agreed escalation path until one is urgently needed
 
 ---
 
@@ -251,20 +339,23 @@ Know the tooling and the documents that guide action.
 
 Playbooks
 
-**Explanation:** This is the room's wording; runbooks are the finer-grained execution steps inside them.
+> [!NOTE]
+> **Explanation:** This is the room's wording; runbooks are the finer-grained execution steps inside them.
 
 ---
 
 ### Insight
 
-A playbook answers "what do we do for this kind of incident"; a runbook answers "how exactly is this step carried out here".
+> [!TIP]
+> A playbook answers "what do we do for this kind of incident"; a runbook answers "how exactly is this step carried out here".
 
 ---
 
 ### Common Struggles
 
-- Mixing up the two terms
-- Playbooks that are never exercised and drift out of date
+> [!WARNING]
+> - Mixing up the two terms
+> - Playbooks that are never exercised and drift out of date
 
 ---
 
@@ -303,20 +394,23 @@ Email attachment
 
 THM{My_First_Incident_Response}
 
-**Explanation:** Three devices were exposed but only one ran the file, so the three need different handling.
+> [!NOTE]
+> **Explanation:** Three devices were exposed but only one ran the file, so the three need different handling.
 
 ---
 
 ### Insight
 
-Downloaded and executed are very different states. Treating them the same either wastes effort or misses a compromised machine.
+> [!TIP]
+> Downloaded and executed are very different states. Treating them the same either wastes effort or misses a compromised machine.
 
 ---
 
 ### Common Struggles
 
-- Stopping at the first affected host
-- Not checking who else received the email
+> [!WARNING]
+> - Stopping at the first affected host
+> - Not checking who else received the email
 
 ---
 
@@ -365,6 +459,7 @@ The lab made scoping concrete: the same email produced different levels of expos
 
 ### From a SOC / DFIR POV
 
-- Always pivot from one alert to every recipient of the same file hash or sender
-- Record verdict reasoning so the next analyst can check it
-- Feed lessons learned back into detections and playbooks
+> [!IMPORTANT]
+> - Always pivot from one alert to every recipient of the same file hash or sender
+> - Record verdict reasoning so the next analyst can check it
+> - Feed lessons learned back into detections and playbooks

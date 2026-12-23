@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-dfir-an-introduction.svg" alt="DFIR: An Introduction banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: DFIR: An Introduction
 
 **Path:** Stand-alone room (Digital Forensics and Incident Response)  
 **Module Type:** Theory with a short timeline exercise  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/introductoryroomdfirmodule"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735575194436" width="110" alt="DFIR: An Introduction room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/introductoryroomdfirmodule"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -42,6 +58,51 @@ The central idea:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Digital forensics: what happened")
+    n1("DFIR")
+    n2("Incident response: stop it")
+    n3("Evidence-backed findings")
+    n0 --> n1
+    n2 --> n1
+    n1 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((DFIR An Introduction))
+    Introduction
+      Scope of the room
+    The need for DFIR
+      What DFIR is for and who does it
+    Basic concepts
+      Artefacts, preservation, custody,
+    DFIR tools
+      Survey of common tooling
+    Incident Response process
+      NIST and SANS lifecycles
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -68,13 +129,15 @@ No answer needed.
 
 ### Insight
 
-A team that only plans for prevention has to design its response during the incident, which is the worst time to do it.
+> [!TIP]
+> A team that only plans for prevention has to design its response during the incident, which is the worst time to do it.
 
 ---
 
 ### Common Struggles
 
-- Treating DFIR as something that only starts once things are on fire
+> [!WARNING]
+> - Treating DFIR as something that only starts once things are on fire
 
 ---
 
@@ -113,7 +176,8 @@ The two are combined because each depends on the other: forensics supplies the f
 
 Digital Forensics and Incident Response
 
-**Explanation:** The name states both disciplines.
+> [!NOTE]
+> **Explanation:** The name states both disciplines.
 
 ---
 
@@ -121,19 +185,22 @@ Digital Forensics and Incident Response
 
 Incident Response
 
-**Explanation:** Evidence analysis alone does not contain or recover from anything; response does.
+> [!NOTE]
+> **Explanation:** Evidence analysis alone does not contain or recover from anything; response does.
 
 ---
 
 ### Insight
 
-Scope is what keeps forensics finishable. Without an IR question to answer, there is no natural point to stop examining a disk.
+> [!TIP]
+> Scope is what keeps forensics finishable. Without an IR question to answer, there is no natural point to stop examining a disk.
 
 ---
 
 ### Common Struggles
 
-- Confusing collecting everything with investigating something
+> [!WARNING]
+> - Confusing collecting everything with investigating something
 
 ---
 
@@ -170,7 +237,8 @@ Learn the rules that keep evidence usable.
 
 RAM
 
-**Explanation:** RAM holds data only while powered.
+> [!NOTE]
+> **Explanation:** RAM holds data only while powered.
 
 ---
 
@@ -178,20 +246,23 @@ RAM
 
 THM{DFIR_REPORT_DONE}
 
-**Explanation:** Awarded by the static site after the events were arranged into a timeline.
+> [!NOTE]
+> **Explanation:** Awarded by the static site after the events were arranged into a timeline.
 
 ---
 
 ### Insight
 
-Volatility order has a practical trap: shutting down a suspect machine to "stop the attack" destroys the most volatile evidence. Network isolation usually contains without losing memory.
+> [!TIP]
+> Volatility order has a practical trap: shutting down a suspect machine to "stop the attack" destroys the most volatile evidence. Network isolation usually contains without losing memory.
 
 ---
 
 ### Common Struggles
 
-- Analysing the original instead of a copy
-- Not recording hand-overs at the time they happen
+> [!WARNING]
+> - Analysing the original instead of a copy
+> - Not recording hand-overs at the time they happen
 
 ---
 
@@ -223,13 +294,15 @@ No answer needed.
 
 ### Insight
 
-Tools are chosen by evidence source and question. Knowing the process matters more than any single product.
+> [!TIP]
+> Tools are chosen by evidence source and question. Knowing the process matters more than any single product.
 
 ---
 
 ### Common Struggles
 
-- Learning a tool's buttons without knowing which artefact answers the question
+> [!WARNING]
+> - Learning a tool's buttons without knowing which artefact answers the question
 
 ---
 
@@ -267,20 +340,23 @@ Eradication
 
 Post-incident Activity
 
-**Explanation:** Both are the review that feeds back into preparation.
+> [!NOTE]
+> **Explanation:** Both are the review that feeds back into preparation.
 
 ---
 
 ### Insight
 
-The two models describe the same work. NIST groups containment, eradication and recovery because in practice they loop.
+> [!TIP]
+> The two models describe the same work. NIST groups containment, eradication and recovery because in practice they loop.
 
 ---
 
 ### Common Struggles
 
-- Eradicating before understanding the entry point
-- Skipping the review once services are back
+> [!WARNING]
+> - Eradicating before understanding the entry point
+> - Skipping the review once services are back
 
 ---
 
@@ -326,6 +402,7 @@ This room gives the rules that the artefact rooms (Windows, Linux, macOS, memory
 
 ### From a SOC / DFIR POV
 
-- Isolate rather than power off when memory may matter
-- Record who collected what, when and with which tool
-- Keep a running timeline from the first alert, with time zones noted
+> [!IMPORTANT]
+> - Isolate rather than power off when memory may matter
+> - Record who collected what, when and with which tool
+> - Keep a running timeline from the first alert, with time zones noted

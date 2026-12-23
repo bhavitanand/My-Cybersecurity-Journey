@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-01-forensics-and-ir-linux-forensics.svg" alt="Linux Forensics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Linux Forensics
 
 **Path:** Stand-alone room (Digital Forensics)  
 **Module Type:** Hands-on  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxforensics"><img src="https://cdn-images.tryhackme.com/room-icons/5b1eb3e74900aa4cb2d28dca730e649a.png" width="110" alt="Linux Forensics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxforensics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -38,6 +54,58 @@ Linux dominates servers, and public-facing servers are one of the two usual ways
 - Log rotation
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Accounts and groups")
+    n1("System configuration")
+    n2("Persistence points")
+    n3("Logs")
+    n4("User history")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Linux Forensics))
+    Introduction
+      Objectives
+    Linux Forensics
+      Distributions
+    OS and account information
+      passwd, group, sudoers, logins
+    System Configuration
+      Host, time, network, processes
+    Persistence mechanisms
+      Cron, services, shell startup
+    Evidence of Execution
+      sudo, bash, vim history
+    Log files
+      syslog, auth.log, application logs
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -77,11 +145,13 @@ No answer needed.
 
 ### Insight
 
-Check the distribution first: log names and paths differ (for example Red Hat family systems use `/var/log/secure` instead of `auth.log`).
+> [!TIP]
+> Check the distribution first: log names and paths differ (for example Red Hat family systems use `/var/log/secure` instead of `auth.log`).
 
 ### Common Struggles
 
-- Assuming Ubuntu paths everywhere
+> [!WARNING]
+> - Assuming Ubuntu paths everywhere
 
 ---
 
@@ -131,11 +201,13 @@ ubuntu,pulse
 
 ### Insight
 
-An account with UID 0 other than root, or a service account with a real shell, deserves immediate attention.
+> [!TIP]
+> An account with UID 0 other than root, or a service account with a real shell, deserves immediate attention.
 
 ### Common Struggles
 
-- Trying to `cat` wtmp or btmp
+> [!WARNING]
+> - Trying to `cat` wtmp or btmp
 
 ---
 
@@ -184,15 +256,18 @@ Xtigervnc
 
 No answer needed.
 
-**Explanation:** `netstat -natp` style output names the owning process; `ps` gives its full path.
+> [!NOTE]
+> **Explanation:** `netstat -natp` style output names the owning process; `ps` gives its full path.
 
 ### Insight
 
-Live state vanishes on reboot, so capture connections and processes first.
+> [!TIP]
+> Live state vanishes on reboot, so capture connections and processes first.
 
 ### Common Struggles
 
-- Running netstat without root and getting no process names
+> [!WARNING]
+> - Running netstat without root and getting no process names
 
 ---
 
@@ -224,11 +299,13 @@ Each one is something the system or shell runs without being asked again: cron o
 
 ### Insight
 
-On a real case also check per-user crontabs, `/etc/cron.*`, systemd units and timers, and SSH `authorized_keys`, which go beyond this room.
+> [!TIP]
+> On a real case also check per-user crontabs, `/etc/cron.*`, systemd units and timers, and SSH `authorized_keys`, which go beyond this room.
 
 ### Common Struggles
 
-- Checking only root's startup files
+> [!WARNING]
+> - Checking only root's startup files
 
 ---
 
@@ -267,11 +344,13 @@ sudo apt-get install apache2
 
 ### Insight
 
-`auth.log` is timestamped and root-owned; bash history by default is neither timestamped nor protected from its owner.
+> [!TIP]
+> `auth.log` is timestamped and root-owned; bash history by default is neither timestamped nor protected from its owner.
 
 ### Common Struggles
 
-- Treating an empty history as proof nothing ran
+> [!WARNING]
+> - Treating an empty history as proof nothing ran
 
 ---
 
@@ -296,16 +375,19 @@ How much syslog records depends on the configured level, so silence may mean not
 
 tryhackme
 
-**Explanation:** Older rotated logs still carry the old name on each line.
+> [!NOTE]
+> **Explanation:** Older rotated logs still carry the old name on each line.
 
 ### Insight
 
-Rotated logs preserve history from before a change that the live configuration no longer shows.
+> [!TIP]
+> Rotated logs preserve history from before a change that the live configuration no longer shows.
 
 ### Common Struggles
 
-- Searching only the current file
-- Forgetting compressed `.gz` rotations need `zcat` or `zgrep`
+> [!WARNING]
+> - Searching only the current file
+> - Forgetting compressed `.gz` rotations need `zcat` or `zgrep`
 
 ---
 
@@ -350,6 +432,7 @@ The answers came from plain files, which makes Linux triage quick but also makes
 
 ### From a SOC / DFIR POV
 
-- Forward auth logs off the host so they cannot be edited in place
-- Baseline cron, services and shell startup files
-- Image before running live commands where the case needs it
+> [!IMPORTANT]
+> - Forward auth logs off the host so they cannot be edited in place
+> - Baseline cron, services and shell startup files
+> - Image before running live commands where the case needs it

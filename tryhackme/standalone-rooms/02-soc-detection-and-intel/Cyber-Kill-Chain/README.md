@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-standalone-rooms-02-soc-detection-and-intel-cyber-kill-chain.svg" alt="Cyber Kill Chain banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Cyber Kill Chain
 
 **Path:** Stand-alone room (this is the newer medium room; the SOC Level 1 frameworks module has its own Kill Chain writeup)  
 **Module Type:** Theory with a sorting exercise  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/cyberkillchain"><img src="https://cdn-images.tryhackme.com/room-icons/5f04259cf9bf5b57aed2c476-1748005316630" width="110" alt="Cyber Kill Chain room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/cyberkillchain"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -40,6 +56,74 @@ Lockheed Martin's seven-stage model (2011), with attacker examples and counterme
 - Countermeasures per stage
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Recon")
+        n1("Weaponisation")
+        n2("Delivery")
+        n3("Exploitation")
+        n0 --> n1
+        n1 --> n2
+        n2 --> n3
+    end
+    subgraph r1[" "]
+        direction LR
+        n4("Installation")
+        n5("C2")
+        n6("Objectives")
+        n4 --> n5
+        n5 --> n6
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c2
+    class n4 c3
+    class n5 c4
+    class n6 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Cyber Kill Chain))
+    Introduction
+      The seven stages
+    Reconnaissance
+      Gathering
+    Weaponisation
+      Building
+    Delivery
+      Sending
+    Exploitation
+      Executing
+    Installation
+      Persisting
+    Command and Control
+      Communicating
+    Actions on Objectives
+      Achieving
+    Conclusion
+      Sorting challenge
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -312,5 +396,6 @@ The model fits intrusion-from-outside best; insiders and cloud identity attacks 
 
 ### From a SOC / DFIR POV
 
-- Tag alerts with a stage to judge how far an attack has progressed
-- Look backwards from any late-stage alert for the earlier links
+> [!IMPORTANT]
+> - Tag alerts with a stage to judge how far an attack has progressed
+> - Look backwards from any late-stage alert for the earlier links
