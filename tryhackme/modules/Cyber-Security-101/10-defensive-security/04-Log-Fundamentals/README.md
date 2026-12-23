@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-10-defensive-security-04-log-fundamentals.svg" alt="Logs Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Logs Fundamentals
 
 **Path:** Defensive Security  
 **Module Type:** Concept + Practical (SOC / Log Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/logsfundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/logsfundamentals-1785241447869.png" width="110" alt="Logs Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/logsfundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,52 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Sources write logs")
+    n1("Collect")
+    n2("Filter by time and field")
+    n3("Correlate events")
+    n4("Timeline")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Logs Fundamentals))
+    Introduction
+      Role of logs
+    Types of Logs
+      Log categorization
+    Windows Logs
+      Event Viewer analysis
+    Web Logs
+      Access log investigation
+    Conclusion
+      Summary
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -60,8 +122,9 @@ Understand what logs are and why they are critical.
 
 `Logs`
 
-**Explanation:**  
-Logs store digital footprints of all activities (normal + malicious).
+> [!NOTE]
+> **Explanation:**  
+> Logs store digital footprints of all activities (normal + malicious).
 
 ---
 
@@ -90,14 +153,16 @@ Logs store digital footprints of all activities (normal + malicious).
 
 ### Insight
 
+> [!TIP]
 > No logs = no investigation
 
 ---
 
 ### Common Struggles
 
-- Ignoring logs during incidents  
-- Not knowing where to look  
+> [!WARNING]
+> - Ignoring logs during incidents  
+> - Not knowing where to look  
 
 ---
 
@@ -142,14 +207,16 @@ Understand different categories of logs.
 
 ### Insight
 
+> [!TIP]
 > Good analysts don’t read all logs — they read the right logs
 
 ---
 
 ### Common Struggles
 
-- Looking at wrong log source  
-- Getting overwhelmed by volume  
+> [!WARNING]
+> - Looking at wrong log source  
+> - Getting overwhelmed by volume  
 
 ---
 
@@ -236,14 +303,16 @@ These events indicate:
 
 ### Insight
 
+> [!TIP]
 > Logs tell a story — your job is to connect events
 
 ---
 
 ### Common Struggles
 
-- Not using filters (Event Viewer)  
-- Ignoring timeline correlation  
+> [!WARNING]
+> - Not using filters (Event Viewer)  
+> - Ignoring timeline correlation  
 
 ---
 
@@ -354,14 +423,16 @@ cat file1.log file2.log > combined.log
 
 ### Insight
 
+> [!TIP]
 > grep is your best friend in log analysis
 
 ---
 
 ### Common Struggles
 
-- Not filtering logs properly  
-- Missing patterns in large datasets  
+> [!WARNING]
+> - Not filtering logs properly  
+> - Missing patterns in large datasets  
 
 ---
 
@@ -395,6 +466,7 @@ Summarize log analysis importance.
 
 ### Insight
 
+> [!TIP]
 > Logs = ground truth of any incident
 
 ---

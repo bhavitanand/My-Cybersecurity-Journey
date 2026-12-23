@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-02-threats-and-risks-03-risk-management.svg" alt="Risk Management banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Risk Management
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Calculation (SLE, ALE)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/seriskmanagement"><img src="https://cdn-images.tryhackme.com/room-icons/1a302ea6dd9e7f4caf267505fe243746.png" width="110" alt="Risk Management room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/seriskmanagement"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,60 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Frame")
+    n1("Assess")
+    n2("Respond: avoid, reduce, transfer, accept")
+    n3("Monitor")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Risk Management))
+    Introduction
+      Everyday risk
+    Basic Terminology
+      Threat, vulnerability, asset
+    Risk Assessment Methodologies
+      NIST SP 800-30 and others
+    Frame Risk
+      Context and tolerance
+    Assess Risk
+      Impact and likelihood
+    Risk Analysis
+      SLE and ALE
+    Respond to Risk
+      Four responses
+    Monitor Risk
+      Effectiveness, change, compliance
+    Supply Chain Risk Management
+      Suppliers
+    Putting It All Together
+      Safeguard exercise
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -80,8 +150,9 @@ The room starts with coffee at the desk: finish the coffee first (**avoidance**)
 
 `Risk Reduction`
 
-**Explanation:**  
-The failure can still happen, but its effect is reduced.
+> [!NOTE]
+> **Explanation:**  
+> The failure can still happen, but its effect is reduced.
 
 ---
 
@@ -89,20 +160,23 @@ The failure can still happen, but its effect is reduced.
 
 `Risk Acceptance`
 
-**Explanation:**  
-The risk is known and nothing more is done.
+> [!NOTE]
+> **Explanation:**  
+> The risk is known and nothing more is done.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Doing nothing should be a decision, not an oversight
 
 ---
 
 ### Common Struggles
 
-- Confusing ignoring a risk with accepting it
+> [!WARNING]
+> - Confusing ignoring a risk with accepting it
 
 ---
 
@@ -146,8 +220,9 @@ A human made threat need not be technical: arson can stop a business as complete
 
 `Risk`
 
-**Explanation:**  
-Risk is the possibility of loss, not the cause or the weakness.
+> [!NOTE]
+> **Explanation:**  
+> Risk is the possibility of loss, not the cause or the weakness.
 
 ---
 
@@ -155,8 +230,9 @@ Risk is the possibility of loss, not the cause or the weakness.
 
 `Vulnerability`
 
-**Explanation:**  
-It is the flaw itself.
+> [!NOTE]
+> **Explanation:**  
+> It is the flaw itself.
 
 ---
 
@@ -164,8 +240,9 @@ It is the flaw itself.
 
 `Asset`
 
-**Explanation:**  
-It has value to the organisation.
+> [!NOTE]
+> **Explanation:**  
+> It has value to the organisation.
 
 ---
 
@@ -173,20 +250,23 @@ It has value to the organisation.
 
 `Threat`
 
-**Explanation:**  
-They are a source of potential harm.
+> [!NOTE]
+> **Explanation:**  
+> They are a source of potential harm.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Risk needs a threat and a weakness meeting an asset
 
 ---
 
 ### Common Struggles
 
-- Using the four words interchangeably
+> [!WARNING]
+> - Using the four words interchangeably
 
 ---
 
@@ -222,20 +302,23 @@ NIST SP 800-30 describes four activities that repeat: **frame, assess, respond, 
 
 `NIST SP 800-30`
 
-**Explanation:**  
-The NIST publication for risk assessment.
+> [!NOTE]
+> **Explanation:**  
+> The NIST publication for risk assessment.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The method matters less than applying it consistently
 
 ---
 
 ### Common Struggles
 
-- Choosing a heavy method for a small question
+> [!WARNING]
+> - Choosing a heavy method for a small question
 
 ---
 
@@ -264,13 +347,15 @@ Set the context that later decisions work within.
 
 ### Insight
 
+> [!TIP]
 > Without an agreed tolerance, nobody can say whether a risk is acceptable
 
 ---
 
 ### Common Struggles
 
-- Assessing risks before agreeing what the business can live with
+> [!WARNING]
+> - Assessing risks before agreeing what the business can live with
 
 ---
 
@@ -299,13 +384,15 @@ The university's research has no resale value, but that does not protect it: ran
 
 ### Insight
 
+> [!TIP]
 > Ask what the data is worth to its owner, not only to a thief
 
 ---
 
 ### Common Struggles
 
-- Judging risk by impact alone
+> [!WARNING]
+> - Judging risk by impact alone
 
 ---
 
@@ -340,13 +427,15 @@ The example assumes there is no backup copy.
 
 ### Insight
 
+> [!TIP]
 > ALE is the number that a safeguard's cost is compared against
 
 ---
 
 ### Common Struggles
 
-- Using the laptop's price and forgetting the value of the data
+> [!WARNING]
+> - Using the laptop's price and forgetting the value of the data
 
 ---
 
@@ -405,20 +494,23 @@ A positive value justifies it. The room's case prices antivirus at $120 per lapt
 
 `THM{Excellent_Risk_Management}`
 
-**Explanation:**  
-Shown after judging each safeguard by its value.
+> [!NOTE]
+> **Explanation:**  
+> Shown after judging each safeguard by its value.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A safeguard that costs more than the risk is a poor buy
 
 ---
 
 ### Common Struggles
 
-- Forgetting ongoing costs of a control
+> [!WARNING]
+> - Forgetting ongoing costs of a control
 
 ---
 
@@ -457,8 +549,9 @@ Keep checking after responding.
 
 `Effectiveness`
 
-**Explanation:**  
-The question is whether the control does its job.
+> [!NOTE]
+> **Explanation:**  
+> The question is whether the control does its job.
 
 ---
 
@@ -466,20 +559,23 @@ The question is whether the control does its job.
 
 `Compliance`
 
-**Explanation:**  
-Legal and regulatory change is compliance monitoring.
+> [!NOTE]
+> **Explanation:**  
+> Legal and regulatory change is compliance monitoring.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Risks change after the assessment is written
 
 ---
 
 ### Common Struggles
 
-- Filing the register and not revisiting it
+> [!WARNING]
+> - Filing the register and not revisiting it
 
 ---
 
@@ -509,13 +605,15 @@ Check a provider's security programme before relying on it.
 
 ### Insight
 
+> [!TIP]
 > My risk includes the security of people I do not employ
 
 ---
 
 ### Common Struggles
 
-- Assessing only systems the organisation owns
+> [!WARNING]
+> - Assessing only systems the organisation owns
 
 ---
 
@@ -548,22 +646,25 @@ For each safeguard I calculate ALE twice, before with the current rate and after
 
 `THM{OFFICE_RISK_MANAGED}`
 
-**Explanation:**  
-Shown after choosing safeguards by their value to the organisation.
+> [!NOTE]
+> **Explanation:**  
+> Shown after choosing safeguards by their value to the organisation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The same risk can be accepted by one company and be fatal to another; tolerance depends on the business
 
 ---
 
 ### Common Struggles
 
-- Forgetting that ARO is per year, so once in ten years is 0.1
-- Subtracting the safeguard cost before calculating the new ALE
-- Treating acceptance as ignoring
+> [!WARNING]
+> - Forgetting that ARO is per year, so once in ten years is 0.1
+> - Subtracting the safeguard cost before calculating the new ALE
+> - Treating acceptance as ignoring
 
 ---
 
@@ -593,6 +694,7 @@ Working the numbers turned "should we buy this?" into a question with an answer,
 
 ### From a SOC / DFIR POV
 
-- Asset value and criticality should drive alert priority
-- A control that is not monitored may already have stopped working
-- Supplier access deserves the same scrutiny in logs as internal accounts
+> [!IMPORTANT]
+> - Asset value and criticality should drive alert priority
+> - A control that is not monitored may already have stopped working
+> - Supplier access deserves the same scrutiny in logs as internal accounts

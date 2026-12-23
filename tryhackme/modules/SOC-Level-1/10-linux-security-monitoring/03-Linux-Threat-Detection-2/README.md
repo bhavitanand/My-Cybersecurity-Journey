@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-10-linux-security-monitoring-03-linux-threat-detection-2.svg" alt="Linux Threat Detection 2 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Linux Threat Detection 2
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Discovery and Cryptomining)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxthreatdetection2"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1757085948571" width="110" alt="Linux Threat Detection 2 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxthreatdetection2"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,53 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Discovery commands")
+    n1("Download tools")
+    n2("Hide in temp folders")
+    n3("Miner, bot or proxy")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Linux Threat Detection 2))
+    Introduction
+      Room goals
+    Discovery Overview
+      Commands
+    Detecting Discovery
+      Context
+    Motivation for Attacks
+      Tool transfer
+    Dota3 First Actions
+      Access and persistence
+    Dota3 Miner Setup
+      Impact
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -82,8 +145,9 @@ Botnets run these automatically, so they tend to arrive as a fast burst right af
 
 `Amazon`
 
-**Explanation:**  
-The VM runs on Amazon's platform.
+> [!NOTE]
+> **Explanation:**  
+> The VM runs on Amazon's platform.
 
 ---
 
@@ -91,20 +155,23 @@ The VM runs on Amazon's platform.
 
 `/var/lib/ultrasec/malscan`
 
-**Explanation:**  
-Found in the `ps aux` output.
+> [!NOTE]
+> **Explanation:**  
+> Found in the `ps aux` output.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Speed suggests a script rather than a person
 
 ---
 
 ### Common Struggles
 
-- Forgetting cloud and sandbox checks are discovery too
+> [!WARNING]
+> - Forgetting cloud and sandbox checks are discovery too
 
 ---
 
@@ -141,8 +208,9 @@ A troubleshooting script and an attacker script can run identical commands, so t
 
 `/home/itsupport/debug.sh`
 
-**Explanation:**  
-The parent of the `hostname` process.
+> [!NOTE]
+> **Explanation:**  
+> The parent of the `hostname` process.
 
 ---
 
@@ -150,8 +218,9 @@ The parent of the `hostname` process.
 
 `ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu`
 
-**Explanation:**  
-Last child process in time order.
+> [!NOTE]
+> **Explanation:**  
+> Last child process in time order.
 
 ---
 
@@ -159,20 +228,23 @@ Last child process in time order.
 
 `greg@tryhackme.thm`
 
-**Explanation:**  
-Written in the script, which points to troubleshooting use that needs confirming.
+> [!NOTE]
+> **Explanation:**  
+> Written in the script, which points to troubleshooting use that needs confirming.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Ask the owner before calling it malicious
 
 ---
 
 ### Common Struggles
 
-- Skipping the script's contents
+> [!WARNING]
+> - Skipping the script's contents
 
 ---
 
@@ -211,8 +283,9 @@ Check the domain, the destination path and the file type together. A vendor doma
 
 `artifacts.elastic.co`
 
-**Explanation:**  
-The vendor's own domain, so likely legitimate.
+> [!NOTE]
+> **Explanation:**  
+> The vendor's own domain, so likely legitimate.
 
 ---
 
@@ -220,8 +293,9 @@ The vendor's own domain, so likely legitimate.
 
 `/var/tmp/helper.sh`
 
-**Explanation:**  
-From the output path in the command.
+> [!NOTE]
+> **Explanation:**  
+> From the output path in the command.
 
 ---
 
@@ -229,20 +303,23 @@ From the output path in the command.
 
 `curl`
 
-**Explanation:**  
-A script into a temporary folder, compared with a known vendor package.
+> [!NOTE]
+> **Explanation:**  
+> A script into a temporary folder, compared with a known vendor package.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Where it was saved says a lot about why
 
 ---
 
 ### Common Struggles
 
-- Expecting an scp upload to appear as a command on the victim
+> [!WARNING]
+> - Expecting an scp upload to appear as a command on the victim
 
 ---
 
@@ -278,8 +355,9 @@ Hardware checks come early because mining is only worth it on a capable machine.
 
 `45.9.148.125`
 
-**Explanation:**  
-Accepted login after repeated failures.
+> [!NOTE]
+> **Explanation:**  
+> Accepted login after repeated failures.
 
 ---
 
@@ -287,8 +365,9 @@ Accepted login after repeated failures.
 
 `last`
 
-**Explanation:**  
-Seen in the audit log.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the audit log.
 
 ---
 
@@ -296,20 +375,23 @@ Seen in the audit log.
 
 `ds_agent,falcon,sentinel`
 
-**Explanation:**  
-Checking for security tools before continuing.
+> [!NOTE]
+> **Explanation:**  
+> Checking for security tools before continuing.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Attackers lock out competitors as well as owners
 
 ---
 
 ### Common Struggles
 
-- Treating the password change as an admin action
+> [!WARNING]
+> - Treating the password change as an admin action
 
 ---
 
@@ -336,8 +418,9 @@ The documented Dota3 pattern: upload an archive by SCP, unpack into a hidden fol
 
 `kernupd.tar.gz`
 
-**Explanation:**  
-A name resembling a kernel update.
+> [!NOTE]
+> **Explanation:**  
+> A name resembling a kernel update.
 
 ---
 
@@ -345,8 +428,9 @@ A name resembling a kernel update.
 
 `nohup /tmp/.apt/kernupd/kernupd`
 
-**Explanation:**  
-Run from a hidden folder.
+> [!NOTE]
+> **Explanation:**  
+> Run from a hidden folder.
 
 ---
 
@@ -354,22 +438,25 @@ Run from a hidden folder.
 
 `10.10.12.1-10.10.12.10`
 
-**Explanation:**  
-Targets in the scan commands.
+> [!NOTE]
+> **Explanation:**  
+> Targets in the scan commands.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Changing the password and keys also locks the real owner out, so that complaint can be the first alert
 
 ---
 
 ### Common Struggles
 
-- Reading the live log instead of the scenario log with `-if`
-- Expecting a transfer command for every uploaded file
-- Calling all downloads malicious
+> [!WARNING]
+> - Reading the live log instead of the scenario log with `-if`
+> - Expecting a transfer command for every uploaded file
+> - Calling all downloads malicious
 
 ---
 
@@ -400,6 +487,7 @@ Seeing a whole infection in order made each small command meaningful.
 
 ### From a SOC / DFIR POV
 
-- Isolate the host, since it scans for others
-- Check every address in the scanned range for logins
-- Rebuilding is safer than only deleting the miner
+> [!IMPORTANT]
+> - Isolate the host, since it scans for others
+> - Check every address in the scanned range for logins
+> - Rebuilding is safer than only deleting the miner

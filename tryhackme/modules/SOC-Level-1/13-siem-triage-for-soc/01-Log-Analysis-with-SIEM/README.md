@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-13-siem-triage-for-soc-01-log-analysis-with-siem.svg" alt="Log Analysis with SIEM banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Log Analysis with SIEM
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (SIEM Log Analysis)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/loganalysiswithsiem"><img src="https://cdn-images.tryhackme.com/room-icons/674d9727a22822c1eb46cb31-1755722165142" width="110" alt="Log Analysis with SIEM room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/loganalysiswithsiem"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Raw events")
+    n1("Normalised fields")
+    n2("Search and stats")
+    n3("Threshold with bin")
+    n4("Verdict")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Log Analysis with SIEM))
+    Introduction
+      Lab setup
+    Benefits of SIEM
+      Why it matters
+    Log Sources Overview
+      Types and pitfalls
+    Windows Logs
+      Sysmon and event logs
+    Linux Logs
+      auth.log and syslog
+    Web Application Logs
+      Web attacks
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 Searches use Splunk's **All Time** range.
@@ -79,8 +145,9 @@ The room's comparison of two analysts shows the cost of not having it: the same 
 
 `Correlation`
 
-**Explanation:**  
-It connects events that mean little alone.
+> [!NOTE]
+> **Explanation:**  
+> It connects events that mean little alone.
 
 ---
 
@@ -88,20 +155,23 @@ It connects events that mean little alone.
 
 `Centralisation`
 
-**Explanation:**  
-One place to search.
+> [!NOTE]
+> **Explanation:**  
+> One place to search.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Time saved gathering is time spent judging
 
 ---
 
 ### Common Struggles
 
-- Using the SIEM only as an alert list
+> [!WARNING]
+> - Using the SIEM only as an alert list
 
 ---
 
@@ -138,8 +208,9 @@ A mismatch of a few hours between sources can reverse the apparent order of even
 
 `Normalisation`
 
-**Explanation:**  
-It lets one search work across sources.
+> [!NOTE]
+> **Explanation:**  
+> It lets one search work across sources.
 
 ---
 
@@ -147,20 +218,23 @@ It lets one search work across sources.
 
 `Host-Based`
 
-**Explanation:**  
-Execution happens on the endpoint.
+> [!NOTE]
+> **Explanation:**  
+> Execution happens on the endpoint.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Wrong time zones make wrong stories
 
 ---
 
 ### Common Struggles
 
-- Reading delayed display time as delayed ingestion
+> [!WARNING]
+> - Reading delayed display time as delayed ingestion
 
 ---
 
@@ -201,8 +275,9 @@ Start from the connection in the alert, find the process behind it, then look fo
 
 `10.10.114.80`
 
-**Explanation:**  
-Destination of the port 5678 connection.
+> [!NOTE]
+> **Explanation:**  
+> Destination of the port 5678 connection.
 
 ---
 
@@ -210,8 +285,9 @@ Destination of the port 5678 connection.
 
 `SharePoInt.exe`
 
-**Explanation:**  
-The capital I imitates a legitimate product name.
+> [!NOTE]
+> **Explanation:**  
+> The capital I imitates a legitimate product name.
 
 ---
 
@@ -219,8 +295,9 @@ The capital I imitates a legitimate product name.
 
 `770D14FFA142F09730B415506249E7D1`
 
-**Explanation:**  
-From the Sysmon hash field.
+> [!NOTE]
+> **Explanation:**  
+> From the Sysmon hash field.
 
 ---
 
@@ -228,20 +305,23 @@ From the Sysmon hash field.
 
 `Office365 Install`
 
-**Explanation:**  
-Another trusted sounding name, used for persistence.
+> [!NOTE]
+> **Explanation:**  
+> Another trusted sounding name, used for persistence.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Port to process to persistence
 
 ---
 
 ### Common Struggles
 
-- Stopping once the destination IP is found
+> [!WARNING]
+> - Stopping once the destination IP is found
 
 ---
 
@@ -281,8 +361,9 @@ Work backwards from the suspicious account: who had root just before, how they g
 
 `2025-08-12 09:52:57`
 
-**Explanation:**  
-From the user creation event.
+> [!NOTE]
+> **Explanation:**  
+> From the user creation event.
 
 ---
 
@@ -290,8 +371,9 @@ From the user creation event.
 
 `jack-brown`
 
-**Explanation:**  
-The session that switched to root.
+> [!NOTE]
+> **Explanation:**  
+> The session that switched to root.
 
 ---
 
@@ -299,8 +381,9 @@ The session that switched to root.
 
 `10.14.94.82`
 
-**Explanation:**  
-Source of the accepted login.
+> [!NOTE]
+> **Explanation:**  
+> Source of the accepted login.
 
 ---
 
@@ -308,8 +391,9 @@ Source of the accepted login.
 
 `4`
 
-**Explanation:**  
-Failures from the same source.
+> [!NOTE]
+> **Explanation:**  
+> Failures from the same source.
 
 ---
 
@@ -317,20 +401,23 @@ Failures from the same source.
 
 `7654`
 
-**Explanation:**  
-Read from the persistence command.
+> [!NOTE]
+> **Explanation:**  
+> Read from the persistence command.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Backwards is often the fastest direction
 
 ---
 
 ### Common Struggles
 
-- Assuming the account's creator logged in directly as root
+> [!WARNING]
+> - Assuming the account's creator logged in directly as root
 
 ---
 
@@ -368,8 +455,9 @@ When hunting web shells, match `method=GET OR method=POST`. A single request can
 
 `/wp-login.php`
 
-**Explanation:**  
-The WordPress login page.
+> [!NOTE]
+> **Explanation:**  
+> The WordPress login page.
 
 ---
 
@@ -377,8 +465,9 @@ The WordPress login page.
 
 `10.10.243.134`
 
-**Explanation:**  
-Top client for that path.
+> [!NOTE]
+> **Explanation:**  
+> Top client for that path.
 
 ---
 
@@ -386,8 +475,9 @@ Top client for that path.
 
 `Brute Force`
 
-**Explanation:**  
-Repeated login attempts from one source.
+> [!NOTE]
+> **Explanation:**  
+> Repeated login attempts from one source.
 
 ---
 
@@ -395,22 +485,25 @@ Repeated login attempts from one source.
 
 `WPScan`
 
-**Explanation:**  
-Shown by the user agent.
+> [!NOTE]
+> **Explanation:**  
+> Shown by the user agent.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > `SharePoInt.exe` passes a quick glance, so I read names character by character
 
 ---
 
 ### Common Struggles
 
-- Forgetting to widen the time range
-- Mixing display time with log time
-- Searching one source and stopping
+> [!WARNING]
+> - Forgetting to widen the time range
+> - Mixing display time with log time
+> - Searching one source and stopping
 
 ---
 
@@ -439,5 +532,6 @@ The three practices felt different on the surface but followed the same method.
 
 ### From a SOC / DFIR POV
 
-- State the time zone in every report
-- Missing log sources should be reported as gaps
+> [!IMPORTANT]
+> - State the time zone in every report
+> - Missing log sources should be reported as gaps

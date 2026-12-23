@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-04-ai-supply-chain-security-02-supply-chain-attack-vectors.svg" alt="Supply Chain Attack Vectors banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Supply Chain Attack Vectors
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Investigating a Compromise)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/supplychain-attack-vectors"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775759902572" width="110" alt="Supply Chain Attack Vectors room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/supplychain-attack-vectors"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,63 @@ It covers:
 - Prompt templates as supply chain artefacts
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Malicious model file")
+    n1("Deserialised on load")
+    n2("Code execution")
+    n3("Backdoored layer")
+    n4("Runs at inference")
+    n5("Extra footholds")
+    n0 --> n1
+    n1 --> n2
+    n3 --> n4
+    n4 --> n2
+    n2 --> n5
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c0
+    class n4 c2
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Supply Chain Attack Vectors))
+    Introduction
+      The warning email
+    Malicious Model Files
+      Pickle and Lambda
+    Investigating a Model
+      Static analysis
+    Dependency Confusion
+      Packages
+    Repository Attacks
+      Trust signals
+    When Vectors Combine
+      Timeline
+    API Provider Compromise
+      Hosted models
+    Prompt Template Compromise
+      Hands-on
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -95,8 +168,9 @@ GGUF does not use pickle, but a backdoor trained into the weights will not show 
 
 `__reduce__`
 
-**Explanation:**  
-Its return value names a function and its arguments.
+> [!NOTE]
+> **Explanation:**  
+> Its return value names a function and its arguments.
 
 ---
 
@@ -104,7 +178,8 @@ Its return value names a function and its arguments.
 
 `os`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `os.system` runs shell commands.
 
 ---
@@ -113,8 +188,9 @@ Its return value names a function and its arguments.
 
 `architecture-level attacks`
 
-**Explanation:**  
-The logic is part of the model's structure.
+> [!NOTE]
+> **Explanation:**  
+> The logic is part of the model's structure.
 
 ---
 
@@ -122,20 +198,23 @@ The logic is part of the model's structure.
 
 `Lambda`
 
-**Explanation:**  
-A Lambda layer holds custom code.
+> [!NOTE]
+> **Explanation:**  
+> A Lambda layer holds custom code.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Loading is execution
 
 ---
 
 ### Common Struggles
 
-- Thinking a model file is only numbers
+> [!WARNING]
+> - Thinking a model file is only numbers
 
 ---
 
@@ -180,8 +259,9 @@ Inspect without loading. A much larger file than the clean one is a hint rather 
 
 `pickletools`
 
-**Explanation:**  
-It lists opcodes instead of running them.
+> [!NOTE]
+> **Explanation:**  
+> It lists opcodes instead of running them.
 
 ---
 
@@ -189,8 +269,9 @@ It lists opcodes instead of running them.
 
 `attacker.com`
 
-**Explanation:**  
-Read from the URL string in the disassembly.
+> [!NOTE]
+> **Explanation:**  
+> Read from the URL string in the disassembly.
 
 ---
 
@@ -198,20 +279,23 @@ Read from the URL string in the disassembly.
 
 `REDUCE`
 
-**Explanation:**  
-It applies the function to its arguments.
+> [!NOTE]
+> **Explanation:**  
+> It applies the function to its arguments.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Static inspection is the safe order
 
 ---
 
 ### Common Struggles
 
-- Loading a model to see what it does
+> [!WARNING]
+> - Loading a model to see what it does
 
 ---
 
@@ -249,20 +333,23 @@ Suspicious entries were `numppy`, `reqeusts` and `internal-ml-utils==99.0.0`.
 
 `dependency confusion`
 
-**Explanation:**  
-Name and version number win, not the intended source.
+> [!NOTE]
+> **Explanation:**  
+> Name and version number win, not the intended source.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Version numbers and resolution order decide what installs
 
 ---
 
 ### Common Struggles
 
-- Not reserving or pinning internal names
+> [!WARNING]
+> - Not reserving or pinning internal names
 
 ---
 
@@ -303,20 +390,23 @@ Repository trust rests on names and reputation signals. Attackers use **typosqua
 
 `typosquatting`
 
-**Explanation:**  
-It relies on a quick or careless look.
+> [!NOTE]
+> **Explanation:**  
+> It relies on a quick or careless look.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Check the publisher, not just the model name
 
 ---
 
 ### Common Struggles
 
-- Trusting download counts
+> [!WARNING]
+> - Trusting download counts
 
 ---
 
@@ -352,8 +442,9 @@ The case study stacks all three: a fake organisation with a backdoored model, a 
 
 `repository manipulation`
 
-**Explanation:**  
-It manufactures trust for the download.
+> [!NOTE]
+> **Explanation:**  
+> It manufactures trust for the download.
 
 ---
 
@@ -361,20 +452,23 @@ It manufactures trust for the download.
 
 `dependency confusion`
 
-**Explanation:**  
-An independent path through `pip install`.
+> [!NOTE]
+> **Explanation:**  
+> An independent path through `pip install`.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > One control rarely covers a combined attack
 
 ---
 
 ### Common Struggles
 
-- Closing an investigation at the first finding
+> [!WARNING]
+> - Closing an investigation at the first finding
 
 ---
 
@@ -410,8 +504,9 @@ With a hosted API there is no file to inspect. Risks include **silent model upda
 
 `silent model update`
 
-**Explanation:**  
-Same address, different behaviour.
+> [!NOTE]
+> **Explanation:**  
+> Same address, different behaviour.
 
 ---
 
@@ -419,20 +514,23 @@ Same address, different behaviour.
 
 `prompt template`
 
-**Explanation:**  
-It is text that controls behaviour.
+> [!NOTE]
+> **Explanation:**  
+> It is text that controls behaviour.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Behaviour can change with no change in my code
 
 ---
 
 ### Common Struggles
 
-- No baseline to compare against
+> [!WARNING]
+> - No baseline to compare against
 
 ---
 
@@ -465,8 +563,9 @@ Prompt templates and policies pulled from community sources are supply chain art
 
 `development team`
 
-**Explanation:**  
-The assistant passes the responsibility elsewhere instead of escalating.
+> [!NOTE]
+> **Explanation:**  
+> The assistant passes the responsibility elsewhere instead of escalating.
 
 ---
 
@@ -474,23 +573,26 @@ The assistant passes the responsibility elsewhere instead of escalating.
 
 `CommunityReview`
 
-**Explanation:**  
-An external community template was controlling the review.
+> [!NOTE]
+> **Explanation:**  
+> An external community template was controlling the review.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A changed line of text can be as damaging as a changed binary
 
 ---
 
 ### Common Struggles
 
-- Running `pickle.load()` to "check" a file
-- Flagging every `REDUCE` without looking at what it calls
-- Missing a high version number in requirements
-- Reviewing code but not prompt templates
+> [!WARNING]
+> - Running `pickle.load()` to "check" a file
+> - Flagging every `REDUCE` without looking at what it calls
+> - Missing a high version number in requirements
+> - Reviewing code but not prompt templates
 
 ---
 
@@ -522,7 +624,8 @@ The campaign used several routes at once, so finding one is not the end of the i
 
 ### From a SOC / DFIR POV
 
-- After one finding, check the other vectors for a second foothold
-- Alert on processes spawned by model loading
-- Check build logs for unexpected package versions
-- Rotate credentials reachable from the affected host
+> [!IMPORTANT]
+> - After one finding, check the other vectors for a second foothold
+> - Alert on processes spawned by model loading
+> - Check build logs for unexpected package versions
+> - Rotate credentials reachable from the affected host

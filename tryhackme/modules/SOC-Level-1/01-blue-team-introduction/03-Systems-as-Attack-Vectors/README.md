@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-01-blue-team-introduction-03-systems-as-attack-vectors.svg" alt="Systems as Attack Vectors banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Systems as Attack Vectors
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (System Defence)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/systemsattackvectors"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1753706422658" width="110" alt="Systems as Attack Vectors room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/systemsattackvectors"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Unpatched flaw")
+    n1("System compromised")
+    n2("Misconfiguration")
+    n3("Poisoned supplier")
+    n4("Patching and hardening")
+    n0 --> n1
+    n2 --> n1
+    n3 --> n1
+    n1 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c0
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Systems as Attack Vectors))
+    Introduction
+      Room goals
+    Definition of System
+      Value of systems
+    Attacks on Systems
+      Attack paths
+    Vulnerabilities
+      CVEs and patching
+    Misconfigurations
+      Setup mistakes
+    Practice
+      Remediation scenario
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -68,13 +134,15 @@ Understand systems as an attack vector, following on from humans.
 
 ### Insight
 
+> [!TIP]
 > Humans are one door, exposed systems are another
 
 ---
 
 ### Common Struggles
 
-- Assuming every breach starts with a click
+> [!WARNING]
+> - Assuming every breach starts with a click
 
 ---
 
@@ -116,8 +184,9 @@ Phishing one user compromises **one mailbox**. Breaching the mail server gives c
 
 `Yea`
 
-**Explanation:**  
-Insecure systems can be attacked directly, without users knowing.
+> [!NOTE]
+> **Explanation:**  
+> Insecure systems can be attacked directly, without users knowing.
 
 ---
 
@@ -125,21 +194,24 @@ Insecure systems can be attacked directly, without users knowing.
 
 `Yea`
 
-**Explanation:**  
-A single critical server can expose a whole organisation.
+> [!NOTE]
+> **Explanation:**  
+> A single critical server can expose a whole organisation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The value of a system decides how hard attackers will try
 
 ---
 
 ### Common Struggles
 
-- Treating all hosts as equally important
-- Forgetting cloud services are systems too
+> [!WARNING]
+> - Treating all hosts as equally important
+> - Forgetting cloud services are systems too
 
 ---
 
@@ -187,8 +259,9 @@ In most serious attacks the first goal is **access**. What follows depends on mo
 
 `Vulnerability`
 
-**Explanation:**  
-A weakness in software that an attacker can use.
+> [!NOTE]
+> **Explanation:**  
+> A weakness in software that an attacker can use.
 
 ---
 
@@ -196,21 +269,24 @@ A weakness in software that an attacker can use.
 
 `Supply Chain`
 
-**Explanation:**  
-The compromise arrives through something the victim already trusts.
+> [!NOTE]
+> **Explanation:**  
+> The compromise arrives through something the victim already trusts.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > You can be breached by software you did everything right with
 
 ---
 
 ### Common Struggles
 
-- Not knowing what software runs in the environment
-- Assuming trusted updates are always safe
+> [!WARNING]
+> - Not knowing what software runs in the environment
+> - Assuming trusted updates are always safe
 
 ---
 
@@ -255,8 +331,9 @@ Once a CVE is public it becomes a race between attackers writing exploits and de
 
 `CVE-2025-53770`
 
-**Explanation:**  
-The identifier assigned to ToolShell.
+> [!NOTE]
+> **Explanation:**  
+> The identifier assigned to ToolShell.
 
 ---
 
@@ -264,21 +341,24 @@ The identifier assigned to ToolShell.
 
 `Patch`
 
-**Explanation:**  
-Patching removes the flaw; everything else only reduces exposure.
+> [!NOTE]
+> **Explanation:**  
+> Patching removes the flaw; everything else only reduces exposure.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Public CVE = the clock has started
 
 ---
 
 ### Common Struggles
 
-- Delaying patches on internet-facing systems
-- Thinking there is nothing to do before a patch exists
+> [!WARNING]
+> - Delaying patches on internet-facing systems
+> - Thinking there is nothing to do before a patch exists
 
 ---
 
@@ -320,8 +400,9 @@ A **misconfiguration** is a mistake in how a system was set up, often made to ke
 
 `Nay`
 
-**Explanation:**  
-The software is not broken; the settings are.
+> [!NOTE]
+> **Explanation:**  
+> The software is not broken; the settings are.
 
 ---
 
@@ -329,21 +410,24 @@ The software is not broken; the settings are.
 
 `Penetration Testing`
 
-**Explanation:**  
-It tests the system the way an attacker would, with permission.
+> [!NOTE]
+> **Explanation:**  
+> It tests the system the way an attacker would, with permission.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Fully patched does not mean secure
 
 ---
 
 ### Common Struggles
 
-- Calling every weakness a "vulnerability that needs a patch"
-- Only finding misconfigurations after they are exploited
+> [!WARNING]
+> - Calling every weakness a "vulnerability that needs a patch"
+> - Only finding misconfigurations after they are exploited
 
 ---
 
@@ -379,8 +463,9 @@ Systems cannot be trained to spot attacks, but the people configuring them can.
 
 `THM{patch_or_reconfigure?}`
 
-**Explanation:**  
-Awarded for choosing the right action for each system.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for choosing the right action for each system.
 
 ---
 
@@ -388,20 +473,23 @@ Awarded for choosing the right action for each system.
 
 `THM{best_systems_defender!}`
 
-**Explanation:**  
-Awarded for building a sound remediation plan.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for building a sound remediation plan.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The fix depends on whether the fault is in the code or in the setup
 
 ---
 
 ### Common Struggles
 
-- Answering every finding with "patch it"
+> [!WARNING]
+> - Answering every finding with "patch it"
 
 ---
 
@@ -423,13 +511,15 @@ Awarded for building a sound remediation plan.
 
 ### Insight
 
+> [!TIP]
 > An asset nobody knows about is never patched
 
 ---
 
 ### Common Struggles
 
-- Forgetting old or test systems
+> [!WARNING]
+> - Forgetting old or test systems
 
 ---
 
@@ -460,6 +550,7 @@ Attackers do not separate "hacking people" from "hacking systems"; they take whi
 
 ### From a SOC / DFIR POV
 
-- Know which systems are critical before an alert arrives
-- Watch for exploitation attempts after a CVE is published
-- Decide early whether the cause is a bug or a setup mistake
+> [!IMPORTANT]
+> - Know which systems are critical before an alert arrives
+> - Watch for exploitation attempts after a CVE is published
+> - Decide early whether the cause is a bug or a setup mistake

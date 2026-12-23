@@ -1,9 +1,24 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-modules-pre-security-new-07-attacks-and-defenses.svg" alt="Attacks and Defenses banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Module: Attacks and Defenses
 
 **Path:** Pre Security (New)  
 **Module Type:** Theory + Hands-on  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/theciatriad"><img src="https://cdn-images.tryhackme.com/room-icons/1773400312904-Room_Image-15.png" width="56" alt="The CIA Triad" title="The CIA Triad"></a>
+  <a href="https://tryhackme.com/room/cryptographyconcepts"><img src="https://cdn-images.tryhackme.com/room-icons/1773400321470-Room_Image-17.png" width="56" alt="Cryptography Concepts" title="Cryptography Concepts"></a>
+  <a href="https://tryhackme.com/room/becomeahacker"><img src="https://cdn-images.tryhackme.com/room-icons/5f04259cf9bf5b57aed2c476-1779874288391" width="56" alt="Become a Hacker" title="Become a Hacker"></a>
+  <a href="https://tryhackme.com/room/becomeadefender"><img src="https://cdn-images.tryhackme.com/room-icons/5f04259cf9bf5b57aed2c476-1779874303188" width="56" alt="Become a Defender" title="Become a Defender"></a>
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -23,6 +38,26 @@ Major upgrade over the Legacy path. Moves from theory to applied security thinki
 | 4 | Become a Defender | Defensive Basics | ✔ |
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Attacks and Defenses))
+    The CIA Triad
+      Security Pillars
+    Cryptography Concepts
+      Encryption Models
+    Become a Hacker
+      Offensive Basics
+    Become a Defender
+      Defensive Basics
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Key Learnings
 

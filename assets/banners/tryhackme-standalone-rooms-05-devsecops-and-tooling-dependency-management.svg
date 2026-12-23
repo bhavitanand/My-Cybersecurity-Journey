@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Dependency Management">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#051b2e"/><stop offset="1" stop-color="#134e4a"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#2dd4bf" stop-opacity=".35"/><stop offset="1" stop-color="#2dd4bf" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<g class="float" style="animation-delay:0.00s"><rect x="805" y="185" width="62" height="48" rx="6" fill="#38bdf8" fill-opacity=".85"/><path d="M819 195v28M836 195v28M853 195v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:0.21s"><rect x="875" y="185" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M889 195v28M906 195v28M923 195v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:0.42s"><rect x="945" y="185" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M959 195v28M976 195v28M993 195v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:0.63s"><rect x="1015" y="185" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M1029 195v28M1046 195v28M1063 195v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:0.84s"><rect x="1085" y="185" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M1099 195v28M1116 195v28M1133 195v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:1.05s"><rect x="840" y="129" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M854 139v28M871 139v28M888 139v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:1.26s"><rect x="910" y="129" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M924 139v28M941 139v28M958 139v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:1.47s"><rect x="980" y="129" width="62" height="48" rx="6" fill="#38bdf8" fill-opacity=".85"/><path d="M994 139v28M1011 139v28M1028 139v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:1.68s"><rect x="1050" y="129" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M1064 139v28M1081 139v28M1098 139v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:1.89s"><rect x="875" y="73" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M889 83v28M906 83v28M923 83v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:2.10s"><rect x="945" y="73" width="62" height="48" rx="6" fill="#2dd4bf" fill-opacity=".85"/><path d="M959 83v28M976 83v28M993 83v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<g class="float" style="animation-delay:2.31s"><rect x="1015" y="73" width="62" height="48" rx="6" fill="#38bdf8" fill-opacity=".85"/><path d="M1029 83v28M1046 83v28M1063 83v28" stroke="#0b1020" stroke-opacity=".45" stroke-width="4"/></g>
+<path d="M795 240h365" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#2dd4bf">DEVSECOPS AND TOOLING</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Dependency Management</text>
+<rect x="56" y="186" width="62" height="30" rx="15" fill="#2dd4bf" fill-opacity=".18" stroke="#2dd4bf"/><text x="87.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Easy</text><rect x="130" y="186" width="191" height="30" rx="15" fill="#38bdf8" fill-opacity=".18" stroke="#38bdf8"/><text x="225.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Concept + Practical</text><rect x="333" y="186" width="105" height="30" rx="15" fill="#2dd4bf" fill-opacity=".18" stroke="#2dd4bf"/><text x="385.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

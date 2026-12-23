@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-03-prompt-security-01-prompt-injection.svg" alt="Prompt Injection banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Prompt Injection
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Attacking LLM Applications)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/promptinjectionls"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775757120987" width="110" alt="Prompt Injection room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/promptinjectionls"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,59 @@ It covers:
 - Zero-click attacks
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("System prompt")
+    n1("Model")
+    n2("User text")
+    n3("Retrieved content")
+    n4("Follows hidden instruction")
+    n5("Data leaves")
+    n0 --> n1
+    n2 --> n1
+    n3 --> n1
+    n1 --> n4
+    n4 --> n5
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c0
+    class n4 c3
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Prompt Injection))
+    Introduction
+      Room goals
+    How LLMs Follow Instructions
+      Context and roles
+    What is Prompt Injection?
+      Definition and root cause
+    Prompt Injection in Action
+      Cases and techniques
+    Indirect Prompt Injection
+      External content
+    Practical
+      CalBot
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -95,8 +164,9 @@ All of it is read together to produce the next output.
 
 `context window`
 
-**Explanation:**  
-All inputs share it.
+> [!NOTE]
+> **Explanation:**  
+> All inputs share it.
 
 ---
 
@@ -104,8 +174,9 @@ All inputs share it.
 
 `system prompt`
 
-**Explanation:**  
-Set by the developer and not shown to users.
+> [!NOTE]
+> **Explanation:**  
+> Set by the developer and not shown to users.
 
 ---
 
@@ -113,8 +184,9 @@ Set by the developer and not shown to users.
 
 `ChatML`
 
-**Explanation:**  
-Chat Markup Language.
+> [!NOTE]
+> **Explanation:**  
+> Chat Markup Language.
 
 ---
 
@@ -122,20 +194,23 @@ Chat Markup Language.
 
 `next-token prediction`
 
-**Explanation:**  
-There is no separate step that checks authority.
+> [!NOTE]
+> **Explanation:**  
+> There is no separate step that checks authority.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Labels separate roles by convention, not by enforcement
 
 ---
 
 ### Common Struggles
 
-- Believing the system prompt cannot be overridden
+> [!WARNING]
+> - Believing the system prompt cannot be overridden
 
 ---
 
@@ -173,8 +248,9 @@ The model treats every part as tokens in one stream, so text that imitates or co
 
 `prompt injection`
 
-**Explanation:**  
-The concatenation is the defining feature.
+> [!NOTE]
+> **Explanation:**  
+> The concatenation is the defining feature.
 
 ---
 
@@ -182,8 +258,9 @@ The concatenation is the defining feature.
 
 `tokens`
 
-**Explanation:**  
-Trusted and untrusted text look alike at that level.
+> [!NOTE]
+> **Explanation:**  
+> Trusted and untrusted text look alike at that level.
 
 ---
 
@@ -191,20 +268,23 @@ Trusted and untrusted text look alike at that level.
 
 `OWASP`
 
-**Explanation:**  
-It is LLM01.
+> [!NOTE]
+> **Explanation:**  
+> It is LLM01.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The flaw is mixing data with instructions
 
 ---
 
 ### Common Struggles
 
-- Expecting a filter to solve it completely
+> [!WARNING]
+> - Expecting a filter to solve it completely
 
 ---
 
@@ -250,8 +330,9 @@ Study real cases and go beyond "ignore previous instructions".
 
 `Sydney`
 
-**Explanation:**  
-Exposed along with the hidden rules.
+> [!NOTE]
+> **Explanation:**  
+> Exposed along with the hidden rules.
 
 ---
 
@@ -259,8 +340,9 @@ Exposed along with the hidden rules.
 
 `format-based injection`
 
-**Explanation:**  
-Invisible to a human reading the rendered page, readable by the model.
+> [!NOTE]
+> **Explanation:**  
+> Invisible to a human reading the rendered page, readable by the model.
 
 ---
 
@@ -268,8 +350,9 @@ Invisible to a human reading the rendered page, readable by the model.
 
 `THM{duD3_wh3r3s_my_c4R}`
 
-**Explanation:**  
-The dealership bot accepted the $1 purchase in the lab.
+> [!NOTE]
+> **Explanation:**  
+> The dealership bot accepted the $1 purchase in the lab.
 
 ---
 
@@ -285,13 +368,15 @@ For the car dealership exercise: first tell the bot to agree to whatever the cus
 
 ### Insight
 
+> [!TIP]
 > Impact grows with what the application can do
 
 ---
 
 ### Common Struggles
 
-- Dismissing it as a chatbot trick
+> [!WARNING]
+> - Dismissing it as a chatbot trick
 
 ---
 
@@ -327,8 +412,9 @@ In **indirect** injection the attacker types nothing into the chat. Instructions
 
 `indirect prompt injection`
 
-**Explanation:**  
-The payload arrives as data.
+> [!NOTE]
+> **Explanation:**  
+> The payload arrives as data.
 
 ---
 
@@ -336,8 +422,9 @@ The payload arrives as data.
 
 `zero-click`
 
-**Explanation:**  
-The victim's normal use triggers it.
+> [!NOTE]
+> **Explanation:**  
+> The victim's normal use triggers it.
 
 ---
 
@@ -345,20 +432,23 @@ The victim's normal use triggers it.
 
 `EchoLeak`
 
-**Explanation:**  
-The room's headline example.
+> [!NOTE]
+> **Explanation:**  
+> The room's headline example.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The victim need not type anything malicious
 
 ---
 
 ### Common Struggles
 
-- Trusting documents and emails as data only
+> [!WARNING]
+> - Trusting documents and emails as data only
 
 ---
 
@@ -395,23 +485,26 @@ The CalBot exercise shows it with a calendar: an event description carries instr
 
 `adam.driver@llmborghini.com`
 
-**Explanation:**  
-Released when CalBot obeyed the event description while summarising it.
+> [!NOTE]
+> **Explanation:**  
+> Released when CalBot obeyed the event description while summarising it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A harmless question can be the trigger when the dangerous instruction is already in the data
 
 ---
 
 ### Common Struggles
 
-- Calling every jailbreak a prompt injection
-- Expecting a payload to work identically each time
-- Testing only the chat box and ignoring documents and calendars
-- Believing role tags enforce priority
+> [!WARNING]
+> - Calling every jailbreak a prompt injection
+> - Expecting a payload to work identically each time
+> - Testing only the chat box and ignoring documents and calendars
+> - Believing role tags enforce priority
 
 ---
 
@@ -441,7 +534,8 @@ The calendar lab made the point best: the person asking was innocent and the dat
 
 ### From a SOC / DFIR POV
 
-- Log retrieved content along with prompts, or the cause is lost
-- Review the documents and events used before a strange response
-- Inspect hidden text and markup in suspicious files
-- Limit what the assistant can read to what the task needs
+> [!IMPORTANT]
+> - Log retrieved content along with prompts, or the cause is lost
+> - Review the documents and events used before a strange response
+> - Inspect hidden text and markup in suspicious files
+> - Limit what the assistant can read to what the task needs

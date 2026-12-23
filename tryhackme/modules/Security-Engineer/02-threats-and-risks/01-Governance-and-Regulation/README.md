@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-02-threats-and-risks-01-governance-and-regulation.svg" alt="Governance &amp; Regulation banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Governance & Regulation
 
 **Path:** Security Engineer  
 **Module Type:** Concept (GRC and Compliance)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/cybergovernanceregulation"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735573241625" width="110" alt="Governance &amp; Regulation room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/cybergovernanceregulation"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,52 @@ It covers:
 - Mandatory law against voluntary standard
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Governance: direction")
+    n1("Regulation: external rules")
+    n2("Compliance: proof of following")
+    n0 --> n1
+    n1 --> n2
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Governance & Regulation))
+    Introduction
+      Objectives
+    Why is it important?
+      Terms and laws
+    Information Security Frameworks
+      Document types and lifecycle
+    Governance Risk and Compliance
+      GRC programme
+    Privacy and Data Protection
+      GDPR and PCI DSS
+    NIST Special Publications
+      800-53 and 800-63B
+    Information Security Management and
+      ISO 27001 and SOC 2
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -100,8 +162,9 @@ The benefits listed are a stronger posture, stakeholder confidence, avoiding pen
 
 `Regulation`
 
-**Explanation:**  
-The enforcing body is what separates it from guidance.
+> [!NOTE]
+> **Explanation:**  
+> The enforcing body is what separates it from guidance.
 
 ---
 
@@ -109,20 +172,23 @@ The enforcing body is what separates it from guidance.
 
 `Healthcare`
 
-**Explanation:**  
-It covers the sensitivity of health-related information.
+> [!NOTE]
+> **Explanation:**  
+> It covers the sensitivity of health-related information.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Compliance is a floor, not the ceiling
 
 ---
 
 ### Common Struggles
 
-- Treating compliant as the same as secure
+> [!WARNING]
+> - Treating compliant as the same as secure
 
 ---
 
@@ -171,8 +237,9 @@ The "Mandatory?" column reflects the usual convention; the room states it for gu
 
 `Review and update`
 
-**Explanation:**  
-It is the last step, which keeps the document relevant.
+> [!NOTE]
+> **Explanation:**  
+> It is the last step, which keeps the document relevant.
 
 ---
 
@@ -180,20 +247,23 @@ It is the last step, which keeps the document relevant.
 
 `Procedure`
 
-**Explanation:**  
-Policies say what, procedures say exactly how.
+> [!NOTE]
+> **Explanation:**  
+> Policies say what, procedures say exactly how.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Documents need review or they stop describing reality
 
 ---
 
 ### Common Struggles
 
-- Mixing up a policy with a procedure
+> [!WARNING]
+> - Mixing up a policy with a procedure
 
 ---
 
@@ -240,8 +310,9 @@ Developing a programme, following the room's customer data example:
 
 `Risk Management`
 
-**Explanation:**  
-This is the part of GRC that works on threats and controls.
+> [!NOTE]
+> **Explanation:**  
+> This is the part of GRC that works on threats and controls.
 
 ---
 
@@ -249,20 +320,23 @@ This is the part of GRC that works on threats and controls.
 
 `yea`
 
-**Explanation:**  
-Without measurement there is no way to know the policy works.
+> [!NOTE]
+> **Explanation:**  
+> Without measurement there is no way to know the policy works.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The three overlap, so running them apart duplicates work
 
 ---
 
 ### Common Struggles
 
-- Seeing GRC as paperwork only
+> [!WARNING]
+> - Seeing GRC as paperwork only
 
 ---
 
@@ -307,8 +381,9 @@ Know the headline GDPR and PCI DSS points.
 
 `4`
 
-**Explanation:**  
-The more serious tier is capped at 4% of revenue or 20 million euros.
+> [!NOTE]
+> **Explanation:**  
+> The more serious tier is capped at 4% of revenue or 20 million euros.
 
 ---
 
@@ -316,20 +391,23 @@ The more serious tier is capped at 4% of revenue or 20 million euros.
 
 `cardholder data`
 
-**Explanation:**  
-It is the data the standard exists to protect.
+> [!NOTE]
+> **Explanation:**  
+> It is the data the standard exists to protect.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Know what data you hold before knowing which rules apply
 
 ---
 
 ### Common Struggles
 
-- Assuming rules only apply where the company is based
+> [!WARNING]
+> - Assuming rules only apply where the company is based
 
 ---
 
@@ -366,8 +444,9 @@ Good practice for adopting it: catalogue data and systems, map control families 
 
 `Physical`
 
-**Explanation:**  
-Media protection concerns the physical handling of storage media.
+> [!NOTE]
+> **Explanation:**  
+> Media protection concerns the physical handling of storage media.
 
 ---
 
@@ -375,8 +454,9 @@ Media protection concerns the physical handling of storage media.
 
 `Administrative`
 
-**Explanation:**  
-Incident response is driven by plans, roles and process.
+> [!NOTE]
+> **Explanation:**  
+> Incident response is driven by plans, roles and process.
 
 ---
 
@@ -384,20 +464,23 @@ Incident response is driven by plans, roles and process.
 
 `Map`
 
-**Explanation:**  
-Mapping matches control families to the assets and hazards found.
+> [!NOTE]
+> **Explanation:**  
+> Mapping matches control families to the assets and hazards found.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Controls can be physical, administrative or technical
 
 ---
 
 ### Common Struggles
 
-- Applying every control without selecting by risk
+> [!WARNING]
+> - Applying every control without selecting by risk
 
 ---
 
@@ -442,8 +525,9 @@ Compare ISO/IEC 27001 and SOC 2.
 
 `Risk treatment`
 
-**Explanation:**  
-Assessment finds the risks; treatment acts on them.
+> [!NOTE]
+> **Explanation:**  
+> Assessment finds the risks; treatment acts on them.
 
 ---
 
@@ -451,8 +535,9 @@ Assessment finds the risks; treatment acts on them.
 
 `Availability`
 
-**Explanation:**  
-It is the criterion about the system staying usable.
+> [!NOTE]
+> **Explanation:**  
+> It is the criterion about the system staying usable.
 
 ---
 
@@ -460,22 +545,25 @@ It is the criterion about the system staying usable.
 
 `THM{SECURE_1001}`
 
-**Explanation:**  
-Shown after finishing the static site exercise.
+> [!NOTE]
+> **Explanation:**  
+> Shown after finishing the static site exercise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Passing an audit shows controls existed and worked when checked, not that the organisation cannot be breached
 
 ---
 
 ### Common Struggles
 
-- Mixing up standards, guidelines and baselines
-- Treating compliance and security as the same thing
-- Remembering which framework certifies and which attests
+> [!WARNING]
+> - Mixing up standards, guidelines and baselines
+> - Treating compliance and security as the same thing
+> - Remembering which framework certifies and which attests
 
 ---
 
@@ -508,6 +596,7 @@ The room made the paperwork make sense: each document answers a different questi
 
 ### From a SOC / DFIR POV
 
-- Breach notification duties start a clock, so the time of discovery must be recorded accurately
-- Logging requirements from standards often decide what evidence exists later
-- Escalation paths should follow the written incident response procedure
+> [!IMPORTANT]
+> - Breach notification duties start a clock, so the time of discovery must be recorded accurately
+> - Logging requirements from standards often decide what evidence exists later
+> - Escalation paths should follow the written incident response procedure

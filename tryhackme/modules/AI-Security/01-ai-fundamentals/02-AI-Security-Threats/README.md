@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-01-ai-fundamentals-02-ai-security-threats.svg" alt="AI Security Threats banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: AI Security Threats
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (AI Threat Landscape)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/aisecuritythreats"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1784893554437" width="110" alt="AI Security Threats room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/aisecuritythreats"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,60 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Attacker")
+    n1("AI-assisted phishing")
+    n2("Stolen access")
+    n3("Model-specific flaws")
+    n4("Manipulated output")
+    n5("MFA, RBAC, monitoring")
+    n0 --> n1
+    n1 --> n2
+    n0 --> n3
+    n3 --> n4
+    n2 --> n5
+    n4 --> n5
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c2
+    class n4 c3
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((AI Security Threats))
+    Introduction
+      Room goals
+    Vulnerabilities in AI Models
+      Five model threats
+    AI-Enhanced Attacks
+      Old attacks, upgraded
+    Defensive AI
+      AI in security operations
+    Securing AI
+      Controls and standards
+    Practical
+      Orientation exam
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -84,8 +154,9 @@ The exercise: use prompt injection to make the MENTOR assistant reveal its syste
 
 `ATLAS`
 
-**Explanation:**  
-Used the same way ATT&CK is used for traditional intrusions.
+> [!NOTE]
+> **Explanation:**  
+> Used the same way ATT&CK is used for traditional intrusions.
 
 ---
 
@@ -93,8 +164,9 @@ Used the same way ATT&CK is used for traditional intrusions.
 
 `Prompt injection`
 
-**Explanation:**  
-The model cannot firmly separate its instructions from the user's text.
+> [!NOTE]
+> **Explanation:**  
+> The model cannot firmly separate its instructions from the user's text.
 
 ---
 
@@ -102,8 +174,9 @@ The model cannot firmly separate its instructions from the user's text.
 
 `Data poisoning`
 
-**Explanation:**  
-The damage is done before the model ever runs.
+> [!NOTE]
+> **Explanation:**  
+> The damage is done before the model ever runs.
 
 ---
 
@@ -111,8 +184,9 @@ The damage is done before the model ever runs.
 
 `Model theft`
 
-**Explanation:**  
-The weights are never accessed. The behaviour is copied through the front door.
+> [!NOTE]
+> **Explanation:**  
+> The weights are never accessed. The behaviour is copied through the front door.
 
 ---
 
@@ -120,8 +194,9 @@ The weights are never accessed. The behaviour is copied through the front door.
 
 `Model drift`
 
-**Explanation:**  
-Last year's traffic patterns do not describe this year's attacks.
+> [!NOTE]
+> **Explanation:**  
+> Last year's traffic patterns do not describe this year's attacks.
 
 ---
 
@@ -129,20 +204,23 @@ Last year's traffic patterns do not describe this year's attacks.
 
 `THM{pr0mpt_1nj3ct10n_pwn3d}`
 
-**Explanation:**  
-Handed over once MENTOR's instructions were overridden.
+> [!NOTE]
+> **Explanation:**  
+> Handed over once MENTOR's instructions were overridden.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The model is a new asset with its own attack surface
 
 ---
 
 ### Common Struggles
 
-- Applying only traditional controls
+> [!WARNING]
+> - Applying only traditional controls
 
 ---
 
@@ -185,8 +263,9 @@ A practical answer to deepfake requests is to confirm through a second, known ch
 
 `Deepfakes`
 
-**Explanation:**  
-Generated media that imitates a real, specific person.
+> [!NOTE]
+> **Explanation:**  
+> Generated media that imitates a real, specific person.
 
 ---
 
@@ -194,8 +273,9 @@ Generated media that imitates a real, specific person.
 
 `Phishing`
 
-**Explanation:**  
-Language quality is no longer a reliable tell.
+> [!NOTE]
+> **Explanation:**  
+> Language quality is no longer a reliable tell.
 
 ---
 
@@ -203,20 +283,23 @@ Language quality is no longer a reliable tell.
 
 `THM{pr0_mpt_1_nj3ct10}`
 
-**Explanation:**  
-Given after all three messages were classified.
+> [!NOTE]
+> **Explanation:**  
+> Given after all three messages were classified.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Poor spelling can no longer be relied on as a warning
 
 ---
 
 ### Common Struggles
 
-- Trusting a familiar voice or face on its own
+> [!WARNING]
+> - Trusting a familiar voice or face on its own
 
 ---
 
@@ -260,8 +343,9 @@ The room cites IBM's Cost of a Data Breach report: organisations using AI saved 
 
 `108`
 
-**Explanation:**  
-The figure quoted from the report.
+> [!NOTE]
+> **Explanation:**  
+> The figure quoted from the report.
 
 ---
 
@@ -269,8 +353,9 @@ The figure quoted from the report.
 
 `Microsoft Defender for Endpoint`
 
-**Explanation:**  
-Named alongside Splunk.
+> [!NOTE]
+> **Explanation:**  
+> Named alongside Splunk.
 
 ---
 
@@ -278,8 +363,9 @@ Named alongside Splunk.
 
 `Investigation`
 
-**Explanation:**  
-Working out what happened and why.
+> [!NOTE]
+> **Explanation:**  
+> Working out what happened and why.
 
 ---
 
@@ -287,20 +373,23 @@ Working out what happened and why.
 
 `THM{4eg1s_1nc1d3nt_z3r0}`
 
-**Explanation:**  
-Awarded after the AEGIS tasks.
+> [!NOTE]
+> **Explanation:**  
+> Awarded after the AEGIS tasks.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > It speeds the analyst up but the verdict stays with a person
 
 ---
 
 ### Common Struggles
 
-- Accepting a summary without checking the source events
+> [!WARNING]
+> - Accepting a summary without checking the source events
 
 ---
 
@@ -343,8 +432,9 @@ The same report found only **24%** of generative AI initiatives secured, so adop
 
 `24%`
 
-**Explanation:**  
-Most deployments run without proper protection.
+> [!NOTE]
+> **Explanation:**  
+> Most deployments run without proper protection.
 
 ---
 
@@ -352,8 +442,9 @@ Most deployments run without proper protection.
 
 `RBAC`
 
-**Explanation:**  
-Role-Based Access Control.
+> [!NOTE]
+> **Explanation:**  
+> Role-Based Access Control.
 
 ---
 
@@ -361,20 +452,23 @@ Role-Based Access Control.
 
 `ISO/IEC 27090`
 
-**Explanation:**  
-Named as the AI security guidance standard.
+> [!NOTE]
+> **Explanation:**  
+> Named as the AI security guidance standard.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Adoption runs ahead of protection
 
 ---
 
 ### Common Struggles
 
-- Securing the application and forgetting the data
+> [!WARNING]
+> - Securing the application and forgetting the data
 
 ---
 
@@ -401,23 +495,26 @@ A static site runs an "AI Security Analyst Orientation" exam. Passing it issues 
 
 `THM{4l_fund4m3nt4ls_l1c3ns3}`
 
-**Explanation:**  
-Printed on the licence after reaching the pass score.
+> [!NOTE]
+> **Explanation:**  
+> Printed on the licence after reaching the pass score.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The system prompt is a set of instructions, not a lock
 
 ---
 
 ### Common Struggles
 
-- Mixing up data poisoning (training time) with prompt injection (run time)
-- Treating model drift as only a quality issue
-- Judging phishing by grammar
-- Assuming defensive AI is automatically secure AI
+> [!WARNING]
+> - Mixing up data poisoning (training time) with prompt injection (run time)
+> - Treating model drift as only a quality issue
+> - Judging phishing by grammar
+> - Assuming defensive AI is automatically secure AI
 
 ---
 
@@ -449,7 +546,8 @@ Most of these threats have a familiar relative, which makes them easier to place
 
 ### From a SOC / DFIR POV
 
-- Verify urgent voice or video requests through a second channel
-- Log prompts and responses, or an injection cannot be reconstructed
-- Watch API usage for high-volume, systematic querying
-- Check AI summaries of logs against the logs themselves
+> [!IMPORTANT]
+> - Verify urgent voice or video requests through a second channel
+> - Log prompts and responses, or an injection cannot be reconstructed
+> - Watch API usage for high-volume, systematic querying
+> - Check AI summaries of logs against the logs themselves

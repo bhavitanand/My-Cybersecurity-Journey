@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-01-introduction-to-security-engineering-03-introduction-to-cryptography.svg" alt="Introduction to Cryptography banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Introduction to Cryptography
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (OpenSSL and GPG)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/cryptographyintro"><img src="https://cdn-images.tryhackme.com/room-icons/2140d4d554b437c7fb2e7816c259b4fc.png" width="110" alt="Introduction to Cryptography room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/cryptographyintro"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,59 @@ It covers:
 - Salted, iterated password storage
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Symmetric: one shared key")
+    n1("Fast bulk encryption")
+    n2("Asymmetric: key pair")
+    n3("Key exchange and signatures")
+    n4("Certificates")
+    n0 --> n1
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c2
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Introduction to Cryptography))
+    Introduction
+      Caesar, substitution, transposition
+    Symmetric Encryption
+      AES, gpg, openssl
+    Asymmetric Encryption
+      RSA key pairs
+    Diffie-Hellman Key Exchange
+      Shared secret over a public channel
+    Hashing
+      SHA256 and HMAC
+    PKI and SSL/TLS
+      Certificates and CAs
+    Authenticating with Passwords
+      Hashes, salts, PBKDF2
+    Cryptography and Data
+      HTTPS login walkthrough
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -92,20 +161,23 @@ A mono-alphabetic substitution has far too many keys to try one by one, yet it s
 
 `Miyamoto Musashi`
 
-**Explanation:**  
-The text is a substitution cipher, and solving it reveals the quote and its author.
+> [!NOTE]
+> **Explanation:**  
+> The text is a substitution cipher, and solving it reveals the quote and its author.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > It protects data even where the network cannot be trusted
 
 ---
 
 ### Common Struggles
 
-- Confusing encoding with encryption
+> [!WARNING]
+> - Confusing encoding with encryption
 
 ---
 
@@ -159,8 +231,9 @@ AES repeats four steps over a 4 by 4 byte state: **SubBytes, ShiftRows, MixColum
 
 `waste`
 
-**Explanation:**  
-Read from the plaintext after decrypting with gpg.
+> [!NOTE]
+> **Explanation:**  
+> Read from the plaintext after decrypting with gpg.
 
 ---
 
@@ -168,8 +241,9 @@ Read from the plaintext after decrypting with gpg.
 
 `science`
 
-**Explanation:**  
-Read from the openssl output file.
+> [!NOTE]
+> **Explanation:**  
+> Read from the openssl output file.
 
 ---
 
@@ -177,20 +251,23 @@ Read from the openssl output file.
 
 `understand`
 
-**Explanation:**  
-gpg handles Camellia the same way as AES.
+> [!NOTE]
+> **Explanation:**  
+> gpg handles Camellia the same way as AES.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The hard part is not the algorithm but the key
 
 ---
 
 ### Common Struggles
 
-- Reusing keys and passwords
+> [!WARNING]
+> - Reusing keys and passwords
 
 ---
 
@@ -246,8 +323,9 @@ Asymmetric encryption removes the need for a secret channel; the channel only ha
 
 `Perception`
 
-**Explanation:**  
-Decrypted with Bob's private key from the task folder.
+> [!NOTE]
+> **Explanation:**  
+> Decrypted with Bob's private key from the task folder.
 
 ---
 
@@ -255,8 +333,9 @@ Decrypted with Bob's private key from the task folder.
 
 `e7`
 
-**Explanation:**  
-The final byte of `prime1` in the key dump.
+> [!NOTE]
+> **Explanation:**  
+> The final byte of `prime1` in the key dump.
 
 ---
 
@@ -264,20 +343,23 @@ The final byte of `prime1` in the key dump.
 
 `27`
 
-**Explanation:**  
-The final byte of `prime2`.
+> [!NOTE]
+> **Explanation:**  
+> The final byte of `prime2`.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Asymmetric solves the sharing problem
 
 ---
 
 ### Common Struggles
 
-- Using the wrong key of the pair
+> [!WARNING]
+> - Using the wrong key of the pair
 
 ---
 
@@ -338,8 +420,9 @@ The exchange does not prove who is on the other end, so a man in the middle can 
 
 `4096`
 
-**Explanation:**  
-Printed at the top of the parameter dump.
+> [!NOTE]
+> **Explanation:**  
+> Printed at the top of the parameter dump.
 
 ---
 
@@ -347,20 +430,23 @@ Printed at the top of the parameter dump.
 
 `4f`
 
-**Explanation:**  
-The final byte of the P value.
+> [!NOTE]
+> **Explanation:**  
+> The final byte of the P value.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Without authentication a man in the middle can sit between them
 
 ---
 
 ### Common Struggles
 
-- Thinking the shared secret is ever transmitted
+> [!WARNING]
+> - Thinking the shared secret is ever transmitted
 
 ---
 
@@ -408,8 +494,9 @@ A fixed size digest for input of any size: SHA256 is always 256 bits, 64 hex cha
 
 `2c34b68669427d15f76a1c06ab941e3e6038dacdfb9209455c87519a3ef2c660`
 
-**Explanation:**  
-Output of `sha256sum` on the file.
+> [!NOTE]
+> **Explanation:**  
+> Output of `sha256sum` on the file.
 
 ---
 
@@ -417,8 +504,9 @@ Output of `sha256sum` on the file.
 
 `11faeec5edc2a2bad82ab116bbe4df0f4bc6edd96adac7150bb4e6364a238466`
 
-**Explanation:**  
-A one-digit edit produces a completely different digest.
+> [!NOTE]
+> **Explanation:**  
+> A one-digit edit produces a completely different digest.
 
 ---
 
@@ -426,20 +514,23 @@ A one-digit edit produces a completely different digest.
 
 `c7e4de386a09ef970300243a70a444ee2a4ca62413aeaeb7097d43d2c5fac89f`
 
-**Explanation:**  
-Computed with `openssl dgst` and the given key.
+> [!NOTE]
+> **Explanation:**  
+> Computed with `openssl dgst` and the given key.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A matching hash shows the data did not change
 
 ---
 
 ### Common Struggles
 
-- Calling hashing "encryption"
+> [!WARNING]
+> - Calling hashing "encryption"
 
 ---
 
@@ -496,8 +587,9 @@ A self signed certificate is encrypted traffic with no third party vouching for 
 
 `4096`
 
-**Explanation:**  
-Shown in the certificate's public key section.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the certificate's public key section.
 
 ---
 
@@ -505,20 +597,23 @@ Shown in the certificate's public key section.
 
 `2039`
 
-**Explanation:**  
-Taken from the "Not After" field.
+> [!NOTE]
+> **Explanation:**  
+> Taken from the "Not After" field.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Trust in TLS is trust in who signed the certificate
 
 ---
 
 ### Common Struggles
 
-- Clicking past certificate warnings
+> [!WARNING]
+> - Clicking past certificate warnings
 
 ---
 
@@ -567,20 +662,23 @@ A **salt** is a random value added before hashing and stored beside the result.
 
 `qwerty123`
 
-**Explanation:**  
-A common password, so its unsalted MD5 can simply be looked up.
+> [!NOTE]
+> **Explanation:**  
+> A common password, so its unsalted MD5 can simply be looked up.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > HTTPS uses all of it at once: certificates for identity, asymmetric methods to set up, symmetric encryption for the data
 
 ---
 
 ### Common Struggles
 
-- Believing a hash alone is enough without a salt
+> [!WARNING]
+> - Believing a hash alone is enough without a salt
 
 ---
 
@@ -614,13 +712,15 @@ A certificate signature is a hash of the certificate encrypted with the CA's pri
 
 ### Insight
 
+> [!TIP]
 > One login uses nearly everything in this room
 
 ---
 
 ### Common Struggles
 
-- Thinking HTTPS uses the public key for all the traffic
+> [!WARNING]
+> - Thinking HTTPS uses the public key for all the traffic
 
 ---
 
@@ -654,6 +754,7 @@ Running the commands made the split clear: gpg and openssl do the work, but only
 
 ### From a SOC / DFIR POV
 
-- An unsalted MD5 password store should be treated as already cracked
-- File hashes are evidence: record them when collecting, and compare before analysis
-- A self-signed or unexpected certificate on internal traffic is worth a second look
+> [!IMPORTANT]
+> - An unsalted MD5 password store should be treated as already cracked
+> - File hashes are evidence: record them when collecting, and compare before analysis
+> - A self-signed or unexpected certificate on internal traffic is worth a second look

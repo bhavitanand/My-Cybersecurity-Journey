@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-01-blue-team-introduction-01-soc-role-in-blue-team.svg" alt="SOC Role in Blue Team banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: SOC Role in Blue Team
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (SOC Structure & Careers)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/socroleinblueteam"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1756302396554" width="110" alt="SOC Role in Blue Team room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/socroleinblueteam"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,60 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("CISO")
+    n1("Red team")
+    n2("Blue team")
+    n3("SOC L1")
+    n4("SOC L2")
+    n5("Engineer and manager")
+    n6("GRC")
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+    n0 --> n6
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c1
+    class n3 c2
+    class n4 c4
+    class n5 c5
+    class n6 c1
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((SOC Role in Blue Team))
+    Introduction
+      Room goals
+    Security Hierarchy
+      Company structure
+    Meet the Blue Team
+      SOC, CIRT, specialists
+    Advancing SOC Career
+      Career path
+    Final Challenge
+      Assigning roles to incidents
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -67,13 +137,15 @@ Understand where the SOC L1 role fits and what surrounds it.
 
 ### Insight
 
+> [!TIP]
 > The SOC is one part of a larger security organisation
 
 ---
 
 ### Common Struggles
 
-- Assuming the SOC owns every security task
+> [!WARNING]
+> - Assuming the SOC owns every security task
 
 ---
 
@@ -130,8 +202,9 @@ Executives such as the CEO focus on business goals, not technical detail. They h
 
 `CISO`
 
-**Explanation:**  
-The Chief Information Security Officer translates business needs into security teams and priorities.
+> [!NOTE]
+> **Explanation:**  
+> The Chief Information Security Officer translates business needs into security teams and priorities.
 
 ---
 
@@ -139,22 +212,25 @@ The Chief Information Security Officer translates business needs into security t
 
 `Blue Team`
 
-**Explanation:**  
-These are the defensive roles: they monitor, detect and respond.
+> [!NOTE]
+> **Explanation:**  
+> These are the defensive roles: they monitor, detect and respond.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Security is built around what the business cannot afford to lose
 
 ---
 
 ### Common Struggles
 
-- Assuming the CEO handles technical security decisions
-- Thinking every company has the same team structure
-- Forgetting GRC is part of security too
+> [!WARNING]
+> - Assuming the CEO handles technical security decisions
+> - Thinking every company has the same team structure
+> - Forgetting GRC is part of security too
 
 ---
 
@@ -219,8 +295,9 @@ These need deep topic knowledge, normally built on experience in broader fields 
 
 `Defensive`
 
-**Explanation:**  
-It constantly monitors for attacks and tries to respond quickly.
+> [!NOTE]
+> **Explanation:**  
+> It constantly monitors for attacks and tries to respond quickly.
 
 ---
 
@@ -228,22 +305,25 @@ It constantly monitors for attacks and tries to respond quickly.
 
 `CIRT`
 
-**Explanation:**  
-CIRT are the "firefighters" for serious or uncontrolled incidents.
+> [!NOTE]
+> **Explanation:**  
+> CIRT are the "firefighters" for serious or uncontrolled incidents.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > SOC watches and triages, CIRT takes over when the building is on fire
 
 ---
 
 ### Common Struggles
 
-- Treating SOC and CIRT as the same team
-- Not recognising CIRT, CSIRT and CERT as the same idea
-- Aiming straight for a specialised role without the basics
+> [!WARNING]
+> - Treating SOC and CIRT as the same team
+> - Not recognising CIRT, CSIRT and CERT as the same idea
+> - Aiming straight for a specialised role without the basics
 
 ---
 
@@ -297,8 +377,9 @@ An **MSSP (Managed Security Services Provider)** delivers outsourced security se
 
 `MSSP`
 
-**Explanation:**  
-A Managed Security Services Provider runs security operations for other organisations.
+> [!NOTE]
+> **Explanation:**  
+> A Managed Security Services Provider runs security operations for other organisations.
 
 ---
 
@@ -306,22 +387,25 @@ A Managed Security Services Provider runs security operations for other organisa
 
 `SOC L2 Analyst`
 
-**Explanation:**  
-L2 handles the investigations that L1 escalates.
+> [!NOTE]
+> **Explanation:**  
+> L2 handles the investigations that L1 escalates.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The first year or two is about getting real experience
 
 ---
 
 ### Common Struggles
 
-- Holding out for the "perfect" first SOC job
-- Underestimating the pressure of MSSP work
-- Not knowing the internal vs MSSP difference in interviews
+> [!WARNING]
+> - Holding out for the "perfect" first SOC job
+> - Underestimating the pressure of MSSP work
+> - Not knowing the internal vs MSSP difference in interviews
 
 ---
 
@@ -350,20 +434,23 @@ You are the CISO of **TrySecureMe**, a large multinational. **Seven incidents** 
 
 `THM{trysecureme_is_secured!}`
 
-**Explanation:**  
-Awarded once every role was matched to the correct incident.
+> [!NOTE]
+> **Explanation:**  
+> Awarded once every role was matched to the correct incident.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Knowing who should handle an incident is part of handling it
 
 ---
 
 ### Common Struggles
 
-- Sending every problem to the SOC when another team owns it
+> [!WARNING]
+> - Sending every problem to the SOC when another team owns it
 
 ---
 
@@ -385,13 +472,15 @@ Awarded once every role was matched to the correct incident.
 
 ### Insight
 
+> [!TIP]
 > Understanding the organisation around the SOC makes escalation easier
 
 ---
 
 ### Common Struggles
 
-- Learning tools without learning who to talk to
+> [!WARNING]
+> - Learning tools without learning who to talk to
 
 ---
 
@@ -426,5 +515,6 @@ Key takeaways:
 
 ### From a SOC / DFIR POV
 
-- CIRT work is where DFIR skills matter most
-- Clear ownership reduces response time
+> [!IMPORTANT]
+> - CIRT work is where DFIR skills matter most
+> - Clear ownership reduces response time

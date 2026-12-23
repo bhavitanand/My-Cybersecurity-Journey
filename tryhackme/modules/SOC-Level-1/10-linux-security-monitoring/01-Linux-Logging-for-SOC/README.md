@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-10-linux-security-monitoring-01-linux-logging-for-soc.svg" alt="Linux Logging for SOC banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Linux Logging for SOC
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Linux Log Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxloggingforsoc"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1757000500308" width="110" alt="Linux Logging for SOC room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxloggingforsoc"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,56 @@ My earlier notes on the Linux command line are under [Linux Fundamentals](../../
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Activity")
+    n1("auth.log and syslog")
+    n2("auditd syscalls")
+    n3("auid, pid, ppid")
+    n4("Process tree")
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c2
+    class n3 c3
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Linux Logging for SOC))
+    Introduction
+      Room goals
+    Working With Text Logs
+      syslog and grep
+    Authentication Logs
+      auth.log
+    Common Linux Logs
+      System, app, history
+    Runtime Monitoring
+      System calls
+    Using Auditd
+      ausearch
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -85,8 +151,9 @@ With no event IDs, I search by words, program names and users. `grep -v` removes
 
 `ntp.ubuntu.com`
 
-**Explanation:**  
-Found in the time sync entries in syslog.
+> [!NOTE]
+> **Explanation:**  
+> Found in the time sync entries in syslog.
 
 ---
 
@@ -94,20 +161,23 @@ Found in the time sync entries in syslog.
 
 `Becoming mindful.`
 
-**Explanation:**  
-Filtered syslog for Yama.
+> [!NOTE]
+> **Explanation:**  
+> Filtered syslog for Yama.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Knowing what to exclude is half of filtering
 
 ---
 
 ### Common Struggles
 
-- Expecting the same file names on every distribution
+> [!WARNING]
+> - Expecting the same file names on every distribution
 
 ---
 
@@ -151,8 +221,9 @@ SSH lines state the result, the method, the user and the source, so a handful of
 
 `10.14.94.82`
 
-**Explanation:**  
-The same source appears across different usernames.
+> [!NOTE]
+> **Explanation:**  
+> The same source appears across different usernames.
 
 ---
 
@@ -160,20 +231,23 @@ The same source appears across different usernames.
 
 `xerxes`
 
-**Explanation:**  
-Seen in the `useradd` and `usermod` lines.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the `useradd` and `usermod` lines.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > `COMMAND=` lines show what was done with sudo
 
 ---
 
 ### Common Struggles
 
-- Reading session lines and missing the SSH lines that hold the IP
+> [!WARNING]
+> - Reading session lines and missing the SSH lines that hold the IP
 
 ---
 
@@ -211,8 +285,9 @@ Package logs show when a tool was installed, which can date an attacker's activi
 
 `6.0-28ubuntu4.1`
 
-**Explanation:**  
-From the package installation entry.
+> [!NOTE]
+> **Explanation:**  
+> From the package installation entry.
 
 ---
 
@@ -220,20 +295,23 @@ From the package installation entry.
 
 `THM{note_to_remember}`
 
-**Explanation:**  
-Each user's history file needs checking.
+> [!NOTE]
+> **Explanation:**  
+> Each user's history file needs checking.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Absence from history proves nothing
 
 ---
 
 ### Common Struggles
 
-- Treating Bash history as a complete record
+> [!WARNING]
+> - Treating Bash history as a complete record
 
 ---
 
@@ -263,8 +341,9 @@ By default Linux does not log process creation, file changes or network activity
 
 `execve`
 
-**Explanation:**  
-It starts a new program.
+> [!NOTE]
+> **Explanation:**  
+> It starts a new program.
 
 ---
 
@@ -272,20 +351,23 @@ It starts a new program.
 
 `Nay`
 
-**Explanation:**  
-The kernel mediates these actions.
+> [!NOTE]
+> **Explanation:**  
+> The kernel mediates these actions.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Watching system calls sees what text logs never record
 
 ---
 
 ### Common Struggles
 
-- Assuming Linux logs process creation by default
+> [!WARNING]
+> - Assuming Linux logs process creation by default
 
 ---
 
@@ -327,8 +409,9 @@ Alternatives include Sysmon for Linux, Falco, Osquery and EDR agents.
 
 `08/13/25 18:36:54`
 
-**Explanation:**  
-First event under the `file_thmsecret` key.
+> [!NOTE]
+> **Explanation:**  
+> First event under the `file_thmsecret` key.
 
 ---
 
@@ -336,8 +419,9 @@ First event under the `file_thmsecret` key.
 
 `naabu_2.3.5_linux_amd64.zip`
 
-**Explanation:**  
-From the URL in the `proc_wget` command line. Naabu is a port scanner.
+> [!NOTE]
+> **Explanation:**  
+> From the URL in the `proc_wget` command line. Naabu is a port scanner.
 
 ---
 
@@ -345,22 +429,25 @@ From the URL in the `proc_wget` command line. Naabu is a port scanner.
 
 `192.168.50.0/24`
 
-**Explanation:**  
-Found in the scanner's command line.
+> [!NOTE]
+> **Explanation:**  
+> Found in the scanner's command line.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > `auid` keeps pointing at the original login even after `sudo`, which is what makes attribution possible
 
 ---
 
 ### Common Struggles
 
-- Searching only one history file
-- Mixing up `auid` and `uid`
-- Forgetting `-i`, which makes `ausearch` output hard to read
+> [!WARNING]
+> - Searching only one history file
+> - Mixing up `auid` and `uid`
+> - Forgetting `-i`, which makes `ausearch` output hard to read
 
 ---
 
@@ -390,6 +477,7 @@ No single file answered everything. The scan only became clear from audit logs.
 
 ### From a SOC / DFIR POV
 
-- Forward logs off the host, since root can edit them
-- Treat missing history as unknown, not as nothing happened
-- Check audit rules exist before an incident
+> [!IMPORTANT]
+> - Forward logs off the host, since root can edit them
+> - Treat missing history as unknown, not as nothing happened
+> - Check audit rules exist before an incident

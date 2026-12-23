@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-01-introduction-to-security-engineering-02-security-principles.svg" alt="Security Principles banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Security Principles
 
 **Path:** Security Engineer  
 **Module Type:** Concept (Foundations)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/securityprinciples"><img src="https://cdn-images.tryhackme.com/room-icons/securityprinciples-1785241452480.png" width="110" alt="Security Principles room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/securityprinciples"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,61 @@ It covers:
 - Never trust, always verify
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Confidentiality")
+    n1("Disclosure is the opposite")
+    n2("Integrity")
+    n3("Alteration is the opposite")
+    n4("Availability")
+    n5("Denial is the opposite")
+    n0 --> n1
+    n2 --> n3
+    n4 --> n5
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c5
+    class n2 c0
+    class n3 c5
+    class n4 c0
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Security Principles))
+    Introduction
+      Adversaries and key terms
+    CIA
+      Confidentiality, integrity, availability
+    DAD
+      Disclosure, alteration, destruction
+    Security Models
+      Bell-LaPadula, Biba, Clark-Wilson
+    Defence-in-Depth
+      Layered controls
+    ISO/IEC 19249
+      Architectural and design principles
+    Zero Trust vs Trust but Verify
+      Trust principles
+    Threat vs Risk
+      Definitions
+    Conclusion
+      Shared responsibility
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -111,20 +182,23 @@ The **Parkerian Hexad** (Donn Parker, 1998) has six elements: availability, util
 
 `THM{CIA_TRIAD}`
 
-**Explanation:**  
-Awarded for the timed CIA exercise.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for the timed CIA exercise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Ask which of the three matters most before choosing controls
 
 ---
 
 ### Common Struggles
 
-- Mixing up integrity and confidentiality
+> [!WARNING]
+> - Mixing up integrity and confidentiality
 
 ---
 
@@ -167,8 +241,9 @@ Pushing confidentiality and integrity to the extreme restricts availability, and
 
 `Disclosure`
 
-**Explanation:**  
-Secret data became public, which attacks confidentiality.
+> [!NOTE]
+> **Explanation:**  
+> Secret data became public, which attacks confidentiality.
 
 ---
 
@@ -176,20 +251,23 @@ Secret data became public, which attacks confidentiality.
 
 `Destruction/Denial`
 
-**Explanation:**  
-Nothing was read or changed; the service was made unavailable.
+> [!NOTE]
+> **Explanation:**  
+> Nothing was read or changed; the service was made unavailable.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Naming the harm tells me which property failed
 
 ---
 
 ### Common Struggles
 
-- Forgetting that over protecting one property can hurt another
+> [!WARNING]
+> - Forgetting that over protecting one property can hurt another
 
 ---
 
@@ -238,20 +316,23 @@ Other models the room names include Brewer and Nash, Goguen-Meseguer, Sutherland
 
 `THM{SECURITY_MODELS}`
 
-**Explanation:**  
-Awarded for the timed security models exercise.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for the timed security models exercise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Bell-LaPadula protects secrecy, Biba protects integrity
 
 ---
 
 ### Common Struggles
 
-- Swapping the read and write rules
+> [!WARNING]
+> - Swapping the read and write rules
 
 ---
 
@@ -285,13 +366,15 @@ The table is my own mapping of the idea to a network.
 
 ### Insight
 
+> [!TIP]
 > The question is not whether a layer can be beaten, but what is behind it
 
 ---
 
 ### Common Struggles
 
-- Counting two similar controls as two independent layers
+> [!WARNING]
+> - Counting two similar controls as two independent layers
 
 ---
 
@@ -350,8 +433,9 @@ It also lists five **design** principles, which the questions number:
 
 `2`
 
-**Explanation:**  
-Attack surface minimisation: an unneeded system is one less thing to attack.
+> [!NOTE]
+> **Explanation:**  
+> Attack surface minimisation: an unneeded system is one less thing to attack.
 
 ---
 
@@ -359,8 +443,9 @@ Attack surface minimisation: an unneeded system is one less thing to attack.
 
 `1`
 
-**Explanation:**  
-Least privilege limits access to what the job needs.
+> [!NOTE]
+> **Explanation:**  
+> Least privilege limits access to what the job needs.
 
 ---
 
@@ -368,20 +453,23 @@ Least privilege limits access to what the job needs.
 
 `5`
 
-**Explanation:**  
-The code prepares for errors so the machine fails safely.
+> [!NOTE]
+> **Explanation:**  
+> The code prepares for errors so the machine fails safely.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Least privilege and layering appear in almost every good design
 
 ---
 
 ### Common Struggles
 
-- Memorising numbers without understanding the principle
+> [!WARNING]
+> - Memorising numbers without understanding the principle
 
 ---
 
@@ -420,13 +508,15 @@ Zero trust has limits where it would get in the way of the business.
 
 ### Insight
 
+> [!TIP]
 > Being inside the network should earn nothing by itself
 
 ---
 
 ### Common Struggles
 
-- Treating zero trust as a product that can be bought
+> [!WARNING]
+> - Treating zero trust as a product that can be bought
 
 ---
 
@@ -467,13 +557,15 @@ For information systems: a hospital's database is vulnerable and working proof o
 
 ### Insight
 
+> [!TIP]
 > A vulnerability with no likely threat and little impact is a low priority
 
 ---
 
 ### Common Struggles
 
-- Calling a vulnerability a risk without saying how likely or how costly
+> [!WARNING]
+> - Calling a vulnerability a risk without saying how likely or how costly
 
 ---
 
@@ -504,6 +596,7 @@ The easiest way to keep Bell-LaPadula and Biba apart was to ask what each protec
 
 ### From a SOC / DFIR POV
 
-- Classify an incident by which CIA property was hit, since it changes the response and who must be told
-- Trust but Verify only works if the logs exist and someone reads them
-- Ransomware affects availability and possession, and confidentiality too if data was taken
+> [!IMPORTANT]
+> - Classify an incident by which CIA property was hit, since it changes the response and who must be told
+> - Trust but Verify only works if the logs exist and someone reads them
+> - Ransomware affects availability and possession, and confidentiality too if data was taken

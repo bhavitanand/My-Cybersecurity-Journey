@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Pre Security (New) — TryHackMe Journey">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0712"/><stop offset="1" stop-color="#9f1239"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#fdba74"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fb7185" stop-opacity=".35"/><stop offset="1" stop-color="#fb7185" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<line x1="1147" y1="186" x2="1125" y2="105" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fdba74"><animateMotion dur="3.4s" repeatCount="indefinite" path="M1147,186 L1125,105"/></circle>
+<line x1="1147" y1="186" x2="1050" y2="193" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="822" y1="231" x2="862" y2="178" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="822" y1="231" x2="790" y2="200" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fdba74"><animateMotion dur="4.0s" repeatCount="indefinite" path="M822,231 L790,200"/></circle>
+<line x1="1125" y1="105" x2="1062" y2="85" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="987" y1="128" x2="871" y2="62" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="987" y1="128" x2="1016" y2="130" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fdba74"><animateMotion dur="2.2s" repeatCount="indefinite" path="M987,128 L1016,130"/></circle>
+<line x1="987" y1="128" x2="982" y2="191" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="862" y1="178" x2="790" y2="200" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="862" y1="178" x2="871" y2="62" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fdba74"><animateMotion dur="3.7s" repeatCount="indefinite" path="M862,178 L871,62"/></circle>
+<line x1="1016" y1="130" x2="1062" y2="85" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="982" y1="191" x2="1050" y2="193" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="982" y1="191" x2="1030" y2="199" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fdba74"><animateMotion dur="3.7s" repeatCount="indefinite" path="M982,191 L1030,199"/></circle>
+<line x1="982" y1="191" x2="972" y2="235" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1050" y1="193" x2="1030" y2="199" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1030" y1="199" x2="972" y2="235" stroke="#fb7185" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#fdba74"><animateMotion dur="3.7s" repeatCount="indefinite" path="M1030,199 L972,235"/></circle>
+<circle class="p" style="animation-delay:0.00s" cx="1147" cy="186" r="5" fill="#fdba74"/>
+<circle class="p" style="animation-delay:0.23s" cx="822" cy="231" r="7" fill="#fb7185"/>
+<circle class="p" style="animation-delay:0.46s" cx="1125" cy="105" r="7" fill="#fb7185"/>
+<circle class="p" style="animation-delay:0.69s" cx="987" cy="128" r="8" fill="#fdba74"/>
+<circle class="p" style="animation-delay:0.92s" cx="862" cy="178" r="5" fill="#fb7185"/>
+<circle class="p" style="animation-delay:1.15s" cx="790" cy="200" r="7" fill="#fb7185"/>
+<circle class="p" style="animation-delay:1.38s" cx="871" cy="62" r="7" fill="#fdba74"/>
+<circle class="p" style="animation-delay:1.61s" cx="1016" cy="130" r="8" fill="#fb7185"/>
+<circle class="p" style="animation-delay:1.84s" cx="982" cy="191" r="8" fill="#fb7185"/>
+<circle class="p" style="animation-delay:2.07s" cx="1050" cy="193" r="5" fill="#fdba74"/>
+<circle class="p" style="animation-delay:2.30s" cx="1030" cy="199" r="6" fill="#fb7185"/>
+<circle class="p" style="animation-delay:2.53s" cx="972" cy="235" r="8" fill="#fb7185"/>
+<circle class="p" style="animation-delay:2.76s" cx="1062" cy="85" r="9" fill="#fdba74"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#fb7185">PRE SECURITY</text>
+<text x="56" y="118" font-size="56" font-weight="800" fill="#ffffff">Pre Security (New) —</text><text x="56" y="182" font-size="56" font-weight="800" fill="#ffffff">TryHackMe Journey</text>
+<rect x="56" y="220" width="96" height="30" rx="15" fill="#fb7185" fill-opacity=".18" stroke="#fb7185"/><text x="104.0" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Beginner</text><rect x="164" y="220" width="105" height="30" rx="15" fill="#fdba74" fill-opacity=".18" stroke="#fdba74"/><text x="216.5" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

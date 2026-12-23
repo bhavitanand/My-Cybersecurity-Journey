@@ -1,9 +1,23 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-modules-pre-security-legacy-05-windows-fundamentals.svg" alt="Windows Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Module: Windows Fundamentals
 
 **Path:** Pre Security (Legacy)  
 **Module Type:** Hands-on (VM)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsfundamentals1xbx"><img src="https://cdn-images.tryhackme.com/room-icons/windowsfundamentals1xbx-1785241454665.png" width="56" alt="Windows Fundamentals 1" title="Windows Fundamentals 1"></a>
+  <a href="https://tryhackme.com/room/windowsfundamentals2x0x"><img src="https://cdn-images.tryhackme.com/room-icons/windowsfundamentals2x0x-1785241454868.png" width="56" alt="Windows Fundamentals 2" title="Windows Fundamentals 2"></a>
+  <a href="https://tryhackme.com/room/windowsfundamentals3xzx"><img src="https://cdn-images.tryhackme.com/room-icons/windowsfundamentals3xzx-1785241455111.png" width="56" alt="Windows Fundamentals 3" title="Windows Fundamentals 3"></a>
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -22,6 +36,24 @@ This module covers Windows structure (NTFS, users, UAC), the built-in system uti
 | 3 | Windows Fundamentals 3 | Windows Security | ✔ |
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Windows Fundamentals))
+    Windows Fundamentals 1
+      OS Structure
+    Windows Fundamentals 2
+      System Utilities
+    Windows Fundamentals 3
+      Windows Security
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Key Learnings
 

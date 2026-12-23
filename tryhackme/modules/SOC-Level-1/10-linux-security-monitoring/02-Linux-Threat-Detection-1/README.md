@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-10-linux-security-monitoring-02-linux-threat-detection-1.svg" alt="Linux Threat Detection 1 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Linux Threat Detection 1
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Initial Access Detection)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxthreatdetection1"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1757085920858" width="110" alt="Linux Threat Detection 1 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxthreatdetection1"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,53 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Exposed SSH or web app")
+    n1("Login or exploit")
+    n2("Shell")
+    n3("Walk the process tree")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Linux Threat Detection 1))
+    Introduction
+      Room goals
+    Initial Access via SSH
+      Risks
+    Detecting SSH Attacks
+      auth.log
+    Initial Access via Services
+      Web logs
+    Detecting Service Breach
+      Process trees
+    Advanced Initial Access
+      Supply chain
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -80,8 +143,9 @@ Key authentication is stronger, but a leaked private key works just as well for 
 
 `2024-10-22`
 
-**Explanation:**  
-The earliest accepted login for that user.
+> [!NOTE]
+> **Explanation:**  
+> The earliest accepted login for that user.
 
 ---
 
@@ -89,20 +153,23 @@ The earliest accepted login for that user.
 
 `Yea`
 
-**Explanation:**  
-The line shows `Accepted publickey`.
+> [!NOTE]
+> **Explanation:**  
+> The line shows `Accepted publickey`.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A successful key login is not automatically legitimate
 
 ---
 
 ### Common Struggles
 
-- Only watching password logins
+> [!WARNING]
+> - Only watching password logins
 
 ---
 
@@ -137,8 +204,9 @@ An automation account at the exact top of the hour from an internal IP is expect
 
 `2025-08-21`
 
-**Explanation:**  
-Date of the first burst of failures.
+> [!NOTE]
+> **Explanation:**  
+> Date of the first burst of failures.
 
 ---
 
@@ -146,8 +214,9 @@ Date of the first burst of failures.
 
 `root, roy, sol, user`
 
-**Explanation:**  
-Usernames in the failed attempts.
+> [!NOTE]
+> **Explanation:**  
+> Usernames in the failed attempts.
 
 ---
 
@@ -155,20 +224,23 @@ Usernames in the failed attempts.
 
 `91.224.92.79`
 
-**Explanation:**  
-An accepted password for root after the failures.
+> [!NOTE]
+> **Explanation:**  
+> An accepted password for root after the failures.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Context makes a login good or bad
 
 ---
 
 ### Common Struggles
 
-- Judging by one field
+> [!WARNING]
+> - Judging by one field
 
 ---
 
@@ -207,8 +279,9 @@ Application logs give the request. They do not say whether it worked in the way 
 
 `/opt/trypingme/main.py`
 
-**Explanation:**  
-In the injected command in `/var/log/nginx/access.log`.
+> [!NOTE]
+> **Explanation:**  
+> In the injected command in `/var/log/nginx/access.log`.
 
 ---
 
@@ -216,20 +289,23 @@ In the injected command in `/var/log/nginx/access.log`.
 
 `THM{i_am_vulnerable!}`
 
-**Explanation:**  
-Read from the file itself.
+> [!NOTE]
+> **Explanation:**  
+> Read from the file itself.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A 500 followed by a 200 can mean the syntax was fixed
 
 ---
 
 ### Common Struggles
 
-- Reading only the successful requests
+> [!WARNING]
+> - Reading only the successful requests
 
 ---
 
@@ -264,8 +340,9 @@ Walking up ends at the process started by the system, and the one just below it 
 
 `1018`
 
-**Explanation:**  
-From the `whoami` event.
+> [!NOTE]
+> **Explanation:**  
+> From the `whoami` event.
 
 ---
 
@@ -273,8 +350,9 @@ From the `whoami` event.
 
 `577`
 
-**Explanation:**  
-Reached by following parents upwards.
+> [!NOTE]
+> **Explanation:**  
+> Reached by following parents upwards.
 
 ---
 
@@ -282,20 +360,23 @@ Reached by following parents upwards.
 
 `Python`
 
-**Explanation:**  
-Seen among the app's child processes.
+> [!NOTE]
+> **Explanation:**  
+> Seen among the app's child processes.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The tree answers "why did this run?"
 
 ---
 
 ### Common Struggles
 
-- Mixing up `pid` and `ppid`
+> [!WARNING]
+> - Mixing up `pid` and `ppid`
 
 ---
 
@@ -324,8 +405,9 @@ Know the routes that do not start with a login.
 
 `Supply Chain Compromise`
 
-**Explanation:**  
-The trusted software itself has been altered.
+> [!NOTE]
+> **Explanation:**  
+> The trusted software itself has been altered.
 
 ---
 
@@ -333,22 +415,25 @@ The trusted software itself has been altered.
 
 `Process Tree Analysis`
 
-**Explanation:**  
-It shows where activity started, whatever the entry point.
+> [!NOTE]
+> **Explanation:**  
+> It shows where activity started, whatever the entry point.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A web application running `whoami` is rarely normal behaviour
 
 ---
 
 ### Common Struggles
 
-- Confusing `--pid` with `--ppid`
-- Stopping one level up the tree
-- Judging a login only by whether it succeeded
+> [!WARNING]
+> - Confusing `--pid` with `--ppid`
+> - Stopping one level up the tree
+> - Judging a login only by whether it succeeded
 
 ---
 
@@ -377,6 +462,7 @@ The web log showed what was typed, and the process tree showed that it actually 
 
 ### From a SOC / DFIR POV
 
-- Disable password SSH where keys can be used
-- Fix the injection, not only block the IP
-- Check what the service account can read
+> [!IMPORTANT]
+> - Disable password SSH where keys can be used
+> - Fix the injection, not only block the IP
+> - Check what the service account can read

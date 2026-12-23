@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Intro to SSRF">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0606"/><stop offset="1" stop-color="#7f1d1d"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#f87171" stop-opacity=".35"/><stop offset="1" stop-color="#f87171" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<rect x="790" y="45" width="370" height="190" rx="12" fill="#ffffff" fill-opacity=".07" stroke="#f87171" stroke-opacity=".7" stroke-width="1.5"/><path d="M790 80h370" stroke="#f87171" stroke-opacity=".5"/>
+<rect x="852" y="54" width="290" height="18" rx="9" fill="#000" fill-opacity=".35"/>
+<circle cx="806" cy="63" r="5" fill="#fb923c" fill-opacity="1.0"/>
+<circle cx="822" cy="63" r="5" fill="#fb923c" fill-opacity="0.75"/>
+<circle cx="838" cy="63" r="5" fill="#fb923c" fill-opacity="0.5"/>
+<text class="float" x="975" y="178" text-anchor="middle" font-family="Consolas,monospace" font-size="70" font-weight="700" fill="#f87171">&lt;/&gt;</text>
+<rect class="p" style="animation-delay:0.0s" x="850" y="198" width="250" height="8" rx="4" fill="#fb923c" fill-opacity=".6"/>
+<rect class="p" style="animation-delay:0.7s" x="880" y="214" width="190" height="8" rx="4" fill="#fb923c" fill-opacity=".6"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#f87171">OFFENSIVE AND WEB</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Intro to SSRF</text>
+<rect x="56" y="186" width="62" height="30" rx="15" fill="#f87171" fill-opacity=".18" stroke="#f87171"/><text x="87.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Easy</text><rect x="130" y="186" width="71" height="30" rx="15" fill="#fb923c" fill-opacity=".18" stroke="#fb923c"/><text x="165.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Mixed</text><rect x="213" y="186" width="105" height="30" rx="15" fill="#f87171" fill-opacity=".18" stroke="#f87171"/><text x="265.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

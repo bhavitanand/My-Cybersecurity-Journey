@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-08-web-hacking-03-sql-fundamentals.svg" alt="SQL Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: SQL Fundamentals
 
 **Path:** Web Hacking  
 **Module Type:** Theory + Hands-on (Database Fundamentals)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/sqlfundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/sqlfundamentals-1785241453087.png" width="110" alt="SQL Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/sqlfundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -55,6 +71,63 @@ It builds the foundation required for understanding:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Database")
+    n1("Tables")
+    n2("Rows and columns")
+    n3("Primary and foreign keys")
+    n4("SQL query")
+    n5("Create, read, update, delete")
+    n0 --> n1
+    n1 --> n2
+    n1 --> n3
+    n4 --> n5
+    n5 --> n1
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c3
+    class n2 c5
+    class n3 c5
+    class n4 c0
+    class n5 c2
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((SQL Fundamentals))
+    Introduction
+      Importance of databases
+    Databases 101
+      Types, tables, keys
+    SQL
+      DBMS & query language
+    Database & Tables
+      Creation & structure
+    CRUD
+      Data operations
+    Clauses
+      Filtering & grouping
+    Operators
+      Logical conditions
+    Functions
+      Data manipulation
+    Conclusion
+      Wrap-up
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -82,8 +155,9 @@ Understand database types and structure.
 
 Non-relational database  
 
-**Explanation:**  
-NoSQL handles flexible, unstructured data formats.
+> [!NOTE]
+> **Explanation:**  
+> NoSQL handles flexible, unstructured data formats.
 
 ---
 
@@ -91,8 +165,9 @@ NoSQL handles flexible, unstructured data formats.
 
 Relational database  
 
-**Explanation:**  
-SQL databases enforce schema → consistent structure.
+> [!NOTE]
+> **Explanation:**  
+> SQL databases enforce schema → consistent structure.
 
 ---
 
@@ -100,8 +175,9 @@ SQL databases enforce schema → consistent structure.
 
 row  
 
-**Explanation:**  
-Each entry in a table is stored as a row.
+> [!NOTE]
+> **Explanation:**  
+> Each entry in a table is stored as a row.
 
 ---
 
@@ -109,8 +185,9 @@ Each entry in a table is stored as a row.
 
 foreign key  
 
-**Explanation:**  
-Connects one table to another.
+> [!NOTE]
+> **Explanation:**  
+> Connects one table to another.
 
 ---
 
@@ -118,16 +195,18 @@ Connects one table to another.
 
 primary key  
 
-**Explanation:**  
-Ensures each record is uniquely identifiable.
+> [!NOTE]
+> **Explanation:**  
+> Ensures each record is uniquely identifiable.
 
 ---
 
 ### Common Struggles
 
-- Confusing relational vs NoSQL  
-- Not visualizing tables (rows/columns)  
-- Mixing up primary vs foreign keys  
+> [!WARNING]
+> - Confusing relational vs NoSQL  
+> - Not visualizing tables (rows/columns)  
+> - Mixing up primary vs foreign keys  
 
 ---
 
@@ -154,8 +233,9 @@ Understand SQL and DBMS.
 
 DBMS  
 
-**Explanation:**  
-Software layer that manages database interaction.
+> [!NOTE]
+> **Explanation:**  
+> Software layer that manages database interaction.
 
 ---
 
@@ -163,15 +243,17 @@ Software layer that manages database interaction.
 
 SQL  
 
-**Explanation:**  
-Used to manipulate relational databases.
+> [!NOTE]
+> **Explanation:**  
+> Used to manipulate relational databases.
 
 ---
 
 ### Common Struggles
 
-- Confusing DBMS vs database  
-- Treating SQL as a programming language (it’s query-based)  
+> [!WARNING]
+> - Confusing DBMS vs database  
+> - Treating SQL as a programming language (it’s query-based)  
 
 ---
 
@@ -227,8 +309,9 @@ CREATE TABLE book_inventory (
 
 THM{575a947132312f97b30ee5aeebba629b723d30f9}
 
-**Explanation:**  
-Found using `SHOW DATABASES`.
+> [!NOTE]
+> **Explanation:**  
+> Found using `SHOW DATABASES`.
 
 ---
 
@@ -236,8 +319,9 @@ Found using `SHOW DATABASES`.
 
 THM{692aa7eaec2a2a827f4d1a8bed1f90e5e49d2410}
 
-**Explanation:**  
-Used:
+> [!NOTE]
+> **Explanation:**  
+> Used:
 - `USE task_4_db`
 - `SHOW TABLES`
 
@@ -245,9 +329,10 @@ Used:
 
 ### Common Struggles
 
-- Forgetting to `USE` database  
-- Syntax errors in CREATE TABLE  
-- Not understanding schema structure  
+> [!WARNING]
+> - Forgetting to `USE` database  
+> - Syntax errors in CREATE TABLE  
+> - Not understanding schema structure  
 
 ---
 
@@ -279,8 +364,9 @@ SELECT * FROM books;
 
 Wi-Fi Pineapple  
 
-**Explanation:**  
-Filtered using SELECT queries on description.
+> [!NOTE]
+> **Explanation:**  
+> Filtered using SELECT queries on description.
 
 ---
 
@@ -288,16 +374,18 @@ Filtered using SELECT queries on description.
 
 USB attacks  
 
-**Explanation:**  
-Both tools categorized under USB-based attacks.
+> [!NOTE]
+> **Explanation:**  
+> Both tools categorized under USB-based attacks.
 
 ---
 
 ### Common Struggles
 
-- Mixing SELECT vs INSERT  
-- Forgetting WHERE (dangerous in UPDATE/DELETE)  
-- Not filtering results properly  
+> [!WARNING]
+> - Mixing SELECT vs INSERT  
+> - Forgetting WHERE (dangerous in UPDATE/DELETE)  
+> - Not filtering results properly  
 
 ---
 
@@ -323,8 +411,9 @@ Filter and organize query results.
 
 6  
 
-**Explanation:**  
-Used DISTINCT on category column.
+> [!NOTE]
+> **Explanation:**  
+> Used DISTINCT on category column.
 
 ---
 
@@ -332,8 +421,9 @@ Used DISTINCT on category column.
 
 Bash Bunny  
 
-**Explanation:**  
-Sorted alphabetically ascending.
+> [!NOTE]
+> **Explanation:**  
+> Sorted alphabetically ascending.
 
 ---
 
@@ -341,16 +431,18 @@ Sorted alphabetically ascending.
 
 Wi-Fi Pineapple  
 
-**Explanation:**  
-Sorted descending order.
+> [!NOTE]
+> **Explanation:**  
+> Sorted descending order.
 
 ---
 
 ### Common Struggles
 
-- Confusing WHERE vs HAVING  
-- Forgetting ASC/DESC  
-- Not understanding grouping  
+> [!WARNING]
+> - Confusing WHERE vs HAVING  
+> - Forgetting ASC/DESC  
+> - Not understanding grouping  
 
 ---
 
@@ -381,8 +473,9 @@ Comparison:
 
 Flipper Zero  
 
-**Explanation:**  
-Filtered using category + description.
+> [!NOTE]
+> **Explanation:**  
+> Filtered using category + description.
 
 ---
 
@@ -390,8 +483,9 @@ Filtered using category + description.
 
 RFID cloning  
 
-**Explanation:**  
-Used `amount >= 300`.
+> [!NOTE]
+> **Explanation:**  
+> Used `amount >= 300`.
 
 ---
 
@@ -399,16 +493,18 @@ Used `amount >= 300`.
 
 Lan Turtle  
 
-**Explanation:**  
-Filtered using category + amount.
+> [!NOTE]
+> **Explanation:**  
+> Filtered using category + amount.
 
 ---
 
 ### Common Struggles
 
-- Mixing AND vs OR  
-- Incorrect LIKE syntax  
-- Not combining conditions properly  
+> [!WARNING]
+> - Mixing AND vs OR  
+> - Incorrect LIKE syntax  
+> - Not combining conditions properly  
 
 ---
 
@@ -438,8 +534,9 @@ Aggregate:
 
 USB Rubber Ducky  
 
-**Explanation:**  
-Used LENGTH + ORDER BY DESC.
+> [!NOTE]
+> **Explanation:**  
+> Used LENGTH + ORDER BY DESC.
 
 ---
 
@@ -447,8 +544,9 @@ Used LENGTH + ORDER BY DESC.
 
 1444  
 
-**Explanation:**  
-Used SUM(amount).
+> [!NOTE]
+> **Explanation:**  
+> Used SUM(amount).
 
 ---
 
@@ -456,8 +554,9 @@ Used SUM(amount).
 
 Flipper Zero & iCopy-XS  
 
-**Explanation:**  
-Used:
+> [!NOTE]
+> **Explanation:**  
+> Used:
 - SUBSTRING  
 - GROUP_CONCAT  
 
@@ -465,9 +564,10 @@ Used:
 
 ### Common Struggles
 
-- Not knowing when to use functions  
-- Confusing aggregate vs string functions  
-- Forgetting GROUP BY with aggregation  
+> [!WARNING]
+> - Not knowing when to use functions  
+> - Confusing aggregate vs string functions  
+> - Forgetting GROUP BY with aggregation  
 
 ---
 

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Firewall Fundamentals">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1203"/><stop offset="1" stop-color="#7c2d12"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#fb923c"/><stop offset="1" stop-color="#facc15"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fb923c" stop-opacity=".35"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<line x1="890" y1="91" x2="864" y2="144" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#facc15"><animateMotion dur="2.2s" repeatCount="indefinite" path="M890,91 L864,144"/></circle>
+<line x1="890" y1="91" x2="872" y2="131" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="817" y1="214" x2="883" y2="150" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="817" y1="214" x2="864" y2="144" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#facc15"><animateMotion dur="3.3s" repeatCount="indefinite" path="M817,214 L864,144"/></circle>
+<line x1="989" y1="68" x2="995" y2="105" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="989" y1="68" x2="1075" y2="70" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="989" y1="68" x2="998" y2="101" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#facc15"><animateMotion dur="2.1s" repeatCount="indefinite" path="M989,68 L998,101"/></circle>
+<line x1="883" y1="150" x2="864" y2="144" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="883" y1="150" x2="872" y2="131" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="864" y1="144" x2="872" y2="131" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#facc15"><animateMotion dur="2.2s" repeatCount="indefinite" path="M864,144 L872,131"/></circle>
+<line x1="1142" y1="198" x2="1019" y2="152" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1142" y1="198" x2="1051" y2="235" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="981" y1="118" x2="995" y2="105" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#facc15"><animateMotion dur="2.5s" repeatCount="indefinite" path="M981,118 L995,105"/></circle>
+<line x1="981" y1="118" x2="1019" y2="152" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="981" y1="118" x2="998" y2="101" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="995" y1="105" x2="1019" y2="152" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#facc15"><animateMotion dur="2.2s" repeatCount="indefinite" path="M995,105 L1019,152"/></circle>
+<line x1="995" y1="105" x2="998" y2="101" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1019" y1="152" x2="1051" y2="235" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1075" y1="70" x2="998" y2="101" stroke="#fb923c" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#facc15"><animateMotion dur="3.0s" repeatCount="indefinite" path="M1075,70 L998,101"/></circle>
+<circle class="p" style="animation-delay:0.00s" cx="890" cy="91" r="6" fill="#facc15"/>
+<circle class="p" style="animation-delay:0.23s" cx="817" cy="214" r="9" fill="#fb923c"/>
+<circle class="p" style="animation-delay:0.46s" cx="989" cy="68" r="9" fill="#fb923c"/>
+<circle class="p" style="animation-delay:0.69s" cx="883" cy="150" r="8" fill="#facc15"/>
+<circle class="p" style="animation-delay:0.92s" cx="864" cy="144" r="9" fill="#fb923c"/>
+<circle class="p" style="animation-delay:1.15s" cx="1142" cy="198" r="7" fill="#fb923c"/>
+<circle class="p" style="animation-delay:1.38s" cx="981" cy="118" r="8" fill="#facc15"/>
+<circle class="p" style="animation-delay:1.61s" cx="995" cy="105" r="9" fill="#fb923c"/>
+<circle class="p" style="animation-delay:1.84s" cx="1019" cy="152" r="7" fill="#fb923c"/>
+<circle class="p" style="animation-delay:2.07s" cx="872" cy="131" r="9" fill="#facc15"/>
+<circle class="p" style="animation-delay:2.30s" cx="1051" cy="235" r="7" fill="#fb923c"/>
+<circle class="p" style="animation-delay:2.53s" cx="1075" cy="70" r="5" fill="#fb923c"/>
+<circle class="p" style="animation-delay:2.76s" cx="998" cy="101" r="5" fill="#facc15"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#fb923c">CYBER SECURITY 101</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Firewall Fundamentals</text>
+<rect x="56" y="186" width="96" height="30" rx="15" fill="#fb923c" fill-opacity=".18" stroke="#fb923c"/><text x="104.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Beginner</text><rect x="164" y="186" width="191" height="30" rx="15" fill="#facc15" fill-opacity=".18" stroke="#facc15"/><text x="259.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Concept + Practical</text><rect x="367" y="186" width="105" height="30" rx="15" fill="#fb923c" fill-opacity=".18" stroke="#fb923c"/><text x="419.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

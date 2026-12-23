@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-05-phishing-analysis-04-phishing-prevention.svg" alt="Phishing Prevention banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Phishing Prevention
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Email Security Controls)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails4gkxh"><img src="https://cdn-images.tryhackme.com/room-icons/31b1029c54838c4a8dfc2e84057aac33.png" width="110" alt="Phishing Prevention room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails4gkxh"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,57 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("SPF: allowed servers")
+    n1("DMARC policy")
+    n2("DKIM: signature")
+    n3("Deliver, quarantine or reject")
+    n0 --> n1
+    n2 --> n1
+    n1 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Phishing Prevention))
+    Introduction
+      Room goals
+    SPF
+      Authorised senders
+    DKIM
+      Signatures
+    DMARC
+      Policy
+    S/MIME
+      Signing and encryption
+    SMTP Responses
+      PCAP analysis
+    Inspecting Emails
+      IMF and attachments
+    How Organizations Stop Phishing
+      Layered defence
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -80,13 +147,15 @@ Analysis deals with mail that has already arrived. This room is about stopping i
 
 ### Insight
 
+> [!TIP]
 > No single record stops phishing, they cover each other's gaps
 
 ---
 
 ### Common Struggles
 
-- Expecting these controls to detect look-alike domains
+> [!WARNING]
+> - Expecting these controls to detect look-alike domains
 
 ---
 
@@ -136,8 +205,9 @@ SPF checks the envelope sender, not necessarily the From line the user reads, wh
 
 `3`
 
-**Explanation:**  
-Three `include` domains are listed.
+> [!NOTE]
+> **Explanation:**  
+> Three `include` domains are listed.
 
 ---
 
@@ -145,21 +215,24 @@ Three `include` domains are listed.
 
 `Flag`
 
-**Explanation:**  
-Accept but mark as suspicious.
+> [!NOTE]
+> **Explanation:**  
+> Accept but mark as suspicious.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Every include is trust handed to someone else's mail servers
 
 ---
 
 ### Common Struggles
 
-- Reading SoftFail as blocked
-- Thinking SPF protects the visible From address by itself
+> [!WARNING]
+> - Reading SoftFail as blocked
+> - Thinking SPF protects the visible From address by itself
 
 ---
 
@@ -194,20 +267,23 @@ The signature covers parts of the message, so a change in transit breaks it. A p
 
 `no key for signature`
 
-**Explanation:**  
-The public key could not be found.
+> [!NOTE]
+> **Explanation:**  
+> The public key could not be found.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A failed signature is a question to investigate, not automatically an attack
 
 ---
 
 ### Common Struggles
 
-- Confusing the roles of the private and public keys
+> [!WARNING]
+> - Confusing the roles of the private and public keys
 
 ---
 
@@ -248,20 +324,23 @@ SPF or DKIM can pass for a domain that is not the one shown to the user. DMARC r
 
 `p=reject`
 
-**Explanation:**  
-Failing mail is not delivered.
+> [!NOTE]
+> **Explanation:**  
+> Failing mail is not delivered.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > `p=none` tells me what is happening but protects nobody
 
 ---
 
 ### Common Struggles
 
-- Believing that having a DMARC record means mail is being rejected
+> [!WARNING]
+> - Believing that having a DMARC record means mail is being rejected
 
 ---
 
@@ -295,20 +374,23 @@ In the room's example Bob signs with his private key and Mary checks it with his
 
 `Encryption`
 
-**Explanation:**  
-Only the recipient's private key can decrypt it.
+> [!NOTE]
+> **Explanation:**  
+> Only the recipient's private key can decrypt it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Sign with my own key, encrypt with theirs
 
 ---
 
 ### Common Struggles
 
-- Mixing up which key signs and which encrypts
+> [!WARNING]
+> - Mixing up which key signs and which encrypts
 
 ---
 
@@ -349,8 +431,9 @@ Filtering by code turns a long capture into counts of what was accepted and what
 
 `smtp.response.code`
 
-**Explanation:**  
-The Wireshark field for status codes.
+> [!NOTE]
+> **Explanation:**  
+> The Wireshark field for status codes.
 
 ---
 
@@ -358,8 +441,9 @@ The Wireshark field for status codes.
 
 `19`
 
-**Explanation:**  
-Count after filtering on 220.
+> [!NOTE]
+> **Explanation:**  
+> Count after filtering on 220.
 
 ---
 
@@ -367,8 +451,9 @@ Count after filtering on 220.
 
 `553`
 
-**Explanation:**  
-Found in the response text.
+> [!NOTE]
+> **Explanation:**  
+> Found in the response text.
 
 ---
 
@@ -376,8 +461,9 @@ Found in the response text.
 
 `Requested action not taken: mailbox name not allowed (553)`
 
-**Explanation:**  
-From the packet details.
+> [!NOTE]
+> **Explanation:**  
+> From the packet details.
 
 ---
 
@@ -385,20 +471,23 @@ From the packet details.
 
 `6`
 
-**Explanation:**  
-Count after filtering on 552.
+> [!NOTE]
+> **Explanation:**  
+> Count after filtering on 552.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The server's own reply often says why a mail was stopped
 
 ---
 
 ### Common Struggles
 
-- Reading the code and not the message that comes with it
+> [!WARNING]
+> - Reading the code and not the message that comes with it
 
 ---
 
@@ -434,8 +523,9 @@ After looking at server replies, the same capture can be read at message level. 
 
 `512`
 
-**Explanation:**  
-Count with the `smtp` filter.
+> [!NOTE]
+> **Explanation:**  
+> Count with the `smtp` filter.
 
 ---
 
@@ -443,8 +533,9 @@ Count with the `smtp` filter.
 
 `document.zip`
 
-**Explanation:**  
-From the packet contents.
+> [!NOTE]
+> **Explanation:**  
+> From the packet contents.
 
 ---
 
@@ -452,8 +543,9 @@ From the packet contents.
 
 `212.253.25.152`
 
-**Explanation:**  
-Stated in the undeliverable message.
+> [!NOTE]
+> **Explanation:**  
+> Stated in the undeliverable message.
 
 ---
 
@@ -461,8 +553,9 @@ Stated in the undeliverable message.
 
 `Microsoft Outlook Express 6.00.2600.0000`
 
-**Explanation:**  
-Shown in the headers with the `imf` filter.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the headers with the `imf` filter.
 
 ---
 
@@ -470,20 +563,23 @@ Shown in the headers with the `imf` filter.
 
 `base64`
 
-**Explanation:**  
-From its transfer encoding header.
+> [!NOTE]
+> **Explanation:**  
+> From its transfer encoding header.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A .scr attachment is an executable
 
 ---
 
 ### Common Struggles
 
-- Using only the `smtp` filter and missing the message contents
+> [!WARNING]
+> - Using only the `smtp` filter and missing the message contents
 
 ---
 
@@ -519,20 +615,23 @@ Gateways and filters act before delivery, banners and training act when the user
 
 `Sandboxing`
 
-**Explanation:**  
-The file runs isolated from real systems.
+> [!NOTE]
+> **Explanation:**  
+> The file runs isolated from real systems.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A user who reports after clicking is still helping, so blame is counterproductive
 
 ---
 
 ### Common Struggles
 
-- Relying on training alone or on filtering alone
+> [!WARNING]
+> - Relying on training alone or on filtering alone
 
 ---
 
@@ -556,13 +655,15 @@ The room links prevention back to analysis: the headers I read in earlier rooms 
 
 ### Insight
 
+> [!TIP]
 > Authentication results are clues during triage as well as gates
 
 ---
 
 ### Common Struggles
 
-- Treating a pass on all three as proof the mail is safe
+> [!WARNING]
+> - Treating a pass on all three as proof the mail is safe
 
 ---
 
@@ -593,5 +694,6 @@ Reading authentication results is now part of how I judge a message.
 
 ### From a SOC / DFIR POV
 
-- A compromised real account passes all three checks
-- SMTP captures show what was blocked and why
+> [!IMPORTANT]
+> - A compromised real account passes all three checks
+> - SMTP captures show what was blocked and why

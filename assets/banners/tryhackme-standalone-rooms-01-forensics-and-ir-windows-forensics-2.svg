@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Windows Forensics 2">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1402"/><stop offset="1" stop-color="#78350f"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<text class="p" style="animation-delay:0.0s" x="790" y="55" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">6F 76 F4 DE BE E2 86 A4 07 E7 7F</text>
+<text class="p" style="animation-delay:0.3s" x="790" y="77" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">47 8C 14 24 80 4B F8 C1 BB E1 6A</text>
+<text class="p" style="animation-delay:0.6s" x="790" y="99" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">4F 6E 0D 92 62 2C AD 30 AC 87 83</text>
+<text class="p" style="animation-delay:0.9s" x="790" y="121" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">78 72 88 BD D2 F9 6B A2 B0 60 EB</text>
+<text class="p" style="animation-delay:1.2s" x="790" y="143" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">ED 29 AB 76 5C 20 B9 CB 28 EF 3A</text>
+<text class="p" style="animation-delay:1.5s" x="790" y="165" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">5A 2F 9E 3D 29 C2 35 63 98 17 E4</text>
+<text class="p" style="animation-delay:1.8s" x="790" y="187" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">D5 CC FE 57 CA 9C 67 C4 26 9F 66</text>
+<text class="p" style="animation-delay:2.1s" x="790" y="209" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">14 93 3C 5D B8 1A 9D 95 4B A0 00</text>
+<text class="p" style="animation-delay:2.4s" x="790" y="231" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">01 72 17 7F 6D 33 6E 66 C1 3E 21</text>
+<rect class="scan" x="782" y="38" width="370" height="20" fill="#f87171" fill-opacity=".28" rx="4"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#fbbf24">FORENSICS AND IR</text>
+<text x="56" y="148" font-size="56" font-weight="800" fill="#ffffff">Windows Forensics 2</text>
+<rect x="56" y="186" width="79" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="95.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Medium</text><rect x="147" y="186" width="96" height="30" rx="15" fill="#f87171" fill-opacity=".18" stroke="#f87171"/><text x="195.0" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Hands-on</text><rect x="255" y="186" width="105" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="307.5" y="206" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

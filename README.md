@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="assets/banners/home.svg" alt="My Cybersecurity Journey banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # My Cybersecurity Journey
 
 My notes and writeups while learning defensive security, with a focus on SOC work and incident response.

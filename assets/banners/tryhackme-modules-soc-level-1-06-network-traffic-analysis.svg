@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Network Traffic Analysis (Module 06)">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04152d"/><stop offset="1" stop-color="#0b3a75"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#38bdf8" stop-opacity=".35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<line x1="979" y1="197" x2="977" y2="167" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#22d3ee"><animateMotion dur="3.4s" repeatCount="indefinite" path="M979,197 L977,167"/></circle>
+<line x1="979" y1="197" x2="1038" y2="196" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="979" y1="197" x2="973" y2="143" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="977" y1="167" x2="1038" y2="196" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#22d3ee"><animateMotion dur="2.8s" repeatCount="indefinite" path="M977,167 L1038,196"/></circle>
+<line x1="977" y1="167" x2="973" y2="143" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="970" y1="82" x2="973" y2="143" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="970" y1="82" x2="922" y2="101" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#22d3ee"><animateMotion dur="2.5s" repeatCount="indefinite" path="M970,82 L922,101"/></circle>
+<line x1="891" y1="158" x2="818" y2="91" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="891" y1="158" x2="922" y2="101" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="891" y1="158" x2="830" y2="224" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#22d3ee"><animateMotion dur="3.0s" repeatCount="indefinite" path="M891,158 L830,224"/></circle>
+<line x1="891" y1="158" x2="841" y2="185" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="818" y1="91" x2="841" y2="185" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="830" y1="224" x2="841" y2="185" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#22d3ee"><animateMotion dur="2.9s" repeatCount="indefinite" path="M830,224 L841,185"/></circle>
+<line x1="1056" y1="73" x2="1042" y2="117" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1056" y1="73" x2="1046" y2="91" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<line x1="1042" y1="117" x2="1046" y2="91" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
+<circle r="3.5" fill="#22d3ee"><animateMotion dur="3.7s" repeatCount="indefinite" path="M1042,117 L1046,91"/></circle>
+<circle class="p" style="animation-delay:0.00s" cx="979" cy="197" r="9" fill="#22d3ee"/>
+<circle class="p" style="animation-delay:0.23s" cx="977" cy="167" r="9" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:0.46s" cx="1038" cy="196" r="7" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:0.69s" cx="970" cy="82" r="6" fill="#22d3ee"/>
+<circle class="p" style="animation-delay:0.92s" cx="891" cy="158" r="8" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:1.15s" cx="973" cy="143" r="9" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:1.38s" cx="818" cy="91" r="7" fill="#22d3ee"/>
+<circle class="p" style="animation-delay:1.61s" cx="922" cy="101" r="5" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:1.84s" cx="830" cy="224" r="6" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:2.07s" cx="1056" cy="73" r="6" fill="#22d3ee"/>
+<circle class="p" style="animation-delay:2.30s" cx="1042" cy="117" r="7" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:2.53s" cx="1046" cy="91" r="7" fill="#38bdf8"/>
+<circle class="p" style="animation-delay:2.76s" cx="841" cy="185" r="8" fill="#22d3ee"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#38bdf8">SOC LEVEL 1</text>
+<text x="56" y="118" font-size="50" font-weight="800" fill="#ffffff">Network Traffic Analysis</text><text x="56" y="176" font-size="50" font-weight="800" fill="#ffffff">(Module 06)</text>
+
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-04-ai-supply-chain-security-01-understanding-ai-supply-chains.svg" alt="Understanding AI Supply Chains banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Understanding AI Supply Chains
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Supply Chain Foundations)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/understanding-ai-supplychains"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775759871888" width="110" alt="Understanding AI Supply Chains room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/understanding-ai-supplychains"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Base model")
+    n1("Your AI application")
+    n2("Datasets")
+    n3("Libraries")
+    n4("Infrastructure")
+    n0 --> n1
+    n2 --> n1
+    n3 --> n1
+    n4 --> n1
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c5
+    class n2 c0
+    class n3 c0
+    class n4 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Understanding AI Supply Chains))
+    Introduction
+      Why it matters
+    What Is a Supply Chain?
+      Transitive trust
+    The AI Supply Chain
+      Four components
+    Two Ways to Consume AI
+      Files and APIs
+    Four Attack Layers
+      Where attacks land
+    Real-World Incidents
+      Five cases
+    Practical
+      Model page review
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -83,8 +151,9 @@ A supply chain is the network of dependencies behind a product, and the product 
 
 `Build Process`
 
-**Explanation:**  
-The source looked fine to customers; the build added the backdoor.
+> [!NOTE]
+> **Explanation:**  
+> The source looked fine to customers; the build added the backdoor.
 
 ---
 
@@ -92,20 +161,23 @@ The source looked fine to customers; the build added the backdoor.
 
 `Transitive Dependency`
 
-**Explanation:**  
-It arrives because something else needs it.
+> [!NOTE]
+> **Explanation:**  
+> It arrives because something else needs it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Transitive dependencies are trust I never chose directly
 
 ---
 
 ### Common Struggles
 
-- Counting only direct dependencies
+> [!WARNING]
+> - Counting only direct dependencies
 
 ---
 
@@ -143,8 +215,9 @@ A trained model is more than code: it is an **architecture**, **training data**,
 
 `datasets, dependencies, frameworks, models`
 
-**Explanation:**  
-Each has its own publishers and risks.
+> [!NOTE]
+> **Explanation:**  
+> Each has its own publishers and risks.
 
 ---
 
@@ -152,20 +225,23 @@ Each has its own publishers and risks.
 
 `Serialised Objects`
 
-**Explanation:**  
-Deserialising them can execute instructions.
+> [!NOTE]
+> **Explanation:**  
+> Deserialising them can execute instructions.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A model file is a dependency like any library
 
 ---
 
 ### Common Struggles
 
-- Leaving models out of inventories
+> [!WARNING]
+> - Leaving models out of inventories
 
 ---
 
@@ -210,20 +286,23 @@ The other way to consume AI is a hosted API, which has a different risk profile.
 
 `gguf`
 
-**Explanation:**  
-Safe from pickle execution, but weight backdoors remain possible.
+> [!NOTE]
+> **Explanation:**  
+> Safe from pickle execution, but weight backdoors remain possible.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The choice decides which risks are mine
 
 ---
 
 ### Common Struggles
 
-- Assuming an API removes supply chain risk
+> [!WARNING]
+> - Assuming an API removes supply chain risk
 
 ---
 
@@ -261,8 +340,9 @@ The four layers for downloaded models are **model**, **dependency**, **data** an
 
 `Model Layer`
 
-**Explanation:**  
-The payload lives in the model file.
+> [!NOTE]
+> **Explanation:**  
+> The payload lives in the model file.
 
 ---
 
@@ -270,8 +350,9 @@ The payload lives in the model file.
 
 `Serialisation-level`
 
-**Explanation:**  
-Architecture and weight attacks are untouched.
+> [!NOTE]
+> **Explanation:**  
+> Architecture and weight attacks are untouched.
 
 ---
 
@@ -279,20 +360,23 @@ Architecture and weight attacks are untouched.
 
 `Data Layer`
 
-**Explanation:**  
-The training data is what was changed.
+> [!NOTE]
+> **Explanation:**  
+> The training data is what was changed.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A clean library does not mean a clean model
 
 ---
 
 ### Common Struggles
 
-- Defending one layer only
+> [!WARNING]
+> - Defending one layer only
 
 ---
 
@@ -329,8 +413,9 @@ The incidents include the December 2022 **PyTorch nightly** dependency confusion
 
 `Dependency Layer`
 
-**Explanation:**  
-The attack came through package resolution.
+> [!NOTE]
+> **Explanation:**  
+> The attack came through package resolution.
 
 ---
 
@@ -338,20 +423,23 @@ The attack came through package resolution.
 
 `Infrastructure Layer`
 
-**Explanation:**  
-The distribution channel itself was taken over.
+> [!NOTE]
+> **Explanation:**  
+> The distribution channel itself was taken over.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > These attacks work by exploiting trust
 
 ---
 
 ### Common Struggles
 
-- Treating popular as safe
+> [!WARNING]
+> - Treating popular as safe
 
 ---
 
@@ -382,8 +470,9 @@ Signals to compare on a repository page: the model card's depth, file format, sc
 
 `trustworthy-ai-models`
 
-**Explanation:**  
-A reassuring name with no verification behind it.
+> [!NOTE]
+> **Explanation:**  
+> A reassuring name with no verification behind it.
 
 ---
 
@@ -391,8 +480,9 @@ A reassuring name with no verification behind it.
 
 `127`
 
-**Explanation:**  
-Very low for something heading to production.
+> [!NOTE]
+> **Explanation:**  
+> Very low for something heading to production.
 
 ---
 
@@ -400,23 +490,26 @@ Very low for something heading to production.
 
 `SafeTensors`
 
-**Explanation:**  
-No executable content on load.
+> [!NOTE]
+> **Explanation:**  
+> No executable content on load.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A model can do its advertised job perfectly and still be malicious
 
 ---
 
 ### Common Struggles
 
-- Treating download counts or a polished card as proof
-- Forgetting transitive dependencies
-- Thinking an API removes supply chain risk
-- Assuming a passed platform scan means safe
+> [!WARNING]
+> - Treating download counts or a polished card as proof
+> - Forgetting transitive dependencies
+> - Thinking an API removes supply chain risk
+> - Assuming a passed platform scan means safe
 
 ---
 
@@ -447,7 +540,8 @@ The layers are useful because each one leaves different evidence.
 
 ### From a SOC / DFIR POV
 
-- Watch for outbound connections right after a model is loaded
-- Record which models and versions each service uses
-- Treat a leaked write token as a possible tampered release
-- Restrict egress from build and inference hosts
+> [!IMPORTANT]
+> - Watch for outbound connections right after a model is loaded
+> - Record which models and versions each service uses
+> - Treat a leaked write token as a possible tampered release
+> - Restrict egress from build and inference hosts

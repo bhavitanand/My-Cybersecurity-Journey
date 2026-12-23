@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../assets/banners/tryhackme-labs.svg" alt="Labs banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # Labs
 
 This directory contains hands-on exercises and small investigations completed on TryHackMe that are not full CTFs.

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" font-family="Segoe UI,Helvetica,Arial,sans-serif" role="img" aria-label="Intro to Cold System Forensics">
+<style>
+.p{animation:p 2.6s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+.spin{animation:s 5s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+.dash{animation:d 4s linear infinite}@keyframes d{to{stroke-dashoffset:-700}}
+.scan{animation:c 4s ease-in-out infinite alternate}@keyframes c{to{transform:translateY(184px)}}
+.float{animation:f 4s ease-in-out infinite}@keyframes f{50%{transform:translateY(-7px)}}
+.blink{animation:b 1s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+.type{animation:t 6s steps(24) infinite}@keyframes t{0%{transform:scaleX(0)}30%,100%{transform:scaleX(1)}}
+.sweep{animation:w 5s ease-in-out infinite alternate}@keyframes w{to{transform:translateX(520px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f1402"/><stop offset="1" stop-color="#78350f"/></linearGradient>
+<linearGradient id="ac" x1="0" x2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f87171"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#fbbf24" stop-opacity=".35"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".05"/></pattern>
+<clipPath id="cl"><rect width="1200" height="280" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="1200" height="280" fill="url(#bg)"/><rect width="1200" height="280" fill="url(#gr)"/>
+<circle cx="975" cy="140" r="260" fill="url(#gl)"/>
+<text class="p" style="animation-delay:0.0s" x="790" y="55" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">8F F9 7A C0 AD 9D 18 A8 3E D3 D5</text>
+<text class="p" style="animation-delay:0.3s" x="790" y="77" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">3B 82 25 3A 14 69 52 8B 17 F8 EF</text>
+<text class="p" style="animation-delay:0.6s" x="790" y="99" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">D0 CD 5C 67 78 53 EC 07 4E A6 35</text>
+<text class="p" style="animation-delay:0.9s" x="790" y="121" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">C8 F4 02 AF A3 CA 5D 89 97 07 E6</text>
+<text class="p" style="animation-delay:1.2s" x="790" y="143" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">B8 AA A3 15 29 BF B7 28 35 7B B1</text>
+<text class="p" style="animation-delay:1.5s" x="790" y="165" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">4D F8 EA 60 4C C7 6C 38 99 E9 9F</text>
+<text class="p" style="animation-delay:1.8s" x="790" y="187" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">7D 48 31 0A 46 C4 73 E7 45 6E F2</text>
+<text class="p" style="animation-delay:2.1s" x="790" y="209" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">66 B4 56 46 63 58 FD 64 6C 4A EE</text>
+<text class="p" style="animation-delay:2.4s" x="790" y="231" font-family="Consolas,monospace" font-size="15" fill="#fbbf24" fill-opacity=".65">73 A5 60 77 45 A4 85 09 C8 F3 7D</text>
+<rect class="scan" x="782" y="38" width="370" height="20" fill="#f87171" fill-opacity=".28" rx="4"/>
+<rect x="56" y="52" width="6" height="18" rx="3" fill="url(#ac)"/>
+<text x="72" y="67" font-size="15" font-weight="700" letter-spacing="3" fill="#fbbf24">FORENSICS AND IR</text>
+<text x="56" y="118" font-size="56" font-weight="800" fill="#ffffff">Intro to Cold System</text><text x="56" y="182" font-size="56" font-weight="800" fill="#ffffff">Forensics</text>
+<rect x="56" y="220" width="62" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="87.0" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Easy</text><rect x="130" y="220" width="320" height="30" rx="15" fill="#f87171" fill-opacity=".18" stroke="#f87171"/><text x="290.0" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Theory with a static-site exercise</text><rect x="462" y="220" width="105" height="30" rx="15" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24"/><text x="514.5" y="240" text-anchor="middle" font-size="14" font-weight="600" fill="#ffffff">Completed</text>
+<rect y="272" width="1200" height="8" fill="url(#ac)"/>
+<rect class="sweep" x="0" y="272" width="680" height="8" fill="#ffffff" fill-opacity=".28"/>
+</g>
+</svg>

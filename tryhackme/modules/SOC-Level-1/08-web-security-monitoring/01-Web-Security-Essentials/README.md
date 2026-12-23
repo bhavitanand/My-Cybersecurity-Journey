@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-08-web-security-monitoring-01-web-security-essentials.svg" alt="Web Security Essentials banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Web Security Essentials
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Web Hardening)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/websecurityessentials"><img src="https://cdn-images.tryhackme.com/room-icons/616945d482ef350052080da1-1754137091145" width="110" alt="Web Security Essentials room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/websecurityessentials"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,67 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Client request")
+        n1("CDN")
+        n2("WAF")
+        n0 --> n1
+        n1 --> n2
+    end
+    subgraph r1[" "]
+        direction LR
+        n3("Web server")
+        n4("Application")
+        n5("Host")
+        n3 --> n4
+        n4 --> n5
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Web Security Essentials))
+    Introduction
+      Room goals
+    Why Web?
+      Risk
+    Web Infrastructure
+      Components
+    Protecting the Web
+      Best practices and logging
+    Defense Systems
+      CDN, WAF, AV
+    Practice Scenario
+      Hardening
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -82,8 +159,9 @@ Real cases: Equifax in 2017 (an Apache vulnerability, close to 150 million peopl
 
 `Yea`
 
-**Explanation:**  
-Most everyday tasks now happen in a browser.
+> [!NOTE]
+> **Explanation:**  
+> Most everyday tasks now happen in a browser.
 
 ---
 
@@ -91,20 +169,23 @@ Most everyday tasks now happen in a browser.
 
 `Web App Owner`
 
-**Explanation:**  
-Whoever runs the service holds the data and the duty to protect it.
+> [!NOTE]
+> **Explanation:**  
+> Whoever runs the service holds the data and the duty to protect it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Convenience for users is also convenience for attackers
 
 ---
 
 ### Common Struggles
 
-- Treating a small public site as low value
+> [!WARNING]
+> - Treating a small public site as low value
 
 ---
 
@@ -142,8 +223,9 @@ The browser sends a **request**, the web server checks it and returns a **respon
 
 `Request`
 
-**Explanation:**  
-The server replies to it with a response.
+> [!NOTE]
+> **Explanation:**  
+> The server replies to it with a response.
 
 ---
 
@@ -151,8 +233,9 @@ The server replies to it with a response.
 
 `Apache`
 
-**Explanation:**  
-It is the usual choice for blogs and small sites.
+> [!NOTE]
+> **Explanation:**  
+> It is the usual choice for blogs and small sites.
 
 ---
 
@@ -160,20 +243,23 @@ It is the usual choice for blogs and small sites.
 
 `Host Machine`
 
-**Explanation:**  
-It is the layer underneath the other two.
+> [!NOTE]
+> **Explanation:**  
+> It is the layer underneath the other two.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Knowing which part failed decides who fixes it
 
 ---
 
 ### Common Struggles
 
-- Calling everything "the website"
+> [!WARNING]
+> - Calling everything "the website"
 
 ---
 
@@ -217,8 +303,9 @@ Knowing what an ordinary sequence looks like is what makes an unusual one stand 
 
 `Mitigation`
 
-**Explanation:**  
-Some controls give visibility, others mitigate.
+> [!NOTE]
+> **Explanation:**  
+> Some controls give visibility, others mitigate.
 
 ---
 
@@ -226,20 +313,23 @@ Some controls give visibility, others mitigate.
 
 `Patch Management`
 
-**Explanation:**  
-It covers dependencies, the web server and the host.
+> [!NOTE]
+> **Explanation:**  
+> It covers dependencies, the web server and the host.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A normal journey through a site is my baseline
 
 ---
 
 ### Common Struggles
 
-- Enabling protections but not logging
+> [!WARNING]
+> - Enabling protections but not logging
 
 ---
 
@@ -288,8 +378,9 @@ Protects the host from known malicious files, such as an uploaded web shell or p
 
 `Host-Based`
 
-**Explanation:**  
-It is installed on the web server.
+> [!NOTE]
+> **Explanation:**  
+> It is installed on the web server.
 
 ---
 
@@ -297,20 +388,23 @@ It is installed on the web server.
 
 `Signature-Based`
 
-**Explanation:**  
-Accurate for known attacks, blind to new ones.
+> [!NOTE]
+> **Explanation:**  
+> Accurate for known attacks, blind to new ones.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Each defence sees a different thing
 
 ---
 
 ### Common Struggles
 
-- Expecting one product to cover all three layers
+> [!WARNING]
+> - Expecting one product to cover all three layers
 
 ---
 
@@ -337,8 +431,9 @@ Applied the controls from Task 4 to the application, then the web server, then t
 
 `THM{web_app_secured!}`
 
-**Explanation:**  
-Awarded once the application controls are in place.
+> [!NOTE]
+> **Explanation:**  
+> Awarded once the application controls are in place.
 
 ---
 
@@ -346,8 +441,9 @@ Awarded once the application controls are in place.
 
 `THM{server_security_expert!}`
 
-**Explanation:**  
-Awarded once the server controls are in place.
+> [!NOTE]
+> **Explanation:**  
+> Awarded once the server controls are in place.
 
 ---
 
@@ -355,21 +451,24 @@ Awarded once the server controls are in place.
 
 `THM{the_final_security_layer!}`
 
-**Explanation:**  
-Awarded once the host controls are in place.
+> [!NOTE]
+> **Explanation:**  
+> Awarded once the host controls are in place.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Controls that only log are as important as controls that block, because they tell you what happened
 
 ---
 
 ### Common Struggles
 
-- Mixing up which control protects which layer
-- Treating antivirus as web protection
+> [!WARNING]
+> - Mixing up which control protects which layer
+> - Treating antivirus as web protection
 
 ---
 
@@ -399,6 +498,7 @@ Splitting a website into three layers gives me a simple way to ask where a contr
 
 ### From a SOC / DFIR POV
 
-- Access logs are usually the first evidence in a web incident
-- WAF blocks show what was attempted, not only what succeeded
-- A CDN changes which source IP appears in server logs, so check the forwarded address
+> [!IMPORTANT]
+> - Access logs are usually the first evidence in a web incident
+> - WAF blocks show what was attempted, not only what succeeded
+> - A CDN changes which source IP appears in server logs, so check the forwarded address

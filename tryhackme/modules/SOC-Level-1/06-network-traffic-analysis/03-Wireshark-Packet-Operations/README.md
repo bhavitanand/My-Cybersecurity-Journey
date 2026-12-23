@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-06-network-traffic-analysis-03-wireshark-packet-operations.svg" alt="Wireshark: Packet Operations banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Wireshark: Packet Operations
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Packet Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/wiresharkpacketoperations"><img src="https://cdn-images.tryhackme.com/room-icons/bb24ef2ae686b98e2866cd72feac969b.png" width="110" alt="Wireshark: Packet Operations room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/wiresharkpacketoperations"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -43,6 +59,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Statistics overview")
+    n1("Protocol hierarchy")
+    n2("Conversations")
+    n3("Filter with operators")
+    n4("Target packets")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Wireshark Packet Operations))
+    Introduction
+      Setup
+    Statistics Summary
+      Big picture
+    Statistics Protocol Details
+      IP, DNS, HTTP
+    Filtering Principles
+      Syntax
+    Protocol Filters
+      IP, TCP, HTTP, DNS
+    Advanced Filtering
+      Functions
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -67,13 +131,15 @@ With tens of thousands of packets, reading in order is not realistic, so statist
 
 ### Insight
 
+> [!TIP]
 > Start with the summary, not packet one
 
 ---
 
 ### Common Struggles
 
-- Interacting with a domain found in a capture
+> [!WARNING]
+> - Interacting with a domain found in a capture
 
 ---
 
@@ -110,8 +176,9 @@ Protocol hierarchy shows what the capture is made of, conversations show which p
 
 `199.232.24.81`
 
-**Explanation:**  
-From Resolved Addresses.
+> [!NOTE]
+> **Explanation:**  
+> From Resolved Addresses.
 
 ---
 
@@ -119,8 +186,9 @@ From Resolved Addresses.
 
 `435`
 
-**Explanation:**  
-From Conversations.
+> [!NOTE]
+> **Explanation:**  
+> From Conversations.
 
 ---
 
@@ -128,8 +196,9 @@ From Conversations.
 
 `7474`
 
-**Explanation:**  
-From Ethernet Endpoints with name resolution.
+> [!NOTE]
+> **Explanation:**  
+> From Ethernet Endpoints with name resolution.
 
 ---
 
@@ -137,8 +206,9 @@ From Ethernet Endpoints with name resolution.
 
 `4`
 
-**Explanation:**  
-GeoIP columns in Endpoints.
+> [!NOTE]
+> **Explanation:**  
+> GeoIP columns in Endpoints.
 
 ---
 
@@ -146,20 +216,23 @@ GeoIP columns in Endpoints.
 
 `188.246.82.7`
 
-**Explanation:**  
-GeoIP AS organisation column.
+> [!NOTE]
+> **Explanation:**  
+> GeoIP AS organisation column.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The biggest talker is the first host to look at
 
 ---
 
 ### Common Struggles
 
-- Reading bytes when the question asks for kilobytes
+> [!WARNING]
+> - Reading bytes when the question asks for kilobytes
 
 ---
 
@@ -192,8 +265,9 @@ IPv4 statistics rank addresses and ports, DNS statistics include request and res
 
 `10.100.1.33`
 
-**Explanation:**  
-IPv4 destinations statistics.
+> [!NOTE]
+> **Explanation:**  
+> IPv4 destinations statistics.
 
 ---
 
@@ -201,8 +275,9 @@ IPv4 destinations statistics.
 
 `0.467897`
 
-**Explanation:**  
-DNS service statistics.
+> [!NOTE]
+> **Explanation:**  
+> DNS service statistics.
 
 ---
 
@@ -210,20 +285,23 @@ DNS service statistics.
 
 `39`
 
-**Explanation:**  
-HTTP requests by host.
+> [!NOTE]
+> **Explanation:**  
+> HTTP requests by host.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Unusual hosts show up quickly in a request list
 
 ---
 
 ### Common Struggles
 
-- Opening the wrong statistics view for the protocol
+> [!WARNING]
+> - Opening the wrong statistics view for the protocol
 
 ---
 
@@ -269,13 +347,15 @@ A capture filter cannot be undone after the fact, so during an investigation I w
 
 ### Insight
 
+> [!TIP]
 > What a capture filter drops is gone
 
 ---
 
 ### Common Struggles
 
-- Typing capture filter syntax into the display bar
+> [!WARNING]
+> - Typing capture filter syntax into the display bar
 
 ---
 
@@ -323,8 +403,9 @@ dns.qry.type == 1
 
 `81420`
 
-**Explanation:**  
-Filter `ip`.
+> [!NOTE]
+> **Explanation:**  
+> Filter `ip`.
 
 ---
 
@@ -332,8 +413,9 @@ Filter `ip`.
 
 `66`
 
-**Explanation:**  
-Filter `ip.ttl < 10`.
+> [!NOTE]
+> **Explanation:**  
+> Filter `ip.ttl < 10`.
 
 ---
 
@@ -341,8 +423,9 @@ Filter `ip.ttl < 10`.
 
 `632`
 
-**Explanation:**  
-Filter `tcp.port == 4444`.
+> [!NOTE]
+> **Explanation:**  
+> Filter `tcp.port == 4444`.
 
 ---
 
@@ -350,8 +433,9 @@ Filter `tcp.port == 4444`.
 
 `527`
 
-**Explanation:**  
-Method filter combined with the port.
+> [!NOTE]
+> **Explanation:**  
+> Method filter combined with the port.
 
 ---
 
@@ -359,20 +443,23 @@ Method filter combined with the port.
 
 `51`
 
-**Explanation:**  
-Filtered on query type 1 requests.
+> [!NOTE]
+> **Explanation:**  
+> Filtered on query type 1 requests.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Port 4444 is a common default for attack tools, so it earns a look
 
 ---
 
 ### Common Struggles
 
-- Using `tcp.port` when only the destination port is meant
+> [!WARNING]
+> - Using `tcp.port` when only the destination port is meant
 
 ---
 
@@ -417,8 +504,9 @@ These show the technique behind the questions. A profile stores columns, colours
 
 `21`
 
-**Explanation:**  
-Matched the server string and excluded source port 80.
+> [!NOTE]
+> **Explanation:**  
+> Matched the server string and excluded source port 80.
 
 ---
 
@@ -426,8 +514,9 @@ Matched the server string and excluded source port 80.
 
 `71`
 
-**Explanation:**  
-Matched the version in the server field.
+> [!NOTE]
+> **Explanation:**  
+> Matched the version in the server field.
 
 ---
 
@@ -435,8 +524,9 @@ Matched the version in the server field.
 
 `2235`
 
-**Explanation:**  
-Set membership with `in`.
+> [!NOTE]
+> **Explanation:**  
+> Set membership with `in`.
 
 ---
 
@@ -444,8 +534,9 @@ Set membership with `in`.
 
 `77289`
 
-**Explanation:**  
-Converted TTL to a string and matched even endings.
+> [!NOTE]
+> **Explanation:**  
+> Converted TTL to a string and matched even endings.
 
 ---
 
@@ -453,8 +544,9 @@ Converted TTL to a string and matched even endings.
 
 `34185`
 
-**Explanation:**  
-Switched profile and counted.
+> [!NOTE]
+> **Explanation:**  
+> Switched profile and counted.
 
 ---
 
@@ -462,21 +554,24 @@ Switched profile and counted.
 
 `261`
 
-**Explanation:**  
-Applied the saved button.
+> [!NOTE]
+> **Explanation:**  
+> Applied the saved button.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Converting a field to text opens up pattern matching on numbers
 
 ---
 
 ### Common Struggles
 
-- Using display syntax as a capture filter
-- Forgetting that `contains` is case sensitive
+> [!WARNING]
+> - Using display syntax as a capture filter
+> - Forgetting that `contains` is case sensitive
 
 ---
 
@@ -506,5 +601,6 @@ Statistics first stops me scrolling through thousands of packets.
 
 ### From a SOC / DFIR POV
 
-- Unusual ports and geographies are quick leads
-- Saved filters make investigations repeatable
+> [!IMPORTANT]
+> - Unusual ports and geographies are quick leads
+> - Saved filters make investigations repeatable

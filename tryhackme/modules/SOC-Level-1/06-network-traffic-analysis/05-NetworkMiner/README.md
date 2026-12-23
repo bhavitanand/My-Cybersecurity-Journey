@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-06-network-traffic-analysis-05-networkminer.svg" alt="NetworkMiner banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: NetworkMiner
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Network Forensics)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/networkminer"><img src="https://cdn-images.tryhackme.com/room-icons/12c08a0eb8d125e22e5f93f59fdb01ea.png" width="110" alt="NetworkMiner room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/networkminer"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("PCAP")
+    n1("Parse")
+    n2("Hosts and OS guess")
+    n3("Files")
+    n4("Credentials")
+    n0 --> n1
+    n1 --> n2
+    n1 --> n3
+    n1 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c5
+    class n3 c5
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((NetworkMiner))
+    Room Introduction
+      Setup
+    NetworkMiner in Forensics
+      Role
+    What is NetworkMiner?
+      Capabilities
+    Tool Overview 1
+      Hosts, sessions, credentials
+    Tool Overview 2
+      Files, messages
+    Version Differences
+      1.6 vs 2.7
+    Exercises
+      Practice
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -85,13 +153,15 @@ It reorganises a capture around hosts and objects instead of packets. I would us
 
 ### Insight
 
+> [!TIP]
 > Overview in NetworkMiner, detail in Wireshark
 
 ---
 
 ### Common Struggles
 
-- Expecting Wireshark style filtering
+> [!WARNING]
+> - Expecting Wireshark style filtering
 
 ---
 
@@ -124,8 +194,9 @@ Hosts shows addresses, MACs, OS guesses and traffic counts. Credentials collects
 
 `460`
 
-**Explanation:**  
-From the case metadata.
+> [!NOTE]
+> **Explanation:**  
+> From the case metadata.
 
 ---
 
@@ -133,8 +204,9 @@ From the case metadata.
 
 `2`
 
-**Explanation:**  
-From the Hosts tab.
+> [!NOTE]
+> **Explanation:**  
+> From the Hosts tab.
 
 ---
 
@@ -142,8 +214,9 @@ From the Hosts tab.
 
 `72`
 
-**Explanation:**  
-Host's sent packet count.
+> [!NOTE]
+> **Explanation:**  
+> Host's sent packet count.
 
 ---
 
@@ -151,8 +224,9 @@ Host's sent packet count.
 
 `Apache`
 
-**Explanation:**  
-Under the host details.
+> [!NOTE]
+> **Explanation:**  
+> Under the host details.
 
 ---
 
@@ -160,8 +234,9 @@ Under the host details.
 
 `#B\Administrator`
 
-**Explanation:**  
-Credentials tab.
+> [!NOTE]
+> **Explanation:**  
+> Credentials tab.
 
 ---
 
@@ -169,20 +244,23 @@ Credentials tab.
 
 `$NETNTLMv2$#B$136B077D942D9A63$FBFF3C25...` (truncated)
 
-**Explanation:**  
-Copied from the Credentials tab; the full value is not needed in notes.
+> [!NOTE]
+> **Explanation:**  
+> Copied from the Credentials tab; the full value is not needed in notes.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A capture file can itself be a credential leak
 
 ---
 
 ### Common Struggles
 
-- Looking for host details in the packet-level tabs
+> [!WARNING]
+> - Looking for host details in the packet-level tabs
 
 ---
 
@@ -213,8 +291,9 @@ These tabs pull content out of the traffic: carved files and pictures, web param
 
 `CentOS`
 
-**Explanation:**  
-Read from the extracted file.
+> [!NOTE]
+> **Explanation:**  
+> Read from the extracted file.
 
 ---
 
@@ -222,8 +301,9 @@ Read from the extracted file.
 
 `Ned Flanders`
 
-**Explanation:**  
-Read from the extracted file.
+> [!NOTE]
+> **Explanation:**  
+> Read from the extracted file.
 
 ---
 
@@ -231,8 +311,9 @@ Read from the extracted file.
 
 `80.239.178.187`
 
-**Explanation:**  
-Shown on hovering the image.
+> [!NOTE]
+> **Explanation:**  
+> Shown on hovering the image.
 
 ---
 
@@ -240,8 +321,9 @@ Shown on hovering the image.
 
 `36255`
 
-**Explanation:**  
-Anomalies tab.
+> [!NOTE]
+> **Explanation:**  
+> Anomalies tab.
 
 ---
 
@@ -249,8 +331,9 @@ Anomalies tab.
 
 `Facebook`
 
-**Explanation:**  
-Messages tab.
+> [!NOTE]
+> **Explanation:**  
+> Messages tab.
 
 ---
 
@@ -258,20 +341,23 @@ Messages tab.
 
 `branson@sandsite.org`
 
-**Explanation:**  
-Messages tab.
+> [!NOTE]
+> **Explanation:**  
+> Messages tab.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Seeing the transferred image is faster than rebuilding it by hand
 
 ---
 
 ### Common Struggles
 
-- Forgetting to reload after adding keywords
+> [!WARNING]
+> - Forgetting to reload after adding keywords
 
 ---
 
@@ -308,8 +394,9 @@ Newer versions add some analysis, while the older one handles frame level detail
 
 `2.7`
 
-**Explanation:**  
-Added after version 2.
+> [!NOTE]
+> **Explanation:**  
+> Added after version 2.
 
 ---
 
@@ -317,8 +404,9 @@ Added after version 2.
 
 `1.6`
 
-**Explanation:**  
-Removed later.
+> [!NOTE]
+> **Explanation:**  
+> Removed later.
 
 ---
 
@@ -326,20 +414,23 @@ Removed later.
 
 `1.6`
 
-**Explanation:**  
-Removed later.
+> [!NOTE]
+> **Explanation:**  
+> Removed later.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Check which version is open before deciding a feature is missing
 
 ---
 
 ### Common Struggles
 
-- Searching a version for a tab it does not have
+> [!WARNING]
+> - Searching a version for a tab it does not have
 
 ---
 
@@ -366,8 +457,9 @@ For each exercise I picked the tab that matched the object asked about: host for
 
 `Windows - Windows NT 4`
 
-**Explanation:**  
-Host fingerprint.
+> [!NOTE]
+> **Explanation:**  
+> Host fingerprint.
 
 ---
 
@@ -375,8 +467,9 @@ Host fingerprint.
 
 `192`
 
-**Explanation:**  
-Session details.
+> [!NOTE]
+> **Explanation:**  
+> Session details.
 
 ---
 
@@ -384,8 +477,9 @@ Session details.
 
 `20769`
 
-**Explanation:**  
-Session details.
+> [!NOTE]
+> **Explanation:**  
+> Session details.
 
 ---
 
@@ -393,8 +487,9 @@ Session details.
 
 `2AD77400`
 
-**Explanation:**  
-Frames view.
+> [!NOTE]
+> **Explanation:**  
+> Frames view.
 
 ---
 
@@ -402,8 +497,9 @@ Frames view.
 
 `2`
 
-**Explanation:**  
-Parameters view.
+> [!NOTE]
+> **Explanation:**  
+> Parameters view.
 
 ---
 
@@ -411,8 +507,9 @@ Parameters view.
 
 `ASIX`
 
-**Explanation:**  
-Found in case2.
+> [!NOTE]
+> **Explanation:**  
+> Found in case2.
 
 ---
 
@@ -420,8 +517,9 @@ Found in case2.
 
 `Lumia 535`
 
-**Explanation:**  
-From image details.
+> [!NOTE]
+> **Explanation:**  
+> From image details.
 
 ---
 
@@ -429,8 +527,9 @@ From image details.
 
 `50.22.95.9`
 
-**Explanation:**  
-Images tab.
+> [!NOTE]
+> **Explanation:**  
+> Images tab.
 
 ---
 
@@ -438,8 +537,9 @@ Images tab.
 
 `spring2015`
 
-**Explanation:**  
-Credentials tab.
+> [!NOTE]
+> **Explanation:**  
+> Credentials tab.
 
 ---
 
@@ -447,20 +547,23 @@ Credentials tab.
 
 `pop.gmx.com`
 
-**Explanation:**  
-DNS tab.
+> [!NOTE]
+> **Explanation:**  
+> DNS tab.
 
 ---
 
 ### Common Struggles
 
-- Loading huge captures and waiting
-- Using the wrong version for the question
+> [!WARNING]
+> - Loading huge captures and waiting
+> - Using the wrong version for the question
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Knowing which tab holds what is most of the skill
 
 ---
@@ -485,13 +588,15 @@ It complements packet analysis and does not replace it.
 
 ### Insight
 
+> [!TIP]
 > Two views of one capture catch more than one
 
 ---
 
 ### Common Struggles
 
-- Reporting extracted data without confirming it in packets
+> [!WARNING]
+> - Reporting extracted data without confirming it in packets
 
 ---
 
@@ -520,5 +625,6 @@ It surfaces low hanging fruit in minutes.
 
 ### From a SOC / DFIR POV
 
-- Extracted files and credentials are sensitive evidence
-- Cleartext passwords show which accounts need a reset
+> [!IMPORTANT]
+> - Extracted files and credentials are sensitive evidence
+> - Cleartext passwords show which accounts need a reset

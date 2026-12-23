@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-01-introduction-to-security-engineering-04-identity-and-access-management.svg" alt="Identity and Access Management banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Identity and Access Management
 
 **Path:** Security Engineer  
 **Module Type:** Concept (IAAA and Access Control)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/iaaaidm"><img src="https://cdn-images.tryhackme.com/room-icons/81b9e0e4d6507342d44ef87af5e3d480.png" width="110" alt="Identity and Access Management room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/iaaaidm"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -50,6 +66,63 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Identification")
+    n1("Authentication")
+    n2("Authorisation")
+    n3("Accountability")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Identity and Access Management))
+    Introduction
+      Objectives
+    IAAA Model
+      Four pillars
+    Identification
+      Claiming an identity
+    Authentication
+      Factors and MFA
+    Authorisation and Access Control
+      Deciding and enforcing
+    Accountability and Logging
+      Audit trails and SIEM
+    Identity Management
+      IdM and IAM
+    Attacks Against Authentication
+      Replay
+    Access Control Models
+      DAC, RBAC, MAC
+    Single Sign-On
+      One set of credentials
+    Scenarios
+      Exercise
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -81,20 +154,23 @@ The room answers five questions: how users are told apart, how they prove who th
 
 `Security Principles`
 
-**Explanation:**  
-Listed under the prerequisites.
+> [!NOTE]
+> **Explanation:**  
+> Listed under the prerequisites.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Identity is the control point once networks are open
 
 ---
 
 ### Common Struggles
 
-- Treating IAM as only passwords
+> [!WARNING]
+> - Treating IAM as only passwords
 
 ---
 
@@ -137,8 +213,9 @@ All four support confidentiality, integrity and availability, and each depends o
 
 `Authorisation`
 
-**Explanation:**  
-Granting specific permissions is authorisation.
+> [!NOTE]
+> **Explanation:**  
+> Granting specific permissions is authorisation.
 
 ---
 
@@ -146,8 +223,9 @@ Granting specific permissions is authorisation.
 
 `Identification`
 
-**Explanation:**  
-A username states who you claim to be.
+> [!NOTE]
+> **Explanation:**  
+> A username states who you claim to be.
 
 ---
 
@@ -155,20 +233,23 @@ A username states who you claim to be.
 
 `Accountability`
 
-**Explanation:**  
-Permission cannot stop an unnecessary change, so logging is what lets it be traced to someone.
+> [!NOTE]
+> **Explanation:**  
+> Permission cannot stop an unnecessary change, so logging is what lets it be traced to someone.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Each step depends on the one before
 
 ---
 
 ### Common Struggles
 
-- Mixing authentication with authorisation
+> [!WARNING]
+> - Mixing authentication with authorisation
 
 ---
 
@@ -199,8 +280,9 @@ Any value unique in that environment can identify someone: a username, national 
 
 `3`
 
-**Explanation:**  
-Many people share a birth year, so it is not unique.
+> [!NOTE]
+> **Explanation:**  
+> Many people share a birth year, so it is not unique.
 
 ---
 
@@ -208,20 +290,23 @@ Many people share a birth year, so it is not unique.
 
 `2`
 
-**Explanation:**  
-The same street number exists on many streets.
+> [!NOTE]
+> **Explanation:**  
+> The same street number exists on many streets.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A claim proves nothing until it is checked
 
 ---
 
 ### Common Struggles
 
-- Using shared identifiers that destroy accountability
+> [!WARNING]
+> - Using shared identifiers that destroy accountability
 
 ---
 
@@ -270,8 +355,9 @@ A drawn phone pattern is still something you know. Biometrics are convenient and
 
 `1`
 
-**Explanation:**  
-The password is something you know.
+> [!NOTE]
+> **Explanation:**  
+> The password is something you know.
 
 ---
 
@@ -279,8 +365,9 @@ The password is something you know.
 
 `4`
 
-**Explanation:**  
-Password (know) plus the phone receiving the code (have).
+> [!NOTE]
+> **Explanation:**  
+> Password (know) plus the phone receiving the code (have).
 
 ---
 
@@ -288,8 +375,9 @@ Password (know) plus the phone receiving the code (have).
 
 `1`
 
-**Explanation:**  
-Only a memorised number is needed.
+> [!NOTE]
+> **Explanation:**  
+> Only a memorised number is needed.
 
 ---
 
@@ -297,20 +385,23 @@ Only a memorised number is needed.
 
 `4`
 
-**Explanation:**  
-Card (have) and PIN (know).
+> [!NOTE]
+> **Explanation:**  
+> Card (have) and PIN (know).
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Two passwords are still one factor
 
 ---
 
 ### Common Struggles
 
-- Counting two of the same type as MFA
+> [!WARNING]
+> - Counting two of the same type as MFA
 
 ---
 
@@ -343,8 +434,9 @@ Answer options: 1 Authorisation, 2 Access control.
 
 `1`
 
-**Explanation:**  
-It states what should be allowed.
+> [!NOTE]
+> **Explanation:**  
+> It states what should be allowed.
 
 ---
 
@@ -352,8 +444,9 @@ It states what should be allowed.
 
 `2`
 
-**Explanation:**  
-The mechanism that blocks writes is access control.
+> [!NOTE]
+> **Explanation:**  
+> The mechanism that blocks writes is access control.
 
 ---
 
@@ -361,20 +454,23 @@ The mechanism that blocks writes is access control.
 
 `1`
 
-**Explanation:**  
-It is a decision about permissions, not yet their enforcement.
+> [!NOTE]
+> **Explanation:**  
+> It is a decision about permissions, not yet their enforcement.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Give the least that does the job
 
 ---
 
 ### Common Struggles
 
-- Letting permissions accumulate
+> [!WARNING]
+> - Letting permissions accumulate
 
 ---
 
@@ -408,13 +504,15 @@ Logs are best stored centrally, where the person being logged cannot quietly edi
 
 ### Insight
 
+> [!TIP]
 > Shared accounts remove accountability even when logging is perfect
 
 ---
 
 ### Common Struggles
 
-- Collecting logs that nobody can search or protect
+> [!WARNING]
+> - Collecting logs that nobody can search or protect
 
 ---
 
@@ -452,8 +550,9 @@ The two terms are often used interchangeably.
 
 `Identity Management`
 
-**Explanation:**  
-The narrower of the two terms.
+> [!NOTE]
+> **Explanation:**  
+> The narrower of the two terms.
 
 ---
 
@@ -461,20 +560,23 @@ The narrower of the two terms.
 
 `Identity and Access Management`
 
-**Explanation:**  
-Adds access decisions and governance to identity management.
+> [!NOTE]
+> **Explanation:**  
+> Adds access decisions and governance to identity management.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Removing access matters as much as granting it
 
 ---
 
 ### Common Struggles
 
-- Leaving accounts of people who have left
+> [!WARNING]
+> - Leaving accounts of people who have left
 
 ---
 
@@ -519,20 +621,23 @@ The lesson is to use established, peer reviewed protocols.
 
 `Replay Attack`
 
-**Explanation:**  
-Valid data is captured and replayed without ever learning the password.
+> [!NOTE]
+> **Explanation:**  
+> Valid data is captured and replayed without ever learning the password.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Fresh values such as nonces and timestamps defeat replay
 
 ---
 
 ### Common Struggles
 
-- Assuming encrypted credentials cannot be replayed
+> [!WARNING]
+> - Assuming encrypted credentials cannot be replayed
 
 ---
 
@@ -573,8 +678,9 @@ On Linux, **AppArmor** (shipped with Debian and Ubuntu) and **SELinux** (standar
 
 `2`
 
-**Explanation:**  
-Access follows the department role.
+> [!NOTE]
+> **Explanation:**  
+> Access follows the department role.
 
 ---
 
@@ -582,20 +688,23 @@ Access follows the department role.
 
 `1`
 
-**Explanation:**  
-The owner picked who can see it.
+> [!NOTE]
+> **Explanation:**  
+> The owner picked who can see it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Roles scale better than individual grants
 
 ---
 
 ### Common Struggles
 
-- Confusing role based with rule based access
+> [!WARNING]
+> - Confusing role based with rule based access
 
 ---
 
@@ -635,8 +744,9 @@ The same point cuts the other way: that one account is worth much more to an att
 
 `Single Sign-On`
 
-**Explanation:**  
-One sign-in covers many services.
+> [!NOTE]
+> **Explanation:**  
+> One sign-in covers many services.
 
 ---
 
@@ -644,8 +754,9 @@ One sign-in covers many services.
 
 `Yea`
 
-**Explanation:**  
-MFA is enforced at the single login point.
+> [!NOTE]
+> **Explanation:**  
+> MFA is enforced at the single login point.
 
 ---
 
@@ -653,8 +764,9 @@ MFA is enforced at the single login point.
 
 `Nay`
 
-**Explanation:**  
-Removing that burden is the point of SSO.
+> [!NOTE]
+> **Explanation:**  
+> Removing that burden is the point of SSO.
 
 ---
 
@@ -662,8 +774,9 @@ Removing that burden is the point of SSO.
 
 `Yea`
 
-**Explanation:**  
-That is the definition.
+> [!NOTE]
+> **Explanation:**  
+> That is the definition.
 
 ---
 
@@ -671,20 +784,23 @@ That is the definition.
 
 `Yea`
 
-**Explanation:**  
-Only the SSO credential.
+> [!NOTE]
+> **Explanation:**  
+> Only the SSO credential.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > SSO improves control and also concentrates risk
 
 ---
 
 ### Common Struggles
 
-- Not protecting the SSO account with MFA
+> [!WARNING]
+> - Not protecting the SSO account with MFA
 
 ---
 
@@ -721,22 +837,25 @@ Identification is the claim, authentication the proof, authorisation the decisio
 
 `{THM_ACCESS_CONTROL}`
 
-**Explanation:**  
-Awarded for matching the scenarios correctly.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for matching the scenarios correctly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > SSO makes one login convenient and also makes that one account very valuable
 
 ---
 
 ### Common Struggles
 
-- Mixing up authorisation and access control
-- Counting two passwords as MFA
-- Confusing DAC with RBAC when a group is given access by an owner
+> [!WARNING]
+> - Mixing up authorisation and access control
+> - Counting two passwords as MFA
+> - Confusing DAC with RBAC when a group is given access by an owner
 
 ---
 
@@ -768,6 +887,7 @@ The useful habit is to ask which of the stages failed, because each has a differ
 
 ### From a SOC / DFIR POV
 
-- An SSO account compromise needs its sessions and downstream access reviewed, not only a password reset
-- Shared accounts destroy accountability during an investigation
-- Keep authentication logs off the host that produced them
+> [!IMPORTANT]
+> - An SSO account compromise needs its sessions and downstream access reviewed, not only a password reset
+> - Shared accounts destroy accountability during an investigation
+> - Keep authentication logs off the host that produced them

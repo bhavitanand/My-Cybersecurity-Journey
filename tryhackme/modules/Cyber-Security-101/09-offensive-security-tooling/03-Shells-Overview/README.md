@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-09-offensive-security-tooling-03-shells-overview.svg" alt="Shells Overview banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Shells Overview
 
 **Path:** Offensive Security Tooling  
 **Module Type:** Concept + Hands-on (Post-Exploitation)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/shellsoverview"><img src="https://cdn-images.tryhackme.com/room-icons/shellsoverview-1785241452680.png" width="110" alt="Shells Overview room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/shellsoverview"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,57 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Command execution")
+    n1("Reverse shell: target calls you")
+    n2("Bind shell: you connect in")
+    n3("Web shell via upload")
+    n0 --> n1
+    n0 --> n2
+    n0 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c5
+    class n2 c5
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Shells Overview))
+    Introduction
+      Context & objectives
+    Shell Overview
+      Fundamentals
+    Reverse Shell
+      Outbound connection
+    Bind Shell
+      Inbound connection
+    Listeners
+      Receiving shells
+    Payloads
+      Shell generation
+    Web Shell
+      Web-based execution
+    Practical
+      Exploitation
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -70,14 +137,16 @@ Understand role of shells in attacks.
 
 ### Insight
 
+> [!TIP]
 > Exploit gets access, shell gives control
 
 ---
 
 ### Common Struggles
 
-- Confusing shell vs exploit  
-- Not understanding attack chain  
+> [!WARNING]
+> - Confusing shell vs exploit  
+> - Not understanding attack chain  
 
 ---
 
@@ -89,8 +158,9 @@ Understand role of shells in attacks.
 
 `Shell`  
 
-**Explanation:**  
-Interface used to execute commands.
+> [!NOTE]
+> **Explanation:**  
+> Interface used to execute commands.
 
 ---
 
@@ -98,8 +168,9 @@ Interface used to execute commands.
 
 `Pivoting`  
 
-**Explanation:**  
-Using one machine to move laterally.
+> [!NOTE]
+> **Explanation:**  
+> Using one machine to move laterally.
 
 ---
 
@@ -107,24 +178,27 @@ Using one machine to move laterally.
 
 `Privilege Escalation`  
 
-**Explanation:**  
-Gaining higher-level access.
+> [!NOTE]
+> **Explanation:**  
+> Gaining higher-level access.
 
 ---
 
 ### Key Insight
 
-- Shell enables:
-  - Persistence  
-  - Data exfiltration  
-  - Lateral movement  
+> [!TIP]
+> - Shell enables:
+>   - Persistence  
+>   - Data exfiltration  
+>   - Lateral movement  
 
 ---
 
 ### Common Struggles
 
-- Not linking shell → post-exploitation  
-- Ignoring attacker workflow  
+> [!WARNING]
+> - Not linking shell → post-exploitation  
+> - Ignoring attacker workflow  
 
 ---
 
@@ -149,8 +223,9 @@ nc -lvnp 443
 
 `Reverse Shell`  
 
-**Explanation:**  
-Connection initiated by victim.
+> [!NOTE]
+> **Explanation:**  
+> Connection initiated by victim.
 
 ---
 
@@ -158,22 +233,25 @@ Connection initiated by victim.
 
 `Netcat`  
 
-**Explanation:**  
-Used to receive shell connection.
+> [!NOTE]
+> **Explanation:**  
+> Used to receive shell connection.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Most common shell in real-world attacks :contentReference[oaicite:0]{index=0}  
 
 ---
 
 ### Common Struggles
 
-- Forgetting listener first  
-- Wrong IP/port  
-- Firewall issues  
+> [!WARNING]
+> - Forgetting listener first  
+> - Wrong IP/port  
+> - Firewall issues  
 
 ---
 
@@ -204,8 +282,9 @@ nc target_ip 8080
 
 `Bind Shell`  
 
-**Explanation:**  
-Target waits for attacker connection.
+> [!NOTE]
+> **Explanation:**  
+> Target waits for attacker connection.
 
 ---
 
@@ -213,21 +292,24 @@ Target waits for attacker connection.
 
 `1024`  
 
-**Explanation:**  
-Privileged ports require elevated access.
+> [!NOTE]
+> **Explanation:**  
+> Privileged ports require elevated access.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Less stealthy than reverse shells
 
 ---
 
 ### Common Struggles
 
-- Port blocked externally  
-- Detection risk ignored  
+> [!WARNING]
+> - Port blocked externally  
+> - Detection risk ignored  
 
 ---
 
@@ -248,8 +330,9 @@ Privileged ports require elevated access.
 
 `socat`  
 
-**Explanation:**  
-Creates flexible network connections.
+> [!NOTE]
+> **Explanation:**  
+> Creates flexible network connections.
 
 ---
 
@@ -257,8 +340,9 @@ Creates flexible network connections.
 
 `rlwrap`  
 
-**Explanation:**  
-Adds history + arrow key support.
+> [!NOTE]
+> **Explanation:**  
+> Adds history + arrow key support.
 
 ---
 
@@ -266,21 +350,24 @@ Adds history + arrow key support.
 
 `ncat`  
 
-**Explanation:**  
-Supports SSL + advanced features.
+> [!NOTE]
+> **Explanation:**  
+> Supports SSL + advanced features.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Listener quality = shell usability
 
 ---
 
 ### Common Struggles
 
-- Using raw nc without stabilization  
-- Poor shell interaction  
+> [!WARNING]
+> - Using raw nc without stabilization  
+> - Poor shell interaction  
 
 ---
 
@@ -298,8 +385,9 @@ Supports SSL + advanced features.
 
 `subprocess`  
 
-**Explanation:**  
-Executes system commands.
+> [!NOTE]
+> **Explanation:**  
+> Executes system commands.
 
 ---
 
@@ -307,8 +395,9 @@ Executes system commands.
 
 `PHP`  
 
-**Explanation:**  
-Executes commands on web servers.
+> [!NOTE]
+> **Explanation:**  
+> Executes commands on web servers.
 
 ---
 
@@ -316,24 +405,27 @@ Executes commands on web servers.
 
 `Python`  
 
-**Explanation:**  
-Creates reverse shell connections.
+> [!NOTE]
+> **Explanation:**  
+> Creates reverse shell connections.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Payload depends on:
-- OS  
-- Language support  
-- Access method  
+> - OS  
+> - Language support  
+> - Access method  
 
 ---
 
 ### Common Struggles
 
-- Using wrong payload for environment  
-- Syntax errors  
+> [!WARNING]
+> - Using wrong payload for environment  
+> - Syntax errors  
 
 ---
 
@@ -358,8 +450,9 @@ shell.php?cmd=whoami
 
 `Unrestricted File Upload`  
 
-**Explanation:**  
-Allows malicious file upload.
+> [!NOTE]
+> **Explanation:**  
+> Allows malicious file upload.
 
 ---
 
@@ -367,21 +460,24 @@ Allows malicious file upload.
 
 `Web Shell`  
 
-**Explanation:**  
-Provides remote command execution.
+> [!NOTE]
+> **Explanation:**  
+> Provides remote command execution.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Web shells = stealthy persistence
 
 ---
 
 ### Common Struggles
 
-- Not understanding execution flow  
-- Missing upload vulnerabilities  
+> [!WARNING]
+> - Not understanding execution flow  
+> - Missing upload vulnerabilities  
 
 ---
 
@@ -393,8 +489,9 @@ Provides remote command execution.
 
 `THM{0f28b3e1b00becf15d01a1151baf10fd713bc625}`  
 
-**Explanation:**  
-Exploited command injection → gained shell.
+> [!NOTE]
+> **Explanation:**  
+> Exploited command injection → gained shell.
 
 ---
 
@@ -402,22 +499,25 @@ Exploited command injection → gained shell.
 
 `THM{202bb14ed12120b31300cfbbbdd35998786b44e5}`  
 
-**Explanation:**  
-Uploaded web shell → executed commands.
+> [!NOTE]
+> **Explanation:**  
+> Uploaded web shell → executed commands.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Multiple paths → same outcome (shell access)
 
 ---
 
 ### Common Struggles
 
-- Not chaining vulnerability → shell  
-- Payload mistakes  
-- Missing execution context  
+> [!WARNING]
+> - Not chaining vulnerability → shell  
+> - Payload mistakes  
+> - Missing execution context  
 
 ---
 

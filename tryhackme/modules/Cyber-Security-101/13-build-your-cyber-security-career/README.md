@@ -1,6 +1,20 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-modules-cyber-security-101-13-build-your-cyber-security-career.svg" alt="Build Your Cyber Security Career — Module Writeup banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # Build Your Cyber Security Career — Module Writeup
 
 This module establishes the **theoretical foundation of cybersecurity** and connects it to **real-world SOC, DFIR, and organizational security practices**.
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/careersincybersnwtz"><img src="https://cdn-images.tryhackme.com/room-icons/8e875a7b45d0b70c5f7f6f8adbbf2794c0bfcd4858fa3bf4481dfffe4da7b56e.5de96d9ca744773ea7ef8c00-1782818141370" width="56" alt="Careers in Cyber" title="Careers in Cyber"></a>
+  <a href="https://tryhackme.com/room/securityprinciples"><img src="https://cdn-images.tryhackme.com/room-icons/securityprinciples-1785241452480.png" width="56" alt="Security Principles" title="Security Principles"></a>
+  <a href="https://tryhackme.com/room/training"><img src="https://cdn-images.tryhackme.com/room-icons/training-1785241453838.png" width="56" alt="Training Impact on Teams" title="Training Impact on Teams"></a>
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -100,10 +114,11 @@ Every alert, incident, or investigation maps back to:
 
 ## Key Insight
 
-Security concepts are **not theory** — they are:
-- Detection logic
-- Incident classification
-- Investigation mindset
+> [!TIP]
+> Security concepts are **not theory** — they are:
+> - Detection logic
+> - Incident classification
+> - Investigation mindset
 
 ---
 
@@ -152,12 +167,13 @@ Useful to understand attacker mindset, not your core path.
 
 ## Key Insight
 
-- Blue Team roles are **investigation-heavy**
-- Strong overlap with:
-  - Logs
-  - Memory
-  - Network traffic
-- This directly aligns with your **CTF + FlareVM work**
+> [!TIP]
+> - Blue Team roles are **investigation-heavy**
+> - Strong overlap with:
+>   - Logs
+>   - Memory
+>   - Network traffic
+> - This directly aligns with your **CTF + FlareVM work**
 
 ---
 
@@ -203,10 +219,11 @@ Translation:
 
 ## Key Insight
 
-Training =  
-- Better detection  
-- Better response  
-- Better hiring decisions  
+> [!TIP]
+> Training =  
+> - Better detection  
+> - Better response  
+> - Better hiring decisions  
 
 ---
 

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-02-threats-and-risks-02-threat-modelling.svg" alt="Threat Modelling banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Threat Modelling
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (ATT&CK, DREAD, STRIDE, PASTA)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/threatmodelling"><img src="https://cdn-images.tryhackme.com/room-icons/46ad1a67e52a27e679bc0b65f9d6ed8c.png" width="110" alt="Threat Modelling room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/threatmodelling"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,59 @@ It covers:
 - Collaboration between security, development, IT, GRC and the business
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Identify assets")
+    n1("Identify threats")
+    n2("Map techniques")
+    n3("Score")
+    n4("Mitigate")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n0
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Threat Modelling))
+    Introduction
+      Objectives
+    Threat Modelling Overview
+      Process, teams, attack trees
+    Modelling with MITRE ATT&CK
+      Tactics and techniques
+    Mapping with ATT&CK Navigator
+      Layers and filters
+    DREAD Framework
+      Scoring
+    STRIDE Framework
+      Threat categories
+    PASTA Framework
+      Risk-centric process
+    Conclusion
+      Framework comparison
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -107,8 +176,9 @@ Threat modelling is a systematic way to identify, prioritise and address threats
 
 `vulnerability`
 
-**Explanation:**  
-The threat is what uses it; the weakness itself is the vulnerability.
+> [!NOTE]
+> **Explanation:**  
+> The threat is what uses it; the weakness itself is the vulnerability.
 
 ---
 
@@ -116,8 +186,9 @@ The threat is what uses it; the weakness itself is the vulnerability.
 
 `Asset Identification`
 
-**Explanation:**  
-It is the step that records what exists and how it connects.
+> [!NOTE]
+> **Explanation:**  
+> It is the step that records what exists and how it connects.
 
 ---
 
@@ -125,20 +196,23 @@ It is the step that records what exists and how it connects.
 
 `attack tree`
 
-**Explanation:**  
-It breaks an attacker's goal into smaller actions.
+> [!NOTE]
+> **Explanation:**  
+> It breaks an attacker's goal into smaller actions.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An attack tree shows several routes to one goal
 
 ---
 
 ### Common Struggles
 
-- Mixing up threat, vulnerability and risk
+> [!WARNING]
+> - Mixing up threat, vulnerability and risk
 
 ---
 
@@ -173,8 +247,9 @@ In the process above, a **Map to ATT&CK** step follows "Identify threats", so ea
 
 `T1190`
 
-**Explanation:**  
-The ID shown on the technique page.
+> [!NOTE]
+> **Explanation:**  
+> The ID shown on the technique page.
 
 ---
 
@@ -182,20 +257,23 @@ The ID shown on the technique page.
 
 `Initial Access`
 
-**Explanation:**  
-It is a way of getting into the environment.
+> [!NOTE]
+> **Explanation:**  
+> It is a way of getting into the environment.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Use observed behaviour, not imagined attacks only
 
 ---
 
 ### Common Struggles
 
-- Listing techniques that do not apply to the system
+> [!WARNING]
+> - Listing techniques that do not apply to the system
 
 ---
 
@@ -237,8 +315,9 @@ The **ATT&CK Navigator** is a web tool for making coloured layers of the matrix.
 
 `31`
 
-**Explanation:**  
-Count of techniques selected for the group in the lab's Navigator version.
+> [!NOTE]
+> **Explanation:**  
+> Count of techniques selected for the group in the lab's Navigator version.
 
 ---
 
@@ -246,20 +325,23 @@ Count of techniques selected for the group in the lab's Navigator version.
 
 `13`
 
-**Explanation:**  
-Read from the filtered matrix.
+> [!NOTE]
+> **Explanation:**  
+> Read from the filtered matrix.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A coloured matrix communicates gaps quickly
 
 ---
 
 ### Common Struggles
 
-- Colouring without recording why
+> [!WARNING]
+> - Colouring without recording why
 
 ---
 
@@ -308,8 +390,9 @@ Each is rated from 1 to 10 and the **average** is the rating. It is opinion base
 
 `Damage`
 
-**Explanation:**  
-Damage covers data loss, downtime and reputation.
+> [!NOTE]
+> **Explanation:**  
+> Damage covers data loss, downtime and reputation.
 
 ---
 
@@ -317,8 +400,9 @@ Damage covers data loss, downtime and reputation.
 
 `Discoverability`
 
-**Explanation:**  
-Public knowledge and exposure raise this score.
+> [!NOTE]
+> **Explanation:**  
+> Public knowledge and exposure raise this score.
 
 ---
 
@@ -326,20 +410,23 @@ Public knowledge and exposure raise this score.
 
 `Affected Users`
 
-**Explanation:**  
-It measures reach.
+> [!NOTE]
+> **Explanation:**  
+> It measures reach.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Scores rank threats, though they remain judgements
 
 ---
 
 ### Common Struggles
 
-- Treating a score as a measurement
+> [!WARNING]
+> - Treating a score as a measurement
 
 ---
 
@@ -390,8 +477,9 @@ One scenario can hit several categories: SQL injection involves tampering and in
 
 `CIA Triad`
 
-**Explanation:**  
-STRIDE extends confidentiality, integrity and availability with identity and accountability properties.
+> [!NOTE]
+> **Explanation:**  
+> STRIDE extends confidentiality, integrity and availability with identity and accountability properties.
 
 ---
 
@@ -399,8 +487,9 @@ STRIDE extends confidentiality, integrity and availability with identity and acc
 
 `Confidentiality`
 
-**Explanation:**  
-Data reaches someone who should not see it.
+> [!NOTE]
+> **Explanation:**  
+> Data reaches someone who should not see it.
 
 ---
 
@@ -408,8 +497,9 @@ Data reaches someone who should not see it.
 
 `Tampering`
 
-**Explanation:**  
-Tampering breaks integrity.
+> [!NOTE]
+> **Explanation:**  
+> Tampering breaks integrity.
 
 ---
 
@@ -417,8 +507,9 @@ Tampering breaks integrity.
 
 `Denial of Service`
 
-**Explanation:**  
-Legitimate users can no longer use the system.
+> [!NOTE]
+> **Explanation:**  
+> Legitimate users can no longer use the system.
 
 ---
 
@@ -426,20 +517,23 @@ Legitimate users can no longer use the system.
 
 `THM{m0d3ll1ng_w1th_STR1D3}`
 
-**Explanation:**  
-Shown after completing the payment system scenario.
+> [!NOTE]
+> **Explanation:**  
+> Shown after completing the payment system scenario.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Each STRIDE letter breaks one security property
 
 ---
 
 ### Common Struggles
 
-- Putting one threat in the wrong category
+> [!WARNING]
+> - Putting one threat in the wrong category
 
 ---
 
@@ -488,8 +582,9 @@ Follow a risk-centric, seven-step method.
 
 `Decompose the Application`
 
-**Explanation:**  
-Step 3.
+> [!NOTE]
+> **Explanation:**  
+> Step 3.
 
 ---
 
@@ -497,8 +592,9 @@ Step 3.
 
 `Analyse the Attacks`
 
-**Explanation:**  
-Step 6, often using attack trees.
+> [!NOTE]
+> **Explanation:**  
+> Step 6, often using attack trees.
 
 ---
 
@@ -506,8 +602,9 @@ Step 6, often using attack trees.
 
 `Define the Technical Scope`
 
-**Explanation:**  
-Step 2.
+> [!NOTE]
+> **Explanation:**  
+> Step 2.
 
 ---
 
@@ -515,22 +612,25 @@ Step 2.
 
 `THM{c00k1ng_thr34ts_w_P4ST4}`
 
-**Explanation:**  
-Shown after completing the online banking scenario.
+> [!NOTE]
+> **Explanation:**  
+> Shown after completing the online banking scenario.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A threat model is only useful while it still matches the system, so it has to be revisited
 
 ---
 
 ### Common Struggles
 
-- Choosing between frameworks as if only one could be used
-- Scoring DREAD without written criteria
-- Mixing up the early PASTA steps
+> [!WARNING]
+> - Choosing between frameworks as if only one could be used
+> - Scoring DREAD without written criteria
+> - Mixing up the early PASTA steps
 
 ---
 
@@ -562,6 +662,7 @@ The frameworks answer different questions, and the scenarios showed that choosin
 
 ### From a SOC / DFIR POV
 
-- Mapping detections onto ATT&CK Navigator shows the gaps at a glance
-- Techniques used by groups targeting the sector are a good source of hunting ideas
-- Repudiation threats are really logging requirements
+> [!IMPORTANT]
+> - Mapping detections onto ATT&CK Navigator shows the gaps at a glance
+> - Techniques used by groups targeting the sector are a good source of hunting ideas
+> - Repudiation threats are really logging requirements

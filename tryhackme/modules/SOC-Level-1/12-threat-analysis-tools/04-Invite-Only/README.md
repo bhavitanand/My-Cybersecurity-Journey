@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-12-threat-analysis-tools-04-invite-only.svg" alt="Invite Only banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Invite Only
 
 **Path:** SOC Level 1  
 **Module Type:** Challenge + Practical (Intelligence Pivoting)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/invite-only"><img src="https://cdn-images.tryhackme.com/room-icons/5fc2847e1bbebc03aa89fbf2-1757474827465" width="110" alt="Invite Only room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/invite-only"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -39,6 +55,36 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Flagged hash")
+    n1("Execution parent")
+    n2("Dropped files")
+    n3("Malware family")
+    n4("OSINT report")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -70,8 +116,9 @@ Order of work: identify the file, follow its relations (parents and dropped file
 
 `syshelpers.exe`
 
-**Explanation:**  
-From the hash lookup.
+> [!NOTE]
+> **Explanation:**  
+> From the hash lookup.
 
 ---
 
@@ -79,8 +126,9 @@ From the hash lookup.
 
 `Win32 EXE`
 
-**Explanation:**  
-From the file details.
+> [!NOTE]
+> **Explanation:**  
+> From the file details.
 
 ---
 
@@ -88,8 +136,9 @@ From the file details.
 
 `361GJX7J,installer.exe`
 
-**Explanation:**  
-Found under the file's relations.
+> [!NOTE]
+> **Explanation:**  
+> Found under the file's relations.
 
 ---
 
@@ -97,8 +146,9 @@ Found under the file's relations.
 
 `Aclient.exe`
 
-**Explanation:**  
-From the dropped files relation.
+> [!NOTE]
+> **Explanation:**  
+> From the dropped files relation.
 
 ---
 
@@ -106,8 +156,9 @@ From the dropped files relation.
 
 `searchhost.exe,syshelpers.exe,nat.vbs,runsys.vbs`
 
-**Explanation:**  
-Pivoting on the parent reveals the wider file set.
+> [!NOTE]
+> **Explanation:**  
+> Pivoting on the parent reveals the wider file set.
 
 ---
 
@@ -115,8 +166,9 @@ Pivoting on the parent reveals the wider file set.
 
 `asyncrat`
 
-**Explanation:**  
-Shared family across the related samples.
+> [!NOTE]
+> **Explanation:**  
+> Shared family across the related samples.
 
 ---
 
@@ -124,8 +176,9 @@ Shared family across the related samples.
 
 `From Trust to Threat: Hijacked Discord Invites Used for Multi-Stage Malware Delivery`
 
-**Explanation:**  
-Found by searching the indicators and family.
+> [!NOTE]
+> **Explanation:**  
+> Found by searching the indicators and family.
 
 ---
 
@@ -133,8 +186,9 @@ Found by searching the indicators and family.
 
 `ChromeKatz`
 
-**Explanation:**  
-Named in the report.
+> [!NOTE]
+> **Explanation:**  
+> Named in the report.
 
 ---
 
@@ -142,8 +196,9 @@ Named in the report.
 
 `ClickFix`
 
-**Explanation:**  
-The victim is persuaded to run a command to "fix" a problem.
+> [!NOTE]
+> **Explanation:**  
+> The victim is persuaded to run a command to "fix" a problem.
 
 ---
 
@@ -151,21 +206,24 @@ The victim is persuaded to run a command to "fix" a problem.
 
 `Discord`
 
-**Explanation:**  
-Hijacked invite links led to the attacker's servers.
+> [!NOTE]
+> **Explanation:**  
+> Hijacked invite links led to the attacker's servers.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A link that was once legitimate can later point somewhere hostile
 
 ---
 
 ### Common Struggles
 
-- Losing track of hashes while pivoting
-- Stopping at the tool results without reading the report
+> [!WARNING]
+> - Losing track of hashes while pivoting
+> - Stopping at the tool results without reading the report
 
 ---
 
@@ -192,6 +250,7 @@ Keeping a list of every hash and name made the chain manageable.
 
 ### From a SOC / DFIR POV
 
-- Block the indicators and hunt for each related file
-- Reset browser sessions if cookie theft is possible
-- Warn users about prompts asking them to paste commands
+> [!IMPORTANT]
+> - Block the indicators and hunt for each related file
+> - Reset browser sessions if cookie theft is possible
+> - Warn users about prompts asking them to paste commands

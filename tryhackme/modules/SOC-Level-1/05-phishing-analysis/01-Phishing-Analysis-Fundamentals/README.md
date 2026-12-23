@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-05-phishing-analysis-01-phishing-analysis-fundamentals.svg" alt="Phishing Analysis Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Phishing Analysis Fundamentals
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Email Analysis)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails1tryoe"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735575404083" width="110" alt="Phishing Analysis Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/phishingemails1tryoe"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Sender")
+    n1("SMTP server")
+    n2("Recipient mail server")
+    n3("Inbox via POP3 or IMAP")
+    n4("Headers reveal the path")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n2 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Phishing Analysis Fundamentals))
+    Introduction
+      Room goals
+    The Email Address
+      Structure
+    Email Delivery
+      SMTP, POP3, IMAP
+    Email Headers
+      Metadata
+    Email Body
+      HTML and attachments
+    Types of Phishing
+      Recognition
+    Conclusion
+      BEC
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -72,14 +138,16 @@ Phishing keeps working because it attacks the person and not the system. Firewal
 
 ### Insight
 
+> [!TIP]
 > An email is evidence, so I read it as a file and not as a message addressed to me
 
 ---
 
 ### Common Struggles
 
-- Treating spam and phishing as the same level of risk
-- Judging a mail by how professional it looks
+> [!WARNING]
+> - Treating spam and phishing as the same level of risk
+> - Judging a mail by how professional it looks
 
 ---
 
@@ -116,21 +184,24 @@ The room compares an address to a postal address: the domain is the building and
 
 `tryhatme.com`
 
-**Explanation:**  
-Everything after the `@`.
+> [!NOTE]
+> **Explanation:**  
+> Everything after the `@`.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The part before the `@` is chosen freely, the part after it is what I check
 
 ---
 
 ### Common Struggles
 
-- Reading the username and skipping the domain
-- Missing one letter changes such as `microsof.com`
+> [!WARNING]
+> - Reading the username and skipping the domain
+> - Missing one letter changes such as `microsof.com`
 
 ---
 
@@ -179,8 +250,9 @@ The POP3 and IMAP difference also matters during response: with IMAP a malicious
 
 `SMTP`
 
-**Explanation:**  
-Simple Mail Transfer Protocol handles sending.
+> [!NOTE]
+> **Explanation:**  
+> Simple Mail Transfer Protocol handles sending.
 
 ---
 
@@ -188,8 +260,9 @@ Simple Mail Transfer Protocol handles sending.
 
 `DNS`
 
-**Explanation:**  
-It returns where mail for that domain should go.
+> [!NOTE]
+> **Explanation:**  
+> It returns where mail for that domain should go.
 
 ---
 
@@ -197,21 +270,24 @@ It returns where mail for that domain should go.
 
 `IMAP`
 
-**Explanation:**  
-It syncs across devices.
+> [!NOTE]
+> **Explanation:**  
+> It syncs across devices.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Where the mail is stored decides where I have to go to remove it
 
 ---
 
 ### Common Struggles
 
-- Swapping which protocol sends and which receives
-- Forgetting that DNS is part of delivery
+> [!WARNING]
+> - Swapping which protocol sends and which receives
+> - Forgetting that DNS is part of delivery
 
 ---
 
@@ -253,8 +329,9 @@ A From field can be written to say anything. The value of the raw source is that
 
 `Help protect your budget by protecting your home`
 
-**Explanation:**  
-Read from the Subject header.
+> [!NOTE]
+> **Explanation:**  
+> Read from the Subject header.
 
 ---
 
@@ -262,21 +339,24 @@ Read from the Subject header.
 
 `43.255.56.161`
 
-**Explanation:**  
-Visible only in the message source.
+> [!NOTE]
+> **Explanation:**  
+> Visible only in the message source.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The display name is the easiest thing to fake
 
 ---
 
 ### Common Struggles
 
-- Only reading what Thunderbird renders
-- Not comparing Reply-To with From
+> [!WARNING]
+> - Only reading what Thunderbird renders
+> - Not comparing Reply-To with From
 
 ---
 
@@ -313,8 +393,9 @@ Rendered view and source view are two readings of the same message. The rendered
 
 `application/pdf`
 
-**Explanation:**  
-Read from the attachment's MIME headers.
+> [!NOTE]
+> **Explanation:**  
+> Read from the attachment's MIME headers.
 
 ---
 
@@ -322,8 +403,9 @@ Read from the attachment's MIME headers.
 
 `zmqpalgh.pdf`
 
-**Explanation:**  
-From Content-Disposition.
+> [!NOTE]
+> **Explanation:**  
+> From Content-Disposition.
 
 ---
 
@@ -331,21 +413,24 @@ From Content-Disposition.
 
 `THM{BENIGN_PDF_ATTACHMENT}`
 
-**Explanation:**  
-Found in the rebuilt PDF.
+> [!NOTE]
+> **Explanation:**  
+> Found in the rebuilt PDF.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Base64 hides a file from my eyes, not from my tools
 
 ---
 
 ### Common Struggles
 
-- Copying the base64 block with a header line still attached
-- Opening a rebuilt attachment on a normal machine
+> [!WARNING]
+> - Copying the base64 block with a header line still attached
+> - Opening a rebuilt attachment on a normal machine
 
 ---
 
@@ -399,8 +484,9 @@ Spear phishing and whaling use research about the victim, so they often have few
 
 `Home Depot`
 
-**Explanation:**  
-The message imitates its branding.
+> [!NOTE]
+> **Explanation:**  
+> The message imitates its branding.
 
 ---
 
@@ -408,8 +494,9 @@ The message imitates its branding.
 
 `support@teckbe.com`
 
-**Explanation:**  
-The real address does not belong to the brand.
+> [!NOTE]
+> **Explanation:**  
+> The real address does not belong to the brand.
 
 ---
 
@@ -417,8 +504,9 @@ The real address does not belong to the brand.
 
 `103[.]234[.]236[.]83`
 
-**Explanation:**  
-Taken from the source and defanged.
+> [!NOTE]
+> **Explanation:**  
+> Taken from the source and defanged.
 
 ---
 
@@ -426,21 +514,24 @@ Taken from the source and defanged.
 
 `atlas102.free.mail.gq1.yahoo.com`
 
-**Explanation:**  
-Named at the start of that header.
+> [!NOTE]
+> **Explanation:**  
+> Named at the start of that header.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Urgency is the one sign that survives even when the spelling is perfect
 
 ---
 
 ### Common Struggles
 
-- Relying on bad grammar as the main test
-- Pasting live links into tickets
+> [!WARNING]
+> - Relying on bad grammar as the main test
+> - Pasting live links into tickets
 
 ---
 
@@ -466,20 +557,23 @@ Business Email Compromise is the case where header checks help least. The mail r
 
 `Business Email Compromise`
 
-**Explanation:**  
-It is convincing because the account is genuine.
+> [!NOTE]
+> **Explanation:**  
+> It is convincing because the account is genuine.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A genuine sender does not make a genuine request
 
 ---
 
 ### Common Struggles
 
-- Closing an alert because SPF and the sender look fine
+> [!WARNING]
+> - Closing an alert because SPF and the sender look fine
 
 ---
 
@@ -508,5 +602,6 @@ Reported emails are likely to be a regular part of my alert queue.
 
 ### From a SOC / DFIR POV
 
-- Headers are evidence of where a message really came from
-- Record indicators defanged
+> [!IMPORTANT]
+> - Headers are evidence of where a message really came from
+> - Record indicators defanged

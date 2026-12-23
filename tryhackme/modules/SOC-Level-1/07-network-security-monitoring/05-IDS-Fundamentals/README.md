@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-07-network-security-monitoring-05-ids-fundamentals.svg" alt="IDS Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: IDS Fundamentals
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Detection / Network Security)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/idsfundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/1773417036283-idsfundamentals.png" width="110" alt="IDS Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/idsfundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,49 @@ My earlier notes on this topic are under [Cyber Security 101](../../../Cyber-Sec
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("HIDS on host")
+    n1("Signature or anomaly match")
+    n2("NIDS on wire")
+    n3("Alert")
+    n0 --> n1
+    n2 --> n1
+    n1 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((IDS Fundamentals))
+    What Is an IDS
+      Purpose
+    Types of IDS
+      Classification
+    Snort
+      Modes
+    Snort Usage
+      Rules
+    Practical Lab
+      PCAP
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -74,20 +133,23 @@ A permitted connection can still be malicious. The IDS inspects traffic or host 
 
 `Nay`
 
-**Explanation:**  
-It only notifies.
+> [!NOTE]
+> **Explanation:**  
+> It only notifies.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Allowed is not the same as safe
 
 ---
 
 ### Common Struggles
 
-- Expecting the IDS to block
+> [!WARNING]
+> - Expecting the IDS to block
 
 ---
 
@@ -126,8 +188,9 @@ Signature detection is precise for what it knows and blind to what it does not. 
 
 `Network Intrusion Detection System`
 
-**Explanation:**  
-It monitors all hosts' traffic.
+> [!NOTE]
+> **Explanation:**  
+> It monitors all hosts' traffic.
 
 ---
 
@@ -135,20 +198,23 @@ It monitors all hosts' traffic.
 
 `Hybrid IDS`
 
-**Explanation:**  
-Signature plus anomaly.
+> [!NOTE]
+> **Explanation:**  
+> Signature plus anomaly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Hybrid exists because each method covers the other's weakness
 
 ---
 
 ### Common Struggles
 
-- Confusing placement types with detection types
+> [!WARNING]
+> - Confusing placement types with detection types
 
 ---
 
@@ -183,8 +249,9 @@ Sniffer mode is for looking, logger mode for keeping evidence and NIDS mode for 
 
 `Packet Logging Mode`
 
-**Explanation:**  
-Stored for later analysis.
+> [!NOTE]
+> **Explanation:**  
+> Stored for later analysis.
 
 ---
 
@@ -192,20 +259,23 @@ Stored for later analysis.
 
 `Network Intrusion Detection System Mode`
 
-**Explanation:**  
-Rule based detection.
+> [!NOTE]
+> **Explanation:**  
+> Rule based detection.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The same engine serves monitoring and forensics
 
 ---
 
 ### Common Struggles
 
-- Running a mode without the options it needs
+> [!WARNING]
+> - Running a mode without the options it needs
 
 ---
 
@@ -250,8 +320,9 @@ alert icmp any any -> 192.168.1.0/24 any (msg:"Ping Detected"; sid:1000001; rev:
 
 `/etc/snort`
 
-**Explanation:**  
-Location on the lab machine; Snort 3 installs can differ.
+> [!NOTE]
+> **Explanation:**  
+> Location on the lab machine; Snort 3 installs can differ.
 
 ---
 
@@ -259,8 +330,9 @@ Location on the lab machine; Snort 3 installs can differ.
 
 `rev`
 
-**Explanation:**  
-Increase it when a rule changes.
+> [!NOTE]
+> **Explanation:**  
+> Increase it when a rule changes.
 
 ---
 
@@ -268,8 +340,9 @@ Increase it when a rule changes.
 
 `icmp`
 
-**Explanation:**  
-It detects pings.
+> [!NOTE]
+> **Explanation:**  
+> It detects pings.
 
 ---
 
@@ -277,21 +350,24 @@ It detects pings.
 
 `local.rules`
 
-**Explanation:**  
-For user defined rules.
+> [!NOTE]
+> **Explanation:**  
+> For user defined rules.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Writing a rule shows exactly what the sensor can and cannot see
 
 ---
 
 ### Common Struggles
 
-- Small syntax errors in rules
-- Reusing a SID
+> [!WARNING]
+> - Small syntax errors in rules
+> - Reusing a SID
 
 ---
 
@@ -322,8 +398,9 @@ Console alerts show the message, SID and the source and destination for each mat
 
 `10.11.90.211`
 
-**Explanation:**  
-Source in the SSH alert.
+> [!NOTE]
+> **Explanation:**  
+> Source in the SSH alert.
 
 ---
 
@@ -331,8 +408,9 @@ Source in the SSH alert.
 
 `Ping Detected`
 
-**Explanation:**  
-ICMP rule triggered.
+> [!NOTE]
+> **Explanation:**  
+> ICMP rule triggered.
 
 ---
 
@@ -340,20 +418,23 @@ ICMP rule triggered.
 
 `1000002`
 
-**Explanation:**  
-Shown in the alert.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the alert.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The alert line already holds most of the answer
 
 ---
 
 ### Common Struggles
 
-- Reading the destination when the question asks for the source
+> [!WARNING]
+> - Reading the destination when the question asks for the source
 
 ---
 
@@ -380,4 +461,5 @@ Writing a rule makes clear what an alert really means.
 
 ### From a SOC / DFIR POV
 
-- PCAPs can be re-run with new rules during an investigation
+> [!IMPORTANT]
+> - PCAPs can be re-run with new rules during an investigation

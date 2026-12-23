@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-03-network-and-system-security-04-active-directory-hardening.svg" alt="Active Directory Hardening banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Active Directory Hardening
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (Windows Server 2019)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/activedirectoryhardening"><img src="https://cdn-images.tryhackme.com/room-icons/d434ef148eb66deb7fd91f25a685b9ec.png" width="110" alt="Active Directory Hardening room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/activedirectoryhardening"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,56 @@ It covers:
 - Baselines and auditing
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Domain controller")
+    n1("Group Policy")
+    n2("Signing enforced")
+    n3("Tiered admins")
+    n4("Auditing")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Active Directory Hardening))
+    Introduction
+      Lab setup
+    General AD Concepts
+      Domains and trusts
+    Securing Authentication Methods
+      Group Policy settings
+    Least Privilege Model
+      Accounts, tiers, audits
+    Security Compliance Toolkit
+      Baselines
+    Protecting Against Known Attacks
+      Common techniques
+    Cheat Sheet
+      Summary
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -92,20 +158,23 @@ Trusts can be **one way or two way**, and **transitive** or not. With transitivi
 
 `tryhackme.loc`
 
-**Explanation:**  
-Shown in the AD management console.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the AD management console.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Controlling a domain controller means controlling the domain
 
 ---
 
 ### Common Struggles
 
-- Treating a DC like an ordinary server
+> [!WARNING]
+> - Treating a DC like an ordinary server
 
 ---
 
@@ -150,20 +219,23 @@ Windows can keep both LM and NT hashes for passwords shorter than 15 characters,
 
 `7`
 
-**Explanation:**  
-Shown in the default password policy, below what the room recommends.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the default password policy, below what the room recommends.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Legacy protocols kept for compatibility are common weak points
 
 ---
 
 ### Common Struggles
 
-- Disabling a protocol without checking what uses it
+> [!WARNING]
+> - Disabling a protocol without checking what uses it
 
 ---
 
@@ -208,8 +280,9 @@ Audit accounts for usage, privilege and changes.
 
 `nay`
 
-**Explanation:**  
-Tier 0 is reserved for what controls the domain.
+> [!NOTE]
+> **Explanation:**  
+> Tier 0 is reserved for what controls the domain.
 
 ---
 
@@ -217,20 +290,23 @@ Tier 0 is reserved for what controls the domain.
 
 `nay`
 
-**Explanation:**  
-Give only the access the task needs, for the time it needs.
+> [!NOTE]
+> **Explanation:**  
+> Give only the access the task needs, for the time it needs.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A domain admin logging into a workstation leaves credentials there
 
 ---
 
 ### Common Struggles
 
-- Using one admin account everywhere
+> [!WARNING]
+> - Using one admin account everywhere
 
 ---
 
@@ -261,8 +337,9 @@ The **Microsoft Security Compliance Toolkit** gives ready made **security baseli
 
 `THM{00001}`
 
-**Explanation:**  
-Written inside the script.
+> [!NOTE]
+> **Explanation:**  
+> Written inside the script.
 
 ---
 
@@ -270,20 +347,23 @@ Written inside the script.
 
 `{THM00191}`
 
-**Explanation:**  
-Written inside the script.
+> [!NOTE]
+> **Explanation:**  
+> Written inside the script.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A baseline shows drift that is hard to spot by hand
 
 ---
 
 ### Common Struggles
 
-- Applying a baseline without testing
+> [!WARNING]
+> - Applying a baseline without testing
 
 ---
 
@@ -321,8 +401,9 @@ Know the common routes and their defences.
 
 `yea`
 
-**Explanation:**  
-The ticket is taken away and cracked without further contact with the domain.
+> [!NOTE]
+> **Explanation:**  
+> The ticket is taken away and cracked without further contact with the domain.
 
 ---
 
@@ -330,22 +411,25 @@ The ticket is taken away and cracked without further contact with the domain.
 
 `186`
 
-**Explanation:**  
-Read from the password audit report on the Desktop.
+> [!NOTE]
+> **Explanation:**  
+> Read from the password audit report on the Desktop.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > One shared password across 186 accounts means cracking one cracks them all
 
 ---
 
 ### Common Struggles
 
-- Mixing up SMB signing and encryption
-- Putting ordinary computers in Tier 0
-- Applying baselines without checking for conflicts
+> [!WARNING]
+> - Mixing up SMB signing and encryption
+> - Putting ordinary computers in Tier 0
+> - Applying baselines without checking for conflicts
 
 ---
 
@@ -376,6 +460,7 @@ Most of the hardening is configuration that already exists in Group Policy and j
 
 ### From a SOC / DFIR POV
 
-- Many service ticket requests from one user are worth investigating (event 4769)
-- A Tier 0 account logging on to a workstation should raise an alert
-- Group membership changes need to be monitored
+> [!IMPORTANT]
+> - Many service ticket requests from one user are worth investigating (event 4769)
+> - A Tier 0 account logging on to a workstation should raise an alert
+> - Group membership changes need to be monitored

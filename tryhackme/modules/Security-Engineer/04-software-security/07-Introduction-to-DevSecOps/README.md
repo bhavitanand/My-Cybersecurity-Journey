@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-04-software-security-07-introduction-to-devsecops.svg" alt="Introduction to DevSecOps banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Introduction to DevSecOps
 
 **Path:** Security Engineer  
 **Module Type:** Concept (Culture and History)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/introductiontodevsecops"><img src="https://cdn-images.tryhackme.com/room-icons/00050c31a2b84443dcc58d4513939515.png" width="110" alt="Introduction to DevSecOps room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/introductiontodevsecops"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,60 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Development")
+    n1("CI")
+    n2("Testing")
+    n3("CD")
+    n4("Operations")
+    n5("Security")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n5 --> n0
+    n5 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c1
+    class n1 c2
+    class n2 c3
+    class n3 c4
+    class n4 c5
+    class n5 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Introduction to DevSecOps))
+    Introduction
+      Learning path
+    DevOps A New Hope
+      History
+    The Infinite Loop
+      CI/CD, IaC, orchestration
+    Shifting Left
+      Why earlier is cheaper
+    DevSecOps
+      Value and challenges
+    DevSecOps Culture
+      Building it
+    Exercise
+      Comic scenario
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -72,8 +142,9 @@ Trace the shift from Waterfall through Agile to DevOps.
 
 `agile`
 
-**Explanation:**  
-Agile prizes flexible, self-organising teams.
+> [!NOTE]
+> **Explanation:**  
+> Agile prizes flexible, self-organising teams.
 
 ---
 
@@ -81,8 +152,9 @@ Agile prizes flexible, self-organising teams.
 
 `DevOps`
 
-**Explanation:**  
-Automation and shared visibility are its core.
+> [!NOTE]
+> **Explanation:**  
+> Automation and shared visibility are its core.
 
 ---
 
@@ -90,8 +162,9 @@ Automation and shared visibility are its core.
 
 `waterfall`
 
-**Explanation:**  
-Its rigid handoffs created blame-shifting.
+> [!NOTE]
+> **Explanation:**  
+> Its rigid handoffs created blame-shifting.
 
 ---
 
@@ -99,20 +172,23 @@ Its rigid handoffs created blame-shifting.
 
 `building trust`
 
-**Explanation:**  
-Its philosophy centres on trust between teams.
+> [!NOTE]
+> **Explanation:**  
+> Its philosophy centres on trust between teams.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > DevOps joins building and running
 
 ---
 
 ### Common Struggles
 
-- Treating DevOps as a tool
+> [!WARNING]
+> - Treating DevOps as a tool
 
 ---
 
@@ -158,8 +234,9 @@ DevOps is drawn as an **infinite loop** because the phases keep feeding each oth
 
 `CI/CD`
 
-**Explanation:**  
-It tests on every merge.
+> [!NOTE]
+> **Explanation:**  
+> It tests on every merge.
 
 ---
 
@@ -167,8 +244,9 @@ It tests on every merge.
 
 `Monitoring`
 
-**Explanation:**  
-It watches systems continuously.
+> [!NOTE]
+> **Explanation:**  
+> It watches systems continuously.
 
 ---
 
@@ -176,20 +254,23 @@ It watches systems continuously.
 
 `IaC`
 
-**Explanation:**  
-Infrastructure as Code.
+> [!NOTE]
+> **Explanation:**  
+> Infrastructure as Code.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The loop never finishes, so checks must be automatic
 
 ---
 
 ### Common Struggles
 
-- Automating delivery without monitoring
+> [!WARNING]
+> - Automating delivery without monitoring
 
 ---
 
@@ -220,8 +301,9 @@ Testing only before release causes late-stage rejections, rollbacks and friction
 
 `shift left`
 
-**Explanation:**  
-Security moves toward the start of the process.
+> [!NOTE]
+> **Explanation:**  
+> Security moves toward the start of the process.
 
 ---
 
@@ -229,20 +311,23 @@ Security moves toward the start of the process.
 
 `DevSecOps`
 
-**Explanation:**  
-Security becomes continuous rather than a gate.
+> [!NOTE]
+> **Explanation:**  
+> Security becomes continuous rather than a gate.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Earlier feedback is cheaper feedback
 
 ---
 
 ### Common Struggles
 
-- Handing developers noisy results with no help
+> [!WARNING]
+> - Handing developers noisy results with no help
 
 ---
 
@@ -287,8 +372,9 @@ DevSecOps makes security a **shared, automated responsibility**.
 
 `Security Silos`
 
-**Explanation:**  
-Security becomes a separate, blocking entity.
+> [!NOTE]
+> **Explanation:**  
+> Security becomes a separate, blocking entity.
 
 ---
 
@@ -296,8 +382,9 @@ Security becomes a separate, blocking entity.
 
 `Lack of visibility`
 
-**Explanation:**  
-Teams cannot see what matters most.
+> [!NOTE]
+> **Explanation:**  
+> Teams cannot see what matters most.
 
 ---
 
@@ -305,20 +392,23 @@ Teams cannot see what matters most.
 
 `Stringent Processes`
 
-**Explanation:**  
-Heavy gates slow low-risk work unnecessarily.
+> [!NOTE]
+> **Explanation:**  
+> Heavy gates slow low-risk work unnecessarily.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Security as a separate gate slows everything
 
 ---
 
 ### Common Struggles
 
-- Involving security only at release
+> [!WARNING]
+> - Involving security only at release
 
 ---
 
@@ -354,8 +444,9 @@ Build it on autonomy, visibility and empathy.
 
 `promote autonomy of teams`
 
-**Explanation:**  
-Teams need to act on security themselves.
+> [!NOTE]
+> **Explanation:**  
+> Teams need to act on security themselves.
 
 ---
 
@@ -363,8 +454,9 @@ Teams need to act on security themselves.
 
 `Visibility and Transparency`
 
-**Explanation:**  
-Clear, accessible information builds understanding.
+> [!NOTE]
+> **Explanation:**  
+> Clear, accessible information builds understanding.
 
 ---
 
@@ -372,20 +464,23 @@ Clear, accessible information builds understanding.
 
 `Understanding and Empathy`
 
-**Explanation:**  
-Processes must fit how each team actually works.
+> [!NOTE]
+> **Explanation:**  
+> Processes must fit how each team actually works.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Culture decides whether tools get used
 
 ---
 
 ### Common Struggles
 
-- Buying tools without changing how teams work
+> [!WARNING]
+> - Buying tools without changing how teams work
 
 ---
 
@@ -412,8 +507,9 @@ A static-site exercise matching three short scenarios to Waterfall, Agile and De
 
 `Waterfall`
 
-**Explanation:**  
-One rigid decision, carried through regardless of new results.
+> [!NOTE]
+> **Explanation:**  
+> One rigid decision, carried through regardless of new results.
 
 ---
 
@@ -421,8 +517,9 @@ One rigid decision, carried through regardless of new results.
 
 `Agile`
 
-**Explanation:**  
-A decision changed once risk was reassessed.
+> [!NOTE]
+> **Explanation:**  
+> A decision changed once risk was reassessed.
 
 ---
 
@@ -430,8 +527,9 @@ A decision changed once risk was reassessed.
 
 `DevOps`
 
-**Explanation:**  
-Roles collaborated and adjusted together in real time.
+> [!NOTE]
+> **Explanation:**  
+> Roles collaborated and adjusted together in real time.
 
 ---
 
@@ -439,22 +537,25 @@ Roles collaborated and adjusted together in real time.
 
 `THM{ONE_TWO_THREE}`
 
-**Explanation:**  
-Shown after completing the exercise.
+> [!NOTE]
+> **Explanation:**  
+> Shown after completing the exercise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > DevOps is a culture change enabled by automation, not a toolset bolted onto Waterfall
 
 ---
 
 ### Common Struggles
 
-- Treating DevSecOps as a single tool rather than a culture shift
-- Letting security stay a separate, blocking team
-- Applying the same heavy process to every change regardless of risk
+> [!WARNING]
+> - Treating DevSecOps as a single tool rather than a culture shift
+> - Letting security stay a separate, blocking team
+> - Applying the same heavy process to every change regardless of risk
 
 ---
 
@@ -483,6 +584,7 @@ The comic exercise made the difference between the three models obvious: who dec
 
 ### From a SOC / DFIR POV
 
-- Security findings need to reach the owning team directly, not sit in a separate queue
-- A sandbox environment is the right place to test anything uncertain
-- CI/CD pipelines are themselves part of the attack surface to monitor
+> [!IMPORTANT]
+> - Security findings need to reach the owning team directly, not sit in a separate queue
+> - A sandbox environment is the right place to test anything uncertain
+> - CI/CD pipelines are themselves part of the attack surface to monitor

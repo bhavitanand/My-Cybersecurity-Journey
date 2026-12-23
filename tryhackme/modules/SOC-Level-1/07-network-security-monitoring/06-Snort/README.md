@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-07-network-security-monitoring-06-snort.svg" alt="Snort banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Snort
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (IDS/IPS Tooling)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/snort"><img src="https://cdn-images.tryhackme.com/room-icons/232979a675e1dd0f567ea004d1996e84.png" width="110" alt="Snort room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/snort"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,61 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Packet")
+    n1("Snort rules")
+    n2("Alert mode")
+    n3("Drop inline as NIPS")
+    n0 --> n1
+    n1 --> n2
+    n1 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c5
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Snort))
+    Introduction
+      Snort
+    Interactive Material and VM
+      Setup
+    IDS/IPS
+      Types
+    First Interaction
+      Version and config test
+    Sniffer Mode
+      Viewing
+    Packet Logger Mode
+      Saving
+    IDS/IPS Mode
+      Alerting
+    PCAP Investigation
+      Offline analysis
+    Rule Structure
+      Writing rules
+    Operation Logic
+      Components
+    Conclusion
+      Good practice
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -83,20 +154,23 @@ The generator creates traffic so Snort has something to observe in live modes.
 
 `Too Easy!`
 
-**Explanation:**  
-Confirms the exercise folder works.
+> [!NOTE]
+> **Explanation:**  
+> Confirms the exercise folder works.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Without traffic a working rule looks broken
 
 ---
 
 ### Common Struggles
 
-- Forgetting to start the generator
+> [!WARNING]
+> - Forgetting to start the generator
 
 ---
 
@@ -132,8 +206,9 @@ Snort can run as either: it detects when watching a copy of the traffic and can 
 
 `HIPS`
 
-**Explanation:**  
-Host prevention.
+> [!NOTE]
+> **Explanation:**  
+> Host prevention.
 
 ---
 
@@ -141,8 +216,9 @@ Host prevention.
 
 `NIDS`
 
-**Explanation:**  
-Network detection.
+> [!NOTE]
+> **Explanation:**  
+> Network detection.
 
 ---
 
@@ -150,8 +226,9 @@ Network detection.
 
 `HIDS`
 
-**Explanation:**  
-Host detection.
+> [!NOTE]
+> **Explanation:**  
+> Host detection.
 
 ---
 
@@ -159,8 +236,9 @@ Host detection.
 
 `NIPS`
 
-**Explanation:**  
-Network prevention.
+> [!NOTE]
+> **Explanation:**  
+> Network prevention.
 
 ---
 
@@ -168,8 +246,9 @@ Network prevention.
 
 `NBA`
 
-**Explanation:**  
-Network Behaviour Analysis.
+> [!NOTE]
+> **Explanation:**  
+> Network Behaviour Analysis.
 
 ---
 
@@ -177,8 +256,9 @@ Network Behaviour Analysis.
 
 `full-blown`
 
-**Explanation:**  
-Wording from the official description.
+> [!NOTE]
+> **Explanation:**  
+> Wording from the official description.
 
 ---
 
@@ -186,20 +266,23 @@ Wording from the official description.
 
 `baselining`
 
-**Explanation:**  
-Learning what normal looks like.
+> [!NOTE]
+> **Explanation:**  
+> Learning what normal looks like.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Blocking raises the cost of a false positive
 
 ---
 
 ### Common Struggles
 
-- Mixing up the host and network versions
+> [!WARNING]
+> - Mixing up the host and network versions
 
 ---
 
@@ -233,8 +316,9 @@ sudo snort -c /etc/snort/snort.conf -T
 
 `149`
 
-**Explanation:**  
-From `snort -V`.
+> [!NOTE]
+> **Explanation:**  
+> From `snort -V`.
 
 ---
 
@@ -242,8 +326,9 @@ From `snort -V`.
 
 `4151`
 
-**Explanation:**  
-From the test output.
+> [!NOTE]
+> **Explanation:**  
+> From the test output.
 
 ---
 
@@ -251,20 +336,23 @@ From the test output.
 
 `1`
 
-**Explanation:**  
-From the test output.
+> [!NOTE]
+> **Explanation:**  
+> From the test output.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Test mode is the cheapest way to catch a mistake
 
 ---
 
 ### Common Struggles
 
-- Editing rules and running without testing
+> [!WARNING]
+> - Editing rules and running without testing
 
 ---
 
@@ -309,8 +397,9 @@ Binary logs can be read back with `-r` and narrowed with a BPF filter.
 
 `3009`
 
-**Explanation:**  
-From the ASCII logs.
+> [!NOTE]
+> **Explanation:**  
+> From the ASCII logs.
 
 ---
 
@@ -318,7 +407,8 @@ From the ASCII logs.
 
 `49313`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `snort -r snort.log.1640048004 -n 10`.
 
 ---
@@ -327,8 +417,9 @@ From the ASCII logs.
 
 `http://www.ethereal.com/development.html`
 
-**Explanation:**  
-In the payload.
+> [!NOTE]
+> **Explanation:**  
+> In the payload.
 
 ---
 
@@ -336,8 +427,9 @@ In the payload.
 
 `0x38AFFFF3`
 
-**Explanation:**  
-TCP header.
+> [!NOTE]
+> **Explanation:**  
+> TCP header.
 
 ---
 
@@ -345,20 +437,23 @@ TCP header.
 
 `41`
 
-**Explanation:**  
-Read with a port filter.
+> [!NOTE]
+> **Explanation:**  
+> Read with a port filter.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A saved log can be re-read many ways
 
 ---
 
 ### Common Struggles
 
-- Not noticing log file ownership
+> [!WARNING]
+> - Not noticing log file ownership
 
 ---
 
@@ -403,20 +498,23 @@ alert icmp any any <> any any (msg: "ICMP Packet Found"; sid: 100001; rev:1;)
 
 `2`
 
-**Explanation:**  
-From the exit summary.
+> [!NOTE]
+> **Explanation:**  
+> From the exit summary.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Pick the output to match whether a person is watching
 
 ---
 
 ### Common Struggles
 
-- Forgetting `-c` and getting no alerts
+> [!WARNING]
+> - Forgetting `-c` and getting no alerts
 
 ---
 
@@ -449,8 +547,9 @@ The summary at the end reports alerts and protocol statistics. Comparing `snort.
 
 `170`
 
-**Explanation:**  
-Summary.
+> [!NOTE]
+> **Explanation:**  
+> Summary.
 
 ---
 
@@ -458,8 +557,9 @@ Summary.
 
 `18`
 
-**Explanation:**  
-Summary.
+> [!NOTE]
+> **Explanation:**  
+> Summary.
 
 ---
 
@@ -467,8 +567,9 @@ Summary.
 
 `3`
 
-**Explanation:**  
-Summary.
+> [!NOTE]
+> **Explanation:**  
+> Summary.
 
 ---
 
@@ -476,8 +577,9 @@ Summary.
 
 `68`
 
-**Explanation:**  
-Different rules, different count.
+> [!NOTE]
+> **Explanation:**  
+> Different rules, different count.
 
 ---
 
@@ -485,8 +587,9 @@ Different rules, different count.
 
 `340`
 
-**Explanation:**  
-Summary.
+> [!NOTE]
+> **Explanation:**  
+> Summary.
 
 ---
 
@@ -494,8 +597,9 @@ Summary.
 
 `82`
 
-**Explanation:**  
-Summary.
+> [!NOTE]
+> **Explanation:**  
+> Summary.
 
 ---
 
@@ -503,20 +607,23 @@ Summary.
 
 `1020`
 
-**Explanation:**  
-Summary.
+> [!NOTE]
+> **Explanation:**  
+> Summary.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > No alerts may only mean no matching rule
 
 ---
 
 ### Common Struggles
 
-- Reading counts from the wrong run
+> [!WARNING]
+> - Reading counts from the wrong run
 
 ---
 
@@ -557,8 +664,9 @@ alert ip any any <> any any (msg:"Same IP"; sameip; sid:1000003; rev:1;)
 
 `TIMESTAMP REQUEST`
 
-**Explanation:**  
-Shown in the alert.
+> [!NOTE]
+> **Explanation:**  
+> Shown in the alert.
 
 ---
 
@@ -566,8 +674,9 @@ Shown in the alert.
 
 `1`
 
-**Explanation:**  
-Flag rule.
+> [!NOTE]
+> **Explanation:**  
+> Flag rule.
 
 ---
 
@@ -575,8 +684,9 @@ Flag rule.
 
 `216`
 
-**Explanation:**  
-Flag rule.
+> [!NOTE]
+> **Explanation:**  
+> Flag rule.
 
 ---
 
@@ -584,7 +694,8 @@ Flag rule.
 
 `7`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `sameip` option.
 
 ---
@@ -593,20 +704,23 @@ Flag rule.
 
 `rev`
 
-**Explanation:**  
-Tracks revisions.
+> [!NOTE]
+> **Explanation:**  
+> Tracks revisions.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Small rules that do one thing are easy to trust
 
 ---
 
 ### Common Struggles
 
-- Using the wrong direction operator
+> [!WARNING]
+> - Using the wrong direction operator
 
 ---
 
@@ -631,13 +745,15 @@ Components: packet decoder, pre-processors, detection engine, logging and alerti
 
 ### Insight
 
+> [!TIP]
 > Knowing the pipeline tells me where a problem can sit
 
 ---
 
 ### Common Struggles
 
-- Changing configuration without a backup
+> [!WARNING]
+> - Changing configuration without a backup
 
 ---
 
@@ -667,5 +783,6 @@ Flags are easier to remember once grouped by mode.
 
 ### From a SOC / DFIR POV
 
-- Replaying PCAPs shows what a new rule would have caught
-- Rule changes should be tracked
+> [!IMPORTANT]
+> - Replaying PCAPs shows what a new rule would have caught
+> - Rule changes should be tracked

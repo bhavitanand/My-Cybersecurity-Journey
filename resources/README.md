@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../assets/banners/resources.svg" alt="Resources banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # Resources
 
 This folder contains a curated list of external resources related to cybersecurity.

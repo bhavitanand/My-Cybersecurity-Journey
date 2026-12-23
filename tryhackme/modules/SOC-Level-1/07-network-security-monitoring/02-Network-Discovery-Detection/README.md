@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-07-network-security-monitoring-02-network-discovery-detection.svg" alt="Network Discovery Detection banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Network Discovery Detection
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Scan Detection)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/networkdiscoverydetection"><img src="https://cdn-images.tryhackme.com/room-icons/61306d87a330ed00419e22e7-1757355846285" width="110" alt="Network Discovery Detection room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/networkdiscoverydetection"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -43,6 +59,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Scanner")
+    n1("Port and host probes")
+    n2("Zeek connection states")
+    n3("Allowlist check")
+    n4("Alert")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Network Discovery Detection))
+    Introduction
+      Room goals
+    Network Discovery
+      Purpose
+    External vs Internal
+      Severity
+    Horizontal vs Vertical
+      Patterns
+    Mechanics of Scanning
+      Techniques
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -73,20 +137,23 @@ Each answer narrows the options: which hosts are alive, which ports answer, whic
 
 `Services`
 
-**Explanation:**  
-Running services and their versions reveal weaknesses.
+> [!NOTE]
+> **Explanation:**  
+> Running services and their versions reveal weaknesses.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Every open service is something an attacker will list
 
 ---
 
 ### Common Struggles
 
-- Not knowing which services should be open
+> [!WARNING]
+> - Not knowing which services should be open
 
 ---
 
@@ -130,8 +197,9 @@ Authorised vulnerability scanners also scan internally, so the source should be 
 
 `log-session-2.csv`
 
-**Explanation:**  
-Its source is a private address.
+> [!NOTE]
+> **Explanation:**  
+> Its source is a private address.
 
 ---
 
@@ -139,8 +207,9 @@ Its source is a private address.
 
 `2276`
 
-**Explanation:**  
-Count of its entries.
+> [!NOTE]
+> **Explanation:**  
+> Count of its entries.
 
 ---
 
@@ -148,20 +217,23 @@ Count of its entries.
 
 `203.0.113.25`
 
-**Explanation:**  
-External source against internal hosts.
+> [!NOTE]
+> **Explanation:**  
+> External source against internal hosts.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Same technique, very different severity
 
 ---
 
 ### Common Struggles
 
-- Escalating every internet scan
+> [!WARNING]
+> - Escalating every internet scan
 
 ---
 
@@ -199,8 +271,9 @@ Horizontal suggests looking for a particular weakness anywhere, vertical suggest
 
 `203.0.113.0/24`
 
-**Explanation:**  
-One port across the range.
+> [!NOTE]
+> **Explanation:**  
+> One port across the range.
 
 ---
 
@@ -208,8 +281,9 @@ One port across the range.
 
 `192.168.230.145`
 
-**Explanation:**  
-Many ports on one host.
+> [!NOTE]
+> **Explanation:**  
+> Many ports on one host.
 
 ---
 
@@ -217,20 +291,23 @@ Many ports on one host.
 
 `80, 445, 3389`
 
-**Explanation:**  
-HTTP, SMB and RDP.
+> [!NOTE]
+> **Explanation:**  
+> HTTP, SMB and RDP.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The shape of the scan hints at the intent
 
 ---
 
 ### Common Struggles
 
-- Mixing up the two names
+> [!WARNING]
+> - Mixing up the two names
 
 ---
 
@@ -272,8 +349,9 @@ Kibana: Discover → All logs → entire time range. `zeek.conn.conn_state` show
 
 `192.168.230.127`
 
-**Explanation:**  
-ICMP to a whole subnet.
+> [!NOTE]
+> **Explanation:**  
+> ICMP to a whole subnet.
 
 ---
 
@@ -281,8 +359,9 @@ ICMP to a whole subnet.
 
 `TCP SYN Scan`
 
-**Explanation:**  
-The connection state shows unfinished handshakes.
+> [!NOTE]
+> **Explanation:**  
+> The connection state shows unfinished handshakes.
 
 ---
 
@@ -290,20 +369,23 @@ The connection state shows unfinished handshakes.
 
 `N`
 
-**Explanation:**  
-No UDP scan pattern in the logs.
+> [!NOTE]
+> **Explanation:**  
+> No UDP scan pattern in the logs.
 
 ---
 
 ### Common Struggles
 
-- Escalating every external scan
-- Ignoring internal scans because "it might be IT"
+> [!WARNING]
+> - Escalating every external scan
+> - Ignoring internal scans because "it might be IT"
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Many unfinished handshakes from one source is a SYN scan
 
 ---
@@ -333,5 +415,6 @@ Direction changes everything about how urgent a scan is.
 
 ### From a SOC / DFIR POV
 
-- Keep a schedule of authorised scans
-- An internal scanner needs root cause analysis, not just a block
+> [!IMPORTANT]
+> - Keep a schedule of authorised scans
+> - An internal scanner needs root cause analysis, not just a block

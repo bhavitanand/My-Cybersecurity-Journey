@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-03-network-and-system-security-02-linux-system-hardening.svg" alt="Linux System Hardening banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Linux System Hardening
 
 **Path:** Security Engineer  
 **Module Type:** Concept + Practical (Linux)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxsystemhardening"><img src="https://cdn-images.tryhackme.com/room-icons/68ab00dd034f022f110e1b2ed098bf7d.png" width="110" alt="Linux System Hardening room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxsystemhardening"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,62 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Physical and boot security")
+    n1("Firewall")
+    n2("SSH keys")
+    n3("Accounts and sudo")
+    n4("Patched software")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Linux System Hardening))
+    Introduction
+      Lab setup
+    Physical Security
+      GRUB password
+    Filesystem Partitioning and Encryption
+      LUKS
+    Firewall
+      netfilter front-ends
+    Remote Access
+      SSH
+    Securing User Accounts
+      sudo and nologin
+    Software and Services
+      Attack surface
+    Update and Upgrade Policies
+      apt, dnf, yum
+    Audit and Log Configuration
+      /var/log
+    Conclusion
+      Change management habits
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -89,8 +161,9 @@ The generated hash goes into the GRUB configuration. It makes no sense on a clou
 
 `grub2-mkpasswd-pbkdf2`
 
-**Explanation:**  
-It hashes the password with PBKDF2 for the configuration.
+> [!NOTE]
+> **Explanation:**  
+> It hashes the password with PBKDF2 for the configuration.
 
 ---
 
@@ -98,20 +171,23 @@ It hashes the password with PBKDF2 for the configuration.
 
 `Password-Based Key Derivation Function 2`
 
-**Explanation:**  
-It repeats hashing many times to slow guessing.
+> [!NOTE]
+> **Explanation:**  
+> It repeats hashing many times to slow guessing.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Whoever controls boot can often control the system
 
 ---
 
 ### Common Struggles
 
-- Hardening software on an unprotected machine
+> [!WARNING]
+> - Hardening software on an unprotected machine
 
 ---
 
@@ -165,8 +241,9 @@ cryptsetup -y -v luksFormat /dev/sdb1
 
 `Linux Unified Key Setup`
 
-**Explanation:**  
-The standard disk encryption format on most distributions.
+> [!NOTE]
+> **Explanation:**  
+> The standard disk encryption format on most distributions.
 
 ---
 
@@ -174,20 +251,23 @@ The standard disk encryption format on most distributions.
 
 `THM{LUKS_not_LUX}`
 
-**Explanation:**  
-Read from the mounted volume after `cryptsetup luksOpen` with the given passphrase.
+> [!NOTE]
+> **Explanation:**  
+> Read from the mounted volume after `cryptsetup luksOpen` with the given passphrase.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Encryption protects a powered off disk, not a running system
 
 ---
 
 ### Common Struggles
 
-- Losing the passphrase with no backup
+> [!WARNING]
+> - Losing the passphrase with no backup
 
 ---
 
@@ -236,8 +316,9 @@ Early Linux firewalls were stateless, and flags could be crafted to look like pa
 
 `12526`
 
-**Explanation:**  
-Found in the active firewall rules.
+> [!NOTE]
+> **Explanation:**  
+> Found in the active firewall rules.
 
 ---
 
@@ -245,20 +326,23 @@ Found in the active firewall rules.
 
 `14298`
 
-**Explanation:**  
-Found in the same rules.
+> [!NOTE]
+> **Explanation:**  
+> Found in the same rules.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Default deny is easier to defend than a list of blocks
 
 ---
 
 ### Common Struggles
 
-- Enabling the firewall before allowing SSH
+> [!WARNING]
+> - Enabling the firewall before allowing SSH
 
 ---
 
@@ -314,20 +398,23 @@ SSH servers are listening all day, every day, so an attacker has unlimited time 
 
 `THM{secure_SEA_shell}`
 
-**Explanation:**  
-Read from the configuration file.
+> [!NOTE]
+> **Explanation:**  
+> Read from the configuration file.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Keys remove password guessing
 
 ---
 
 ### Common Struggles
 
-- Disabling passwords before testing the key
+> [!WARNING]
+> - Disabling passwords before testing the key
 
 ---
 
@@ -378,8 +465,9 @@ Password rules come from `libpwquality` (`/etc/security/pwquality.conf` on Red H
 
 `/sbin/nologin`
 
-**Explanation:**  
-It refuses interactive login.
+> [!NOTE]
+> **Explanation:**  
+> It refuses interactive login.
 
 ---
 
@@ -387,8 +475,9 @@ It refuses interactive login.
 
 `wheel`
 
-**Explanation:**  
-The traditional name on Red Hat systems.
+> [!NOTE]
+> **Explanation:**  
+> The traditional name on Red Hat systems.
 
 ---
 
@@ -396,8 +485,9 @@ The traditional name on Red Hat systems.
 
 `sudo`
 
-**Explanation:**  
-Debian-based systems use the command's name.
+> [!NOTE]
+> **Explanation:**  
+> Debian-based systems use the command's name.
 
 ---
 
@@ -405,20 +495,23 @@ Debian-based systems use the command's name.
 
 `blacksmith`
 
-**Explanation:**  
-Listed as a member of the sudo group on the VM.
+> [!NOTE]
+> **Explanation:**  
+> Listed as a member of the sudo group on the VM.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > `/sbin/nologin` stops interactive use of service accounts
 
 ---
 
 ### Common Struggles
 
-- Working as root out of habit
+> [!WARNING]
+> - Working as root out of habit
 
 ---
 
@@ -454,20 +547,23 @@ Every package adds possible vulnerabilities.
 
 `SFTP`
 
-**Explanation:**  
-File transfer over SSH.
+> [!NOTE]
+> **Explanation:**  
+> File transfer over SSH.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A service that is not installed cannot be exploited
 
 ---
 
 ### Common Struggles
 
-- Leaving legacy cleartext services running
+> [!WARNING]
+> - Leaving legacy cleartext services running
 
 ---
 
@@ -510,8 +606,9 @@ Ubuntu LTS releases get five years of free security updates and five more with a
 
 `yum update`
 
-**Explanation:**  
-yum predates dnf.
+> [!NOTE]
+> **Explanation:**  
+> yum predates dnf.
 
 ---
 
@@ -519,8 +616,9 @@ yum predates dnf.
 
 `dnf update`
 
-**Explanation:**  
-dnf is the current package manager.
+> [!NOTE]
+> **Explanation:**  
+> dnf is the current package manager.
 
 ---
 
@@ -528,8 +626,9 @@ dnf is the current package manager.
 
 `apt update && apt upgrade`
 
-**Explanation:**  
-Refresh the package lists, then install upgrades.
+> [!NOTE]
+> **Explanation:**  
+> Refresh the package lists, then install upgrades.
 
 ---
 
@@ -537,8 +636,9 @@ Refresh the package lists, then install upgrades.
 
 `Yellowdog Updater, Modified`
 
-**Explanation:**  
-It grew out of the Yellow Dog Linux updater.
+> [!NOTE]
+> **Explanation:**  
+> It grew out of the Yellow Dog Linux updater.
 
 ---
 
@@ -546,8 +646,9 @@ It grew out of the Yellow Dog Linux updater.
 
 `Dandified YUM`
 
-**Explanation:**  
-The successor to yum.
+> [!NOTE]
+> **Explanation:**  
+> The successor to yum.
 
 ---
 
@@ -555,20 +656,23 @@ The successor to yum.
 
 `THM{not_Advanced_Persistent_Threat}`
 
-**Explanation:**  
-Read from the APT sources file.
+> [!NOTE]
+> **Explanation:**  
+> Read from the APT sources file.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Most exploited flaws already have a fix
 
 ---
 
 ### Common Struggles
 
-- Updating package lists without upgrading
+> [!WARNING]
+> - Updating package lists without upgrading
 
 ---
 
@@ -622,7 +726,8 @@ The room's closing advice: document the host, test changes before production and
 
 `tail -n 15 kern.log`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `tail -n` sets the number of lines from the end.
 
 ---
@@ -631,22 +736,25 @@ The room's closing advice: document the host, test changes before production and
 
 `grep denied secure`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `grep` prints matching lines.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Every package and service you remove is one you never have to patch or monitor
 
 ---
 
 ### Common Struggles
 
-- Adding a DROP rule before the ACCEPT rule it should follow
-- Locking yourself out of SSH
-- Mixing up the sudo and wheel groups
+> [!WARNING]
+> - Adding a DROP rule before the ACCEPT rule it should follow
+> - Locking yourself out of SSH
+> - Mixing up the sudo and wheel groups
 
 ---
 
@@ -679,6 +787,7 @@ Working on the VM made the layering concrete: each control covers a failure of t
 
 ### From a SOC / DFIR POV
 
-- A new firewall rule or sudo group member is worth investigating
-- `auth.log` and `wtmp` are the first places to check for access
-- Forward logs off the host, since root can edit local ones
+> [!IMPORTANT]
+> - A new firewall rule or sudo group member is worth investigating
+> - `auth.log` and `wtmp` are the first places to check for access
+> - Forward logs off the host, since root can edit local ones

@@ -1,3 +1,9 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../assets/banners/tryhackme-modules-pre-security-legacy.svg" alt="Pre Security (Legacy) — TryHackMe Journey banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # Pre Security (Legacy) — TryHackMe Journey
 
 This section documents my progression through the **TryHackMe Pre Security (Legacy)** path. The path has since been replaced by the new [Pre Security](../pre-security-new) path, but the legacy rooms are still where my notes for networking, web, Linux and Windows fundamentals live.
@@ -23,6 +29,36 @@ The module focuses on understanding how systems function before analyzing how th
 This path builds technical literacy necessary for further progression into SOC operations, DFIR, threat analysis, and incident response workflows.
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Introduction to Cyber Security")
+    n1("Network Fundamentals")
+    n2("How The Web Works")
+    n3("Linux Fundamentals")
+    n4("Windows Fundamentals")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Modules Covered
 

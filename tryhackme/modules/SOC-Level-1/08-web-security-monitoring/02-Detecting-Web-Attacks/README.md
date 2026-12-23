@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-08-web-security-monitoring-02-detecting-web-attacks.svg" alt="Detecting Web Attacks banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Detecting Web Attacks
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Web Attack Detection)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/detectingwebattacks"><img src="https://cdn-images.tryhackme.com/room-icons/616945d482ef350052080da1-1755223770698" width="110" alt="Detecting Web Attacks room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/detectingwebattacks"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Access logs")
+    n1("Spot fuzzing and brute force")
+    n2("Spot injection strings")
+    n3("WAF rule")
+    n4("Block or challenge")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Detecting Web Attacks))
+    Introduction
+      Room goals
+    Client-Side Attacks
+      XSS, CSRF, clickjacking
+    Server-Side Attacks
+      Brute force, SQLi, command injection
+    Log-Based Detection
+      Access logs
+    Network-Based Detection
+      Wireshark
+    Web Application Firewall
+      Rules
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -84,8 +150,9 @@ A comment box that does not filter input would run this for every visitor. A rea
 
 `Client-Side`
 
-**Explanation:**  
-The target is the user's browser, not the server.
+> [!NOTE]
+> **Explanation:**  
+> The target is the user's browser, not the server.
 
 ---
 
@@ -93,20 +160,23 @@ The target is the user's browser, not the server.
 
 `XSS`
 
-**Explanation:**  
-Any unfiltered input shown to other users can carry it.
+> [!NOTE]
+> **Explanation:**  
+> Any unfiltered input shown to other users can carry it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > No log entry does not mean nothing happened
 
 ---
 
 ### Common Struggles
 
-- Looking for XSS execution in server logs
+> [!WARNING]
+> - Looking for XSS execution in server logs
 
 ---
 
@@ -140,8 +210,9 @@ SQL injection happens when queries are built by joining strings. Parameterised q
 
 `Server-Side`
 
-**Explanation:**  
-The weakness is in the system rather than the user.
+> [!NOTE]
+> **Explanation:**  
+> The weakness is in the system rather than the user.
 
 ---
 
@@ -149,20 +220,23 @@ The weakness is in the system rather than the user.
 
 `SQLi`
 
-**Explanation:**  
-The injected text becomes part of the query.
+> [!NOTE]
+> **Explanation:**  
+> The injected text becomes part of the query.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Every one of these arrives as a request I can look for
 
 ---
 
 ### Common Struggles
 
-- Confusing SQL injection with command injection
+> [!WARNING]
+> - Confusing SQL injection with command injection
 
 ---
 
@@ -213,8 +287,9 @@ The request is visible but the submitted credentials are not.
 
 `FFUF v2.1.0`
 
-**Explanation:**  
-FFUF is a web fuzzing tool and announces itself here.
+> [!NOTE]
+> **Explanation:**  
+> FFUF is a web fuzzing tool and announces itself here.
 
 ---
 
@@ -222,8 +297,9 @@ FFUF is a web fuzzing tool and announces itself here.
 
 `/login.php`
 
-**Explanation:**  
-Repeated POST requests in quick succession.
+> [!NOTE]
+> **Explanation:**  
+> Repeated POST requests in quick succession.
 
 ---
 
@@ -231,20 +307,23 @@ Repeated POST requests in quick succession.
 
 `%' OR '1'='1`
 
-**Explanation:**  
-Found URL encoded in the log. The condition is always true.
+> [!NOTE]
+> **Explanation:**  
+> Found URL encoded in the log. The condition is always true.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The change from many 404s to a 200 is where the attacker found something
 
 ---
 
 ### Common Struggles
 
-- Forgetting to URL decode payloads
+> [!WARNING]
+> - Forgetting to URL decode payloads
 
 ---
 
@@ -286,8 +365,9 @@ http.response.code == 302
 
 `astrongpassword123`
 
-**Explanation:**  
-Read from the body of the login request that succeeded.
+> [!NOTE]
+> **Explanation:**  
+> Read from the body of the login request that succeeded.
 
 ---
 
@@ -295,20 +375,23 @@ Read from the body of the login request that succeeded.
 
 `THM{dumped_the_db}`
 
-**Explanation:**  
-Visible in the server's response to the injection.
+> [!NOTE]
+> **Explanation:**  
+> Visible in the server's response to the injection.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The response shows the impact, the request only shows the attempt
 
 ---
 
 ### Common Struggles
 
-- Expecting to read HTTPS bodies without keys
+> [!WARNING]
+> - Expecting to read HTTPS bodies without keys
 
 ---
 
@@ -348,8 +431,9 @@ When a rule risks blocking real users, a **CAPTCHA challenge** is gentler than a
 
 `Web Requests`
 
-**Explanation:**  
-Each request is checked against the rules.
+> [!NOTE]
+> **Explanation:**  
+> Each request is checked against the rules.
 
 ---
 
@@ -357,22 +441,25 @@ Each request is checked against the rules.
 
 `IF User-Agent CONTAINS "BotTHM" THEN block`
 
-**Explanation:**  
-A match condition followed by an action.
+> [!NOTE]
+> **Explanation:**  
+> A match condition followed by an action.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A user agent is easy to change, so a rule on it stops careless tools and not a careful attacker
 
 ---
 
 ### Common Struggles
 
-- Forgetting to URL decode payloads
-- Assuming a `200` means the attack worked
-- Looking for passwords in access logs
+> [!WARNING]
+> - Forgetting to URL decode payloads
+> - Assuming a `200` means the attack worked
+> - Looking for passwords in access logs
 
 ---
 
@@ -402,6 +489,7 @@ The log analysis gave the order of events, and the capture filled in the passwor
 
 ### From a SOC / DFIR POV
 
-- Reset the compromised account and treat the database contents as exposed
-- Record which data the responses returned for impact assessment
-- A missing alert for client-side attacks does not mean none happened
+> [!IMPORTANT]
+> - Reset the compromised account and treat the database contents as exposed
+> - Record which data the responses returned for impact assessment
+> - A missing alert for client-side attacks does not mean none happened

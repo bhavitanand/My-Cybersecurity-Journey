@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-02-soc-team-internals-03-soc-workbooks-and-lookups.svg" alt="SOC Workbooks and Lookups banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: SOC Workbooks and Lookups
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Context & Playbooks)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/socworkbookslookups"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1743518808955" width="110" alt="SOC Workbooks and Lookups room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/socworkbookslookups"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Alert")
+    n1("Look up identity and asset")
+    n2("Check network diagram")
+    n3("Follow workbook")
+    n4("Decide")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((SOC Workbooks and Lookups))
+    Introduction
+      Why context matters
+    Assets & Identities
+      Who and what
+    Network Diagrams
+      Where
+    Workbooks Theory
+      Structured investigation
+    Workbooks Practice
+      Building workflows
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -66,13 +130,15 @@ Understand that triage often needs information that is not in the alert.
 
 ### Insight
 
+> [!TIP]
 > The same action can be normal for one user and alarming for another
 
 ---
 
 ### Common Struggles
 
-- Judging an alert from its fields alone
+> [!WARNING]
+> - Judging an alert from its fields alone
 
 ---
 
@@ -127,8 +193,9 @@ A list of computing resources (here, servers and workstations).
 
 `US Financial Adviser`
 
-**Explanation:**  
-Looked up in the identity inventory.
+> [!NOTE]
+> **Explanation:**  
+> Looked up in the identity inventory.
 
 ---
 
@@ -136,8 +203,9 @@ Looked up in the identity inventory.
 
 `Financial records`
 
-**Explanation:**  
-Looked up in the asset inventory.
+> [!NOTE]
+> **Explanation:**  
+> Looked up in the asset inventory.
 
 ---
 
@@ -145,20 +213,23 @@ Looked up in the asset inventory.
 
 `Yea`
 
-**Explanation:**  
-The roles of the people involved fit the data on that server.
+> [!NOTE]
+> **Explanation:**  
+> The roles of the people involved fit the data on that server.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The same action can be normal or malicious depending on who did it
 
 ---
 
 ### Common Struggles
 
-- Looking up the user but not the server involved
+> [!WARNING]
+> - Looking up the user but not the server involved
 
 ---
 
@@ -201,8 +272,9 @@ Give IP addresses a meaning.
 
 `VPN`
 
-**Explanation:**  
-Shown on the network diagram.
+> [!NOTE]
+> **Explanation:**  
+> Shown on the network diagram.
 
 ---
 
@@ -210,8 +282,9 @@ Shown on the network diagram.
 
 `Database subnet`
 
-**Explanation:**  
-It falls inside 172.16.15.0/24.
+> [!NOTE]
+> **Explanation:**  
+> It falls inside 172.16.15.0/24.
 
 ---
 
@@ -219,20 +292,23 @@ It falls inside 172.16.15.0/24.
 
 `TP`
 
-**Explanation:**  
-Brute force followed by internal scanning is attacker behaviour.
+> [!NOTE]
+> **Explanation:**  
+> Brute force followed by internal scanning is attacker behaviour.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A network diagram turns a list of IPs into an attack path
 
 ---
 
 ### Common Struggles
 
-- Not knowing whether an address is VPN, office or server range
+> [!WARNING]
+> - Not knowing whether an address is VPN, office or server range
 
 ---
 
@@ -266,8 +342,9 @@ A **SOC workbook** (playbook, runbook or workflow) is a structured document defi
 
 `SOC L1 Analyst`
 
-**Explanation:**  
-Workbooks guide junior analysts, who are sometimes required to follow them exactly.
+> [!NOTE]
+> **Explanation:**  
+> Workbooks guide junior analysts, who are sometimes required to follow them exactly.
 
 ---
 
@@ -275,8 +352,9 @@ Workbooks guide junior analysts, who are sometimes required to follow them exact
 
 `Enrichment`
 
-**Explanation:**  
-It is the first stage of the workbook.
+> [!NOTE]
+> **Explanation:**  
+> It is the first stage of the workbook.
 
 ---
 
@@ -284,20 +362,23 @@ It is the first stage of the workbook.
 
 `BambooHR`
 
-**Explanation:**  
-Named in the workbook diagram.
+> [!NOTE]
+> **Explanation:**  
+> Named in the workbook diagram.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A workbook keeps the result consistent between analysts
 
 ---
 
 ### Common Struggles
 
-- Skipping steps because the answer seems obvious
+> [!WARNING]
+> - Skipping steps because the answer seems obvious
 
 ---
 
@@ -320,8 +401,9 @@ Fill missing steps into three workbooks.
 
 `THM{the_most_common_soc_workbook}`
 
-**Explanation:**  
-Awarded once every step was in the right place.
+> [!NOTE]
+> **Explanation:**  
+> Awarded once every step was in the right place.
 
 ---
 
@@ -329,8 +411,9 @@ Awarded once every step was in the right place.
 
 `THM{be_vigilant_with_powershell}`
 
-**Explanation:**  
-Awarded for completing the second workflow.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for completing the second workflow.
 
 ---
 
@@ -338,20 +421,23 @@ Awarded for completing the second workflow.
 
 `THM{asset_inventory_is_essential}`
 
-**Explanation:**  
-Awarded for completing the third workflow.
+> [!NOTE]
+> **Explanation:**  
+> Awarded for completing the third workflow.
 
 ---
 
 ### Common Struggles
 
-- Putting investigation steps before enrichment
-- Following a workbook without understanding why
+> [!WARNING]
+> - Putting investigation steps before enrichment
+> - Following a workbook without understanding why
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Building a workbook shows where my own process had gaps
 
 ---
@@ -373,13 +459,15 @@ Awarded for completing the third workflow.
 
 ### Insight
 
+> [!TIP]
 > Lookups are quick, and skipping them is how mistakes happen
 
 ---
 
 ### Common Struggles
 
-- Relying on memory for who owns what
+> [!WARNING]
+> - Relying on memory for who owns what
 
 ---
 
@@ -411,5 +499,6 @@ Many False Positives can only be proven with context.
 
 ### From a SOC / DFIR POV
 
-- Knowing the environment shortens investigations
-- Attack paths are easier to rebuild with a diagram
+> [!IMPORTANT]
+> - Knowing the environment shortens investigations
+> - Attack paths are easier to rebuild with a diagram

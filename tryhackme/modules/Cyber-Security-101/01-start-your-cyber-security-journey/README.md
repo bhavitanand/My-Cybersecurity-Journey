@@ -1,9 +1,24 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../assets/banners/tryhackme-modules-cyber-security-101-01-start-your-cyber-security-journey.svg" alt="Start Your Cyber Security Journey banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Module: Start Your Cyber Security Journey
 
 **Path:** Cyber Security 101  
 **Module Type:** Theory + Light Hands-on  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/dsicyber1013n3"><img src="https://cdn-images.tryhackme.com/room-icons/c701983f3abc14e64ebd0c45a3677556ffc4c36ee4ca830987a14330b9c9f5ad.5de96d9ca744773ea7ef8c00-1777535212777" width="56" alt="Defensive Security Intro" title="Defensive Security Intro"></a>
+  <a href="https://tryhackme.com/room/searchskills"><img src="https://cdn-images.tryhackme.com/room-icons/searchskills-1785241452249.png" width="56" alt="Search Skills" title="Search Skills"></a>
+  <a href="https://tryhackme.com/room/offensivesecurityintrokK"><img src="https://cdn-images.tryhackme.com/room-icons/85c37a8504a5db86f501beb204d2b78e8e7270d05ee0b036a4324cf48e04fecf.66704dd0e54a1f39bff7b1a1-1735573222714" width="56" alt="Offensive Security Intro" title="Offensive Security Intro"></a>
+  <a href="https://tryhackme.com/room/passiverecon"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735574284071" width="56" alt="Passive Reconnaissance" title="Passive Reconnaissance"></a>
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -56,6 +71,48 @@ The third builds structured research and information-validation skills.
 | 3 | Search Skills | Research & Information Evaluation | ✔ |
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Scope and permission")
+    n1("Reconnaissance")
+    n2("Enumeration")
+    n3("Finding")
+    n4("Report")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Start Your Cyber Security Journey))
+    Offensive Security Intro
+      Ethical Hacking Fundamentals
+    Defensive Security Intro
+      Blue Team Fundamentals
+    Search Skills
+      Research & Information Evaluation
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Key Learnings
 

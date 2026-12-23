@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-14-capstone-challenges-03-boogeyman-2.svg" alt="Boogeyman 2 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Boogeyman 2
 
 **Path:** SOC Level 1  
 **Module Type:** Challenge + Practical (Memory Forensics)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/boogeyman2"><img src="https://cdn-images.tryhackme.com/room-icons/2fb0a9b7f813718a338cbc765071c7e7.png" width="110" alt="Boogeyman 2 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/boogeyman2"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,46 @@ My earlier room on this actor is [Boogeyman 1](../02-Boogeyman-1).
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Email with macro document")
+    n1("Second stage download")
+    n2("Process in memory")
+    n3("C2")
+    n4("Scheduled task")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Boogeyman 2))
+    Introduction
+      Artefacts and tools
+    Spear Phishing Human Resources
+      Full investigation
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 Artefacts are in `/home/ubuntu/Desktop/Artefacts`.
@@ -80,8 +136,9 @@ vol -f <memorydump>.raw windows.filescan
 
 `westaylor23@outlook.com`
 
-**Explanation:**  
-Sender header, a free mail account posing as an applicant.
+> [!NOTE]
+> **Explanation:**  
+> Sender header, a free mail account posing as an applicant.
 
 ---
 
@@ -89,8 +146,9 @@ Sender header, a free mail account posing as an applicant.
 
 `maxine.beck@quicklogisticsorg.onmicrosoft.com`
 
-**Explanation:**  
-Recipient header.
+> [!NOTE]
+> **Explanation:**  
+> Recipient header.
 
 ---
 
@@ -98,8 +156,9 @@ Recipient header.
 
 `Resume_WesleyTaylor.doc`
 
-**Explanation:**  
-The lure suits an HR mailbox.
+> [!NOTE]
+> **Explanation:**  
+> The lure suits an HR mailbox.
 
 ---
 
@@ -107,8 +166,9 @@ The lure suits an HR mailbox.
 
 `52c4384a0b9e248b95804352ebec6c5b`
 
-**Explanation:**  
-Generated with `md5sum`.
+> [!NOTE]
+> **Explanation:**  
+> Generated with `md5sum`.
 
 ---
 
@@ -116,8 +176,9 @@ Generated with `md5sum`.
 
 `hxxps://files[.]boogeymanisback[.]lol/aa2a9c53cbb80416d3b47d85538d9971/update[.]png`
 
-**Explanation:**  
-Read from the macro. The image extension hides a script.
+> [!NOTE]
+> **Explanation:**  
+> Read from the macro. The image extension hides a script.
 
 ---
 
@@ -125,8 +186,9 @@ Read from the macro. The image extension hides a script.
 
 `wscript.exe`
 
-**Explanation:**  
-The Windows script host.
+> [!NOTE]
+> **Explanation:**  
+> The Windows script host.
 
 ---
 
@@ -134,8 +196,9 @@ The Windows script host.
 
 `C:\ProgramData\update.js`
 
-**Explanation:**  
-Seen in the process command line.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the process command line.
 
 ---
 
@@ -143,8 +206,9 @@ Seen in the process command line.
 
 `4260`
 
-**Explanation:**  
-From the process listing.
+> [!NOTE]
+> **Explanation:**  
+> From the process listing.
 
 ---
 
@@ -152,8 +216,9 @@ From the process listing.
 
 `1124`
 
-**Explanation:**  
-Links the script to the process that started it.
+> [!NOTE]
+> **Explanation:**  
+> Links the script to the process that started it.
 
 ---
 
@@ -161,8 +226,9 @@ Links the script to the process that started it.
 
 `hxxps://files[.]boogeymanisback[.]lol/aa2a9c53cbb80416d3b47d85538d9971/update[.]exe`
 
-**Explanation:**  
-Found in the script content held in memory.
+> [!NOTE]
+> **Explanation:**  
+> Found in the script content held in memory.
 
 ---
 
@@ -170,8 +236,9 @@ Found in the script content held in memory.
 
 `6216`
 
-**Explanation:**  
-Owner of the outbound connection.
+> [!NOTE]
+> **Explanation:**  
+> Owner of the outbound connection.
 
 ---
 
@@ -179,8 +246,9 @@ Owner of the outbound connection.
 
 `C:\Windows\Tasks\updater.exe`
 
-**Explanation:**  
-An unusual location for an executable.
+> [!NOTE]
+> **Explanation:**  
+> An unusual location for an executable.
 
 ---
 
@@ -188,8 +256,9 @@ An unusual location for an executable.
 
 `128[.]199[.]95[.]189:8080`
 
-**Explanation:**  
-From the network scan.
+> [!NOTE]
+> **Explanation:**  
+> From the network scan.
 
 ---
 
@@ -197,8 +266,9 @@ From the network scan.
 
 `C:\Users\maxine.beck\AppData\Local\Microsoft\Windows\INetCache\Content.Outlook\WQHGZCFI\Resume_WesleyTaylor (002).doc`
 
-**Explanation:**  
-The Outlook cache shows it was opened from the email.
+> [!NOTE]
+> **Explanation:**  
+> The Outlook cache shows it was opened from the email.
 
 ---
 
@@ -208,22 +278,25 @@ The Outlook cache shows it was opened from the email.
 schtasks /Create /F /SC DAILY /ST 09:00 /TN Updater /TR 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NonI -W hidden -c \"IEX ([Text.Encoding]::UNICODE.GetString([Convert]::FromBase64String((gp HKCU:\Software\Microsoft\Windows\CurrentVersion debug).debug)))\"'
 ```
 
-**Explanation:**  
-A daily task decodes and runs code stored in a registry value, so no script file is needed.
+> [!NOTE]
+> **Explanation:**  
+> A daily task decodes and runs code stored in a registry value, so no script file is needed.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The task alone looks small because the real payload is sitting in the registry
 
 ---
 
 ### Common Struggles
 
-- Waiting on slow Volatility plugins and rerunning them
-- Confusing the PID with the parent PID
-- Cleaning up the task but not the registry value
+> [!WARNING]
+> - Waiting on slow Volatility plugins and rerunning them
+> - Confusing the PID with the parent PID
+> - Cleaning up the task but not the registry value
 
 ---
 
@@ -252,6 +325,7 @@ The macro told me what should happen and memory confirmed that it did.
 
 ### From a SOC / DFIR POV
 
-- Capture memory before rebooting or rebuilding
-- Remove both the `Updater` task and the registry value
-- Block macros in documents from the internet
+> [!IMPORTANT]
+> - Capture memory before rebooting or rebuilding
+> - Remove both the `Updater` task and the registry value
+> - Block macros in documents from the internet

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-11-security-solutions-02-firewall-fundamentals.svg" alt="Firewall Fundamentals banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Firewall Fundamentals
 
 **Path:** Security Solutions  
 **Module Type:** Concept + Practical (Network Security)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/firewallfundamentals"><img src="https://cdn-images.tryhackme.com/room-icons/firewallfundamentals-1785241445035.png" width="110" alt="Firewall Fundamentals room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/firewallfundamentals"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,52 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Packet arrives")
+    n1("Match rules in order")
+    n2("Allow")
+    n3("Deny")
+    n4("Forward")
+    n0 --> n1
+    n1 --> n2
+    n1 --> n3
+    n1 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c5
+    class n3 c5
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Firewall Fundamentals))
+    Purpose
+      Firewall basics
+    Types
+      Firewall types
+    Rules
+      Rule structure
+    Windows
+      Defender Firewall
+    Linux
+      iptables / ufw
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -60,8 +122,9 @@ Understand what a firewall does.
 
 `Firewall`
 
-**Explanation:**  
-Controls incoming and outgoing network traffic based on rules.
+> [!NOTE]
+> **Explanation:**  
+> Controls incoming and outgoing network traffic based on rules.
 
 ---
 
@@ -77,14 +140,16 @@ Controls incoming and outgoing network traffic based on rules.
 
 ### Insight
 
+> [!TIP]
 > Firewall = first line of defense
 
 ---
 
 ### Common Struggles
 
-- Thinking firewall = antivirus  
-- Ignoring outbound traffic control  
+> [!WARNING]
+> - Thinking firewall = antivirus  
+> - Ignoring outbound traffic control  
 
 ---
 
@@ -99,8 +164,9 @@ Understand different firewall types.
 
 `stateful firewall`
 
-**Explanation:**  
-Maintains session information.
+> [!NOTE]
+> **Explanation:**  
+> Maintains session information.
 
 ---
 
@@ -108,8 +174,9 @@ Maintains session information.
 
 `next-generation firewall`
 
-**Explanation:**  
-Detects advanced threats.
+> [!NOTE]
+> **Explanation:**  
+> Detects advanced threats.
 
 ---
 
@@ -117,8 +184,9 @@ Detects advanced threats.
 
 `proxy firewall`
 
-**Explanation:**  
-Works at Layer 7.
+> [!NOTE]
+> **Explanation:**  
+> Works at Layer 7.
 
 ---
 
@@ -144,14 +212,16 @@ Works at Layer 7.
 
 ### Insight
 
+> [!TIP]
 > More inspection = more security (but slower)
 
 ---
 
 ### Common Struggles
 
-- Confusing stateless vs stateful  
-- Ignoring OSI layer differences  
+> [!WARNING]
+> - Confusing stateless vs stateful  
+> - Ignoring OSI layer differences  
 
 ---
 
@@ -166,8 +236,9 @@ Understand how rules work.
 
 `allow`
 
-**Explanation:**  
-Permits defined traffic.
+> [!NOTE]
+> **Explanation:**  
+> Permits defined traffic.
 
 ---
 
@@ -175,8 +246,9 @@ Permits defined traffic.
 
 `outbound`
 
-**Explanation:**  
-Applies to traffic leaving network.
+> [!NOTE]
+> **Explanation:**  
+> Applies to traffic leaving network.
 
 ---
 
@@ -215,14 +287,16 @@ Allow HTTP traffic:
 
 ### Insight
 
+> [!TIP]
 > Misconfigured rules = security failure
 
 ---
 
 ### Common Struggles
 
-- Not understanding rule priority  
-- Over-permissive configurations  
+> [!WARNING]
+> - Not understanding rule priority  
+> - Over-permissive configurations  
 
 ---
 
@@ -259,8 +333,9 @@ Understand Windows firewall configuration.
 
 `Core Op`
 
-**Explanation:**  
-Blocks incoming SSH traffic.
+> [!NOTE]
+> **Explanation:**  
+> Blocks incoming SSH traffic.
 
 ---
 
@@ -268,8 +343,9 @@ Blocks incoming SSH traffic.
 
 `Infra team`
 
-**Explanation:**  
-Allows SSH from specific IP.
+> [!NOTE]
+> **Explanation:**  
+> Allows SSH from specific IP.
 
 ---
 
@@ -277,8 +353,9 @@ Allows SSH from specific IP.
 
 `192.168.13.7`
 
-**Explanation:**  
-Whitelisted source.
+> [!NOTE]
+> **Explanation:**  
+> Whitelisted source.
 
 ---
 
@@ -292,14 +369,16 @@ Whitelisted source.
 
 ### Insight
 
+> [!TIP]
 > Default deny + allow exceptions = best practice
 
 ---
 
 ### Common Struggles
 
-- Allowing too much traffic  
-- Not using profiles properly  
+> [!WARNING]
+> - Allowing too much traffic  
+> - Not using profiles properly  
 
 ---
 
@@ -314,8 +393,9 @@ Understand Linux firewall basics.
 
 `nftables`
 
-**Explanation:**  
-Modern firewall utility.
+> [!NOTE]
+> **Explanation:**  
+> Modern firewall utility.
 
 ---
 
@@ -323,8 +403,9 @@ Modern firewall utility.
 
 `ufw default deny outgoing`
 
-**Explanation:**  
-Blocks all outbound traffic by default.
+> [!NOTE]
+> **Explanation:**  
+> Blocks all outbound traffic by default.
 
 ---
 
@@ -369,14 +450,16 @@ sudo ufw default allow outgoing
 
 ### Insight
 
+> [!TIP]
 > ufw = simplified iptables
 
 ---
 
 ### Common Struggles
 
-* Misconfiguring default policies
-* Locking yourself out (SSH rules)
+> [!WARNING]
+> * Misconfiguring default policies
+> * Locking yourself out (SSH rules)
 
 ---
 
@@ -417,6 +500,7 @@ You now understand:
 
 ### From a SOC / DFIR POV
 
-* Firewall logs = network evidence
-* Blocked traffic = potential attack
-* Allowed traffic = must be monitored
+> [!IMPORTANT]
+> * Firewall logs = network evidence
+> * Blocked traffic = potential attack
+> * Allowed traffic = must be monitored

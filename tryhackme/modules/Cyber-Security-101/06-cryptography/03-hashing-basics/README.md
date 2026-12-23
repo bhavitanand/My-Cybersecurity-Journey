@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-06-cryptography-03-hashing-basics.svg" alt="Hashing Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Hashing Basics
 
 **Path:** Cyber Security 101  
 **Module Type:** Theory + Hands-on  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/hashingbasics"><img src="https://cdn-images.tryhackme.com/room-icons/hashingbasics-1785241445529.png" width="110" alt="Hashing Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/hashingbasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -30,6 +46,39 @@ Understanding hashing is critical for SOC/DFIR roles, especially when working wi
 - Hashing vs Encoding vs Encryption  
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Password")
+    n1("Add salt")
+    n2("Hash function")
+    n3("Stored digest")
+    n4("Login attempt")
+    n5("Compare")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n4 --> n2
+    n3 --> n5
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c0
+    class n5 c5
+```
+
+---
+<!-- /viz:diagram -->
 
 # Task Breakdown & Notes
 
@@ -93,8 +142,9 @@ What is the SHA256 hash of the passport.jpg file?
 
 77148c6f605a8df855f2b764bcc3be749d7db814f5f79134d2aa539a64b61f02
 
-**Explanation:**  
-Computed using `sha256sum`, which generates a fixed-length hash of the file.
+> [!NOTE]
+> **Explanation:**  
+> Computed using `sha256sum`, which generates a fixed-length hash of the file.
 
 ---
 
@@ -104,8 +154,9 @@ What is the output size in bytes of the MD5 hash function?
 
 16
 
-**Explanation:**  
-MD5 produces a 128-bit hash → 128 ÷ 8 = 16 bytes.
+> [!NOTE]
+> **Explanation:**  
+> MD5 produces a 128-bit hash → 128 ÷ 8 = 16 bytes.
 
 ---
 
@@ -115,8 +166,9 @@ If you have an 8-bit hash output, how many possible hash values are there?
 
 256
 
-**Explanation:**  
-Total combinations = 2⁸ = 256 possible hash values.
+> [!NOTE]
+> **Explanation:**  
+> Total combinations = 2⁸ = 256 possible hash values.
 
 ---
 
@@ -146,8 +198,9 @@ What is the 20th password in rockyou.txt?
 
 qwerty
 
-**Explanation:**  
-Retrieved using file inspection (e.g., `sed -n '20p' rockyou.txt`).
+> [!NOTE]
+> **Explanation:**  
+> Retrieved using file inspection (e.g., `sed -n '20p' rockyou.txt`).
 
 ---
 
@@ -184,8 +237,9 @@ Manually check the hash “4c5923b6a6fac7b7355f53bfe2b8f8c1”
 
 inS3CyourP4$$
 
-**Explanation:**  
-Matched using rainbow table lookup.
+> [!NOTE]
+> **Explanation:**  
+> Matched using rainbow table lookup.
 
 ---
 
@@ -195,8 +249,9 @@ Crack the hash “5b31f93c09ad1d065c0491b764d04933”
 
 tryhackme
 
-**Explanation:**  
-Cracked using online hash database / lookup.
+> [!NOTE]
+> **Explanation:**  
+> Cracked using online hash database / lookup.
 
 ---
 
@@ -206,8 +261,9 @@ Should you encrypt passwords in password-verification systems? Yea/Nay
 
 Nay
 
-**Explanation:**  
-Encryption requires storing a key, which creates a single point of failure.
+> [!NOTE]
+> **Explanation:**  
+> Encryption requires storing a key, which creates a single point of failure.
 
 ---
 
@@ -249,8 +305,9 @@ What is the hash size in yescrypt?
 
 256
 
-**Explanation:**  
-Yescrypt produces a 256-bit hash.
+> [!NOTE]
+> **Explanation:**  
+> Yescrypt produces a 256-bit hash.
 
 ---
 
@@ -260,8 +317,9 @@ What’s the Hash-Mode listed for Cisco-ASA MD5?
 
 2410
 
-**Explanation:**  
-Obtained from Hashcat reference table.
+> [!NOTE]
+> **Explanation:**  
+> Obtained from Hashcat reference table.
 
 ---
 
@@ -271,8 +329,9 @@ What hashing algorithm is used in Cisco-IOS if it starts with $9$?
 
 scrypt
 
-**Explanation:**  
-Prefix `$9$` corresponds to scrypt in Cisco systems.
+> [!NOTE]
+> **Explanation:**  
+> Prefix `$9$` corresponds to scrypt in Cisco systems.
 
 ---
 
@@ -306,8 +365,9 @@ Crack hash1
 
 85208520
 
-**Explanation:**  
-Cracked using Hashcat with bcrypt mode.
+> [!NOTE]
+> **Explanation:**  
+> Cracked using Hashcat with bcrypt mode.
 
 ---
 
@@ -317,8 +377,9 @@ Crack SHA256 hash
 
 halloween
 
-**Explanation:**  
-Wordlist attack matched hash value.
+> [!NOTE]
+> **Explanation:**  
+> Wordlist attack matched hash value.
 
 ---
 
@@ -328,8 +389,9 @@ Crack hash3
 
 spaceman
 
-**Explanation:**  
-SHA512crypt cracked using correct hash mode.
+> [!NOTE]
+> **Explanation:**  
+> SHA512crypt cracked using correct hash mode.
 
 ---
 
@@ -339,8 +401,9 @@ Crack hash4
 
 funforyou
 
-**Explanation:**  
-Found via rainbow table / lookup.
+> [!NOTE]
+> **Explanation:**  
+> Found via rainbow table / lookup.
 
 ---
 
@@ -375,8 +438,9 @@ What is SHA256 hash of libgcrypt file?
 
 09120c9867ce7f2081d6aaa1775386b98c2f2f246135761aae47d81f58685b9c
 
-**Explanation:**  
-Generated using `sha256sum` for integrity verification.
+> [!NOTE]
+> **Explanation:**  
+> Generated using `sha256sum` for integrity verification.
 
 ---
 
@@ -386,8 +450,9 @@ What’s the hashcat mode number for HMAC-SHA512?
 
 1750
 
-**Explanation:**  
-Retrieved from Hashcat mode reference.
+> [!NOTE]
+> **Explanation:**  
+> Retrieved from Hashcat mode reference.
 
 ---
 
@@ -417,8 +482,9 @@ Decode RU5jb2RlREVjb2RlCg==
 
 ENcodeDEcode
 
-**Explanation:**  
-Base64 decoding returns original string.
+> [!NOTE]
+> **Explanation:**  
+> Base64 decoding returns original string.
 
 ---
 

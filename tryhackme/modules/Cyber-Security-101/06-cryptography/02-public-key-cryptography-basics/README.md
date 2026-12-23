@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-06-cryptography-02-public-key-cryptography-basics.svg" alt="Public Key Cryptography Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Public Key Cryptography Basics
 
 **Path:** Cyber Security 101  
 **Module Type:** Theory + Hands-on  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/publickeycrypto"><img src="https://cdn-images.tryhackme.com/room-icons/publickeycrypto-1785241451973.png" width="110" alt="Public Key Cryptography Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/publickeycrypto"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -29,6 +45,41 @@ These concepts are critical in real-world cybersecurity, especially in **secure 
 - PGP / GPG encryption
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Public key")
+    n1("Anyone encrypts")
+    n2("Ciphertext")
+    n3("Private key decrypts")
+    n4("Private key")
+    n5("Signs")
+    n6("Public key verifies")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n4 --> n5
+    n5 --> n6
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c0
+    class n5 c2
+    class n6 c3
+```
+
+---
+<!-- /viz:diagram -->
 
 # Task Breakdown & Notes
 
@@ -79,8 +130,9 @@ Asymmetric encryption is primarily used to:
 
 ### Key Insight
 
-- Asymmetric encryption is slow → used for **key exchange**
-- Symmetric encryption is fast → used for **actual communication**
+> [!TIP]
+> - Asymmetric encryption is slow → used for **key exchange**
+> - Symmetric encryption is fast → used for **actual communication**
 
 ---
 
@@ -92,8 +144,9 @@ In the analogy presented, what real object is analogous to the public key?
 
 Lock
 
-**Explanation:**  
-The lock represents the public key since anyone can use it to encrypt data, but only the private key holder can unlock it.
+> [!NOTE]
+> **Explanation:**  
+> The lock represents the public key since anyone can use it to encrypt data, but only the private key holder can unlock it.
 
 ---
 
@@ -133,8 +186,9 @@ Knowing that p = 4391 and q = 6659. What is n?
 
 29239669
 
-**Explanation:**  
-n is calculated as p × q.
+> [!NOTE]
+> **Explanation:**  
+> n is calculated as p × q.
 
 ---
 
@@ -144,8 +198,9 @@ Knowing that p = 4391 and q = 6659. What is ϕ(n)?
 
 29228620
 
-**Explanation:**  
-ϕ(n) = (p − 1)(q − 1), used in RSA key generation.
+> [!NOTE]
+> **Explanation:**  
+> ϕ(n) = (p − 1)(q − 1), used in RSA key generation.
 
 ---
 
@@ -179,8 +234,9 @@ Consider p = 29, g = 5, a = 12. What is A?
 
 7
 
-**Explanation:**  
-A = g^a mod p.
+> [!NOTE]
+> **Explanation:**  
+> A = g^a mod p.
 
 ---
 
@@ -190,8 +246,9 @@ Consider p = 29, g = 5, b = 17. What is B?
 
 9
 
-**Explanation:**  
-B = g^b mod p.
+> [!NOTE]
+> **Explanation:**  
+> B = g^b mod p.
 
 ---
 
@@ -201,8 +258,9 @@ Knowing that p = 29, a = 12, and you have B, what is the key calculated by Bob?
 
 24
 
-**Explanation:**  
-Shared key = B^a mod p.
+> [!NOTE]
+> **Explanation:**  
+> Shared key = B^a mod p.
 
 ---
 
@@ -212,8 +270,9 @@ Knowing that p = 29, b = 17, and you have A, what is the key calculated by Alice
 
 24
 
-**Explanation:**  
-Shared key = A^b mod p, both sides derive the same key.
+> [!NOTE]
+> **Explanation:**  
+> Shared key = A^b mod p, both sides derive the same key.
 
 ---
 
@@ -257,8 +316,9 @@ What algorithm does the key use?
 
 RSA
 
-**Explanation:**  
-The key type identifies the algorithm used for encryption/authentication.
+> [!NOTE]
+> **Explanation:**  
+> The key type identifies the algorithm used for encryption/authentication.
 
 ---
 
@@ -296,8 +356,9 @@ What does a remote web server use to prove itself to the client?
 
 Certificate
 
-**Explanation:**  
-Certificates verify server identity using trusted Certificate Authorities.
+> [!NOTE]
+> **Explanation:**  
+> Certificates verify server identity using trusted Certificate Authorities.
 
 ---
 
@@ -327,9 +388,10 @@ gpg --decrypt confidential_message.gpg
 
 ### Key Insight
 
-- Public key → shared  
-- Private key → secret  
-- Passphrase protects private key  
+> [!TIP]
+> - Public key → shared  
+> - Private key → secret  
+> - Passphrase protects private key  
 
 ---
 
@@ -341,8 +403,9 @@ What secret word does the message hold?
 
 Pineapple
 
-**Explanation:**  
-Message decrypted using the private GPG key.
+> [!NOTE]
+> **Explanation:**  
+> Message decrypted using the private GPG key.
 
 ---
 

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-12-threat-analysis-tools-01-intro-to-cyber-threat-intel.svg" alt="Intro to Cyber Threat Intel banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Intro to Cyber Threat Intel
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Threat Intelligence)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/cyberthreatintel"><img src="https://cdn-images.tryhackme.com/room-icons/66704dd0e54a1f39bff7b1a1-1735575216267" width="110" alt="Intro to Cyber Threat Intel room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/cyberthreatintel"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,52 @@ My earlier module on a related topic is [Cyber Defence Frameworks](../../04-cybe
 - Sharing rules
 
 ---
+
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Raw data")
+    n1("Information")
+    n2("Analysed intelligence")
+    n3("Shared under rules")
+    n4("Better detection")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Intro to Cyber Threat Intel))
+    Introduction
+      Room goals
+    Cyber Threat Intelligence
+      Basics and classes
+    CTI Lifecycle
+      Six phases
+    Standards and Frameworks
+      Common language
+    Practical Analysis
+      Threat profile
+```
+
+---
+<!-- /viz:diagram -->
 
 # Room Notes & Task Breakdown
 
@@ -94,8 +156,9 @@ A **feed** is a stream of indicators. A **platform** such as MISP or OpenCTI sto
 
 `Cyber Threat Intelligence`
 
-**Explanation:**  
-The discipline the room introduces.
+> [!NOTE]
+> **Explanation:**  
+> The discipline the room introduces.
 
 ---
 
@@ -103,20 +166,23 @@ The discipline the room introduces.
 
 `Technical Intel`
 
-**Explanation:**  
-It deals with atomic indicators.
+> [!NOTE]
+> **Explanation:**  
+> It deals with atomic indicators.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An indicator without context cannot drive a decision
 
 ---
 
 ### Common Struggles
 
-- Calling raw data intelligence
+> [!WARNING]
+> - Calling raw data intelligence
 
 ---
 
@@ -151,8 +217,9 @@ The **Traffic Light Protocol** controls sharing: CLEAR (no limit), GREEN (commun
 
 `Processing`
 
-**Explanation:**  
-Raw feeds are standardised and linked here.
+> [!NOTE]
+> **Explanation:**  
+> Raw feeds are standardised and linked here.
 
 ---
 
@@ -160,20 +227,23 @@ Raw feeds are standardised and linked here.
 
 `Direction`
 
-**Explanation:**  
-It sets the requirement for everything after.
+> [!NOTE]
+> **Explanation:**  
+> It sets the requirement for everything after.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A clear question at the start decides what is worth collecting
 
 ---
 
 ### Common Struggles
 
-- Collecting first and looking for a question later
+> [!WARNING]
+> - Collecting first and looking for a question later
 
 ---
 
@@ -209,8 +279,9 @@ Not everything should be shared: privacy law, agreements or the risk of tipping 
 
 `Collection and Channel`
 
-**Explanation:**  
-Collections are requested from a producer, channels push from a central server.
+> [!NOTE]
+> **Explanation:**  
+> Collections are requested from a producer, channels push from a central server.
 
 ---
 
@@ -218,20 +289,23 @@ Collections are requested from a producer, channels push from a central server.
 
 `Actions on Objectives`
 
-**Explanation:**  
-Data theft is their goal being carried out.
+> [!NOTE]
+> **Explanation:**  
+> Data theft is their goal being carried out.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > STIX is the format, TAXII is the transport
 
 ---
 
 ### Common Struggles
 
-- Mixing up the two
+> [!WARNING]
+> - Mixing up the two
 
 ---
 
@@ -258,8 +332,9 @@ I followed the activity in the lab site and recorded the sender, the downloaded 
 
 `vipivillain@badbank.com`
 
-**Explanation:**  
-Sender of the malicious message in the lab.
+> [!NOTE]
+> **Explanation:**  
+> Sender of the malicious message in the lab.
 
 ---
 
@@ -267,8 +342,9 @@ Sender of the malicious message in the lab.
 
 `flbpfuh.exe`
 
-**Explanation:**  
-A random looking executable name.
+> [!NOTE]
+> **Explanation:**  
+> A random looking executable name.
 
 ---
 
@@ -276,22 +352,25 @@ A random looking executable name.
 
 `THM{NOW_I_CAN_CTI}`
 
-**Explanation:**  
-Awarded when the profile is complete.
+> [!NOTE]
+> **Explanation:**  
+> Awarded when the profile is complete.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The same IP can be data, information or intelligence depending on what has been done with it
 
 ---
 
 ### Common Struggles
 
-- Mixing up tactical and technical intelligence
-- Ingesting every feed and drowning in false positives
-- Dropping the TLP label when copying an indicator
+> [!WARNING]
+> - Mixing up tactical and technical intelligence
+> - Ingesting every feed and drowning in false positives
+> - Dropping the TLP label when copying an indicator
 
 ---
 
@@ -321,5 +400,6 @@ CTI turned out to be part of ordinary triage rather than a separate job.
 
 ### From a SOC / DFIR POV
 
-- Note the source of every indicator
-- A local sighting raises priority more than any feed
+> [!IMPORTANT]
+> - Note the source of every indicator
+> - A local sighting raises priority more than any feed

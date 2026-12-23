@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-03-core-soc-solutions-05-introduction-to-soar.svg" alt="Introduction to SOAR banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Introduction to SOAR
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (SOC Automation)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/soar"><img src="https://cdn-images.tryhackme.com/room-icons/6645aa8c024f7893371eb7ac-1761832433589" width="110" alt="Introduction to SOAR room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/soar"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -44,6 +60,54 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Alert")
+    n1("Playbook")
+    n2("Enrich automatically")
+    n3("Human decision")
+    n4("Automated response")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Introduction to SOAR))
+    Introduction
+      Room goals
+    Traditional SOC and Challenges
+      Problems
+    Overcoming Challenges with SOAR
+      Capabilities
+    Building SOAR Playbooks
+      Examples
+    Threat Intel Workflow Practical
+      Manual vs automated
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -65,13 +129,15 @@ Understand the problem SOAR is built to solve.
 
 ### Insight
 
+> [!TIP]
 > The aim is to remove repetition, not analysts
 
 ---
 
 ### Common Struggles
 
-- Expecting SOAR to detect threats by itself
+> [!WARNING]
+> - Expecting SOAR to detect threats by itself
 
 ---
 
@@ -118,20 +184,23 @@ An analyst handling one alert may open a SIEM, a threat intelligence site, an em
 
 `Alert Fatigue`
 
-**Explanation:**  
-Volume wears analysts down and real events get missed.
+> [!NOTE]
+> **Explanation:**  
+> Volume wears analysts down and real events get missed.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Tired analysts close real alerts
 
 ---
 
 ### Common Struggles
 
-- Solving noise only by working faster
+> [!WARNING]
+> - Solving noise only by working faster
 
 ---
 
@@ -181,8 +250,9 @@ Yes. Complex investigations, business context and writing the playbooks all need
 
 `Orchestration`
 
-**Explanation:**  
-It is the coordinating part of SOAR.
+> [!NOTE]
+> **Explanation:**  
+> It is the coordinating part of SOAR.
 
 ---
 
@@ -190,20 +260,23 @@ It is the coordinating part of SOAR.
 
 `Playbook`
 
-**Explanation:**  
-It tells the tool and the analyst what to do next.
+> [!NOTE]
+> **Explanation:**  
+> It tells the tool and the analyst what to do next.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Automate the repeatable, review the risky
 
 ---
 
 ### Common Struggles
 
-- Mixing up orchestration and automation
+> [!WARNING]
+> - Mixing up orchestration and automation
 
 ---
 
@@ -247,8 +320,9 @@ Analysts still appear at key decision points in both.
 
 `yay`
 
-**Explanation:**  
-Some verification and decisions cannot be automated.
+> [!NOTE]
+> **Explanation:**  
+> Some verification and decisions cannot be automated.
 
 ---
 
@@ -256,8 +330,9 @@ Some verification and decisions cannot be automated.
 
 `Advisory lists`
 
-**Explanation:**  
-They are the input to the playbook.
+> [!NOTE]
+> **Explanation:**  
+> They are the input to the playbook.
 
 ---
 
@@ -265,20 +340,23 @@ They are the input to the playbook.
 
 `mitigation plan`
 
-**Explanation:**  
-It reduces the risk until a fix works.
+> [!NOTE]
+> **Explanation:**  
+> It reduces the risk until a fix works.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A playbook shows where a human still has to decide
 
 ---
 
 ### Common Struggles
 
-- Automating a blocking action with no check
+> [!WARNING]
+> - Automating a blocking action with no check
 
 ---
 
@@ -305,20 +383,23 @@ The exercise asks which steps in a threat intelligence workflow a person should 
 
 `THM{AUT0M@T1N6_S3CUR1T¥}`
 
-**Explanation:**  
-Awarded when every step was set correctly.
+> [!NOTE]
+> **Explanation:**  
+> Awarded when every step was set correctly.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Automation repeats mistakes as reliably as it repeats good work
 
 ---
 
 ### Common Struggles
 
-- Treating every step as safe to automate
+> [!WARNING]
+> - Treating every step as safe to automate
 
 ---
 
@@ -339,13 +420,15 @@ Awarded when every step was set correctly.
 
 ### Insight
 
+> [!TIP]
 > SOAR sits on top of the SIEM and EDR and does not replace them
 
 ---
 
 ### Common Struggles
 
-- Building playbooks before the manual process is clear
+> [!WARNING]
+> - Building playbooks before the manual process is clear
 
 ---
 
@@ -374,5 +457,6 @@ Knowing the manual process comes before automating it.
 
 ### From a SOC / DFIR POV
 
-- Playbooks make responses consistent and recorded
-- Automated actions should leave a trail for later review
+> [!IMPORTANT]
+> - Playbooks make responses consistent and recorded
+> - Automated actions should leave a trail for later review

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-10-linux-security-monitoring-04-linux-threat-detection-3.svg" alt="Linux Threat Detection 3 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Linux Threat Detection 3
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Persistence Detection)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxthreatdetection3"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1757950688763" width="110" alt="Linux Threat Detection 3 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/linuxthreatdetection3"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -46,6 +62,53 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Reverse shell")
+    n1("Privilege escalation")
+    n2("Persistence")
+    n3("Long-term access")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Linux Threat Detection 3))
+    Introduction
+      Room goals
+    Reverse Shells
+      Detection
+    Privilege Escalation
+      Detection
+    Startup Persistence
+      Cron and systemd
+    Account Persistence
+      Users and keys
+    Targeted Attacks and Recap
+      Impact
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -82,8 +145,9 @@ Outbound connections are usually allowed, and web exploits give a poor, non-inte
 
 `svctrypingme`
 
-**Explanation:**  
-The injected command runs as the service account.
+> [!NOTE]
+> **Explanation:**  
+> The injected command runs as the service account.
 
 ---
 
@@ -91,8 +155,9 @@ The injected command runs as the service account.
 
 `THM{revshells_practitioner!}`
 
-**Explanation:**  
-Done against the lab app with an imaginary address.
+> [!NOTE]
+> **Explanation:**  
+> Done against the lab app with an imaginary address.
 
 ---
 
@@ -100,20 +165,23 @@ Done against the lab app with an imaginary address.
 
 `10.14.105.255`
 
-**Explanation:**  
-Source tied to the shell in the scenario evidence.
+> [!NOTE]
+> **Explanation:**  
+> Source tied to the shell in the scenario evidence.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A web service should not be spawning an interactive shell
 
 ---
 
 ### Common Struggles
 
-- Recognising only the bash form
+> [!WARNING]
+> - Recognising only the bash form
 
 ---
 
@@ -150,8 +218,9 @@ The method varies too much to signature, but the result is constant: a process t
 
 `grep -iR pass .`
 
-**Explanation:**  
-Recursive, case insensitive search for passwords.
+> [!NOTE]
+> **Explanation:**  
+> Recursive, case insensitive search for passwords.
 
 ---
 
@@ -159,8 +228,9 @@ Recursive, case insensitive search for passwords.
 
 `su root`
 
-**Explanation:**  
-No exploit needed once the password was found.
+> [!NOTE]
+> **Explanation:**  
+> No exploit needed once the password was found.
 
 ---
 
@@ -168,20 +238,23 @@ No exploit needed once the password was found.
 
 `nGql1pQkGa`
 
-**Explanation:**  
-Lab credential stored in plain text.
+> [!NOTE]
+> **Explanation:**  
+> Lab credential stored in plain text.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Watch for the moment `uid` changes
 
 ---
 
 ### Common Struggles
 
-- Looking only for known exploit names
+> [!WARNING]
+> - Looking only for known exploit names
 
 ---
 
@@ -221,8 +294,9 @@ Fake descriptions and trusted sounding names are common, so the `ExecStart` path
 
 `THM{hidden_penguin!}`
 
-**Explanation:**  
-Found via the service file, then run in the lab.
+> [!NOTE]
+> **Explanation:**  
+> Found via the service file, then run in the lab.
 
 ---
 
@@ -230,20 +304,23 @@ Found via the service file, then run in the lab.
 
 `THM{ressurect_on_reboot!}`
 
-**Explanation:**  
-Found via the cron entry. The spelling is as the flag gives it.
+> [!NOTE]
+> **Explanation:**  
+> Found via the cron entry. The spelling is as the flag gives it.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Read what runs, not what it is called
 
 ---
 
 ### Common Struggles
 
-- Checking cron but not systemd
+> [!WARNING]
+> - Checking cron but not systemd
 
 ---
 
@@ -279,8 +356,9 @@ Because nothing malicious is running, antivirus finds nothing. Reviewing account
 
 `koichi`
 
-**Explanation:**  
-From the authentication log.
+> [!NOTE]
+> **Explanation:**  
+> From the authentication log.
 
 ---
 
@@ -288,20 +366,23 @@ From the authentication log.
 
 `/root/.ssh/authorized_keys`
 
-**Explanation:**  
-A key here allows direct root login.
+> [!NOTE]
+> **Explanation:**  
+> A key here allows direct root login.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Access can persist with no malware at all
 
 ---
 
 ### Common Struggles
 
-- Looking for a process that was never logged
+> [!WARNING]
+> - Looking for a process that was never logged
 
 ---
 
@@ -328,8 +409,9 @@ Linux often runs firewalls, web and mail servers and hypervisors. It can be the 
 
 `Yea`
 
-**Explanation:**  
-Hypervisors are a prime target.
+> [!NOTE]
+> **Explanation:**  
+> Hypervisors are a prime target.
 
 ---
 
@@ -337,22 +419,25 @@ Hypervisors are a prime target.
 
 `Yea`
 
-**Explanation:**  
-Most networks are mixed.
+> [!NOTE]
+> **Explanation:**  
+> Most networks are mixed.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A password in a `.env` file turned a service account into root with one ordinary command
 
 ---
 
 ### Common Struggles
 
-- Checking cron but not systemd
-- Looking for an `echo` process that was never logged
-- Expecting escalation to always involve an exploit
+> [!WARNING]
+> - Checking cron but not systemd
+> - Looking for an `echo` process that was never logged
+> - Expecting escalation to always involve an exploit
 
 ---
 
@@ -383,6 +468,7 @@ I now check several persistence places even after finding one.
 
 ### From a SOC / DFIR POV
 
-- Rotate any password found in files on the host
-- Remove every key and account, then verify after a reboot
-- If malware returns, look at the public facing application
+> [!IMPORTANT]
+> - Rotate any password found in files on the host
+> - Remove every key and account, then verify after a reboot
+> - If malware returns, look at the public facing application

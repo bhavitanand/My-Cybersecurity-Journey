@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-03-core-soc-solutions-02-introduction-to-siem.svg" alt="Introduction to SIEM banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Introduction to SIEM
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (SOC / SIEM)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/introtosiem"><img src="https://cdn-images.tryhackme.com/room-icons/introtosiem-1785241446199.png" width="110" alt="Introduction to SIEM room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/introtosiem"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,60 @@ My earlier notes on this topic are under [Cyber Security 101](../../../Cyber-Sec
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Log sources")
+    n1("Ingestion")
+    n2("Normalisation")
+    n3("Correlation rule")
+    n4("Alert")
+    n5("Tuning")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n4 --> n5
+    n5 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Introduction to SIEM))
+    Introduction
+      SIEM basics
+    Logs Everywhere
+      Log challenges
+    Why SIEM?
+      Features
+    Log Sources and Ingestion
+      Getting logs in
+    Alerting and Analysis
+      Detection rules
+    Lab Work
+      Alert investigation
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -75,20 +145,23 @@ Each device and application logs in its own place and format. Without a central 
 
 `Security Information and Event Management system`
 
-**Explanation:**  
-It collects, standardises and analyses security events in one place.
+> [!NOTE]
+> **Explanation:**  
+> It collects, standardises and analyses security events in one place.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > No SIEM means no practical way to monitor at scale
 
 ---
 
 ### Common Struggles
 
-- Thinking a SIEM is only log storage
+> [!WARNING]
+> - Thinking a SIEM is only log storage
 
 ---
 
@@ -129,8 +202,9 @@ Understand the two log source types and why raw logs are hard to use.
 
 `host-centric`
 
-**Explanation:**  
-It happens inside one system.
+> [!NOTE]
+> **Explanation:**  
+> It happens inside one system.
 
 ---
 
@@ -138,20 +212,23 @@ It happens inside one system.
 
 `network-centric`
 
-**Explanation:**  
-It is communication between systems.
+> [!NOTE]
+> **Explanation:**  
+> It is communication between systems.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Logs alone are not visibility
 
 ---
 
 ### Common Struggles
 
-- Looking at one source and missing the pattern
+> [!WARNING]
+> - Looking at one source and missing the pattern
 
 ---
 
@@ -193,13 +270,15 @@ Each is ordinary. Together they suggest **data exfiltration with stolen VPN cred
 
 ### Insight
 
+> [!TIP]
 > Correlation is what turns logs into detection
 
 ---
 
 ### Common Struggles
 
-- Confusing normalisation with correlation
+> [!WARNING]
+> - Confusing normalisation with correlation
 
 ---
 
@@ -245,20 +324,23 @@ Know where logs live and how they reach the SIEM.
 
 `/var/log/httpd`
 
-**Explanation:**  
-Holds request, response and error logs.
+> [!NOTE]
+> **Explanation:**  
+> Holds request, response and error logs.
 
 ---
 
 ### Common Struggles
 
-- Assuming every source is already ingested
-- Not knowing which file holds which event
+> [!WARNING]
+> - Assuming every source is already ingested
+> - Not knowing which file holds which event
 
 ---
 
 ### Insight
 
+> [!TIP]
 > If a log is not ingested, the SOC cannot see it
 
 ---
@@ -313,8 +395,9 @@ Rules depend on field values, which is why normalisation matters.
 
 `104`
 
-**Explanation:**  
-Clearing logs is a common way to hide tracks.
+> [!NOTE]
+> **Explanation:**  
+> Clearing logs is a common way to hide tracks.
 
 ---
 
@@ -322,20 +405,23 @@ Clearing logs is a common way to hide tracks.
 
 `False Positive`
 
-**Explanation:**  
-Tuning stops the same harmless activity from alerting again.
+> [!NOTE]
+> **Explanation:**  
+> Tuning stops the same harmless activity from alerting again.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A rule is only as good as the fields it can rely on
 
 ---
 
 ### Common Struggles
 
-- Writing rules on fields the logs do not contain
+> [!WARNING]
+> - Writing rules on fields the logs do not contain
 
 ---
 
@@ -358,8 +444,9 @@ Investigate a triggered alert on a sample dashboard.
 
 `cudominer.exe`
 
-**Explanation:**  
-A cryptocurrency miner.
+> [!NOTE]
+> **Explanation:**  
+> A cryptocurrency miner.
 
 ---
 
@@ -367,8 +454,9 @@ A cryptocurrency miner.
 
 `chris`
 
-**Explanation:**  
-From the UserName field of the matching event.
+> [!NOTE]
+> **Explanation:**  
+> From the UserName field of the matching event.
 
 ---
 
@@ -376,8 +464,9 @@ From the UserName field of the matching event.
 
 `HR_02`
 
-**Explanation:**  
-From the HostName field.
+> [!NOTE]
+> **Explanation:**  
+> From the HostName field.
 
 ---
 
@@ -385,8 +474,9 @@ From the HostName field.
 
 `miner`
 
-**Explanation:**  
-The rule looks for this string in process names.
+> [!NOTE]
+> **Explanation:**  
+> The rule looks for this string in process names.
 
 ---
 
@@ -394,8 +484,9 @@ The rule looks for this string in process names.
 
 `True Positive`
 
-**Explanation:**  
-Mining on a work machine is not legitimate.
+> [!NOTE]
+> **Explanation:**  
+> Mining on a work machine is not legitimate.
 
 ---
 
@@ -403,20 +494,23 @@ Mining on a work machine is not legitimate.
 
 `THM{000_SIEM_INTRO}`
 
-**Explanation:**  
-Shown after choosing the right action.
+> [!NOTE]
+> **Explanation:**  
+> Shown after choosing the right action.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The matched term explains why the alert exists
 
 ---
 
 ### Common Struggles
 
-- Giving a verdict before reading the rule
+> [!WARNING]
+> - Giving a verdict before reading the rule
 
 ---
 
@@ -436,13 +530,15 @@ Shown after choosing the right action.
 
 ### Insight
 
+> [!TIP]
 > The SIEM is where I investigate, not only where alerts appear
 
 ---
 
 ### Common Struggles
 
-- Ignoring time zones when comparing sources
+> [!WARNING]
+> - Ignoring time zones when comparing sources
 
 ---
 
@@ -474,5 +570,6 @@ Most of what I will do as an analyst passes through a SIEM.
 
 ### From a SOC / DFIR POV
 
-- Missing log sources are blind spots
-- Cleared logs are an event worth investigating
+> [!IMPORTANT]
+> - Missing log sources are blind spots
+> - Cleared logs are an event worth investigating

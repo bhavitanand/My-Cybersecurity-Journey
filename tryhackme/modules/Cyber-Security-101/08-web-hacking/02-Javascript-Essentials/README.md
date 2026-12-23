@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-08-web-hacking-02-javascript-essentials.svg" alt="JavaScript Essentials banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: JavaScript Essentials
 
 **Path:** Web Hacking  
 **Module Type:** Theory + Practical (Client-Side Fundamentals)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/javascriptessentials"><img src="https://cdn-images.tryhackme.com/room-icons/javascriptessentials-1785241446451.png" width="110" alt="JavaScript Essentials room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/javascriptessentials"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -53,6 +69,60 @@ It emphasizes how **legitimate JS functionality can be abused by attackers**, fo
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("HTML page")
+    n1("Loads script")
+    n2("Script reads DOM")
+    n3("Changes page")
+    n4("User input")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n4 --> n2
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+    class n4 c0
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((JavaScript Essentials))
+    Introduction
+      JS fundamentals overview
+    Essential Concepts
+      Variables, loops, functions
+    JavaScript Overview
+      Execution & console usage
+    Integrating JS
+      Internal vs external JS
+    Dialogue Functions
+      alert, prompt, confirm abuse
+    Control Flow
+      Logic & bypassing checks
+    Minified Files
+      Obfuscation & deobfuscation
+    Best Practices
+      Secure coding principles
+    Conclusion
+      Wrap-up
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -81,16 +151,18 @@ Understand core JavaScript building blocks.
 
 loop
 
-**Explanation:**  
-Loops (for, while) execute code blocks multiple times based on conditions.
+> [!NOTE]
+> **Explanation:**  
+> Loops (for, while) execute code blocks multiple times based on conditions.
 
 ---
 
 ### Common Struggles
 
-- Confusing variable scopes (`var` vs `let`)  
-- Not understanding loop boundaries  
-- Treating functions as optional instead of reusable logic  
+> [!WARNING]
+> - Confusing variable scopes (`var` vs `let`)  
+> - Not understanding loop boundaries  
+> - Treating functions as optional instead of reusable logic  
 
 ---
 
@@ -114,8 +186,9 @@ Understand how JS executes in the browser.
 
 The result is: 20
 
-**Explanation:**  
-Expression `x + y` evaluates to 20 → printed using `console.log`.
+> [!NOTE]
+> **Explanation:**  
+> Expression `x + y` evaluates to 20 → printed using `console.log`.
 
 ---
 
@@ -123,16 +196,18 @@ Expression `x + y` evaluates to 20 → printed using `console.log`.
 
 Interpreted
 
-**Explanation:**  
-Executed directly by browser engine (no compilation step).
+> [!NOTE]
+> **Explanation:**  
+> Executed directly by browser engine (no compilation step).
 
 ---
 
 ### Common Struggles
 
-- Thinking JS is secure (it’s not — fully visible)  
-- Not using browser dev tools  
-- Ignoring client-side exposure  
+> [!WARNING]
+> - Thinking JS is secure (it’s not — fully visible)  
+> - Not using browser dev tools  
+> - Ignoring client-side exposure  
 
 ---
 
@@ -158,8 +233,9 @@ Two integration methods:
 
 Internal
 
-**Explanation:**  
-Code written directly within HTML file.
+> [!NOTE]
+> **Explanation:**  
+> Code written directly within HTML file.
 
 ---
 
@@ -167,8 +243,9 @@ Code written directly within HTML file.
 
 External
 
-**Explanation:**  
-External JS allows reuse across multiple pages.
+> [!NOTE]
+> **Explanation:**  
+> External JS allows reuse across multiple pages.
 
 ---
 
@@ -176,8 +253,9 @@ External JS allows reuse across multiple pages.
 
 thm_external.js
 
-**Explanation:**  
-Referenced via `<script src="...">`.
+> [!NOTE]
+> **Explanation:**  
+> Referenced via `<script src="...">`.
 
 ---
 
@@ -185,16 +263,18 @@ Referenced via `<script src="...">`.
 
 src
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `src` specifies external JS file location.
 
 ---
 
 ### Common Struggles
 
-- Not checking source code during testing  
-- Ignoring external JS files (huge mistake in pentesting)  
-- Missing hidden logic in separate files  
+> [!WARNING]
+> - Not checking source code during testing  
+> - Ignoring external JS files (huge mistake in pentesting)  
+> - Missing hidden logic in separate files  
 
 ---
 
@@ -218,8 +298,9 @@ Core functions:
 
 5
 
-**Explanation:**  
-Loop executes alert multiple times → controlled via iteration.
+> [!NOTE]
+> **Explanation:**  
+> Loop executes alert multiple times → controlled via iteration.
 
 ---
 
@@ -227,8 +308,9 @@ Loop executes alert multiple times → controlled via iteration.
 
 prompt
 
-**Explanation:**  
-Used to capture user input dynamically.
+> [!NOTE]
+> **Explanation:**  
+> Used to capture user input dynamically.
 
 ---
 
@@ -236,23 +318,26 @@ Used to capture user input dynamically.
 
 Tesla
 
-**Explanation:**  
-Prompt returns user input → stored in variable.
+> [!NOTE]
+> **Explanation:**  
+> Prompt returns user input → stored in variable.
 
 ---
 
 ### Insight
 
-- These functions are **commonly abused in XSS attacks**  
-- Can disrupt UX or inject malicious scripts  
+> [!TIP]
+> - These functions are **commonly abused in XSS attacks**  
+> - Can disrupt UX or inject malicious scripts  
 
 ---
 
 ### Common Struggles
 
-- Underestimating alert/prompt abuse  
-- Not linking to XSS concepts  
-- Ignoring user input risks  
+> [!WARNING]
+> - Underestimating alert/prompt abuse  
+> - Not linking to XSS concepts  
+> - Ignoring user input risks  
 
 ---
 
@@ -276,8 +361,9 @@ Understand logic manipulation in JS.
 
 You are a minor.
 
-**Explanation:**  
-Condition fails → else block executes.
+> [!NOTE]
+> **Explanation:**  
+> Condition fails → else block executes.
 
 ---
 
@@ -285,25 +371,28 @@ Condition fails → else block executes.
 
 ComplexPassword
 
-**Explanation:**  
-Credentials exposed in client-side JS → easily bypassable.
+> [!NOTE]
+> **Explanation:**  
+> Credentials exposed in client-side JS → easily bypassable.
 
 ---
 
 ### Insight
 
-- Client-side validation is **NOT secure**  
-- Attackers can:
-  - Modify JS  
-  - Bypass conditions  
+> [!TIP]
+> - Client-side validation is **NOT secure**  
+> - Attackers can:
+>   - Modify JS  
+>   - Bypass conditions  
 
 ---
 
 ### Common Struggles
 
-- Trusting frontend validation  
-- Not inspecting JS source  
-- Missing hardcoded credentials  
+> [!WARNING]
+> - Trusting frontend validation  
+> - Not inspecting JS source  
+> - Missing hardcoded credentials  
 
 ---
 
@@ -327,8 +416,9 @@ Understand obfuscation and reverse engineering.
 
 Welcome to THM
 
-**Explanation:**  
-Original logic preserved despite obfuscation.
+> [!NOTE]
+> **Explanation:**  
+> Original logic preserved despite obfuscation.
 
 ---
 
@@ -336,23 +426,26 @@ Original logic preserved despite obfuscation.
 
 21
 
-**Explanation:**  
-Hex math resolves to decimal value.
+> [!NOTE]
+> **Explanation:**  
+> Hex math resolves to decimal value.
 
 ---
 
 ### Insight
 
-- Obfuscation ≠ security  
-- Code can always be reversed  
+> [!TIP]
+> - Obfuscation ≠ security  
+> - Code can always be reversed  
 
 ---
 
 ### Common Struggles
 
-- Getting intimidated by obfuscated code  
-- Not using deobfuscation tools  
-- Assuming obfuscation = protection  
+> [!WARNING]
+> - Getting intimidated by obfuscated code  
+> - Not using deobfuscation tools  
+> - Assuming obfuscation = protection  
 
 ---
 
@@ -376,16 +469,18 @@ Understand secure JS development.
 
 nay
 
-**Explanation:**  
-Untrusted scripts = supply chain attack risk.
+> [!NOTE]
+> **Explanation:**  
+> Untrusted scripts = supply chain attack risk.
 
 ---
 
 ### Common Struggles
 
-- Including random CDN scripts  
-- Hardcoding API keys  
-- Ignoring supply chain risks  
+> [!WARNING]
+> - Including random CDN scripts  
+> - Hardcoding API keys  
+> - Ignoring supply chain risks  
 
 ---
 

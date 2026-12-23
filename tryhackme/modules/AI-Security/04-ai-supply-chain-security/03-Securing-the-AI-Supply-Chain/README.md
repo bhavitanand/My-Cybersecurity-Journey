@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-04-ai-supply-chain-security-03-securing-the-ai-supply-chain.svg" alt="Securing the AI Supply Chain banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Securing the AI Supply Chain
 
 **Path:** AI Security  
 **Module Type:** Concept + Practical (Supply Chain Defence)  
 **Difficulty:** Medium  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/securing-the-ai-supplychain"><img src="https://cdn-images.tryhackme.com/room-icons/69650d18bb3fe8c456972924-1775819485413" width="110" alt="Securing the AI Supply Chain room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/securing-the-ai-supplychain"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,73 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Download")
+        n1("Quarantine")
+        n2("Static scan")
+        n0 --> n1
+        n1 --> n2
+    end
+    subgraph r1[" "]
+        direction LR
+        n3("Behaviour check")
+        n4("Promote to production")
+        n5("Baseline monitoring")
+        n3 --> n4
+        n4 --> n5
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Securing the AI Supply Chain))
+    Introduction
+      Gaps to close
+    Safe Serialisation
+      File formats
+    Verification and Provenance
+      Integrity
+    Behavioural Analysis
+      Load telemetry
+    Scanning Models
+      Static tools
+    Architecture Threats
+      Telemetry
+    Architecture Inspection
+      Finding the layer
+    Dependencies and SBOMs
+      Packages
+    API Provider Assessment
+      Hosted models
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -91,8 +174,9 @@ Converting means loading the original first, so verify it before that. A file ex
 
 `SafeTensors`
 
-**Explanation:**  
-It stores data only.
+> [!NOTE]
+> **Explanation:**  
+> It stores data only.
 
 ---
 
@@ -100,20 +184,23 @@ It stores data only.
 
 `weights_only=True`
 
-**Explanation:**  
-Imports and calls are refused.
+> [!NOTE]
+> **Explanation:**  
+> Imports and calls are refused.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A safer format removes a whole class of attack
 
 ---
 
 ### Common Struggles
 
-- Converting formats and skipping verification
+> [!WARNING]
+> - Converting formats and skipping verification
 
 ---
 
@@ -155,8 +242,9 @@ A safe format does not show whether the file is the one the author published. A 
 
 `Quarantine`
 
-**Explanation:**  
-Nothing untested touches production.
+> [!NOTE]
+> **Explanation:**  
+> Nothing untested touches production.
 
 ---
 
@@ -164,20 +252,23 @@ Nothing untested touches production.
 
 `model_review_v2.pkl`
 
-**Explanation:**  
-Its computed hash differs from the recorded value.
+> [!NOTE]
+> **Explanation:**  
+> Its computed hash differs from the recorded value.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Nothing reaches production without a recorded decision
 
 ---
 
 ### Common Struggles
 
-- Downloading straight into production
+> [!WARNING]
+> - Downloading straight into production
 
 ---
 
@@ -208,20 +299,23 @@ A clean load only reads a file and returns a model. Imports of system modules, c
 
 `int`
 
-**Explanation:**  
-The result of the command, not a model.
+> [!NOTE]
+> **Explanation:**  
+> The result of the command, not a model.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Behaviour catches what a scan misses
 
 ---
 
 ### Common Struggles
 
-- Testing outside a sandbox
+> [!WARNING]
+> - Testing outside a sandbox
 
 ---
 
@@ -267,8 +361,9 @@ Obfuscated payloads can still slip through.
 
 `Fickling`
 
-**Explanation:**  
-It does not execute the file.
+> [!NOTE]
+> **Explanation:**  
+> It does not execute the file.
 
 ---
 
@@ -276,20 +371,23 @@ It does not execute the file.
 
 `CRITICAL`
 
-**Explanation:**  
-A confirmed dangerous operation.
+> [!NOTE]
+> **Explanation:**  
+> A confirmed dangerous operation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A clean scan lowers risk but does not prove safety
 
 ---
 
 ### Common Struggles
 
-- Treating scan results as final
+> [!WARNING]
+> - Treating scan results as final
 
 ---
 
@@ -320,20 +418,23 @@ A Keras **Lambda layer** runs a Python function at **inference** time. The model
 
 `5`
 
-**Explanation:**  
-One more than the baseline.
+> [!NOTE]
+> **Explanation:**  
+> One more than the baseline.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A safe file format does not make a safe model
 
 ---
 
 ### Common Struggles
 
-- Checking only serialisation
+> [!WARNING]
+> - Checking only serialisation
 
 ---
 
@@ -370,20 +471,23 @@ A Lambda finding is rated lower than overt code in a pickle because it has legit
 
 `manipulate_output`
 
-**Explanation:**  
-Marked with a warning in the script output.
+> [!NOTE]
+> **Explanation:**  
+> Marked with a warning in the script output.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An unexplained layer needs an explanation
 
 ---
 
 ### Common Struggles
 
-- Not knowing the expected architecture
+> [!WARNING]
+> - Not knowing the expected architecture
 
 ---
 
@@ -424,8 +528,9 @@ Pin exact versions, and go further with a **lockfile** that records hashes, so a
 
 `Version Pinning`
 
-**Explanation:**  
-A new upload cannot slip in unnoticed.
+> [!NOTE]
+> **Explanation:**  
+> A new upload cannot slip in unnoticed.
 
 ---
 
@@ -433,8 +538,9 @@ A new upload cannot slip in unnoticed.
 
 `pip-audit`
 
-**Explanation:**  
-It lists advisories and fixed versions.
+> [!NOTE]
+> **Explanation:**  
+> It lists advisories and fixed versions.
 
 ---
 
@@ -442,20 +548,23 @@ It lists advisories and fixed versions.
 
 `CycloneDX`
 
-**Explanation:**  
-SPDX is the Linux Foundation's.
+> [!NOTE]
+> **Explanation:**  
+> SPDX is the Linux Foundation's.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An SBOM answers "are we affected?" quickly
 
 ---
 
 ### Common Struggles
 
-- Generating one once and never updating it
+> [!WARNING]
+> - Generating one once and never updating it
 
 ---
 
@@ -491,8 +600,9 @@ For a provider, check data retention and training opt out, versioned endpoints a
 
 `Behavioural Baseline`
 
-**Explanation:**  
-The nearest thing to a checksum for a hosted model.
+> [!NOTE]
+> **Explanation:**  
+> The nearest thing to a checksum for a hosted model.
 
 ---
 
@@ -500,8 +610,9 @@ The nearest thing to a checksum for a hosted model.
 
 `System Prompts`
 
-**Explanation:**  
-They steer behaviour directly.
+> [!NOTE]
+> **Explanation:**  
+> They steer behaviour directly.
 
 ---
 
@@ -509,23 +620,26 @@ They steer behaviour directly.
 
 `TryTrainML`
 
-**Explanation:**  
-Not TryTrainMe, which shows the prompt came from elsewhere.
+> [!NOTE]
+> **Explanation:**  
+> Not TryTrainMe, which shows the prompt came from elsewhere.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Each tool answers a different question, so none replaces another
 
 ---
 
 ### Common Struggles
 
-- Trusting a checksum published by the attacker
-- Converting a pickle before checking it
-- Reading a MEDIUM Lambda finding as safe to ignore
-- Having an SBOM and never consulting it
+> [!WARNING]
+> - Trusting a checksum published by the attacker
+> - Converting a pickle before checking it
+> - Reading a MEDIUM Lambda finding as safe to ignore
+> - Having an SBOM and never consulting it
 
 ---
 
@@ -558,7 +672,8 @@ This is a pipeline gate more than a set of tools: nothing is promoted until each
 
 ### From a SOC / DFIR POV
 
-- Keep hashes of approved models for comparison during incidents
-- Keep scan results and approvals as evidence
-- Load unknown models only in an isolated sandbox without egress
-- Use the SBOM to scope exposure quickly
+> [!IMPORTANT]
+> - Keep hashes of approved models for comparison during incidents
+> - Keep scan results and approvals as evidence
+> - Load unknown models only in an isolated sandbox without egress
+> - Use the SBOM to scope exposure quickly

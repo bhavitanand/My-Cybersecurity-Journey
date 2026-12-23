@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-09-windows-security-monitoring-03-windows-threat-detection-2.svg" alt="Windows Threat Detection 2 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Windows Threat Detection 2
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Discovery and Collection)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsthreatdetection2"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1749505713793" width="110" alt="Windows Threat Detection 2 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsthreatdetection2"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -45,6 +61,53 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Discovery")
+    n1("Credential access")
+    n2("Collection")
+    n3("Exfiltration")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Windows Threat Detection 2))
+    Introduction
+      Room goals
+    Discovery Overview
+      Commands
+    Detecting Discovery
+      Process tree
+    Collection Overview
+      Targets
+    Detecting Collection
+      Stealers
+    Ingress Tool Transfer
+      Downloads
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -82,8 +145,9 @@ These commands are built into Windows, which is why attackers use them and why o
 
 `Administrators`
 
-**Explanation:**  
-Listed under the local group memberships.
+> [!NOTE]
+> **Explanation:**  
+> Listed under the local group memberships.
 
 ---
 
@@ -91,20 +155,23 @@ Listed under the local group memberships.
 
 `C:\Windows\System32\net.exe`
 
-**Explanation:**  
-From the Sysmon process creation event.
+> [!NOTE]
+> **Explanation:**  
+> From the Sysmon process creation event.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > `whoami` is a small command with a loud meaning
 
 ---
 
 ### Common Struggles
 
-- Alerting on any single recon command
+> [!WARNING]
+> - Alerting on any single recon command
 
 ---
 
@@ -143,8 +210,9 @@ A process tree answers where the commands came from. A document or downloaded pr
 
 `whoami`
 
-**Explanation:**  
-The first child process in time order.
+> [!NOTE]
+> **Explanation:**  
+> The first child process in time order.
 
 ---
 
@@ -152,7 +220,8 @@ The first child process in time order.
 
 `cmd /c "tasklist /v | findstr MsSense.exe || echo No MS Defender EDR"`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `MsSense.exe` is the Defender for Endpoint process.
 
 ---
@@ -161,20 +230,23 @@ The first child process in time order.
 
 `exfil.beecz.cafe`
 
-**Explanation:**  
-Seen in the network or DNS events of the process.
+> [!NOTE]
+> **Explanation:**  
+> Seen in the network or DNS events of the process.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Same command, different parent, different verdict
 
 ---
 
 ### Common Struggles
 
-- Ignoring GUI based discovery
+> [!WARNING]
+> - Ignoring GUI based discovery
 
 ---
 
@@ -211,8 +283,9 @@ What is collected depends on the goal: money, blackmail or access to the company
 
 `nsAghv51BBav90!`
 
-**Explanation:**  
-Lab account, visible in Chrome's password manager.
+> [!NOTE]
+> **Explanation:**  
+> Lab account, visible in Chrome's password manager.
 
 ---
 
@@ -220,8 +293,9 @@ Lab account, visible in Chrome's password manager.
 
 `thm-access-database.key`
 
-**Explanation:**  
-Found by searching the user's profile.
+> [!NOTE]
+> **Explanation:**  
+> Found by searching the user's profile.
 
 ---
 
@@ -229,20 +303,23 @@ Found by searching the user's profile.
 
 `thm-network-diagram-2025.pdf`
 
-**Explanation:**  
-Found in the user's document folders.
+> [!NOTE]
+> **Explanation:**  
+> Found in the user's document folders.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Saved passwords and SSH keys turn one host into many
 
 ---
 
 ### Common Struggles
 
-- Thinking only files on the Desktop matter
+> [!WARNING]
+> - Thinking only files on the Desktop matter
 
 ---
 
@@ -280,8 +357,9 @@ With a human, I can often see each file opened and archived. With a stealer, the
 
 `staging_58f1`
 
-**Explanation:**  
-Where collected files are gathered.
+> [!NOTE]
+> **Explanation:**  
+> Where collected files are gathered.
 
 ---
 
@@ -289,8 +367,9 @@ Where collected files are gathered.
 
 `docx, pdf, xlsx`
 
-**Explanation:**  
-Common document types.
+> [!NOTE]
+> **Explanation:**  
+> Common document types.
 
 ---
 
@@ -298,8 +377,9 @@ Common document types.
 
 `Get-ClipBoard`
 
-**Explanation:**  
-Clipboards often hold copied passwords.
+> [!NOTE]
+> **Explanation:**  
+> Clipboards often hold copied passwords.
 
 ---
 
@@ -307,20 +387,23 @@ Clipboards often hold copied passwords.
 
 `collecteddata-storage-2025.s3.amazonaws.com`
 
-**Explanation:**  
-A trusted cloud provider hosting the attacker's bucket.
+> [!NOTE]
+> **Explanation:**  
+> A trusted cloud provider hosting the attacker's bucket.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > An archive created in a temp folder is a warning
 
 ---
 
 ### Common Struggles
 
-- Expecting command lines from every stealer
+> [!WARNING]
+> - Expecting command lines from every stealer
 
 ---
 
@@ -355,8 +438,9 @@ I downloaded the same lab URL (`http://appsforfree.thm/trojan.exe`) four ways.
 
 `THM{just_use_web_browser}`
 
-**Explanation:**  
-Browser download.
+> [!NOTE]
+> **Explanation:**  
+> Browser download.
 
 ---
 
@@ -364,8 +448,9 @@ Browser download.
 
 `THM{curl_is_cool}`
 
-**Explanation:**  
-curl is included in recent Windows.
+> [!NOTE]
+> **Explanation:**  
+> curl is included in recent Windows.
 
 ---
 
@@ -373,8 +458,9 @@ curl is included in recent Windows.
 
 `THM{abusing_certutil}`
 
-**Explanation:**  
-A certificate tool misused as a downloader.
+> [!NOTE]
+> **Explanation:**  
+> A certificate tool misused as a downloader.
 
 ---
 
@@ -382,22 +468,25 @@ A certificate tool misused as a downloader.
 
 `THM{power_of_powershell}`
 
-**Explanation:**  
+> [!NOTE]
+> **Explanation:**  
 `Invoke-WebRequest`.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A trusted domain such as a cloud bucket does not make the transfer trusted
 
 ---
 
 ### Common Struggles
 
-- Raising an alarm on a single `ipconfig`
-- Losing the process tree after the second level
-- Watching only PowerShell for downloads
+> [!WARNING]
+> - Raising an alarm on a single `ipconfig`
+> - Losing the process tree after the second level
+> - Watching only PowerShell for downloads
 
 ---
 
@@ -428,6 +517,7 @@ None of these commands is malicious on its own. The parent process and the timin
 
 ### From a SOC / DFIR POV
 
-- Assume saved browser passwords and SSH keys are exposed after a stealer, and rotate them
-- Keep the staging folder as evidence of what was gathered
-- Use proxy logs to estimate how much data left
+> [!IMPORTANT]
+> - Assume saved browser passwords and SSH keys are exposed after a stealer, and rotate them
+> - Keep the staging folder as evidence of what was gathered
+> - Use proxy logs to estimate how much data left

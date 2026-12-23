@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-security-engineer-05-managing-incidents-04-cyber-crisis-management.svg" alt="Cyber Crisis Management banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Cyber Crisis Management
 
 **Path:** Security Engineer  
 **Module Type:** Concept (CMT Process)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/cybercrisismanagement"><img src="https://cdn-images.tryhackme.com/room-icons/d6cf7fbc786f9b4b32863e1fcba28fc4.svg" width="110" alt="Cyber Crisis Management room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/cybercrisismanagement"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,69 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    subgraph r0[" "]
+        direction LR
+        n0("Detect")
+        n1("Score impact and scope")
+        n2("Crisis team")
+        n0 --> n1
+        n1 --> n2
+    end
+    subgraph r1[" "]
+        direction LR
+        n3("Golden Hour actions")
+        n4("Statements")
+        n5("Recovery")
+        n3 --> n4
+        n4 --> n5
+    end
+    r0 --> r1
+    style r0 fill:transparent,stroke:transparent
+    style r1 fill:transparent,stroke:transparent
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c3
+    class n4 c4
+    class n5 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Cyber Crisis Management))
+    Introduction
+      Objectives
+    What is a Cyber Crisis
+      Severity classification
+    Roles and Responsibilities in a CMT
+      Chair, executives, SMEs
+    The Golden Hour
+      Assembly to notification
+    The CMT Process
+      Updates, triage, action, closure
+    The Importance of SMEs
+      Technical input
+    The Actions Available to the CMT
+      Communication, legal, regulators
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -74,8 +153,9 @@ Only a level 4 incident invokes the CMT. Severity is usually rated against the n
 
 `Moderate`
 
-**Explanation:**  
-Medium impact across multiple users.
+> [!NOTE]
+> **Explanation:**  
+> Medium impact across multiple users.
 
 ---
 
@@ -83,8 +163,9 @@ Medium impact across multiple users.
 
 `Low`
 
-**Explanation:**  
-Limited impact, limited users.
+> [!NOTE]
+> **Explanation:**  
+> Limited impact, limited users.
 
 ---
 
@@ -92,20 +173,23 @@ Limited impact, limited users.
 
 `Critical`
 
-**Explanation:**  
-Wide scope and high impact together.
+> [!NOTE]
+> **Explanation:**  
+> Wide scope and high impact together.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A crisis threatens the business, not only a system
 
 ---
 
 ### Common Struggles
 
-- Escalating too slowly
+> [!WARNING]
+> - Escalating too slowly
 
 ---
 
@@ -144,8 +228,9 @@ Unlike most decisions, a crisis is run **autocratically**: the **CMT Chair**, us
 
 `Scribe`
 
-**Explanation:**  
-They build the record of events.
+> [!NOTE]
+> **Explanation:**  
+> They build the record of events.
 
 ---
 
@@ -153,8 +238,9 @@ They build the record of events.
 
 `Chair`
 
-**Explanation:**  
-Usually the CEO or COO.
+> [!NOTE]
+> **Explanation:**  
+> Usually the CEO or COO.
 
 ---
 
@@ -162,8 +248,9 @@ Usually the CEO or COO.
 
 `Legal`
 
-**Explanation:**  
-Some actions, like paying a ransom, may be illegal.
+> [!NOTE]
+> **Explanation:**  
+> Some actions, like paying a ransom, may be illegal.
 
 ---
 
@@ -171,8 +258,9 @@ Some actions, like paying a ransom, may be illegal.
 
 `Communication`
 
-**Explanation:**  
-They control internal and external messaging.
+> [!NOTE]
+> **Explanation:**  
+> They control internal and external messaging.
 
 ---
 
@@ -180,20 +268,23 @@ They control internal and external messaging.
 
 `Subject Matter Experts`
 
-**Explanation:**  
-They translate technical detail for non-technical decision makers.
+> [!NOTE]
+> **Explanation:**  
+> They translate technical detail for non-technical decision makers.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Decisions need an owner and a record
 
 ---
 
 ### Common Struggles
 
-- Technical staff left to make business decisions
+> [!WARNING]
+> - Technical staff left to make business decisions
 
 ---
 
@@ -229,8 +320,9 @@ Act fast in the first critical hour.
 
 `Assembly`
 
-**Explanation:**  
-The team has to be gathered before anything else.
+> [!NOTE]
+> **Explanation:**  
+> The team has to be gathered before anything else.
 
 ---
 
@@ -238,20 +330,23 @@ The team has to be gathered before anything else.
 
 `CSIRT`
 
-**Explanation:**  
-They brief the CMT on findings so far.
+> [!NOTE]
+> **Explanation:**  
+> They brief the CMT on findings so far.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Assemble first, then act together
 
 ---
 
 ### Common Struggles
 
-- Acting alone before the team is gathered
+> [!WARNING]
+> - Acting alone before the team is gathered
 
 ---
 
@@ -282,8 +377,9 @@ The CMT cycles through **information updates → triage → action discussion �
 
 `Triage`
 
-**Explanation:**  
-Severity is reassessed as information arrives.
+> [!NOTE]
+> **Explanation:**  
+> Severity is reassessed as information arrives.
 
 ---
 
@@ -291,8 +387,9 @@ Severity is reassessed as information arrives.
 
 `CMT Chair`
 
-**Explanation:**  
-They keep discussion from becoming indecision.
+> [!NOTE]
+> **Explanation:**  
+> They keep discussion from becoming indecision.
 
 ---
 
@@ -300,20 +397,23 @@ They keep discussion from becoming indecision.
 
 `CEO`
 
-**Explanation:**  
-Final accountability sits with the chief executive.
+> [!NOTE]
+> **Explanation:**  
+> Final accountability sits with the chief executive.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A process keeps pressure from steering decisions
 
 ---
 
 ### Common Struggles
 
-- Skipping triage
+> [!WARNING]
+> - Skipping triage
 
 ---
 
@@ -344,20 +444,23 @@ The CMT needs an accurate picture of scope and impact, and to know which actions
 
 `Subject Matter Experts`
 
-**Explanation:**  
-They supply the depth the CMT itself lacks.
+> [!NOTE]
+> **Explanation:**  
+> They supply the depth the CMT itself lacks.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The team decides, experts advise
 
 ---
 
 ### Common Struggles
 
-- Deciding without asking those who know the system
+> [!WARNING]
+> - Deciding without asking those who know the system
 
 ---
 
@@ -392,22 +495,25 @@ Internal communication (including the help desk), external communication (custom
 
 `THM{The.Crisis.has.been.managed!}`
 
-**Explanation:**  
-Shown after completing the exercise.
+> [!NOTE]
+> **Explanation:**  
+> Shown after completing the exercise.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A CMT works by having one person decide quickly, not by seeking agreement from everyone
 
 ---
 
 ### Common Struggles
 
-- Letting discussion run too long while the incident keeps spreading
-- Treating SME briefings as technical reports instead of translating them
-- Forgetting legal and regulatory obligations under crisis pressure
+> [!WARNING]
+> - Letting discussion run too long while the incident keeps spreading
+> - Treating SME briefings as technical reports instead of translating them
+> - Forgetting legal and regulatory obligations under crisis pressure
 
 ---
 
@@ -438,6 +544,7 @@ Seeing the CMT stay in one place while SMEs rotate through explained why the mod
 
 ### From a SOC / DFIR POV
 
-- Regulatory and law enforcement notification deadlines start running from discovery, not from CMT activation
-- Holding statements prepared in advance save critical minutes
-- A documented crisis record is what turns one crisis into lessons for the next
+> [!IMPORTANT]
+> - Regulatory and law enforcement notification deadlines start running from discovery, not from CMT activation
+> - Holding statements prepared in advance save critical minutes
+> - A documented crisis record is what turns one crisis into lessons for the next

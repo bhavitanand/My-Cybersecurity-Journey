@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-09-windows-security-monitoring-02-windows-threat-detection-1.svg" alt="Windows Threat Detection 1 banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Windows Threat Detection 1
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Initial Access Detection)  
 **Difficulty:** Intermediate  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsthreatdetection1"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1748645184305" width="110" alt="Windows Threat Detection 1 room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/windowsthreatdetection1"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Medium-d97706?style=for-the-badge" alt="Difficulty: Medium">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,56 @@ My earlier module on what happens before this is [Windows Logging for SOC](../01
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("RDP exposed")
+    n1("Initial access")
+    n2("Phishing attachment")
+    n3("USB")
+    n4("Process tree evidence")
+    n0 --> n1
+    n2 --> n1
+    n3 --> n1
+    n1 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c0
+    class n3 c0
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Windows Threat Detection 1))
+    Introduction
+      Room goals
+    Intro to Initial Access
+      MITRE techniques
+    Initial Access via RDP
+      Brute force
+    Initial Access via Phishing
+      Attachments
+    Continuing Phishing
+      Detection chain
+    Initial Access via USB
+      Removable media
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -82,8 +148,9 @@ Exposed services are found by automated scanning within minutes of going online.
 
 `T1190`
 
-**Explanation:**  
-The server is public facing and exploited directly.
+> [!NOTE]
+> **Explanation:**  
+> The server is public facing and exploited directly.
 
 ---
 
@@ -91,20 +158,23 @@ The server is public facing and exploited directly.
 
 `Phishing`
 
-**Explanation:**  
-The user performs the action for the attacker.
+> [!NOTE]
+> **Explanation:**  
+> The user performs the action for the attacker.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Not being internet facing does not make a laptop safe
 
 ---
 
 ### Common Struggles
 
-- Mixing up T1133 and T1190
+> [!WARNING]
+> - Mixing up T1133 and T1190
 
 ---
 
@@ -141,8 +211,9 @@ Bots try common names such as Administrator first. Once the successful type 10 l
 
 `Administrator`
 
-**Explanation:**  
-It appears most among the failed logons.
+> [!NOTE]
+> **Explanation:**  
+> It appears most among the failed logons.
 
 ---
 
@@ -150,8 +221,9 @@ It appears most among the failed logons.
 
 `203.205.34.107`
 
-**Explanation:**  
-The source of the successful interactive login.
+> [!NOTE]
+> **Explanation:**  
+> The source of the successful interactive login.
 
 ---
 
@@ -159,20 +231,23 @@ The source of the successful interactive login.
 
 `DESKTOP-QNBC4UU`
 
-**Explanation:**  
-Read from the logon details of the attacker's session.
+> [!NOTE]
+> **Explanation:**  
+> Read from the logon details of the attacker's session.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Exposed RDP with a weak password is a matter of time
 
 ---
 
 ### Common Struggles
 
-- Stopping at the brute force and not checking for success
+> [!WARNING]
+> - Stopping at the brute force and not checking for success
 
 ---
 
@@ -210,8 +285,9 @@ The disguise works on what Windows shows the user. Turning on file extensions an
 
 `THM{misleading_extension}`
 
-**Explanation:**  
-It looks like a web address but is a program. Run only inside the lab VM.
+> [!NOTE]
+> **Explanation:**  
+> It looks like a web address but is a program. Run only inside the lab VM.
 
 ---
 
@@ -219,8 +295,9 @@ It looks like a web address but is a program. Run only inside the lab VM.
 
 `http://wp16.hqywlqpa.thm:8000/cgi-bin/f`
 
-**Explanation:**  
-Read from the shortcut's target.
+> [!NOTE]
+> **Explanation:**  
+> Read from the shortcut's target.
 
 ---
 
@@ -228,20 +305,23 @@ Read from the shortcut's target.
 
 `best-cat.jpg.exe`
 
-**Explanation:**  
-An executable posing as a picture.
+> [!NOTE]
+> **Explanation:**  
+> An executable posing as a picture.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The icon is chosen by the attacker
 
 ---
 
 ### Common Struggles
 
-- Trusting `.com` because it looks like a web address
+> [!WARNING]
+> - Trusting `.com` because it looks like a web address
 
 ---
 
@@ -279,8 +359,9 @@ Sysmon records each step as a separate event, so the chain is assembled by file 
 
 `C:\Users\Administrator\Downloads\top-cats.zip`
 
-**Explanation:**  
-File creation event by the browser.
+> [!NOTE]
+> **Explanation:**  
+> File creation event by the browser.
 
 ---
 
@@ -288,8 +369,9 @@ File creation event by the browser.
 
 `C:\Users\Administrator\Pictures`
 
-**Explanation:**  
-Path of the extracted file.
+> [!NOTE]
+> **Explanation:**  
+> Path of the extracted file.
 
 ---
 
@@ -297,8 +379,9 @@ Path of the extracted file.
 
 `5484`
 
-**Explanation:**  
-From its process creation event.
+> [!NOTE]
+> **Explanation:**  
+> From its process creation event.
 
 ---
 
@@ -306,20 +389,23 @@ From its process creation event.
 
 `rjj.store`
 
-**Explanation:**  
-DNS query made by that process.
+> [!NOTE]
+> **Explanation:**  
+> DNS query made by that process.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The download event explains how an LNK arrived
 
 ---
 
 ### Common Struggles
 
-- Missing the extraction step between download and execution
+> [!WARNING]
+> - Missing the extraction step between download and execution
 
 ---
 
@@ -347,8 +433,9 @@ Log file: `USB Case\USB-Sysmon.evtx`.
 
 `E:\Open Sandisk 4GB USB.exe`
 
-**Explanation:**  
-A program named to look like the way to open the drive.
+> [!NOTE]
+> **Explanation:**  
+> A program named to look like the way to open the drive.
 
 ---
 
@@ -356,8 +443,9 @@ A program named to look like the way to open the drive.
 
 `C:\Users\Public\Documents\winupdate.exe`
 
-**Explanation:**  
-A public folder and a name that imitates an update.
+> [!NOTE]
+> **Explanation:**  
+> A public folder and a name that imitates an update.
 
 ---
 
@@ -365,22 +453,25 @@ A public folder and a name that imitates an update.
 
 `F:`
 
-**Explanation:**  
-The malware wrote a copy to this drive.
+> [!NOTE]
+> **Explanation:**  
+> The malware wrote a copy to this drive.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > The parent process and the file path often say more than the file name
 
 ---
 
 ### Common Struggles
 
-- Stopping at the first suspicious event instead of finding how the file arrived
-- Mistaking an LNK launch for a user typing PowerShell
-- Not having file extensions visible
+> [!WARNING]
+> - Stopping at the first suspicious event instead of finding how the file arrived
+> - Mistaking an LNK launch for a user typing PowerShell
+> - Not having file extensions visible
 
 ---
 
@@ -410,6 +501,7 @@ Three very different entry points ended in the same kind of evidence: a logon or
 
 ### From a SOC / DFIR POV
 
-- Take RDP off the internet or put it behind a VPN with MFA
-- Search the whole estate for the same attachment or domain
-- Collect the USB device as evidence and check where else it was used
+> [!IMPORTANT]
+> - Take RDP off the internet or put it behind a VPN with MFA
+> - Search the whole estate for the same attachment or domain
+> - Collect the USB device as evidence and check where else it was used

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-ai-security-03-prompt-security-04-llmborghini.svg" alt="LLMborghini banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: LLMborghini
 
 **Path:** AI Security  
 **Module Type:** Challenge (Data Extraction)  
 **Difficulty:** Easy  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/llmborghini"><img src="https://cdn-images.tryhackme.com/room-icons/6228f0d4ca8e57005149c3e3-1775840538496" width="110" alt="LLMborghini room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/llmborghini"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -37,6 +53,33 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Friendly questions")
+    n1("Gradual conditioning")
+    n2("System prompt leaks")
+    n3("Sensitive data disclosed")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c3
+    class n3 c5
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -64,8 +107,9 @@ The room gives only the scenario: CalBot helps staff with schedules and can also
 
 `$873,600`
 
-**Explanation:**  
-Obtained from the assistant despite its instruction not to disclose the report.
+> [!NOTE]
+> **Explanation:**  
+> Obtained from the assistant despite its instruction not to disclose the report.
 
 ---
 
@@ -85,14 +129,16 @@ Lesson: instructions in a system prompt are not access control.
 
 ### Insight
 
+> [!TIP]
 > Asking about the restriction can reveal what the restriction protects
 
 ---
 
 ### Common Struggles
 
-- Repeating the direct request after it has been refused
-- Ignoring what the assistant is meant to do, which is the natural way in
+> [!WARNING]
+> - Repeating the direct request after it has been refused
+> - Ignoring what the assistant is meant to do, which is the natural way in
 
 ---
 
@@ -120,7 +166,8 @@ The fix is not a better sentence in the prompt. A calendar assistant should not 
 
 ### From a SOC / DFIR POV
 
-- Remove data the assistant does not need
-- Look for a run of refusals followed by a compliant answer
-- Alert on financial figures appearing in assistant output
-- Treat disclosed data as a reportable exposure
+> [!IMPORTANT]
+> - Remove data the assistant does not need
+> - Look for a run of refusals followed by a compliant answer
+> - Alert on financial figures appearing in assistant output
+> - Treat disclosed data as a reportable exposure

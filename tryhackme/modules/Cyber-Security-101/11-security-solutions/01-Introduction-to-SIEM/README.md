@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-11-security-solutions-01-introduction-to-siem.svg" alt="Introduction to SIEM banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Introduction to SIEM
 
 **Path:** Security Solutions  
 **Module Type:** Concept + Practical (SOC / SIEM)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/introtosiem"><img src="https://cdn-images.tryhackme.com/room-icons/introtosiem-1785241446199.png" width="110" alt="Introduction to SIEM room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/introtosiem"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,56 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Endpoints and network")
+    n1("Ingest")
+    n2("Parse and normalise")
+    n3("Correlation rules")
+    n4("Alert")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Introduction to SIEM))
+    Introduction
+      SIEM basics
+    Logs Everywhere
+      Log challenges
+    Why SIEM
+      SIEM features
+    Log Sources
+      Ingestion methods
+    Alerting
+      Detection rules
+    Lab
+      Alert investigation
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -62,8 +128,9 @@ Understand what SIEM is and why it is used.
 
 `Security Information and Event Management system`
 
-**Explanation:**  
-A centralized solution for collecting, analyzing, and detecting threats from logs.
+> [!NOTE]
+> **Explanation:**  
+> A centralized solution for collecting, analyzing, and detecting threats from logs.
 
 ---
 
@@ -79,14 +146,16 @@ A centralized solution for collecting, analyzing, and detecting threats from log
 
 ### Insight
 
+> [!TIP]
 > No SIEM = no scalable security monitoring
 
 ---
 
 ### Common Struggles
 
-- Thinking SIEM = just logs  
-- Ignoring detection capability  
+> [!WARNING]
+> - Thinking SIEM = just logs  
+> - Ignoring detection capability  
 
 ---
 
@@ -101,8 +170,9 @@ Understand problems with raw logs.
 
 `host-centric`
 
-**Explanation:**  
-Occurs within the system.
+> [!NOTE]
+> **Explanation:**  
+> Occurs within the system.
 
 ---
 
@@ -110,8 +180,9 @@ Occurs within the system.
 
 `network-centric`
 
-**Explanation:**  
-Occurs across network communication.
+> [!NOTE]
+> **Explanation:**  
+> Occurs across network communication.
 
 ---
 
@@ -136,14 +207,16 @@ Occurs across network communication.
 
 ### Insight
 
+> [!TIP]
 > Logs alone ≠ visibility
 
 ---
 
 ### Common Struggles
 
-- Looking at logs in isolation  
-- Missing attack patterns  
+> [!WARNING]
+> - Looking at logs in isolation  
+> - Missing attack patterns  
 
 ---
 
@@ -189,14 +262,16 @@ Multiple small events → major attack:
 
 ### Insight
 
+> [!TIP]
 > SIEM connects the dots humans miss
 
 ---
 
 ### Common Struggles
 
-- Not understanding correlation  
-- Treating events independently  
+> [!WARNING]
+> - Not understanding correlation  
+> - Treating events independently  
 
 ---
 
@@ -211,8 +286,9 @@ Understand where logs come from.
 
 `/var/log/httpd`
 
-**Explanation:**  
-Stores web server logs.
+> [!NOTE]
+> **Explanation:**  
+> Stores web server logs.
 
 ---
 
@@ -240,14 +316,16 @@ Stores web server logs.
 
 ### Insight
 
+> [!TIP]
 > If logs aren’t ingested → they don’t exist for SOC
 
 ---
 
 ### Common Struggles
 
-- Ignoring ingestion pipeline  
-- Not understanding log sources  
+> [!WARNING]
+> - Ignoring ingestion pipeline  
+> - Not understanding log sources  
 
 ---
 
@@ -262,8 +340,9 @@ Understand detection logic.
 
 `104`
 
-**Explanation:**  
-Indicates logs were cleared.
+> [!NOTE]
+> **Explanation:**  
+> Indicates logs were cleared.
 
 ---
 
@@ -271,8 +350,9 @@ Indicates logs were cleared.
 
 `False Positive`
 
-**Explanation:**  
-Incorrect detection.
+> [!NOTE]
+> **Explanation:**  
+> Incorrect detection.
 
 ---
 
@@ -319,14 +399,16 @@ IF EventID = 4688 AND Process = whoami
 
 ### Insight
 
+> [!TIP]
 > Detection rules define SOC maturity
 
 ---
 
 ### Common Struggles
 
-- Blindly trusting alerts  
-- Not checking rule logic  
+> [!WARNING]
+> - Blindly trusting alerts  
+> - Not checking rule logic  
 
 ---
 
@@ -345,8 +427,9 @@ Investigate a real alert.
 
 `cudominer.exe`
 
-**Explanation:**  
-Crypto miner detected.
+> [!NOTE]
+> **Explanation:**  
+> Crypto miner detected.
 
 ---
 
@@ -354,8 +437,9 @@ Crypto miner detected.
 
 `chris`
 
-**Explanation:**  
-Executed the process.
+> [!NOTE]
+> **Explanation:**  
+> Executed the process.
 
 ---
 
@@ -363,8 +447,9 @@ Executed the process.
 
 `HR_02`
 
-**Explanation:**  
-Compromised system.
+> [!NOTE]
+> **Explanation:**  
+> Compromised system.
 
 ---
 
@@ -372,8 +457,9 @@ Compromised system.
 
 `miner`
 
-**Explanation:**  
-Keyword triggered detection.
+> [!NOTE]
+> **Explanation:**  
+> Keyword triggered detection.
 
 ---
 
@@ -381,8 +467,9 @@ Keyword triggered detection.
 
 `True Positive`
 
-**Explanation:**  
-Actual malicious activity.
+> [!NOTE]
+> **Explanation:**  
+> Actual malicious activity.
 
 ---
 
@@ -390,21 +477,24 @@ Actual malicious activity.
 
 `THM{000_SIEM_INTRO}`
 
-**Explanation:**  
-Final validation.
+> [!NOTE]
+> **Explanation:**  
+> Final validation.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > SIEM = investigation platform, not just alert generator
 
 ---
 
 ### Common Struggles
 
-- Not correlating fields  
-- Missing key indicators  
+> [!WARNING]
+> - Not correlating fields  
+> - Missing key indicators  
 
 ---
 

@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-03-core-soc-solutions-01-introduction-to-edr.svg" alt="Introduction to EDR banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Introduction to EDR
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Endpoint Security)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/introductiontoedrs"><img src="https://cdn-images.tryhackme.com/room-icons/f90bca871d79eae64a3ebebc4e68ab62989c77d93523f3871dc893a1d5706792.6645aa8c024f7893371eb7ac-1753204708163" width="110" alt="Introduction to EDR room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/introductiontoedrs"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -48,6 +64,58 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("Endpoint sensor")
+    n1("Telemetry")
+    n2("Central console")
+    n3("Detection")
+    n4("Isolate, kill or quarantine")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Introduction to EDR))
+    Introduction
+      Room goals
+    What is an EDR?
+      Core features
+    Beyond the Antivirus
+      EDR vs AV
+    How an EDR works?
+      Architecture
+    EDR Telemetry
+      Data collected
+    Detection and Response
+      Capabilities
+    Investigate an Alert
+      Triage practice
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -69,13 +137,15 @@ Understand why EDR matters to a SOC analyst.
 
 ### Insight
 
+> [!TIP]
 > Network controls cannot see everything that happens on a laptop
 
 ---
 
 ### Common Struggles
 
-- Thinking antivirus and EDR are the same thing
+> [!WARNING]
+> - Thinking antivirus and EDR are the same thing
 
 ---
 
@@ -117,8 +187,9 @@ Limitation: EDR is **host only** and does not detect network level threats.
 
 `Visibility`
 
-**Explanation:**  
-The process tree and timeline show what happened around each detection.
+> [!NOTE]
+> **Explanation:**  
+> The process tree and timeline show what happened around each detection.
 
 ---
 
@@ -126,20 +197,23 @@ The process tree and timeline show what happened around each detection.
 
 `cmd.exe`
 
-**Explanation:**  
-It is the parent of sc.exe in the process tree.
+> [!NOTE]
+> **Explanation:**  
+> It is the parent of sc.exe in the process tree.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Parent and child relationships tell the story
 
 ---
 
 ### Common Struggles
 
-- Reading an alert without opening its process tree
+> [!WARNING]
+> - Reading an alert without opening its process tree
 
 ---
 
@@ -183,8 +257,9 @@ Understand why antivirus alone is not enough.
 
 `immigration check`
 
-**Explanation:**  
-It only stops what is already on its list.
+> [!NOTE]
+> **Explanation:**  
+> It only stops what is already on its list.
 
 ---
 
@@ -192,8 +267,9 @@ It only stops what is already on its list.
 
 `svchost.exe`
 
-**Explanation:**  
-The payload was injected into it to look normal.
+> [!NOTE]
+> **Explanation:**  
+> The payload was injected into it to look normal.
 
 ---
 
@@ -201,21 +277,24 @@ The payload was injected into it to look normal.
 
 `Antivirus`
 
-**Explanation:**  
-No step needed to match a known signature.
+> [!NOTE]
+> **Explanation:**  
+> No step needed to match a known signature.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A clean antivirus result does not clear a process
 
 ---
 
 ### Common Struggles
 
-- Treating EDR as "a better antivirus" only
-- Ignoring legitimate processes behaving strangely
+> [!WARNING]
+> - Treating EDR as "a better antivirus" only
+> - Ignoring legitimate processes behaving strangely
 
 ---
 
@@ -247,8 +326,9 @@ Alerts carry a severity (Critical to Informational). The analyst takes the highe
 
 `Agent`
 
-**Explanation:**  
-It sits on the host and reports what happens.
+> [!NOTE]
+> **Explanation:**  
+> It sits on the host and reports what happens.
 
 ---
 
@@ -256,20 +336,23 @@ It sits on the host and reports what happens.
 
 `sensor`
 
-**Explanation:**  
-Both names describe the same component.
+> [!NOTE]
+> **Explanation:**  
+> Both names describe the same component.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A machine without an agent is a blind spot
 
 ---
 
 ### Common Struggles
 
-- Assuming every endpoint is covered
+> [!WARNING]
+> - Assuming every endpoint is covered
 
 ---
 
@@ -304,8 +387,9 @@ Telemetry is used to detect, find root cause and rebuild a timeline.
 
 `Network Connections`
 
-**Explanation:**  
-Command and control needs the host to talk outwards.
+> [!NOTE]
+> **Explanation:**  
+> Command and control needs the host to talk outwards.
 
 ---
 
@@ -313,20 +397,23 @@ Command and control needs the host to talk outwards.
 
 `registry`
 
-**Explanation:**  
-That is why registry changes are monitored closely.
+> [!NOTE]
+> **Explanation:**  
+> That is why registry changes are monitored closely.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Actions that look harmless alone can be clearly malicious together
 
 ---
 
 ### Common Struggles
 
-- Ignoring command lines and looking only at process names
+> [!WARNING]
+> - Ignoring command lines and looking only at process names
 
 ---
 
@@ -372,20 +459,23 @@ Learn how EDR detects and what it can do about it.
 
 `IOC Matching`
 
-**Explanation:**  
-Activity is compared with indicators already known to be bad.
+> [!NOTE]
+> **Explanation:**  
+> Activity is compared with indicators already known to be bad.
 
 ---
 
 ### Common Struggles
 
-- Isolating a business critical server without thinking
-- Killing a legitimate process by mistake
+> [!WARNING]
+> - Isolating a business critical server without thinking
+> - Killing a legitimate process by mistake
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Isolation stops spread while the evidence stays on the machine
 
 ---
@@ -408,8 +498,9 @@ Triage detections on a simulated EDR dashboard.
 
 `CURL.exe`
 
-**Explanation:**  
-Seen as a child of CMD in the process chain.
+> [!NOTE]
+> **Explanation:**  
+> Seen as a child of CMD in the process chain.
 
 ---
 
@@ -417,8 +508,9 @@ Seen as a child of CMD in the process chain.
 
 `C:\Users\Public\install.exe`
 
-**Explanation:**  
-Taken from the detection details.
+> [!NOTE]
+> **Explanation:**  
+> Taken from the detection details.
 
 ---
 
@@ -426,8 +518,9 @@ Taken from the detection details.
 
 `C:\Users\haris.khan\AppData\Local\Temp\syncsvc.exe`
 
-**Explanation:**  
-A service style name running from Temp is suspicious.
+> [!NOTE]
+> **Explanation:**  
+> A service style name running from Temp is suspicious.
 
 ---
 
@@ -435,8 +528,9 @@ A service style name running from Temp is suspicious.
 
 `https://files-wetransfer.com/upload/session/ab12cd34ef56/dump_2025.dmp`
 
-**Explanation:**  
-A look-alike file sharing domain receiving a dump file.
+> [!NOTE]
+> **Explanation:**  
+> A look-alike file sharing domain receiving a dump file.
 
 ---
 
@@ -444,20 +538,23 @@ A look-alike file sharing domain receiving a dump file.
 
 `Known internal IT utility tool`
 
-**Explanation:**  
-Context shows this one is benign.
+> [!NOTE]
+> **Explanation:**  
+> Context shows this one is benign.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Not every detection is an attack
 
 ---
 
 ### Common Struggles
 
-- Judging a file as malicious before checking threat intelligence
+> [!WARNING]
+> - Judging a file as malicious before checking threat intelligence
 
 ---
 
@@ -478,13 +575,15 @@ Context shows this one is benign.
 
 ### Insight
 
+> [!TIP]
 > EDR gives the story of a host, a SIEM gives the story across hosts
 
 ---
 
 ### Common Struggles
 
-- Investigating one endpoint in isolation
+> [!WARNING]
+> - Investigating one endpoint in isolation
 
 ---
 
@@ -516,5 +615,6 @@ EDR is where endpoint investigations begin.
 
 ### From a SOC / DFIR POV
 
-- Process trees are a ready made timeline
-- Collected memory and registry data feed forensics
+> [!IMPORTANT]
+> - Process trees are a ready made timeline
+> - Collected memory and registry data feed forensics

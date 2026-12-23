@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-cyber-security-101-09-offensive-security-tooling-02-gobuster-the-basics.svg" alt="Gobuster: The Basics banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: Gobuster: The Basics
 
 **Path:** Offensive Security Tooling  
 **Module Type:** Hands-on (Enumeration / Recon)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/gobusterthebasics"><img src="https://cdn-images.tryhackme.com/room-icons/1773339394962-gobusterthebasics.png" width="110" alt="Gobuster: The Basics room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/gobusterthebasics"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -49,6 +65,62 @@ It focuses on:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart LR
+    n0("Wordlist")
+    n1("Directory mode")
+    n2("Hidden paths")
+    n3("DNS mode")
+    n4("Subdomains")
+    n5("VHost mode")
+    n6("Virtual hosts")
+    n0 --> n1
+    n1 --> n2
+    n0 --> n3
+    n3 --> n4
+    n0 --> n5
+    n5 --> n6
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c2
+    class n2 c5
+    class n3 c2
+    class n4 c5
+    class n5 c2
+    class n6 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((Gobuster The Basics))
+    Introduction
+      Enumeration basics
+    Setup
+      Environment config
+    Gobuster Intro
+      Tool + syntax
+    Dir Mode
+      Directories & files
+    DNS Mode
+      Subdomains
+    VHost Mode
+      Virtual hosts
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -72,15 +144,17 @@ Understand what Gobuster is used for.
 
 ### Insight
 
+> [!TIP]
 > You don’t hack what you don’t know exists
 
 ---
 
 ### Common Struggles
 
-- Underestimating enumeration  
-- Jumping straight to exploitation  
-- Ignoring hidden endpoints  
+> [!WARNING]
+> - Underestimating enumeration  
+> - Jumping straight to exploitation  
+> - Ignoring hidden endpoints  
 
 ---
 
@@ -100,15 +174,17 @@ Prepare environment for enumeration.
 
 ### Insight
 
+> [!TIP]
 > Enumeration fails silently if DNS is broken
 
 ---
 
 ### Common Struggles
 
-- Forgetting DNS setup  
-- Misconfigured resolver  
-- Assuming tool is broken  
+> [!WARNING]
+> - Forgetting DNS setup  
+> - Misconfigured resolver  
+> - Assuming tool is broken  
 
 ---
 
@@ -143,8 +219,9 @@ Gobuster modes:
 
 `-u`  
 
-**Explanation:**  
-Specifies the base URL for enumeration.
+> [!NOTE]
+> **Explanation:**  
+> Specifies the base URL for enumeration.
 
 ---
 
@@ -152,22 +229,25 @@ Specifies the base URL for enumeration.
 
 `dns`  
 
-**Explanation:**  
-Used for DNS-based enumeration.
+> [!NOTE]
+> **Explanation:**  
+> Used for DNS-based enumeration.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Wordlist quality > tool power
 
 ---
 
 ### Common Struggles
 
-- Using wrong mode  
-- Bad wordlists  
-- Not tuning threads  
+> [!WARNING]
+> - Using wrong mode  
+> - Bad wordlists  
+> - Not tuning threads  
 
 ---
 
@@ -198,8 +278,9 @@ gobuster dir -u http://target -w wordlist.txt
 
 `--no-tls-validation`  
 
-**Explanation:**  
-Used when HTTPS cert is invalid/self-signed.
+> [!NOTE]
+> **Explanation:**  
+> Used when HTTPS cert is invalid/self-signed.
 
 ---
 
@@ -207,8 +288,9 @@ Used when HTTPS cert is invalid/self-signed.
 
 `secret`  
 
-**Explanation:**  
-Found via directory brute-force.
+> [!NOTE]
+> **Explanation:**  
+> Found via directory brute-force.
 
 ---
 
@@ -216,22 +298,25 @@ Found via directory brute-force.
 
 `THM{ReconWasASuccess}`  
 
-**Explanation:**  
-Hidden file discovered inside enumerated directory.
+> [!NOTE]
+> **Explanation:**  
+> Hidden file discovered inside enumerated directory.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Hidden directories = biggest attack surface
 
 ---
 
 ### Common Struggles
 
-- Not checking discovered directories recursively  
-- Ignoring status codes  
-- Missing file extensions  
+> [!WARNING]
+> - Not checking discovered directories recursively  
+> - Ignoring status codes  
+> - Missing file extensions  
 
 ---
 
@@ -262,8 +347,9 @@ gobuster dns -d domain.thm -w wordlist.txt
 
 `-d`  
 
-**Explanation:**  
-Defines target domain.
+> [!NOTE]
+> **Explanation:**  
+> Defines target domain.
 
 ---
 
@@ -271,22 +357,25 @@ Defines target domain.
 
 `4`  
 
-**Explanation:**  
-Found via DNS enumeration.
+> [!NOTE]
+> **Explanation:**  
+> Found via DNS enumeration.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Subdomains often have weaker security than main domain
 
 ---
 
 ### Common Struggles
 
-- DNS misconfiguration  
-- Using wrong wordlists  
-- Not verifying results  
+> [!WARNING]
+> - DNS misconfiguration  
+> - Using wrong wordlists  
+> - Not verifying results  
 
 ---
 
@@ -315,22 +404,25 @@ gobuster vhost -u http://IP -w wordlist.txt --domain domain.thm --append-domain
 
 `4`  
 
-**Explanation:**  
-Filtered valid responses using status codes.
+> [!NOTE]
+> **Explanation:**  
+> Filtered valid responses using status codes.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Same IP ≠ Same application
 
 ---
 
 ### Common Struggles
 
-- Confusing vhost vs subdomain  
-- Not filtering false positives  
-- Ignoring response size filtering  
+> [!WARNING]
+> - Confusing vhost vs subdomain  
+> - Not filtering false positives  
+> - Ignoring response size filtering  
 
 ---
 

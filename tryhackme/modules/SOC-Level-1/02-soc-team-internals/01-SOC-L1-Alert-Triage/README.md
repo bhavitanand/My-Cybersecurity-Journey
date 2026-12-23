@@ -1,9 +1,25 @@
+<!-- viz:banner -->
+<p align="center">
+  <img src="../../../../../assets/banners/tryhackme-modules-soc-level-1-02-soc-team-internals-01-soc-l1-alert-triage.svg" alt="SOC L1 Alert Triage banner" width="100%">
+</p>
+<!-- /viz:banner -->
+
 # TryHackMe Room: SOC L1 Alert Triage
 
 **Path:** SOC Level 1  
 **Module Type:** Concept + Practical (Alert Triage)  
 **Difficulty:** Beginner  
 **Status:** Completed  
+
+<!-- viz:icons -->
+<p align="center">
+  <a href="https://tryhackme.com/room/socl1alerttriage"><img src="https://cdn-images.tryhackme.com/room-icons/678ecc92c80aa206339f0f23-1744124438599" width="110" alt="SOC L1 Alert Triage room icon"></a>
+</p>
+<p align="center">
+  <a href="https://tryhackme.com/room/socl1alerttriage"><img src="https://img.shields.io/badge/TryHackMe-Open%20room-c11111?style=for-the-badge" alt="TryHackMe: Open room"></a>
+  <img src="https://img.shields.io/badge/Difficulty-Easy-2ea44f?style=for-the-badge" alt="Difficulty: Easy">
+</p>
+<!-- /viz:icons -->
 
 ---
 
@@ -47,6 +63,60 @@ It covers:
 
 ---
 
+<!-- viz:diagram -->
+# At a Glance
+
+```mermaid
+flowchart TD
+    n0("New alert")
+    n1("Assign to yourself")
+    n2("Investigate")
+    n3("True positive")
+    n4("Escalate")
+    n5("False positive")
+    n6("Close with notes")
+    n0 --> n1
+    n1 --> n2
+    n2 --> n3
+    n3 --> n4
+    n2 --> n5
+    n5 --> n6
+    classDef c0 fill:#8250df,stroke:#4c2889,stroke-width:2px,color:#ffffff
+    classDef c1 fill:#1f6feb,stroke:#0b3d91,stroke-width:2px,color:#ffffff
+    classDef c2 fill:#0e8a8a,stroke:#075e5e,stroke-width:2px,color:#ffffff
+    classDef c3 fill:#2ea44f,stroke:#165c2b,stroke-width:2px,color:#ffffff
+    classDef c4 fill:#bf8700,stroke:#7d5800,stroke-width:2px,color:#ffffff
+    classDef c5 fill:#d1242f,stroke:#82071e,stroke-width:2px,color:#ffffff
+    class n0 c0
+    class n1 c1
+    class n2 c2
+    class n3 c4
+    class n4 c5
+    class n5 c4
+    class n6 c5
+```
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"git0": "#111827", "gitBranchLabel0": "#ffffff", "cScale0": "#6d28d9", "cScaleLabel0": "#ffffff", "cScaleInv0": "#6d28d9", "cScale1": "#1d4ed8", "cScaleLabel1": "#ffffff", "cScaleInv1": "#1d4ed8", "cScale2": "#0f766e", "cScaleLabel2": "#ffffff", "cScaleInv2": "#0f766e", "cScale3": "#15803d", "cScaleLabel3": "#ffffff", "cScaleInv3": "#15803d", "cScale4": "#a16207", "cScaleLabel4": "#ffffff", "cScaleInv4": "#a16207", "cScale5": "#c2410c", "cScaleLabel5": "#ffffff", "cScaleInv5": "#c2410c", "cScale6": "#b91c1c", "cScaleLabel6": "#ffffff", "cScaleInv6": "#b91c1c", "cScale7": "#be185d", "cScaleLabel7": "#ffffff", "cScaleInv7": "#be185d", "cScale8": "#7e22ce", "cScaleLabel8": "#ffffff", "cScaleInv8": "#7e22ce", "cScale9": "#4338ca", "cScaleLabel9": "#ffffff", "cScaleInv9": "#4338ca", "cScale10": "#0369a1", "cScaleLabel10": "#ffffff", "cScaleInv10": "#0369a1", "cScale11": "#4d7c0f", "cScaleLabel11": "#ffffff", "cScaleInv11": "#4d7c0f"}}}%%
+mindmap
+  root((SOC L1 Alert Triage))
+    Introduction
+      Alert lifecycle
+    Events and Alerts
+      Where alerts come from
+    Alert Properties
+      Reading an alert
+    Alert Prioritisation
+      Choosing what first
+    Alert Triage
+      Investigation and verdict
+    Conclusion
+      Recap
+```
+
+---
+<!-- /viz:diagram -->
+
 # Room Notes & Task Breakdown
 
 ---
@@ -74,13 +144,15 @@ Understand why handling alerts properly decides whether a breach is caught or mi
 
 ### Insight
 
+> [!TIP]
 > The verdict I give may be the only look an alert ever gets
 
 ---
 
 ### Common Struggles
 
-- Treating the queue as something to empty as fast as possible
+> [!WARNING]
+> - Treating the queue as something to empty as fast as possible
 
 ---
 
@@ -135,8 +207,9 @@ Millions of events a day become a few dozen alerts worth a human's time.
 
 `5`
 
-**Explanation:**  
-Counted from the queue in the lab's SOC dashboard.
+> [!NOTE]
+> **Explanation:**  
+> Counted from the queue in the lab's SOC dashboard.
 
 ---
 
@@ -144,21 +217,24 @@ Counted from the queue in the lab's SOC dashboard.
 
 `Double-Extension File Creation`
 
-**Explanation:**  
-It had the latest alert time in the queue.
+> [!NOTE]
+> **Explanation:**  
+> It had the latest alert time in the queue.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Alerts exist so analysts do not have to read every log
 
 ---
 
 ### Common Struggles
 
-- Confusing events with alerts
-- Assuming every alert is an attack
+> [!WARNING]
+> - Confusing events with alerts
+> - Assuming every alert is an attack
 
 ---
 
@@ -193,8 +269,9 @@ Learn what information an alert carries.
 
 `False Positive`
 
-**Explanation:**  
-Read from the alert's verdict field.
+> [!NOTE]
+> **Explanation:**  
+> Read from the alert's verdict field.
 
 ---
 
@@ -202,21 +279,24 @@ Read from the alert's verdict field.
 
 `M.Clark`
 
-**Explanation:**  
-Listed in the alert details.
+> [!NOTE]
+> **Explanation:**  
+> Listed in the alert details.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Read the whole alert before opening the logs
 
 ---
 
 ### Common Struggles
 
-- Mixing up status and verdict
-- Using alert time as the time of the activity
+> [!WARNING]
+> - Mixing up status and verdict
+> - Using alert time as the time of the activity
 
 ---
 
@@ -248,8 +328,9 @@ Decide which alert to pick up first.
 
 `Yea`
 
-**Explanation:**  
-Medium outranks low in the severity order.
+> [!NOTE]
+> **Explanation:**  
+> Medium outranks low in the severity order.
 
 ---
 
@@ -257,8 +338,9 @@ Medium outranks low in the severity order.
 
 `Nay`
 
-**Explanation:**  
-The older alert may belong to an attacker who is already further along.
+> [!NOTE]
+> **Explanation:**  
+> The older alert may belong to an attacker who is already further along.
 
 ---
 
@@ -266,21 +348,24 @@ The older alert may belong to an attacker who is already further along.
 
 `Potential Data Exfiltration`
 
-**Explanation:**  
-It came first after filtering and sorting the queue.
+> [!NOTE]
+> **Explanation:**  
+> It came first after filtering and sorting the queue.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > Severity first, then age
 
 ---
 
 ### Common Struggles
 
-- Picking the alert that looks easiest
-- Taking an alert someone else already owns
+> [!WARNING]
+> - Picking the alert that looks easiest
+> - Taking an alert someone else already owns
 
 ---
 
@@ -334,8 +419,9 @@ Use a workbook (playbook/runbook) if one exists. If not:
 
 `THM{looks_like_lots_of_zoom_meetings}`
 
-**Explanation:**  
-Returned by the dashboard once the values were correct.
+> [!NOTE]
+> **Explanation:**  
+> Returned by the dashboard once the values were correct.
 
 ---
 
@@ -343,8 +429,9 @@ Returned by the dashboard once the values were correct.
 
 `THM{how_could_this_user_fall_for_it?}`
 
-**Explanation:**  
-Returned after a correct triage of the next alert in the queue.
+> [!NOTE]
+> **Explanation:**  
+> Returned after a correct triage of the next alert in the queue.
 
 ---
 
@@ -352,21 +439,24 @@ Returned after a correct triage of the next alert in the queue.
 
 `THM{should_we_allow_github_for_devs?}`
 
-**Explanation:**  
-Returned after a correct triage of the third alert.
+> [!NOTE]
+> **Explanation:**  
+> Returned after a correct triage of the third alert.
 
 ---
 
 ### Insight
 
+> [!TIP]
 > A verdict without a written reason cannot be checked by anyone
 
 ---
 
 ### Common Struggles
 
-- Skipping the surrounding events
-- Closing an alert without a comment
+> [!WARNING]
+> - Skipping the surrounding events
+> - Closing an alert without a comment
 
 ---
 
@@ -387,13 +477,15 @@ Returned after a correct triage of the third alert.
 
 ### Insight
 
+> [!TIP]
 > Comments are how my reasoning survives after the alert is closed
 
 ---
 
 ### Common Struggles
 
-- Closing without writing why
+> [!WARNING]
+> - Closing without writing why
 
 ---
 
@@ -429,4 +521,5 @@ Key takeaways:
 
 ### From a SOC / DFIR POV
 
-- Good triage notes are the starting point of an incident timeline
+> [!IMPORTANT]
+> - Good triage notes are the starting point of an incident timeline
