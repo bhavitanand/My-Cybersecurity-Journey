@@ -580,7 +580,7 @@ Example investigation from the lab:
 
 ## Linux Fundamentals Part 1
 
-References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt1)
+References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linux-pt1), the room's lab machine
 
 ### Task 2
 
@@ -617,6 +617,14 @@ References: [Aarcha Paul](https://aarchapaul.github.io/tryhackme/2021/11/20/linu
 > [!NOTE]
 > **Explanation:**  
 > Found by listing each one.
+
+#### Q3: What does the file say?
+
+`password123`
+
+> [!NOTE]
+> **Explanation:**  
+> Read with `cat` from the file in `folder1`.
 
 ### Task 4
 
