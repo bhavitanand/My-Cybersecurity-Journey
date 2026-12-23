@@ -465,7 +465,7 @@ Sources: [Cajac on GitHub](https://github.com/Cajac/TryHackMe-Writeups/blob/main
 
 ## Search Skills
 
-Sources: [Vinayak Pawar on Medium](https://medium.com/@vinayakpawar2518/search-skills-walkthrough-a4161f1db5a0)
+Sources: [Vinayak Pawar on Medium](https://medium.com/@vinayakpawar2518/search-skills-walkthrough-a4161f1db5a0) (the page itself could not be opened; these answers are as a web search reported it)
 
 ### Task 2
 
